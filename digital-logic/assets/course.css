@@ -1,0 +1,54 @@
+:root{--bg:#111622;--panel:#1a2335;--panel2:#24304a;--text:#edf0fa;--muted:#b7c3dd;--subtle:#9daccc;--line:#424f6e;--line-soft:#303c58;--accent:#b9c8ff;--accent-dim:#b9c8ff12}
+.course-page{font-size:16px}
+.dl-hero h1{font-size:clamp(2.5rem,5.4vw,5.8rem);line-height:1.17;letter-spacing:-.045em;overflow-wrap:anywhere}
+.dl-tagline{font-size:clamp(1.8rem,3.3vw,2.8rem);line-height:1.6}
+.dl-hero .hero-description{max-width:51rem}
+.dl-baseline{font-size:.95rem;color:var(--muted);line-height:1.9;margin-top:1.6rem}
+.dl-stats{display:flex;gap:1.4rem;flex-wrap:wrap;margin:2rem 0;font-size:.95rem;color:var(--muted)}
+.dl-stats strong,.dl-lab strong{color:var(--accent)}
+.dl-stat-label{font-size:.95rem;color:var(--muted)}
+.dl-button{display:inline-block;padding:.9rem 1.2rem;border:1px solid var(--line);border-radius:6px;font-size:1rem}
+.dl-button.primary{background:var(--accent);color:var(--bg)}
+.dl-hero-diagram{display:block;margin:2rem 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dl-hero-diagram img{display:block;width:100%;height:auto}
+.dl-hero-diagram span{display:block;padding:1rem;color:var(--accent);font-size:1rem}
+.dl-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.dl-routes>div,.dl-lab{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:1.4rem}
+.dl-routes h3{font-size:1.1rem;line-height:1.8}
+.dl-routes a,.dl-resource-links a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.dl-labs{margin-top:4rem}
+.dl-lab{margin:1.3rem 0;overflow:hidden}
+.dl-lab h3{font-size:1.35rem;margin-top:0;line-height:1.6}
+.dl-lab p,.dl-output{line-height:1.85}
+.dl-lab label{display:flex;flex-direction:column;gap:.7rem;font-size:1rem;margin:1rem 0}
+.dl-lab input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.dl-lab output{font-family:var(--mono);font-size:.95rem;color:var(--accent)}
+.dl-output{font-size:1rem;margin-top:1rem;min-width:0;overflow-wrap:anywhere}
+.dl-chart-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.dl-plot{display:block;min-width:580px;width:100%;height:auto;margin:1rem 0}
+.dl-chart-hint{font-size:.9rem;color:var(--muted)}
+.dl-topology{display:block;width:min(100%,34rem);margin:1rem auto;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.dl-topology img{width:100%;height:auto;display:block}
+.dl-topology span{font-size:.95rem;display:block;padding:.6rem;color:var(--accent)}
+.dl-lab .math-block{font-size:1rem}
+.dl-lab :focus-visible{outline:2px solid #8ed2df;outline-offset:4px}
+.dl-atlas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.dl-atlas>a{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.dl-atlas img{width:100%;display:block;aspect-ratio:960/550;object-fit:contain;background:#171c2a}
+.dl-atlas span{display:block;font-size:1rem;padding:.8rem;line-height:1.7}
+.dl-resource-links{display:flex;gap:1.2rem;flex-wrap:wrap;line-height:2}
+.dl-figure{margin:2rem 0;border:1px solid var(--line);border-radius:10px;padding:1rem;background:#171c2a}
+.dl-figure img{display:block;width:100%;height:auto}
+.dl-figure figcaption{font-size:.95rem;line-height:1.8;color:#b7c3dd;margin-top:.8rem}
+.dl-task{border-left:3px solid var(--accent);background:#24324b;padding:.8rem 1.1rem;margin:1rem 0}
+.module-row .module-name{display:block}
+.module-row .module-description{display:block;line-height:1.8;font-size:.95rem;margin-top:.3rem}
+.lesson-content{color:#ccd4e9}
+.lesson-content :not(pre)>code{color:#cbd8ff;background:#b9c8ff08;border-color:#485675}
+@media(max-width:800px){.dl-routes,.dl-atlas{grid-template-columns:1fr}.dl-stats{gap:1rem}.dl-lab{padding:1rem}.dl-hero h1{font-size:clamp(2.2rem,8vw,3.4rem)}}
+@media(max-width:600px){.dl-figure{padding:.6rem}.module-row{gap:.7rem}}
+@media print{.dl-lab input{display:none}.dl-figure{break-inside:avoid}.dl-atlas{grid-template-columns:1fr 1fr}.dl-chart-wrap{overflow:visible}.dl-plot{min-width:0}}
+
+.dl-actions{display:flex;gap:.8rem;flex-wrap:wrap}.dl-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1.3rem;align-items:end}.dl-controls>p,.dl-controls>.dl-kmap{grid-column:1/-1}.dl-controls label{font-size:1rem;display:flex;flex-direction:column;gap:.65rem;margin:.4rem 0}.dl-controls input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--accent)}.dl-controls select,.dl-controls input[type=text]{width:100%;min-width:0;background:#141d30;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:.7rem;font:inherit}.dl-step,.dl-kmap button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:7px;color:var(--text);background:#293952;padding:.65rem .9rem;min-height:44px}.dl-step:hover,.dl-kmap button:hover{border-color:var(--accent);background:#34486a}.dl-table-wrap{max-width:100%;overflow:auto;margin:1.3rem 0}.dl-output table{width:100%;border-collapse:collapse;font: .95rem var(--mono);line-height:1.7}.dl-output th,.dl-output td{border:1px solid #485675;padding:.55rem .7rem;text-align:center;white-space:nowrap}.dl-output th{background:#293952;color:#c8d8ff}.dl-bits{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.3rem 0}.dl-bits>span{border:1px solid #485675;border-radius:6px;min-width:2.6rem;text-align:center;font:1.4rem var(--mono);padding:.4rem .55rem;background:#182237}.dl-bits small{display:block;font-size:.75rem;color:var(--muted);margin-bottom:.3rem}.dl-bits .is-one,.dl-kmap .is-one{background:#395578;color:#fff}.dl-wave{width:100%;min-width:640px;display:block;margin:1.2rem 0}.dl-slacks{width:100%;height:auto;display:block}.dl-kmap{display:grid;grid-template-columns:repeat(5,minmax(2.5rem,1fr));gap:.4rem;align-items:center;text-align:center}.dl-kmap strong{font:1rem var(--mono)}.dl-kmap button{font:1.25rem var(--mono)}.dl-error{color:#ffd2db;border-left:3px solid #f1a9c2;padding:1rem}.dl-lab details>summary,.dl-atlas summary{cursor:pointer}.dl-topology>summary{padding:.7rem;color:var(--accent)}.dl-atlas{margin-top:1rem}.dl-lab output{overflow-wrap:anywhere}.module-row .module-count{white-space:nowrap}
+@media(max-width:700px){.dl-controls{grid-template-columns:1fr}.dl-kmap{gap:.25rem}.dl-kmap button{padding:.5rem}.dl-slacks{min-width:560px}.dl-output:has(>.dl-slacks){overflow-x:auto}}
+@media print{.dl-controls{display:none}.dl-wave{min-width:0}}

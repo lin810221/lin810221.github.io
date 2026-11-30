@@ -1,0 +1,85 @@
+{
+  "checked": "2026-11-30",
+  "contentBaselineDate": "2026-11-30",
+  "icarus": "13.0 stable",
+  "vvp": "13.0",
+  "releaseDate": "2026-03-02",
+  "language": "limited SystemVerilog subset via -g2012; not full IEEE1800-2023 support",
+  "python": "3.15.2",
+  "dependencies": {},
+  "coreTests": 45,
+  "hdlCases": 12,
+  "hdlChecks": 8697,
+  "mutationChecks": 3,
+  "projectTracePairs": 6,
+  "projectTraceRows": 303,
+  "figures": 51,
+  "units": 80,
+  "labs": 18,
+  "windowsPackages": [
+    {
+      "package": "mingw-w64-ucrt-x86_64-iverilog",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-iverilog-1~13.0-2-any.pkg.tar.zst",
+      "sha256": "fd4d7d7cb60cda1eb437f5476673503d92964cf47ce6c11b460eb3bd05c43582",
+      "bytes": 1988347
+    },
+    {
+      "package": "mingw-w64-ucrt-x86_64-bzip2",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-bzip2-1.0.8-4-any.pkg.tar.zst",
+      "sha256": "f03a2174034ddd2d96cecd34f617c5f8e2ef86c812b8d2bb3b8875257f2c8bfa",
+      "bytes": 94396
+    },
+    {
+      "package": "mingw-w64-ucrt-x86_64-readline",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-readline-8.3.003-1-any.pkg.tar.zst",
+      "sha256": "de2423c2e10fcd88272a0ab2f833f6a082cfe613d4c17c2f548cc50a5d2190c4",
+      "bytes": 513820
+    },
+    {
+      "package": "mingw-w64-ucrt-x86_64-zlib",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zlib-1.4-2-any.pkg.tar.zst",
+      "sha256": "172541cf5e2391a402f092104988699b0163129d22be1d6b4b201bfb84af6fcf",
+      "bytes": 889083
+    },
+    {
+      "package": "mingw-w64-ucrt-x86_64-cc-libs",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-cc-libs-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "bf7dea230d49527d4634cb959a9e500b0f15f44e8ccfc690b99cba2299f17797",
+      "bytes": 2359
+    },
+    {
+      "package": "mingw-w64-ucrt-x86_64-termcap",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-termcap-1.3.1-8-any.pkg.tar.zst",
+      "sha256": "c7891143e252568d8d46df72b3aefea932f4166771e17f22317218d7dd2af23c",
+      "bytes": 19274
+    },
+    {
+      "package": "mingw-w64-ucrt-x86_64-libgcc",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgcc-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "bc0ae31c582e0847964b4c8c4b55bb2404a9b7ddce7ebf0b176b6693b76e0c62",
+      "bytes": 77135
+    },
+    {
+      "package": "mingw-w64-ucrt-x86_64-libstdc++",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libstdc%2B%2B-16.2.0-7-any.pkg.tar.zst",
+      "sha256": "4dd4b216b0e92ffa160127dd50620372609e98cb219ff1c5dcb9b3fbfe153253",
+      "bytes": 795665
+    },
+    {
+      "package": "mingw-w64-ucrt-x86_64-libwinpthread",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst",
+      "sha256": "c35d6be83d141c8cfbb61f1637dd4b53aac8f5562d766aa26d0741c40bad4e4d",
+      "bytes": 34470
+    },
+    {
+      "package": "mingw-w64-ucrt-x86_64-tzdata",
+      "url": "https://mirror.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-tzdata-2026f-1-any.pkg.tar.zst",
+      "sha256": "dd8af2f770b3241d8c299343c12cd4d7e3b94c47195608158d28788a01575323",
+      "bytes": 225917
+    }
+  ],
+  "browser": "No connected browser; DOM and SVG raster previews checked separately",
+  "hardware": "not measured",
+  "synthesisPlaceRouteSTA": "not executed",
+  "glossaryTerms": 139
+}

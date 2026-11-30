@@ -49,6 +49,13 @@ jobs:
       - name: Build course pages and downloads
         run: python tools/build.py --require-prerender
 
+      - name: Verify digital browser models and homepage interactions
+        run: |
+          python tools/fetch_qa.py
+          python tools/digital_reference_vectors.py --output .qa/digital-reference-vectors.json
+          node tools/test-digital-reader.mjs
+          node tools/test-library.mjs
+
       - name: Verify math boundaries, encoding and all-course illustration coverage
         run: python -m unittest discover -s tools -p 'test_site_*.py' -v
 
@@ -78,6 +85,9 @@ jobs:
 
       - name: Verify analog electronics models, diagrams and portable evidence
         run: python -m unittest discover -s tools -p test_analog_materials.py -v
+
+      - name: Verify digital logic source, diagrams and reproducible evidence
+        run: python -m unittest discover -s tools -p test_digital_materials.py -v
 
       - name: Validate pages, links, and offline fonts
         run: python tools/validate.py
@@ -515,8 +525,40 @@ jobs:
       - name: Verify device models, bias, derivatives, noise, harmonics and reports
         run: python -m unittest discover -s analog-electronics/examples -p test_examples.py -v
 
+  digital_logic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up current stable reference runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+      - name: Build official stable Icarus13 in an isolated directory
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf gperf flex bison make g++
+          mkdir -p .qa
+          git clone --depth 1 --branch v13_0 https://github.com/steveicarus/iverilog.git .qa/iverilog-src
+          cd .qa/iverilog-src
+          test "$(git rev-parse --short=7 HEAD)" = "dfeee90"
+          sh autoconf.sh
+          ./configure --prefix="$GITHUB_WORKSPACE/.qa/iverilog-13"
+          make -j2
+          make install
+          echo "$GITHUB_WORKSPACE/.qa/iverilog-13/bin" >> "$GITHUB_PATH"
+      - name: Verify independent numeric and sequential reference models
+        run: python -m unittest discover -s digital-logic/examples -p test_examples.py -v
+      - name: Compile and execute all twelve real HDL testbenches
+        run: python digital-logic/examples/verify_hdl.py --output .qa/digital-hdl-report
+      - name: Confirm known defects are rejected by testbenches
+        run: python digital-logic/examples/verify_mutations.py --report .qa/digital-mutations.json
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

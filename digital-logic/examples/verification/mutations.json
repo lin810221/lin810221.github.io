@@ -1,0 +1,21 @@
+{
+  "mutations": [
+    {
+      "case": "adder",
+      "known_defect": "carry incorrectly reused as signed overflow",
+      "result": "expected checker failure observed"
+    },
+    {
+      "case": "fifo",
+      "known_defect": "full simultaneous replacement incorrectly rejected",
+      "result": "expected checker failure observed"
+    },
+    {
+      "case": "gcd",
+      "known_defect": "valid result dropped under backpressure",
+      "result": "expected checker failure observed"
+    }
+  ],
+  "result": "PASS; all three deliberately wrong copies rejected",
+  "scope": "sensitivity to these defects only; not proof that all bugs are caught"
+}

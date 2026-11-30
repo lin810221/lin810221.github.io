@@ -1,0 +1,124 @@
+{
+  "tool": "Icarus Verilog 13.0 stable / vvp 13.0",
+  "language": "-g2012; deliberately limited SystemVerilog subset, not full IEEE1800-2023 support",
+  "cases": [
+    {
+      "case": "gates",
+      "checks": 13,
+      "result": "PASS",
+      "title": "Two- and four-state gates"
+    },
+    {
+      "case": "adder",
+      "checks": 512,
+      "result": "PASS",
+      "title": "Exhaustive four-bit carry and overflow"
+    },
+    {
+      "case": "blocks",
+      "checks": 1024,
+      "result": "PASS",
+      "title": "Mux decoder priority comparator and shift"
+    },
+    {
+      "case": "alu",
+      "checks": 2048,
+      "result": "PASS",
+      "title": "All ALU operations including signed flags"
+    },
+    {
+      "case": "storage",
+      "checks": 67,
+      "result": "PASS",
+      "title": "Level latch versus edge-triggered enabled flip-flop"
+    },
+    {
+      "case": "counter",
+      "checks": 160,
+      "result": "PASS",
+      "title": "Modulo enable shift register and maximal-length LFSR"
+    },
+    {
+      "case": "detector",
+      "checks": 2048,
+      "result": "PASS",
+      "title": "All eight-bit streams with overlapping 1011"
+    },
+    {
+      "case": "memory",
+      "checks": 256,
+      "result": "PASS",
+      "title": "Synchronous write and asynchronous read with specified collision"
+    },
+    {
+      "case": "elastic",
+      "checks": 512,
+      "result": "PASS",
+      "title": "Backpressure stability and replacement without loss"
+    },
+    {
+      "case": "fifo",
+      "checks": 1024,
+      "result": "PASS",
+      "title": "Queue ordering and simultaneous full replacement"
+    },
+    {
+      "case": "hazard",
+      "checks": 3,
+      "result": "PASS",
+      "title": "Declared artificial gate delays and consensus cover"
+    },
+    {
+      "case": "gcd",
+      "checks": 1030,
+      "result": "PASS",
+      "title": "LogicBench full controller/datapath transactions and VCD"
+    }
+  ],
+  "checks": 8697,
+  "trace_pairs": [
+    [
+      48,
+      18
+    ],
+    [
+      0,
+      255
+    ],
+    [
+      255,
+      0
+    ],
+    [
+      255,
+      1
+    ],
+    [
+      255,
+      255
+    ],
+    [
+      89,
+      55
+    ]
+  ],
+  "trace_rows": 303,
+  "trace_comparison": "all post-edge rows agree with independent bounded Python model",
+  "source_sha256": {
+    "rtl/logic.sv": "a4e5884654b017f570c56a51cbdb080084735cd30a0ac000c911acb07c54e30d",
+    "tb/adder.sv": "7cf5a432dd9e307ed896a794ddc786c67209598e7561827d04379f2baeefa00a",
+    "tb/alu.sv": "922d40dd06579fe68716d972c62a70942929dc30e1fe0620ee57c31db0787ac5",
+    "tb/blocks.sv": "6cc9babc40ef8419f04c4c02515e1eece18dadd672727cb4f1f6371dd6444c40",
+    "tb/counter.sv": "b17a14cd2879bf6d4b37f4fa14b54ca45231f7333087a2b2d9a1aabae824d103",
+    "tb/detector.sv": "11a5d57f8896352e90e0df33c0dd163c29fc5c6f6cf0755d3ccbda14e16806e7",
+    "tb/elastic.sv": "e31ae8296d0c2a7a59815ee3f8c4866c948f13dd439f5156c90be48cc8a51c90",
+    "tb/fifo.sv": "49681bdf4452cbfabf183a8c53a67562a296bf9219a5544ac3094da8bc94002c",
+    "tb/gates.sv": "5e794dc6389af0c37dbb77b3116fba8265a240101ac9482d28ae62846276317c",
+    "tb/gcd.sv": "3ca40c144f02a25f28be037ee7ce2d0ba95766cfea41d72d8634d1b09be48c87",
+    "tb/hazard.sv": "c7985fb8a552eb20d4324ea1cd0b7c94bed7f719b46922f3cb4ef6e0e8e72b84",
+    "tb/memory.sv": "398cd510fb58cb186afa623fd6ec4558db1fa31c79d3d79adcebc0323e71dc3c",
+    "tb/storage.sv": "d85c561ee2c9dbad241949ec4201ac49af3e3d63643d41ec8d53b5febe94c8a9"
+  },
+  "source_hash_mode": "UTF-8 source with CRLF normalized to LF",
+  "scope": "actual event simulation; artificial hazard delays only; no synthesis, place-route, STA or hardware/analog metastability verification"
+}

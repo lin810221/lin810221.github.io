@@ -4956,6 +4956,386 @@
         ]
       },
       "policy": "元件式、工作區、偏壓、小訊號、頻率、回授、濾波、雜訊、諧波及熱都在對應段落定義符號、條件和算例；量測、教學模型、模擬與資料表界線明列。"
+    },
+    "digital-logic": {
+      "units": 80,
+      "formulaSections": {
+        "002-digital-levels": [
+          {
+            "heading": "門檻與保證",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "003-binary-weights": [
+          {
+            "heading": "無號位置表示",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "004-radix": [
+          {
+            "heading": "為何四位一組",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-width": [
+          {
+            "heading": "先問需要多少位",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-twos-complement": [
+          {
+            "heading": "定義與範圍",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-overflow": [
+          {
+            "heading": "加法與有號溢位",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-fixed-point": [
+          {
+            "heading": "明列的表示法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-gray": [
+          {
+            "heading": "反射Gray碼",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-parity": [
+          {
+            "heading": "偶同位定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-gates": [
+          {
+            "heading": "二值定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-boolean-laws": [
+          {
+            "heading": "幾個常用律",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-demorgan": [
+          {
+            "heading": "兩個定理",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-xor-universal": [
+          {
+            "heading": "XOR與XNOR",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-canonical": [
+          {
+            "heading": "由輸出為一的列建構",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-kmap-three": [
+          {
+            "heading": "Gray排列",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-kmap-four": [
+          {
+            "heading": "兩軸都採Gray",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-dont-care": [
+          {
+            "heading": "三個集合",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-hazards": [
+          {
+            "heading": "靜態一危障",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-multiplexers": [
+          {
+            "heading": "二選一的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-decoders": [
+          {
+            "heading": "由最小項構成",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-priority-encoder": [
+          {
+            "heading": "valid是介面的一部分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-comparators": [
+          {
+            "heading": "有號比較",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-barrel-shifter": [
+          {
+            "heading": "截斷與補位",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-full-adder": [
+          {
+            "heading": "一位加法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-ripple-adder": [
+          {
+            "heading": "串接關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-carry-lookahead": [
+          {
+            "heading": "明定Propagate的版本",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-alu": [
+          {
+            "heading": "範例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-multipliers": [
+          {
+            "heading": "無號部分積",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-sr-latch": [
+          {
+            "heading": "NOR型的操作",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-d-latch": [
+          {
+            "heading": "理想行為",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-d-flipflop": [
+          {
+            "heading": "邊緣取樣",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-enable-toggle": [
+          {
+            "heading": "帶使能的DFF",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "T與JK",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-synchronous-counter": [
+          {
+            "heading": "自然模數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-modulo-counter": [
+          {
+            "heading": "邊界定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-shift-register": [
+          {
+            "heading": "明列方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-lfsr": [
+          {
+            "heading": "本課四位版本",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-memory": [
+          {
+            "heading": "容量與地址",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-timing-equations": [
+          {
+            "heading": "假設與符號",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-slack-frequency": [
+          {
+            "heading": "最小週期",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-fsm-model": [
+          {
+            "heading": "三個基本關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-state-encoding": [
+          {
+            "heading": "位數與合法集合",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-sequence-detector": [
+          {
+            "heading": "命中的回跳",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-metastability": [
+          {
+            "heading": "常見的機率形式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-debounce": [
+          {
+            "heading": "連續確認時間",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-control-datapath": [
+          {
+            "heading": "兩種保存內容",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-gcd-algorithm": [
+          {
+            "heading": "不變量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-ready-valid": [
+          {
+            "heading": "交易條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一級彈性緩衝",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-pipelines": [
+          {
+            "heading": "延遲與吞吐",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-fifo": [
+          {
+            "heading": "本課四深度模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-testbench": [
+          {
+            "heading": "小空間可全枚舉",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-power": [
+          {
+            "heading": "充放電模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "073-lut-mapping": [
+          {
+            "heading": "LUT的真值容量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "數制、布林、化簡、算術、狀態、時序、握手與功耗在對應段落定義符號、範圍、條件和算例；硬體介面與四態語意不以裸算式或程式碼取代數學。"
     }
   }
 }

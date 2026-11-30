@@ -1,0 +1,74 @@
+[
+  {
+    "name": "gates",
+    "title": "Two- and four-state gates",
+    "top": "tb_gates",
+    "tb": "tb/gates.sv"
+  },
+  {
+    "name": "adder",
+    "title": "Exhaustive four-bit carry and overflow",
+    "top": "tb_adder",
+    "tb": "tb/adder.sv"
+  },
+  {
+    "name": "blocks",
+    "title": "Mux decoder priority comparator and shift",
+    "top": "tb_blocks",
+    "tb": "tb/blocks.sv"
+  },
+  {
+    "name": "alu",
+    "title": "All ALU operations including signed flags",
+    "top": "tb_alu",
+    "tb": "tb/alu.sv"
+  },
+  {
+    "name": "storage",
+    "title": "Level latch versus edge-triggered enabled flip-flop",
+    "top": "tb_storage",
+    "tb": "tb/storage.sv"
+  },
+  {
+    "name": "counter",
+    "title": "Modulo enable shift register and maximal-length LFSR",
+    "top": "tb_counter",
+    "tb": "tb/counter.sv"
+  },
+  {
+    "name": "detector",
+    "title": "All eight-bit streams with overlapping 1011",
+    "top": "tb_detector",
+    "tb": "tb/detector.sv"
+  },
+  {
+    "name": "memory",
+    "title": "Synchronous write and asynchronous read with specified collision",
+    "top": "tb_memory",
+    "tb": "tb/memory.sv"
+  },
+  {
+    "name": "elastic",
+    "title": "Backpressure stability and replacement without loss",
+    "top": "tb_elastic",
+    "tb": "tb/elastic.sv"
+  },
+  {
+    "name": "fifo",
+    "title": "Queue ordering and simultaneous full replacement",
+    "top": "tb_fifo",
+    "tb": "tb/fifo.sv"
+  },
+  {
+    "name": "hazard",
+    "title": "Declared artificial gate delays and consensus cover",
+    "top": "tb_hazard",
+    "tb": "tb/hazard.sv"
+  },
+  {
+    "name": "gcd",
+    "title": "LogicBench full controller/datapath transactions and VCD",
+    "top": "tb_gcd",
+    "tb": "tb/gcd.sv"
+  }
+]

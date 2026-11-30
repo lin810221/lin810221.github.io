@@ -106,7 +106,8 @@
     "documents": "文件 AI",
     "circuits": "電路",
     "electronics": "電子工程",
-    "simulation": "模擬與建模"
+    "simulation": "模擬與建模",
+    "digital-logic": "數位邏輯"
   },
   "featuredTags": [
     "python",
@@ -232,6 +233,18 @@
         "analog-electronics"
       ],
       "note": "兩門課各有從零主線；熟悉KCL、KVL與RC後，可接著學元件偏壓、小訊號與類比訊號鏈。"
+    },
+    {
+      "id": "hardware-perspectives",
+      "domain": "engineering",
+      "title": "硬體設計的三個觀點",
+      "description": "先看數位功能，再補電路工具與類比訊號限制。",
+      "courses": [
+        "digital-logic",
+        "circuits",
+        "analog-electronics"
+      ],
+      "note": "三課都有獨立主線；這是跨觀點閱讀順序，不是要求先學半導體才能開始數位邏輯。"
     }
   ],
   "courses": {
@@ -1186,6 +1199,38 @@
           "16 個互動實驗・AnalogBench專題"
         ],
         "action": "設定偏壓，理解訊號與限制",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "digital-logic": {
+      "domain": "engineering",
+      "group": "電子電路與半導體",
+      "level": "intro",
+      "order": 5,
+      "title": "數位邏輯與邏輯設計",
+      "prerequisite": "可獨立從零開始；不需先學半導體製程，HDL與Python為選讀",
+      "tags": [
+        "digital-logic",
+        "electronics",
+        "circuits",
+        "simulation"
+      ],
+      "description": "從位元、補數與布林，走到組合邏輯、正反器、FSM、時序與CDC。以真值、狀態和波形完成可驗證的LogicBench。",
+      "coverCaption": "BITS → STATES → TIME",
+      "classicOrder": 31,
+      "classic": {
+        "name": "Digital Logic",
+        "subtitle": "數位邏輯與邏輯設計",
+        "eyebrow": "DIGITAL LOGIC & DESIGN",
+        "description": "用真值表、邏輯圖與時序波形，從二進位走到同步狀態與資料路徑。完成能逐拍驗證的八位GCD專題，讀懂功能與時間的不同責任。",
+        "extraMeta": [
+          "51 張圖解・80 個閱讀單元",
+          "18 個互動實驗・12 個實測HDL案例"
+        ],
+        "action": "讀懂位元，設計狀態與時間",
         "artClasses": [
           "subject-art",
           "transformer-art"
