@@ -656,6 +656,11 @@
     {
       "token": "τ²",
       "reason": "Standalone conventional variance-component name in a lesson title; equations containing it still require math delimiters."
+    },
+    {
+      "token": "THD+N",
+      "reason": "Conventional name of the total harmonic distortion plus noise measurement metric, not addition of undefined prose variables; its definition and distinction from THD are taught explicitly.",
+      "reviewed": "2026-11-30"
     }
   ]
 }

@@ -1,0 +1,14 @@
+* diode_dc: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+V1 in 0 5
+R1 in out 1k
+D1 out 0 DT
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+op
+wrdata result.dat v(out) i(V1)
+quit
+.endc
+.end

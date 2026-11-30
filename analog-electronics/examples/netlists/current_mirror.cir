@@ -1,0 +1,15 @@
+* current_mirror: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+I1 0 ref 1m
+Q1 ref ref 0 QN
+Q2 out ref 0 QN
+Vout out 0 3
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+op
+wrdata result.dat i(Vout) v(ref)
+quit
+.endc
+.end

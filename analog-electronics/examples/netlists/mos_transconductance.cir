@@ -1,0 +1,14 @@
+* mos_transconductance: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+VG g 0 DC 1.5 AC 1
+VD d 0 3
+M1 d g 0 0 MN W=10u L=1u
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+ac lin 1 1000 1000
+wrdata result.dat i(VD)
+quit
+.endc
+.end

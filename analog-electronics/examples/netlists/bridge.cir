@@ -1,0 +1,19 @@
+* bridge: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+V1 a b SIN(0 5 50)
+Rsrc a ac 1
+D1 ac out DT
+D2 b out DT
+D3 0 ac DT
+D4 0 b DT
+Rload out 0 1k
+C1 out 0 100u IC=0
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+tran 20u .25 0 20u uic
+wrdata result.dat v(out)
+quit
+.endc
+.end

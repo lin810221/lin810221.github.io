@@ -1,0 +1,14 @@
+* mos_triode: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+VG g 0 1.5
+VD d 0 .1
+M1 d g 0 0 MN W=10u L=1u
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+op
+wrdata result.dat i(VD)
+quit
+.endc
+.end

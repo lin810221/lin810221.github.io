@@ -1,0 +1,15 @@
+* cmos_inverter: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+VCC vcc 0 5
+VIN in 0 0
+MN out in 0 0 MNC W=10u L=1u
+MP out in vcc vcc MPC W=10u L=1u
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+dc VIN 0 5 .1
+wrdata result.dat v(out)
+quit
+.endc
+.end

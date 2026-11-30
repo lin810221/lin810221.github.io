@@ -1,0 +1,15 @@
+* clipper: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+V1 in 0 SIN(0 2 1000)
+R1 in out 1k
+D1 out 0 DT
+D2 0 out DT
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+tran 1u 5m 0 1u
+wrdata result.dat v(out)
+quit
+.endc
+.end

@@ -1,0 +1,17 @@
+* bjt_bias: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+VCC vcc 0 9
+Rtop vcc b 68k
+Rbot b 0 15k
+RC vcc c 3.3k
+RE e 0 1k
+Q1 c b e QN
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+op
+wrdata result.dat v(b) v(c) v(e)
+quit
+.endc
+.end

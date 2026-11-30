@@ -221,6 +221,17 @@
         "rag"
       ],
       "note": "三門課保留獨立主線；FastAPI專題可先用離線provider完成，不必先取得模型key。"
+    },
+    {
+      "id": "electronics-foundations",
+      "title": "從電路走到類比放大",
+      "domain": "engineering",
+      "description": "先建立守恆、儲能與相量，再理解元件、偏壓、訊號與實體限制。",
+      "courses": [
+        "circuits",
+        "analog-electronics"
+      ],
+      "note": "兩門課各有從零主線；熟悉KCL、KVL與RC後，可接著學元件偏壓、小訊號與類比訊號鏈。"
     }
   ],
   "courses": {
@@ -1143,6 +1154,38 @@
           "16 個互動實驗・24 個選讀計算"
         ],
         "action": "從讀圖開始，理解電路如何運作",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "analog-electronics": {
+      "domain": "engineering",
+      "group": "電子電路與半導體",
+      "level": "foundation",
+      "order": 20,
+      "title": "電子學與類比電路",
+      "prerequisite": "建議電路學；半導體、偏壓與小訊號逐步介紹，程式為選讀",
+      "tags": [
+        "electronics",
+        "circuits",
+        "simulation",
+        "evaluation"
+      ],
+      "description": "從二極體、BJT與MOS，走到偏壓、小訊號、頻率、差動與實體運放。用回授、噪聲和失真檢查AnalogBench完整前置放大器。",
+      "coverCaption": "BIAS → AMPLIFY → VERIFY",
+      "classicOrder": 30,
+      "classic": {
+        "name": "Analog Electronics",
+        "subtitle": "電子學與類比電路",
+        "eyebrow": "ELECTRONICS & ANALOG CIRCUITS",
+        "description": "從元件曲線與工作點，走到共射極、共源極、差動、運放與回授穩定。以原創電路圖、波形、手算和完整SPICE建立類比工程基礎。",
+        "extraMeta": [
+          "49 張圖解・24 個選讀計算",
+          "16 個互動實驗・AnalogBench專題"
+        ],
+        "action": "設定偏壓，理解訊號與限制",
         "artClasses": [
           "subject-art",
           "transformer-art"

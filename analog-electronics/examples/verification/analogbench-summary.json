@@ -1,0 +1,83 @@
+{
+  "dc": {
+    "vb_v": 1.530885265739,
+    "vc_v": 6.309597101202,
+    "ve_v": 0.8230545042335,
+    "vce_v": 5.4865425969684996,
+    "ic_a": 0.0008152736056963637,
+    "ib_a": 7.780904846728439e-06,
+    "ie_a": 0.0008230545042335,
+    "kcl_residual_a": -6.309592049682199e-12,
+    "supply_power_w": 0.008326021754331
+  },
+  "ac_1khz": {
+    "gain_real": -16.10392730343,
+    "gain_imag": -0.5343390960545,
+    "magnitude": 16.11278972939604,
+    "phase_deg": -178.09958487331951
+  },
+  "transient": {
+    "small": {
+      "dc": -2.1027232972681342e-05,
+      "peak_amplitudes": [
+        0.08055753041876948,
+        0.0001764564080972657,
+        1.6709475255306838e-06,
+        5.1983668786518846e-08,
+        4.122659140652215e-08,
+        3.4441643550629775e-08,
+        2.94746716083365e-08,
+        2.5831964443154788e-08
+      ],
+      "fundamental_rms": 0.05696277603475347,
+      "thd": 0.00219053809962772,
+      "assumptions": "coherent uniform samples, rectangular window, specified harmonics only; not THD+N"
+    },
+    "large": {
+      "dc": -0.026397216450348746,
+      "peak_amplitudes": [
+        2.6469628818382103,
+        0.4747140380495046,
+        0.12048225768129757,
+        0.0060245352198193625,
+        0.013837942646450213,
+        0.007966484724445813,
+        0.0014645059396103332,
+        0.0009162533368729198
+      ],
+      "fundamental_rms": 1.8716854032968844,
+      "thd": 0.1851423466232161,
+      "assumptions": "coherent uniform samples, rectangular window, specified harmonics only; not THD+N"
+    }
+  },
+  "noise": {
+    "integrated_output_rms_v": 0.00012250728299010577,
+    "band_hz": [
+      1.0,
+      10000000.0
+    ],
+    "method": "trapezoid of output density squared on simulated frequency grid; finite band, teaching model"
+  },
+  "hand": {
+    "bias": {
+      "ib_a": 8.099950751444253e-06,
+      "ic_a": 0.0008099950751444253,
+      "ie_a": 0.0008180950258958696,
+      "vb_v": 1.526964460644902,
+      "ve_v": 0.8180950258958696,
+      "vc_v": 6.327016252023396,
+      "vce_v": 5.508921226127526,
+      "vbe_v": 0.7088694347490324,
+      "gm_s": 0.03133200842630469,
+      "rpi_ohm": 3191.62431719651,
+      "vth_v": 1.6265060240963856,
+      "rth_ohm": 12289.156626506025,
+      "region": "forward-active",
+      "assumptions": "exponential transport, constant beta, no Early effect or high injection"
+    },
+    "midband_gain_approx": -16.13979772473224,
+    "input_ohm_approx": 6385.373981122174,
+    "scope": "hand model neglects Early effect, junction capacitance and finite bypass/coupling impedances; NOT a simulation"
+  },
+  "scope": "actual ngspice47, original QP teaching model; not 2N3904 manufacturer qualification or hardware measurement"
+}

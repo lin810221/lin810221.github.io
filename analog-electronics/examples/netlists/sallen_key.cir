@@ -1,0 +1,17 @@
+* sallen_key: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+VIN in 0 DC 0 AC 1
+R1 in a 10k
+R2 a b 10k
+C1 a out 10n
+C2 b 0 10n
+E1 out 0 b 0 1.5857864376269
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+ac dec 8 10 1Meg
+wrdata result.dat v(out)
+quit
+.endc
+.end

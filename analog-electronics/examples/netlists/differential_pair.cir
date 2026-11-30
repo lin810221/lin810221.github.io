@@ -1,0 +1,19 @@
+* differential_pair: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+VCC vcc 0 9
+VB1 b1 0 1.61
+VB2 b2 0 1.59
+R1 vcc c1 3.3k
+R2 vcc c2 3.3k
+I1 e 0 2m
+Q1 c1 b1 e QN
+Q2 c2 b2 e QN
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+op
+wrdata result.dat v(c1) v(c2) v(e)
+quit
+.endc
+.end

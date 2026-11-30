@@ -1,0 +1,46 @@
+/* Generated reader and real interactive models in isolated DOM; not visual browser QA. */
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {parseHTML,Event,HTMLElement} from '../.qa/vendor/linkedom.mjs';
+import {parse} from '../.qa/vendor/acorn.mjs';
+import katex from '../.qa/vendor/katex.mjs';
+const root=new URL('../',import.meta.url),read=f=>readFile(new URL(f,root),'utf8');
+for(const f of ['analog-electronics/assets/overview.js','analog-electronics/assets/project-evidence.js','analog-electronics/assets/course-data.js'])parse(await read(f),{ecmaVersion:'latest'});
+const {window,document}=parseHTML(await read('analog-electronics/index.html'));
+const old=JSON.stringify({completed:['001-lumped-model'],notes:{'001-lumped-model':'保留電路學筆記'}}),storage=new Map([['learning-notes:circuits:v1',old]]),location={hash:''},q=s=>document.querySelector(s);
+HTMLElement.prototype.focus=function(){};HTMLElement.prototype.scrollIntoView=function(){};window.scrollTo=()=>{};window.print=()=>{};
+q('#search-dialog').showModal=function(){this.open=true;};q('#search-dialog').close=function(){this.open=false;};
+window.katex={render:(tex,el,options)=>{el.innerHTML=katex.renderToString(tex,options);}};
+Object.assign(globalThis,{window,document,location,requestAnimationFrame:fn=>fn(),localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}});
+await import(new URL('assets/math.js',root).href);await import(new URL('analog-electronics/assets/course-data.js',root).href);await import(new URL('analog-electronics/assets/project-evidence.js',root).href);await import(new URL('analog-electronics/assets/overview.js',root).href);await import(new URL('assets/reader.js',root).href);
+const navigate=id=>{location.hash='#'+id;window.dispatchEvent(new Event('hashchange'));},input=(id,v)=>{q('#ae-'+id).value=String(v);q('#ae-'+id).dispatchEvent(new Event('input'));},lab=window.AnalogLab,close=(a,b,t=1e-8)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} vs ${b}`);
+assert.equal(document.querySelectorAll('.chapter-link').length,80);assert.equal(document.querySelectorAll('.module-row').length,16);assert.equal(document.querySelectorAll('.ae-lab').length,16);assert.equal(document.querySelectorAll('.ae-atlas img').length,49);
+for(const el of document.querySelectorAll('.ae-lab input'))assert.ok(q(`label[for="${el.id}"]`));
+close(lab.diode(5).v,.574191497965443);input('diode',10);assert.ok(Number(q('#diode-result').textContent)>.58);
+close(lab.model('dynamic',1).value,25.8519997864);input('dynamic',10);assert.ok(Number(q('#dynamic-result').textContent)<3);
+close(lab.bias(100).ic,.00080999507514);input('bias',300);assert.ok(Number(q('#bias-result').textContent)>.85);
+assert.ok(Math.abs(lab.ce(0)[0])>Math.abs(lab.ce(100)[0]));input('degeneration',1000);assert.ok(Math.abs(Number(q('#degeneration-result').textContent))<3);
+assert.ok(lab.model('bypass',1).value<lab.model('bypass',100).value);input('bypass',1);assert.ok(Number(q('#bypass-result').textContent)<10);
+close(lab.mos(1.5,3),.0025);close(lab.mos(1.5,.1),.0009);input('mos',.5);assert.equal(q('#mos-result').textContent,'0.00000');
+close(lab.follower(2),.729843788128);input('follower',3);assert.ok(Number(q('#follower-result').textContent)>1);
+close(lab.model('miller',20).value,168);input('miller',100);assert.equal(q('#miller-result').textContent,'808.00000');
+close(lab.model('coupling',1).value,1/(2*Math.PI*.007));input('coupling',10);assert.ok(Number(q('#coupling-result').textContent)<3);
+close(lab.model('differential',0).value,100/101);input('differential',150);assert.ok(Number(q('#differential-result').textContent)>1.9);
+close(lab.model('opamp',10).value,100010);input('opamp',1000);assert.equal(q('#opamp-result').textContent,'1010.00000');
+close(lab.margin(1e6).pm,84.3230453856);input('feedback',3);assert.ok(Number(q('#feedback-result').textContent)<20);
+close(lab.model('filter',3-Math.SQRT2).value,Math.SQRT1_2);input('filter',2.8);assert.equal(q('#filter-result').textContent,'5.00000');
+assert.ok(lab.model('noise',5).value>lab.model('noise',3).value);input('noise',5);assert.ok(Number(q('#noise-result').textContent)>10);
+close(lab.model('schmitt',.2).value,2);input('schmitt',.5);assert.equal(q('#schmitt-result').textContent,'5.00000');
+close(lab.model('project',0).value,.21905380996);input('project',1);assert.ok(Number(q('#project-result').textContent)>18);assert.ok(q('#project-output').textContent.includes('已記錄ngspice47'));
+for(const [id,x] of [['diode',0],['dynamic',0],['bias',1],['degeneration',-1],['bypass',0],['mos',4],['follower',1],['miller',101],['coupling',0],['differential',151],['opamp',0],['feedback',8],['filter',3],['noise',6],['schmitt',0],['project',.5],['unknown',1]])assert.throws(()=>lab.model(id,x),RangeError);
+assert.throws(()=>lab.model('diode',NaN),RangeError);assert.throws(()=>lab.model('bias',Infinity),RangeError);
+for(const el of document.querySelectorAll('.ae-lab .math-block'))assert.ok(el.querySelector('.katex'));
+for(const svg of document.querySelectorAll('.ae-plot')){assert.equal(svg.getAttribute('role'),'img');assert.ok(svg.querySelector('title'));assert.ok(!/NaN|Infinity/.test(svg.innerHTML));}
+let equations=0,examples=0;const visuals=new Set();
+for(const lesson of window.COURSE.lessons){navigate(lesson.id);assert.equal(q('.lesson-header h1').textContent,lesson.title);assert.ok(q('.ae-task').textContent.includes(lesson.title));visuals.add(q('.ae-figure img').getAttribute('src'));assert.equal(document.querySelectorAll('.chapter-link[aria-current="page"]').length,1);for(const a of document.querySelectorAll('.toc-links a'))assert.ok(document.getElementById(a.getAttribute('href').split('/')[1]));if(lesson.example){examples++;assert.equal(q('.example-download a').getAttribute('href'),'examples.zip');}const {document:d}=parseHTML(`<!doctype html><html><body>${lesson.html}</body></html>`);for(const el of d.querySelectorAll('.math-source,.math-block')){assert.ok(el.querySelector('.katex'));katex.renderToString(el.getAttribute('data-tex'),{throwOnError:true});equations++;}}
+assert.equal(visuals.size,49);assert.ok(examples>=20&&examples<80);assert.ok(equations>=250);
+navigate('001-scope');q('#complete-lesson').click();assert.equal(q('#progress-count').textContent,'1 / 80');q('#lesson-notes').value='先解偏壓，再線性化並查工作區。';q('#lesson-notes').dispatchEvent(new Event('input'));navigate('076-analogbench-model');navigate('001-scope');assert.equal(q('#lesson-notes').value,'先解偏壓，再線性化並查工作區。');assert.equal(storage.get('learning-notes:circuits:v1'),old);
+q('#open-search').click();for(const term of ['Miller','THD+N','VGS','noise1','47']){q('#search-input').value=term;q('#search-input').dispatchEvent(new Event('input'));assert.ok(document.querySelectorAll('.search-result').length,term);}q('#close-search').click();
+q('#menu-toggle').click();assert.equal(q('#menu-toggle').getAttribute('aria-expanded'),'true');q('#sidebar-shade').click();assert.equal(q('#menu-toggle').getAttribute('aria-expanded'),'false');
+navigate('overview');assert.equal(q('#diode-result').textContent,'0.57419');assert.ok(Number(q('#project-result').textContent)<1);const ids=[...document.querySelectorAll('[id]')].map(el=>el.id);assert.equal(new Set(ids).size,ids.length);
+export const report={slug:'analog-electronics',modules:16,units:80,figures:49,equations,examples,labs:'16 interactive analog mechanisms including two recorded SPICE runs PASS',reader:'math/search/progress/notes/downloads/menu/remount PASS',isolation:'circuit notes preserved',limit:'DOM, not actual browser layout'};

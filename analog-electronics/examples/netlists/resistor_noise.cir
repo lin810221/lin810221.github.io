@@ -1,0 +1,15 @@
+* resistor_noise: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+VIN in 0 DC 0 AC 1
+R1 in out 1k
+C1 out 0 1n
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+noise v(out) VIN dec 8 10 1Meg
+setplot noise1
+wrdata result.dat onoise_spectrum
+quit
+.endc
+.end

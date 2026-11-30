@@ -1,0 +1,161 @@
+[
+  {
+    "name": "diode_dc",
+    "kind": "analytic_dc",
+    "outputs": [
+      "diode_voltage",
+      "source_current"
+    ],
+    "scope": "Shockley plus load-line root, no breakdown or parasitics"
+  },
+  {
+    "name": "diode_ac",
+    "kind": "analytic_ac",
+    "outputs": [
+      "diode_dynamic_impedance"
+    ],
+    "scope": "AC 1 is a formal derivative probe, not a physical one-amp excitation"
+  },
+  {
+    "name": "bridge",
+    "kind": "bounded_transient",
+    "outputs": [
+      "rectified_output"
+    ],
+    "scope": "full bridge with reservoir, polarity and settled ripple bounds; not an exact ripple formula"
+  },
+  {
+    "name": "clipper",
+    "kind": "bounded_transient",
+    "outputs": [
+      "limited_output"
+    ],
+    "scope": "antiparallel diode nonlinear clipping, voltage is current dependent"
+  },
+  {
+    "name": "zener",
+    "kind": "bounded_dc",
+    "outputs": [
+      "reference_voltage",
+      "source_current"
+    ],
+    "scope": "educational avalanche model, not a regulator accuracy claim"
+  },
+  {
+    "name": "bjt_bias",
+    "kind": "analytic_dc",
+    "outputs": [
+      "base",
+      "collector",
+      "emitter"
+    ],
+    "scope": "exponential base-current root, active region verified"
+  },
+  {
+    "name": "ce_degenerated",
+    "kind": "analytic_ac",
+    "outputs": [
+      "collector_gain"
+    ],
+    "scope": "ideal base drive, emitter degeneration, finite beta; no Early effect"
+  },
+  {
+    "name": "ce_bypassed",
+    "kind": "analytic_ac",
+    "outputs": [
+      "collector_gain"
+    ],
+    "scope": "one-farad bypass is a model limit probe, not a recommended hardware value"
+  },
+  {
+    "name": "emitter_follower",
+    "kind": "analytic_ac",
+    "outputs": [
+      "emitter_gain"
+    ],
+    "scope": "finite-beta follower, ideal base drive"
+  },
+  {
+    "name": "differential_pair",
+    "kind": "analytic_dc",
+    "outputs": [
+      "collector_one",
+      "collector_two",
+      "common_emitter"
+    ],
+    "scope": "matched BJT differential steering, finite beta tail conversion"
+  },
+  {
+    "name": "current_mirror",
+    "kind": "analytic_dc",
+    "outputs": [
+      "output_source_current",
+      "reference_vbe"
+    ],
+    "scope": "simple mirror includes both base currents, no Early effect"
+  },
+  {
+    "name": "mos_saturation",
+    "kind": "analytic_dc",
+    "outputs": [
+      "drain_source_current"
+    ],
+    "scope": "long-channel level1 saturation, beta includes W/L"
+  },
+  {
+    "name": "mos_triode",
+    "kind": "analytic_dc",
+    "outputs": [
+      "drain_source_current"
+    ],
+    "scope": "long-channel level1 triode, not Vth as on-resistance specification"
+  },
+  {
+    "name": "mos_transconductance",
+    "kind": "analytic_ac",
+    "outputs": [
+      "drain_gain"
+    ],
+    "scope": "AC current derivative at fixed drain voltage"
+  },
+  {
+    "name": "source_follower",
+    "kind": "analytic_ac",
+    "outputs": [
+      "source_gain"
+    ],
+    "scope": "zero body effect in this teaching model; not an arbitrary discrete MOSFET"
+  },
+  {
+    "name": "opamp_bandwidth",
+    "kind": "analytic_ac",
+    "outputs": [
+      "closed_loop_gain"
+    ],
+    "scope": "single-pole linear opamp A0=100000, fp=10Hz; no rails/slew/noise"
+  },
+  {
+    "name": "sallen_key",
+    "kind": "analytic_ac",
+    "outputs": [
+      "filter_gain"
+    ],
+    "scope": "equal-component ideal VCVS Sallen-Key, not a full opamp model"
+  },
+  {
+    "name": "resistor_noise",
+    "kind": "analytic_noise",
+    "outputs": [
+      "density"
+    ],
+    "scope": "single resistor thermal noise through an RC low-pass; K=300"
+  },
+  {
+    "name": "cmos_inverter",
+    "kind": "bounded_dc_sweep",
+    "outputs": [
+      "output"
+    ],
+    "scope": "symmetric level1 CMOS with channel-length modulation; static transfer only"
+  }
+]

@@ -4382,6 +4382,580 @@
         ]
       },
       "policy": "電路量、守恆、元件、等效、暫態、相量、功率、頻率響應、拉氏、運放與二埠的公式都在對應小節定義符號、條件及算例；API與指令維持程式碼格式。"
+    },
+    "analog-electronics": {
+      "units": 80,
+      "formulaSections": {
+        "001-scope": [
+          {
+            "heading": "一個元件要同時滿足兩種關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "002-model-layers": [
+          {
+            "heading": "近似的誤差怎麼看",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "003-q-point-linearization": [
+          {
+            "heading": "總量與擾動分開",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "004-analysis-types": [
+          {
+            "heading": "相量慣例與功率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-datasheet-reading": [
+          {
+            "heading": "功率與結溫",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-pn-junction": [
+          {
+            "heading": "平衡不等於沒有任何微觀運動",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-shockley": [
+          {
+            "heading": "指數模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "算例與反推",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-diode-load-line": [
+          {
+            "heading": "用電流座標求根",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-diode-small-signal": [
+          {
+            "heading": "低頻局部斜率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-diode-families": [
+          {
+            "heading": "LED限流算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-rectifiers": [
+          {
+            "heading": "峰值和頻率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-reservoir-ripple": [
+          {
+            "heading": "小漣波近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-clippers-clampers": [
+          {
+            "heading": "雙向限幅",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-zener-reference": [
+          {
+            "heading": "並聯參考的KCL",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-diode-switching": [
+          {
+            "heading": "接面之外還有儲存電荷",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-bjt-terminals": [
+          {
+            "heading": "電流和參考",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-bjt-regions": [
+          {
+            "heading": "區域判斷",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-bjt-exponential": [
+          {
+            "heading": "主動區簡化傳輸",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-early-effect": [
+          {
+            "heading": "一階Early近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-bjt-loadline-swing": [
+          {
+            "heading": "DC回路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-divider-bias": [
+          {
+            "heading": "原圖到等效",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "固定VBE的第一層解",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-emitter-feedback": [
+          {
+            "heading": "偏壓式如何看敏感度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-bias-design": [
+          {
+            "heading": "第一層估算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-bias-temperature": [
+          {
+            "heading": "最壞界限與統計估計",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-current-mirror": [
+          {
+            "heading": "有限β推導",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-hybrid-pi": [
+          {
+            "heading": "模型參數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-common-emitter": [
+          {
+            "heading": "最簡模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-emitter-degeneration": [
+          {
+            "heading": "推導輸入阻抗",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-emitter-bypass": [
+          {
+            "heading": "分段射極電阻",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-follower-common-base": [
+          {
+            "heading": "跟隨器",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-mos-terminals": [
+          {
+            "heading": "控制量的端點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-mos-square-law": [
+          {
+            "heading": "三個區域",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-mos-small-signal": [
+          {
+            "heading": "飽和區導數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-body-channel-effects": [
+          {
+            "heading": "體效應",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "035-threshold-vs-on": [
+          {
+            "heading": "損耗估算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-common-source": [
+          {
+            "heading": "源極交流接地",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-source-degeneration": [
+          {
+            "heading": "一階近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-source-follower": [
+          {
+            "heading": "偏壓方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-common-gate-mirrors": [
+          {
+            "heading": "MOS電流鏡",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-cmos-inverter": [
+          {
+            "heading": "DC傳輸",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-coupling-poles": [
+          {
+            "heading": "一個耦合支路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-bypass-frequency": [
+          {
+            "heading": "時間常數估計",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-miller-effect": [
+          {
+            "heading": "從電容電流推等效",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-gain-bandwidth": [
+          {
+            "heading": "單極點基準",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-frequency-verification": [
+          {
+            "heading": "圖要有完整標示",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-differential-pair": [
+          {
+            "heading": "輸入分解",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "047-tanh-steering": [
+          {
+            "heading": "匹配指數模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-cmrr": [
+          {
+            "heading": "兩種增益",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-active-load": [
+          {
+            "heading": "有限高阻負載",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-instrumentation": [
+          {
+            "heading": "基本差動減法器",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-real-opamp": [
+          {
+            "heading": "從有限增益開始",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-opamp-bandwidth": [
+          {
+            "heading": "指定單極點模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-offset-bias": [
+          {
+            "heading": "輸入失調",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-slew-settling": [
+          {
+            "heading": "正弦最大斜率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "055-opamp-selection": [
+          {
+            "heading": "擺幅與電流",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-negative-feedback": [
+          {
+            "heading": "基本關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-noise-gain": [
+          {
+            "heading": "反相電阻網路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-phase-margin": [
+          {
+            "heading": "常用定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-capacitive-load": [
+          {
+            "heading": "額外極點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-stability-workflow": [
+          {
+            "heading": "閉迴路特徵",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-active-filter": [
+          {
+            "heading": "等值理想拓撲",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-integrator-differentiator": [
+          {
+            "heading": "反相阻抗法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "洩放電阻",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "063-comparators-hysteresis": [
+          {
+            "heading": "反相Schmitt",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "064-wien-oscillator": [
+          {
+            "heading": "等值Wien網路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-sampling-interface": [
+          {
+            "heading": "混疊不能靠後面濾波補回",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-noise-density": [
+          {
+            "heading": "單邊密度定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-noise-budget": [
+          {
+            "heading": "一般積分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-snr-dynamic-range": [
+          {
+            "heading": "訊噪比",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "069-thd-fft": [
+          {
+            "heading": "諧波失真",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "070-nonlinear-distortion": [
+          {
+            "heading": "多項式直覺",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-output-classes": [
+          {
+            "heading": "理想B類效率上限",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "072-ab-thermal": [
+          {
+            "heading": "射極電阻的作用",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "073-linear-regulators": [
+          {
+            "heading": "功率帳本",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "074-layout-decoupling": [
+          {
+            "heading": "去耦的角色",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "075-measurement-troubleshooting": [
+          {
+            "heading": "儀表會負載電路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "076-analogbench-model": [
+          {
+            "heading": "守恆與工作區",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "078-read-project-results": [
+          {
+            "heading": "小大訊號",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "079-debug-models": [
+          {
+            "heading": "噪聲和時間資料",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "080-sources": [
+          {
+            "heading": "結業練習",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "元件式、工作區、偏壓、小訊號、頻率、回授、濾波、雜訊、諧波及熱都在對應段落定義符號、條件和算例；量測、教學模型、模擬與資料表界線明列。"
     }
   }
 }

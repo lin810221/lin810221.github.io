@@ -1,0 +1,17 @@
+* source_follower: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+VG g 0 DC 2 AC 1
+VD d 0 9
+RS s 0 1k
+M1 d g s 0 MN W=10u L=1u
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+op
+wrdata bias.dat v(s)
+ac lin 1 1000 1000
+wrdata result.dat v(s)
+quit
+.endc
+.end

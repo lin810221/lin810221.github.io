@@ -1,0 +1,1731 @@
+{
+  "slug": "analog-electronics",
+  "title": "電子學與類比電路完整教學",
+  "shortTitle": "電子學與類比電路",
+  "updated": "2026-11-30",
+  "baseline": "ngspice 47 · Python 3.15.2 選讀 · 元件、偏壓與訊號",
+  "footerLabel": "THE ANALOG ELECTRONICS FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleFileExtensions": [
+    ".cir",
+    ".lib"
+  ],
+  "exampleExcludeDirectories": [
+    ".runtime"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 80,
+  "searchHint": "搜尋 二極體、BJT、MOSFET、偏壓、Miller、回授、雜訊、失真…",
+  "groups": [
+    {
+      "id": "models",
+      "number": "01",
+      "title": "模型、工作點與分析方法",
+      "description": "從元件、端口與非線性，建立DC到小訊號的主線。"
+    },
+    {
+      "id": "diodes",
+      "number": "02",
+      "title": "接面與二極體",
+      "description": "PN、指數式、模型層次、動態電阻與規格。"
+    },
+    {
+      "id": "diode-circuits",
+      "number": "03",
+      "title": "整流、限幅與參考",
+      "description": "充放電、限流、齊納與非線性切換。"
+    },
+    {
+      "id": "bjt",
+      "number": "04",
+      "title": "BJT原理與工作區",
+      "description": "電流、指數傳輸、主動／飽和、Early與擺幅。"
+    },
+    {
+      "id": "bias",
+      "number": "05",
+      "title": "BJT偏壓與電流源",
+      "description": "分壓負載、射極回授、容差與電流鏡。"
+    },
+    {
+      "id": "bjt-amplifiers",
+      "number": "06",
+      "title": "BJT小訊號放大器",
+      "description": "hybrid-π、共射極、退化、旁路與跟隨器。"
+    },
+    {
+      "id": "mos",
+      "number": "07",
+      "title": "MOSFET原理與偏壓",
+      "description": "四端、區域、平方律、體效應與閾值誤讀。"
+    },
+    {
+      "id": "mos-amplifiers",
+      "number": "08",
+      "title": "MOS類比電路",
+      "description": "共源極、源極退化、跟隨器、共閘極與CMOS。"
+    },
+    {
+      "id": "frequency",
+      "number": "09",
+      "title": "頻率響應與級間負載",
+      "description": "耦合、旁路、Miller、主導極點與增益頻寬。"
+    },
+    {
+      "id": "differential",
+      "number": "10",
+      "title": "差動、主動負載與精密量測",
+      "description": "差動對、CMRR、電流鏡負載與儀表架構。"
+    },
+    {
+      "id": "opamps",
+      "number": "11",
+      "title": "實體運放與規格判讀",
+      "description": "增益、共模、擺幅、失調、偏置與轉換速率。"
+    },
+    {
+      "id": "feedback",
+      "number": "12",
+      "title": "負回授與穩定性",
+      "description": "迴路增益、噪聲增益、相位餘裕與容性負載。"
+    },
+    {
+      "id": "analog-functions",
+      "number": "13",
+      "title": "濾波、積分、比較與振盪",
+      "description": "Sallen-Key、頻帶、遲滯與啟振條件。"
+    },
+    {
+      "id": "noise-distortion",
+      "number": "14",
+      "title": "雜訊、失真與動態範圍",
+      "description": "密度、積分、SNR、諧波與非線性暫態。"
+    },
+    {
+      "id": "implementation",
+      "number": "15",
+      "title": "輸出級、供電與實作",
+      "description": "A／B／AB、線性調整、熱、去耦與量測。"
+    },
+    {
+      "id": "project",
+      "number": "16",
+      "title": "AnalogBench整合專題",
+      "description": "手算、19案例、完整模擬、報告與排錯。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-scope",
+      "group": "models",
+      "title": "電子學在做什麼：元件、偏壓與訊號",
+      "summary": "用非線性元件控制能量與訊號，建立從理想電路到真實限制的橋梁。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "models",
+        "scope"
+      ],
+      "visual": "ae-01",
+      "visualTask": "「電子學在做什麼：元件、偏壓與訊號」讀圖：在兩條關係的交點讀電壓與電流，指出少了哪一式就不能定工作點。再按本節條件回答：為什麼知道二極體正向壓降的典型值，仍不能直接知道電流？"
+    },
+    {
+      "id": "002-model-layers",
+      "group": "models",
+      "title": "模型層次：理想開關、固定壓降、指數與SPICE",
+      "summary": "選擇足以回答問題的模型，並說清楚哪些效應被省略。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "models",
+        "model-layers"
+      ],
+      "visual": "ae-01",
+      "visualTask": "「模型層次：理想開關、固定壓降、指數與SPICE」讀圖：在兩條關係的交點讀電壓與電流，指出少了哪一式就不能定工作點。再按本節條件回答：固定零點七伏特與指定指數模型結果不同，應先歸類成什麼差異？",
+      "example": "lab01.py"
+    },
+    {
+      "id": "003-q-point-linearization",
+      "group": "models",
+      "title": "工作點與小訊號：切線不是割線",
+      "summary": "總量由DC值加擾動組成，局部斜率才決定增量增益。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "models",
+        "q-point-linearization"
+      ],
+      "visual": "ae-02",
+      "visualTask": "「工作點與小訊號：切線不是割線」讀圖：比較局部斜率與直流電壓電流比，觀察偏離工作點後的誤差。再按本節條件回答：二極體小訊號電阻應用電壓除電流，還是斜率倒數？",
+      "example": "lab03.py"
+    },
+    {
+      "id": "004-analysis-types",
+      "group": "models",
+      "title": "DC、AC、暫態與雜訊：四種分析回答不同問題",
+      "summary": "設定相同元件還不夠，還要對齊來源、初值和觀測量。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "models",
+        "analysis-types"
+      ],
+      "visual": "ae-03",
+      "visualTask": "「DC、AC、暫態與雜訊：四種分析回答不同問題」讀圖：指出來源、偏壓、訊號與負載的位置，不把增益式當成偏壓式。再按本節條件回答：為何放大器AC增益圖通過，仍不能宣稱大訊號沒有失真？"
+    },
+    {
+      "id": "005-datasheet-reading",
+      "group": "models",
+      "title": "資料表、封裝與額定值：把條件一起讀進來",
+      "summary": "典型曲線、保證條件與絕對最大額定不是可互換的數字。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "models",
+        "datasheet-reading"
+      ],
+      "visual": "ae-03",
+      "visualTask": "「資料表、封裝與額定值：把條件一起讀進來」讀圖：指出來源、偏壓、訊號與負載的位置，不把增益式當成偏壓式。再按本節條件回答：資料表列出某個最大耗散功率，是否代表任何PCB和環境都可長時間用到該值？"
+    },
+    {
+      "id": "006-pn-junction",
+      "group": "diodes",
+      "title": "PN接面：漂移、擴散與空乏區",
+      "summary": "先認識固定離子和移動載子，才能理解正反偏的差別。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "diodes",
+        "pn-junction"
+      ],
+      "visual": "ae-04",
+      "visualTask": "「PN接面：漂移、擴散與空乏區」讀圖：分辨固定離子與可移動載子，指出內建電場方向。再按本節條件回答：空乏區的固定離子是否跟著外部導通電流穿過導線？"
+    },
+    {
+      "id": "007-shockley",
+      "group": "diodes",
+      "title": "二極體指數式與熱電壓",
+      "summary": "定義符號、溫度與工作範圍，避免把正向壓降當常數。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "diodes",
+        "shockley"
+      ],
+      "visual": "ae-05",
+      "visualTask": "「二極體指數式與熱電壓」讀圖：預測電流加倍造成的電壓改變，說明固定壓降何時只是近似。再按本節條件回答：三百克耳文、理想係數一，正向電流增加十倍，電壓約增加多少？",
+      "example": "lab02.py"
+    },
+    {
+      "id": "008-diode-load-line",
+      "group": "diodes",
+      "title": "負載線求解：五伏特來源帶一顆二極體",
+      "summary": "電阻限制電流，元件電壓由交點決定。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "diodes",
+        "diode-load-line"
+      ],
+      "visual": "ae-01",
+      "visualTask": "「負載線求解：五伏特來源帶一顆二極體」讀圖：在兩條關係的交點讀電壓與電流，指出少了哪一式就不能定工作點。再按本節條件回答：把串聯電阻提高，二極體電壓能否仍無條件保持原來零點五七四伏特？",
+      "example": "lab01.py"
+    },
+    {
+      "id": "009-diode-small-signal",
+      "group": "diodes",
+      "title": "動態電阻、接面電容與儲存電荷",
+      "summary": "同一偏壓下，低頻斜率和高頻電荷效應是不同資訊。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "diodes",
+        "diode-small-signal"
+      ],
+      "visual": "ae-02",
+      "visualTask": "「動態電阻、接面電容與儲存電荷」讀圖：比較局部斜率與直流電壓電流比，觀察偏離工作點後的誤差。再按本節條件回答：一毫安偏壓、理想係數一時，動態電阻約多少？是否已描述反向恢復？",
+      "example": "lab03.py"
+    },
+    {
+      "id": "010-diode-families",
+      "group": "diodes",
+      "title": "LED、蕭特基、齊納與模型選擇",
+      "summary": "按用途看壓降、漏電、速度、電容與功率，避免只比較一個典型數字。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "diodes",
+        "diode-families"
+      ],
+      "visual": "ae-06",
+      "visualTask": "「LED、蕭特基、齊納與模型選擇」讀圖：指出陰極，並用來源最高、正向壓降最低情境求最大限流電流。再按本節條件回答：上述條件下330歐姆是否保證電流不超過10毫安？",
+      "example": "lab04.py"
+    },
+    {
+      "id": "011-rectifiers",
+      "group": "diode-circuits",
+      "title": "半波與橋式整流：先追兩個半週",
+      "summary": "輸出方向相同不代表二極體與來源電流也相同。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "diode-circuits",
+        "rectifiers"
+      ],
+      "visual": "ae-07",
+      "visualTask": "「半波與橋式整流：先追兩個半週」讀圖：沿兩個半週分別追電流，證明負載電流方向相同。再按本節條件回答：五伏特峰值來源、橋式兩顆各近似零點六伏特，輸出峰值與主要漣波頻率怎麼估？"
+    },
+    {
+      "id": "012-reservoir-ripple",
+      "group": "diode-circuits",
+      "title": "儲能電容與漣波：電荷平衡的近似",
+      "summary": "電容在波峰附近補電，兩次補充之間向負載放電。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "diode-circuits",
+        "reservoir-ripple"
+      ],
+      "visual": "ae-08",
+      "visualTask": "「儲能電容與漣波：電荷平衡的近似」讀圖：指出充電區段與放電區段，分辨漣波近似與SPICE模擬。再按本節條件回答：全波100赫茲、10毫安、100微法，漣波近似多少？這就證明小漣波假設成立嗎？",
+      "example": "lab05.py"
+    },
+    {
+      "id": "013-clippers-clampers",
+      "group": "diode-circuits",
+      "title": "限幅與箝位：限制峰值與移動基準不同",
+      "summary": "先看二極體導通條件，再看電容是否保存前一段狀態。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "diode-circuits",
+        "clippers-clampers"
+      ],
+      "visual": "ae-06",
+      "visualTask": "「限幅與箝位：限制峰值與移動基準不同」讀圖：指出陰極，並用來源最高、正向壓降最低情境求最大限流電流。再按本節條件回答：限幅器和箝位器能否只因都使用二極體就視為同一功能？"
+    },
+    {
+      "id": "014-zener-reference",
+      "group": "diode-circuits",
+      "title": "齊納參考與負載調整率",
+      "summary": "參考電壓依電流、動態電阻和溫度改變，仍需功率帳本。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "diode-circuits",
+        "zener-reference"
+      ],
+      "visual": "ae-09",
+      "visualTask": "「齊納參考與負載調整率」讀圖：在負載加重與來源升高時，分別判斷齊納電流變化。再按本節條件回答：來源固定，負載電流增加時，齊納電流通常怎麼變？"
+    },
+    {
+      "id": "015-diode-switching",
+      "group": "diode-circuits",
+      "title": "二極體切換、恢復與寄生路徑",
+      "summary": "直流模型無法單獨預測切換尖峰和速度。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "diode-circuits",
+        "diode-switching"
+      ],
+      "visual": "ae-09",
+      "visualTask": "「二極體切換、恢復與寄生路徑」讀圖：在負載加重與來源升高時，分別判斷齊納電流變化。再按本節條件回答：將SPICE的儲存與接面電容參數設零，看到沒有恢復尖峰，能否證明實體二極體也沒有？"
+    },
+    {
+      "id": "016-bjt-terminals",
+      "group": "bjt",
+      "title": "BJT結構、端點與電流守恆",
+      "summary": "NPN與PNP的端點和參考方向先定清楚，封裝腳位另查。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bjt",
+        "bjt-terminals"
+      ],
+      "visual": "ae-10",
+      "visualTask": "「BJT結構、端點與電流守恆」讀圖：分辨集極、基極、射極；為電流標參考並核對KCL。再按本節條件回答：NPN集極一毫安、β一百，射極電流是多少？"
+    },
+    {
+      "id": "017-bjt-regions",
+      "group": "bjt",
+      "title": "截止、正向主動、飽和與反向工作",
+      "summary": "看基射、基集兩個接面的偏壓，不只看一個VCE數字。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bjt",
+        "bjt-regions"
+      ],
+      "visual": "ae-11",
+      "visualTask": "「截止、正向主動、飽和與反向工作」讀圖：用接面偏壓解釋為何開關導通飽和時不能繼續套固定β。再按本節條件回答：基極0.7、射極0、集極0.1伏特的NPN，為何不能繼續套主動區固定β？"
+    },
+    {
+      "id": "018-bjt-exponential",
+      "group": "bjt",
+      "title": "BJT指數傳輸、跨導與溫度",
+      "summary": "VBE不是永遠零點七伏特，工作電流決定局部跨導。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bjt",
+        "bjt-exponential"
+      ],
+      "visual": "ae-11",
+      "visualTask": "「BJT指數傳輸、跨導與溫度」讀圖：用接面偏壓解釋為何開關導通飽和時不能繼續套固定β。再按本節條件回答：一毫安、三百克耳文的BJT跨導約多少？和β是同一個量嗎？",
+      "example": "lab06.py"
+    },
+    {
+      "id": "019-early-effect",
+      "group": "bjt",
+      "title": "Early效應與輸出電阻",
+      "summary": "主動區輸出曲線仍有斜率，電晶體不是完美電流源。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bjt",
+        "early-effect"
+      ],
+      "visual": "ae-11",
+      "visualTask": "「Early效應與輸出電阻」讀圖：用接面偏壓解釋為何開關導通飽和時不能繼續套固定β。再按本節條件回答：一毫安、Early電壓一百伏特，輸出電阻量級是多少？是否等於實體串了一顆電阻？"
+    },
+    {
+      "id": "020-bjt-loadline-swing",
+      "group": "bjt",
+      "title": "DC負載線、交流負載線與輸出擺幅",
+      "summary": "Q點、外部負載與工作區一起限制可用正弦振幅。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bjt",
+        "bjt-loadline-swing"
+      ],
+      "visual": "ae-12",
+      "visualTask": "「DC負載線、交流負載線與輸出擺幅」讀圖：從截距讀截止與飽和近似極限，再標工作點。再按本節條件回答：輸出耦合電容後接負載，是否會同時以相同方式改變DC與中頻交流負載線？"
+    },
+    {
+      "id": "021-divider-bias",
+      "group": "bias",
+      "title": "分壓偏壓：基極電流會負載分壓器",
+      "summary": "把分壓網路化成戴維寧，再和射極回授一起解。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bias",
+        "divider-bias"
+      ],
+      "visual": "ae-13",
+      "visualTask": "「分壓偏壓：基極電流會負載分壓器」讀圖：比較空載基極分壓與實際基極電位，指出負回授路徑。再按本節條件回答：基極電位可以直接固定成分壓器空載值嗎？",
+      "example": "lab06.py"
+    },
+    {
+      "id": "022-emitter-feedback",
+      "group": "bias",
+      "title": "射極負回授與β敏感度",
+      "summary": "電流增加使射極電位上升，減小基射極驅動，抵抗原先變化。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bias",
+        "emitter-feedback"
+      ],
+      "visual": "ae-14",
+      "visualTask": "「射極負回授與β敏感度」讀圖：讀出最小最大工作點，再檢查主動區與擺幅，不只看名目β。再按本節條件回答：加入射極電阻是否表示偏壓完全不受β與溫度影響？",
+      "example": "lab07.py"
+    },
+    {
+      "id": "023-bias-design",
+      "group": "bias",
+      "title": "從目標電流與擺幅反推偏壓",
+      "summary": "設計先提出需求，再選一組可驗算的元件，不靠猜一個β。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bias",
+        "bias-design"
+      ],
+      "visual": "ae-14",
+      "visualTask": "「從目標電流與擺幅反推偏壓」讀圖：讀出最小最大工作點，再檢查主動區與擺幅，不只看名目β。再按本節條件回答：分壓器應多「硬」才能忽略基極負載？"
+    },
+    {
+      "id": "024-bias-temperature",
+      "group": "bias",
+      "title": "偏壓、溫度與容差：分清相關和獨立變動",
+      "summary": "單顆參數掃描不等於完整製造與熱行為驗證。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bias",
+        "bias-temperature"
+      ],
+      "visual": "ae-13",
+      "visualTask": "「偏壓、溫度與容差：分清相關和獨立變動」讀圖：比較空載基極分壓與實際基極電位，指出負回授路徑。再按本節條件回答：跑一千次隨機β模擬，能否宣稱涵蓋真實元件的最壞溫度與容差？"
+    },
+    {
+      "id": "025-current-mirror",
+      "group": "bias",
+      "title": "BJT電流鏡：參考、基極電流與順從範圍",
+      "summary": "匹配器件共用VBE，但輸出還受基極電流與端口電壓限制。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bias",
+        "current-mirror"
+      ],
+      "visual": "ae-15",
+      "visualTask": "「BJT電流鏡：參考、基極電流與順從範圍」讀圖：追蹤參考節點KCL，指出為何輸出不精確等於參考電流。再按本節條件回答：一毫安參考、β一百的簡單匹配電流鏡，輸出是否正好一毫安？",
+      "example": "lab16.py"
+    },
+    {
+      "id": "026-hybrid-pi",
+      "group": "bjt-amplifiers",
+      "title": "hybrid-π與T模型：由Q點導出增量元件",
+      "summary": "先定偏壓，再把跨導、基極電阻與輸出電阻放回正確端口。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bjt-amplifiers",
+        "hybrid-pi"
+      ],
+      "visual": "ae-16",
+      "visualTask": "「hybrid-π與T模型：由Q點導出增量元件」讀圖：用元件斜率建立gm與rπ，說明ro來自哪個效應。再按本節條件回答：為何不能先把供電設零，再用零電流決定跨導？",
+      "example": "lab08.py"
+    },
+    {
+      "id": "027-common-emitter",
+      "group": "bjt-amplifiers",
+      "title": "共射極電壓增益與輸入負載",
+      "summary": "負增益由集極電阻壓降形成，來源分壓會改變整體增益。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bjt-amplifiers",
+        "common-emitter"
+      ],
+      "visual": "ae-17",
+      "visualTask": "「共射極電壓增益與輸入負載」讀圖：從電阻壓降與電晶體電流方向解釋負電壓增益。再按本節條件回答：有效負載2.5千歐姆、跨導40毫西門子，基極增益負100；來源分壓後一定還是負100嗎？",
+      "example": "lab08.py"
+    },
+    {
+      "id": "028-emitter-degeneration",
+      "group": "bjt-amplifiers",
+      "title": "射極退化：降低增益、增加線性與輸入阻抗",
+      "summary": "保留有限β，才能看清射極電流與集極電流的微小差別。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bjt-amplifiers",
+        "emitter-degeneration"
+      ],
+      "visual": "ae-16",
+      "visualTask": "「射極退化：降低增益、增加線性與輸入阻抗」讀圖：用元件斜率建立gm與rπ，說明ro來自哪個效應。再按本節條件回答：加入未旁路射極電阻，輸入阻抗通常增加還是減少？",
+      "example": "lab08.py"
+    },
+    {
+      "id": "029-emitter-bypass",
+      "group": "bjt-amplifiers",
+      "title": "射極旁路電容：保留DC回授，分配AC增益",
+      "summary": "不是所有頻率都能把電容直接當短路。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bjt-amplifiers",
+        "emitter-bypass"
+      ],
+      "visual": "ae-17",
+      "visualTask": "「射極旁路電容：保留DC回授，分配AC增益」讀圖：從電阻壓降與電晶體電流方向解釋負電壓增益。再按本節條件回答：把射極電容視為短路，是否表示DC偏壓也失去射極回授？",
+      "example": "lab09.py"
+    },
+    {
+      "id": "030-follower-common-base",
+      "group": "bjt-amplifiers",
+      "title": "射極跟隨器、共基極與級間緩衝",
+      "summary": "三種基本接法各有不同輸入輸出阻抗和相位。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "bjt-amplifiers",
+        "follower-common-base"
+      ],
+      "visual": "ae-18",
+      "visualTask": "「射極跟隨器、共基極與級間緩衝」讀圖：沿輸入擾動追蹤射極回授，說明增益為何略小於一。再按本節條件回答：跟隨器電壓增益不到一，為何仍能改善訊號鏈？",
+      "example": "lab10.py"
+    },
+    {
+      "id": "031-mos-terminals",
+      "group": "mos",
+      "title": "MOSFET四端與控制電壓",
+      "summary": "閘極控制看VGS，體端和源極不一定永遠相同。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "mos",
+        "mos-terminals"
+      ],
+      "visual": "ae-19",
+      "visualTask": "「MOSFET四端與控制電壓」讀圖：標出VGS與VDS，避免把閘極電壓對0直接當成控制電壓。再按本節條件回答：閘極對0兩伏特、源極對0一伏特，VGS是多少？"
+    },
+    {
+      "id": "032-mos-square-law",
+      "group": "mos",
+      "title": "長通道平方律：先判工作區再代式",
+      "summary": "β包含製程跨導參數和尺寸比例，本課明定不再額外重複乘一次。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "mos",
+        "mos-square-law"
+      ],
+      "visual": "ae-20",
+      "visualTask": "「長通道平方律：先判工作區再代式」讀圖：為三條曲線標過驅電壓，說明BJT與MOS的「飽和」不是同一狀態。再按本節條件回答：同一VGS一點五伏特、閾值一伏特，VDS零點一與三伏特分別什麼區域？",
+      "example": "lab11.py"
+    },
+    {
+      "id": "033-mos-small-signal",
+      "group": "mos",
+      "title": "MOS跨導、輸出電阻與gm除以ID",
+      "summary": "從局部導數建立小訊號模型，不用DC電壓電流比代替。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "mos",
+        "mos-small-signal"
+      ],
+      "visual": "ae-20",
+      "visualTask": "「MOS跨導、輸出電阻與gm除以ID」讀圖：為三條曲線標過驅電壓，說明BJT與MOS的「飽和」不是同一狀態。再按本節條件回答：二點五毫安、零點五伏特過驅，跨導約多少？",
+      "example": "lab11.py"
+    },
+    {
+      "id": "034-body-channel-effects",
+      "group": "mos",
+      "title": "體效應、通道長度調變與偏壓求解",
+      "summary": "體端改變閾值，汲極電壓也會改變電流；源極回授需解隱式關係。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "mos",
+        "body-channel-effects"
+      ],
+      "visual": "ae-19",
+      "visualTask": "「體效應、通道長度調變與偏壓求解」讀圖：標出VGS與VDS，避免把閘極電壓對0直接當成控制電壓。再按本節條件回答：源極跟隨器的體端固定0，是否可永遠假設沒有體效應？"
+    },
+    {
+      "id": "035-threshold-vs-on",
+      "group": "mos",
+      "title": "閾值、導通電阻與資料表測試條件",
+      "summary": "剛達到閾值的測試電流，不代表應用負載下已充分導通。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "mos",
+        "threshold-vs-on"
+      ],
+      "visual": "ae-21",
+      "visualTask": "「閾值、導通電阻與資料表測試條件」讀圖：比較剛超過閾值與足夠過驅的差異，列出還要查的規格條件。再按本節條件回答：閘壓高於資料表閾值上限，就能保證所需低導通電阻嗎？"
+    },
+    {
+      "id": "036-common-source",
+      "group": "mos-amplifiers",
+      "title": "共源極放大器：從偏壓到負增益",
+      "summary": "閘極擾動改變汲電流，汲極電阻把電流轉成反向電壓。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "mos-amplifiers",
+        "common-source"
+      ],
+      "visual": "ae-22",
+      "visualTask": "「共源極放大器：從偏壓到負增益」讀圖：從源極回授推負增益，檢查工作點是否仍在MOS飽和區。再按本節條件回答：MOS閘極直流電流近零，能否直接說整個放大器輸入不會負載前級？",
+      "example": "lab11.py"
+    },
+    {
+      "id": "037-source-degeneration",
+      "group": "mos-amplifiers",
+      "title": "MOS源極退化：跨導被回授重新塑形",
+      "summary": "保留源極阻抗時，真正的VGS變動比閘極輸入小。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "mos-amplifiers",
+        "source-degeneration"
+      ],
+      "visual": "ae-22",
+      "visualTask": "「MOS源極退化：跨導被回授重新塑形」讀圖：從源極回授推負增益，檢查工作點是否仍在MOS飽和區。再按本節條件回答：跨導10毫西門子、負載2千、源極100歐姆，忽略ro和體效應的增益為何？"
+    },
+    {
+      "id": "038-source-follower",
+      "group": "mos-amplifiers",
+      "title": "源極跟隨器：輸出是自洽解，不是固定一個閾值差",
+      "summary": "用電阻電流和器件電流相等求輸出，再求局部增益。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "mos-amplifiers",
+        "source-follower"
+      ],
+      "visual": "ae-23",
+      "visualTask": "「源極跟隨器：輸出是自洽解，不是固定一個閾值差」讀圖：以電阻電流等於MOS電流解出輸出，再檢查區域。再按本節條件回答：此例閘極兩伏特、閾值一伏特，為何源極不是剛好一伏特？",
+      "example": "lab12.py"
+    },
+    {
+      "id": "039-common-gate-mirrors",
+      "group": "mos-amplifiers",
+      "title": "共閘極與MOS電流鏡：阻抗、尺寸與順從",
+      "summary": "同樣的跨導元件，端口選擇與偏壓方式改變電路功能。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "mos-amplifiers",
+        "common-gate-mirrors"
+      ],
+      "visual": "ae-22",
+      "visualTask": "「共閘極與MOS電流鏡：阻抗、尺寸與順從」讀圖：從源極回授推負增益，檢查工作點是否仍在MOS飽和區。再按本節條件回答：MOS電流鏡沒有基極電流，是否代表輸出在任意電壓都精準等於參考？"
+    },
+    {
+      "id": "040-cmos-inverter",
+      "group": "mos-amplifiers",
+      "title": "CMOS反相器的類比觀點",
+      "summary": "數位高低電位背後仍是兩顆非線性器件和負載電容。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "mos-amplifiers",
+        "cmos-inverter"
+      ],
+      "visual": "ae-24",
+      "visualTask": "「CMOS反相器的類比觀點」讀圖：比較邏輯端點與轉換區，說明類比模型如何連到數位抽象。再按本節條件回答：CMOS在穩定邏輯端點電流小，是否表示轉換過程也無耗能？"
+    },
+    {
+      "id": "041-coupling-poles",
+      "group": "frequency",
+      "title": "輸入與輸出耦合電容：先求兩側看入電阻",
+      "summary": "低頻轉折由完整端接決定，不是只取旁邊那顆電阻相乘。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "frequency",
+        "coupling-poles"
+      ],
+      "visual": "ae-25",
+      "visualTask": "「輸入與輸出耦合電容：先求兩側看入電阻」讀圖：指出電容兩側各自到交流地的電阻，不把兩側誤當並聯。再按本節條件回答：來源1千、輸入6千、耦合1微法，孤立低頻極點約多少？",
+      "example": "lab14.py"
+    },
+    {
+      "id": "042-bypass-frequency",
+      "group": "frequency",
+      "title": "旁路與多個低頻極點：通帶不是任意選的一點",
+      "summary": "先辨認各電容的功能，再檢查近似是否互相干擾。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "frequency",
+        "bypass-frequency"
+      ],
+      "visual": "ae-25",
+      "visualTask": "「旁路與多個低頻極點：通帶不是任意選的一點」讀圖：指出電容兩側各自到交流地的電阻，不把兩側誤當並聯。再按本節條件回答：兩個相同且獨立的一階高通，在各自截止點相乘後仍是負三分貝嗎？"
+    },
+    {
+      "id": "043-miller-effect",
+      "group": "frequency",
+      "title": "Miller效應與高頻輸入負載",
+      "summary": "跨輸入輸出的寄生電容會因反相增益形成更大的輸入等效。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "frequency",
+        "miller-effect"
+      ],
+      "visual": "ae-26",
+      "visualTask": "「Miller效應與高頻輸入負載」讀圖：利用電容電流依兩端電壓差，解釋反相增益造成輸入電容放大。再按本節條件回答：八皮法跨接在增益負二十的輸入輸出間，輸入Miller近似是多少？",
+      "example": "lab13.py"
+    },
+    {
+      "id": "044-gain-bandwidth",
+      "group": "frequency",
+      "title": "主導極點、增益頻寬與多級負載",
+      "summary": "單極點直覺很好用，但要知道它何時失效。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "frequency",
+        "gain-bandwidth"
+      ],
+      "visual": "ae-27",
+      "visualTask": "「主導極點、增益頻寬與多級負載」讀圖：指出低頻耦合與高頻寄生各支配哪一段斜率。再按本節條件回答：器件資料表的轉換頻率很高，是否足以保證板級放大器也有同樣電壓頻寬？"
+    },
+    {
+      "id": "045-frequency-verification",
+      "group": "frequency",
+      "title": "AC曲線驗收：基準、相角與參數歸因",
+      "summary": "把觀測端與來源定義固定，才能從曲線變化找機制。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "frequency",
+        "frequency-verification"
+      ],
+      "visual": "ae-27",
+      "visualTask": "「AC曲線驗收：基準、相角與參數歸因」讀圖：指出低頻耦合與高頻寄生各支配哪一段斜率。再按本節條件回答：改電容後頻寬變了，但偏壓也變了，能否直接說差異全部來自Miller？"
+    },
+    {
+      "id": "046-differential-pair",
+      "group": "differential",
+      "title": "差動對與共模：兩種輸入分開定義",
+      "summary": "差動訊號改分流，共模則考驗尾源與器件的可行範圍。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "differential",
+        "differential-pair"
+      ],
+      "visual": "ae-28",
+      "visualTask": "「差動對與共模：兩種輸入分開定義」讀圖：比較差動與共模輸入，追蹤尾電流如何分配。再按本節條件回答：兩輸入同時增加一伏特、差保持不變，這是什麼激勵？"
+    },
+    {
+      "id": "047-tanh-steering",
+      "group": "differential",
+      "title": "BJT差動轉向：由指數比得到tanh",
+      "summary": "完整轉向非線性和零差動小訊號是同一模型的兩個尺度。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "differential",
+        "tanh-steering"
+      ],
+      "visual": "ae-29",
+      "visualTask": "「BJT差動轉向：由指數比得到tanh」讀圖：指出小訊號區與完全轉向區，計算零差動時每支路電流。再按本節條件回答：兩毫安尾源、β一百、零差動時，每顆集極是否正好一毫安？",
+      "example": "lab15.py"
+    },
+    {
+      "id": "048-cmrr",
+      "group": "differential",
+      "title": "差動增益、共模增益與CMRR",
+      "summary": "抑制比需要明確頻率、負載、共模範圍與輸出定義。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "differential",
+        "cmrr"
+      ],
+      "visual": "ae-29",
+      "visualTask": "「差動增益、共模增益與CMRR」讀圖：指出小訊號區與完全轉向區，計算零差動時每支路電流。再按本節條件回答：差動增益100、CMRR80分貝，1伏特共模變動可帶來多大輸出誤差量級？"
+    },
+    {
+      "id": "049-active-load",
+      "group": "differential",
+      "title": "主動負載、電流鏡與疊接的取捨",
+      "summary": "高輸出阻抗可提高增益，同時增加擺幅與偏壓要求。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "differential",
+        "active-load"
+      ],
+      "visual": "ae-30",
+      "visualTask": "「主動負載、電流鏡與疊接的取捨」讀圖：比較電阻負載與有限輸出阻抗主動負載，指出增益與擺幅取捨。再按本節條件回答：提高主動負載輸出阻抗，是否一定同時提高輸出擺幅？"
+    },
+    {
+      "id": "050-instrumentation",
+      "group": "differential",
+      "title": "差動與儀表放大器：電阻比和共模範圍",
+      "summary": "高輸入阻抗與高抑制需要整個架構配合，不能只看差動運放符號。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "differential",
+        "instrumentation"
+      ],
+      "visual": "ae-28",
+      "visualTask": "「差動與儀表放大器：電阻比和共模範圍」讀圖：比較差動與共模輸入，追蹤尾電流如何分配。再按本節條件回答：差動輸入很小、最後輸出也不大，能否保證儀表放大器所有內部節點都不飽和？"
+    },
+    {
+      "id": "051-real-opamp",
+      "group": "opamps",
+      "title": "運放理想規則與有限開迴路增益",
+      "summary": "虛短是線性穩定負回授下的結果，輸入端不是實際導線相連。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "opamps",
+        "real-opamp"
+      ],
+      "visual": "ae-31",
+      "visualTask": "「運放理想規則與有限開迴路增益」讀圖：讀DC增益與轉折，分辨開迴路增益和閉迴路訊號增益。再按本節條件回答：運放輸出已飽和時，為何不能繼續用虛短求其餘量？"
+    },
+    {
+      "id": "052-opamp-bandwidth",
+      "group": "opamps",
+      "title": "有限頻寬與噪聲增益：十倍閉迴路的基準",
+      "summary": "單主極點模型可精確推閉迴路轉折，不把所有運放都當同樣。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "opamps",
+        "opamp-bandwidth"
+      ],
+      "visual": "ae-31",
+      "visualTask": "「有限頻寬與噪聲增益：十倍閉迴路的基準」讀圖：讀DC增益與轉折，分辨開迴路增益和閉迴路訊號增益。再按本節條件回答：反相訊號增益負十，能否直接用十作所有頻寬與穩定估算的噪聲增益？",
+      "example": "lab17.py"
+    },
+    {
+      "id": "053-offset-bias",
+      "group": "opamps",
+      "title": "失調電壓、偏置電流與漂移",
+      "summary": "不同誤差源經不同路徑到輸出，先算個別貢獻再合理合成。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "opamps",
+        "offset-bias"
+      ],
+      "visual": "ae-33",
+      "visualTask": "「失調電壓、偏置電流與漂移」讀圖：分開輸入訊號、失調電壓和偏置電流對輸出的貢獻。再按本節條件回答：一百微伏輸入失調，反相訊號增益負十，輸出失調量級應乘十還是十一？",
+      "example": "lab18.py"
+    },
+    {
+      "id": "054-slew-settling",
+      "group": "opamps",
+      "title": "轉換速率、全功率頻寬與建立時間",
+      "summary": "小訊號頻寬通過，不代表大振幅波形能跟上斜率。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "opamps",
+        "slew-settling"
+      ],
+      "visual": "ae-32",
+      "visualTask": "「轉換速率、全功率頻寬與建立時間」讀圖：固定頻率增加振幅，預測斜率要求與可能的波形失真。再按本節條件回答：五伏特峰值、十千赫茲正弦，需要約多少轉換速率？"
+    },
+    {
+      "id": "055-opamp-selection",
+      "group": "opamps",
+      "title": "共模、輸出擺幅、RRIO與規格取捨",
+      "summary": "Rail-to-rail仍有條件，先列訊號鏈的上下界。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "opamps",
+        "opamp-selection"
+      ],
+      "visual": "ae-33",
+      "visualTask": "「共模、輸出擺幅、RRIO與規格取捨」讀圖：分開輸入訊號、失調電壓和偏置電流對輸出的貢獻。再按本節條件回答：輸入輸出都標rail-to-rail，是否可不看負載就保證輸出貼到供電軌？"
+    },
+    {
+      "id": "056-negative-feedback",
+      "group": "feedback",
+      "title": "負回授與迴路增益：誤差被多少倍抑制",
+      "summary": "正確符號與穩定性先確認，不能把高增益本身當保證。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "feedback",
+        "negative-feedback"
+      ],
+      "visual": "ae-34",
+      "visualTask": "「負回授與迴路增益：誤差被多少倍抑制」讀圖：找零分貝交越，再對照下一張圖的相角。再按本節條件回答：DC迴路增益很高，是否足以證明高頻閉迴路也精準且穩定？"
+    },
+    {
+      "id": "057-noise-gain",
+      "group": "feedback",
+      "title": "噪聲增益與回授係數：反相電路的兩條傳遞",
+      "summary": "訊號怎麼進來，和運放內部誤差怎麼被放大，是不同問題。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "feedback",
+        "noise-gain"
+      ],
+      "visual": "ae-34",
+      "visualTask": "「噪聲增益與回授係數：反相電路的兩條傳遞」讀圖：找零分貝交越，再對照下一張圖的相角。再按本節條件回答：為何失調和穩定性計算常用噪聲增益，而非直接用反相訊號增益？"
+    },
+    {
+      "id": "058-phase-margin",
+      "group": "feedback",
+      "title": "增益交越、相位餘裕與兩極點模型",
+      "summary": "先找每個模型自己的零分貝交越，再讀該處相角。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "feedback",
+        "phase-margin"
+      ],
+      "visual": "ae-35",
+      "visualTask": "「增益交越、相位餘裕與兩極點模型」讀圖：從兩極點模型求交越，再解釋相位餘裕與振鈴的關係及限制。再按本節條件回答：可以在任意相同頻率比較兩電路的相角，直接稱其差為相位餘裕差嗎？",
+      "example": "lab19.py"
+    },
+    {
+      "id": "059-capacitive-load",
+      "group": "feedback",
+      "title": "容性負載與隔離電阻：回授取樣位置很重要",
+      "summary": "輸出阻抗與電容增加動態效應，隔離會改變負載端精度。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "feedback",
+        "capacitive-load"
+      ],
+      "visual": "ae-36",
+      "visualTask": "「容性負載與隔離電阻：回授取樣位置很重要」讀圖：指出電容加入的極點與隔離電阻位置，別只移動元件卻不追回授。再按本節條件回答：把回授從隔離電阻前移到負載端後，能否保證只改善DC精度而不影響穩定？"
+    },
+    {
+      "id": "060-stability-workflow",
+      "group": "feedback",
+      "title": "補償與穩定驗收：小訊號、大訊號和負載分開",
+      "summary": "模型、迴路切法與工作點先正確，圖上的裕度才有意義。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "feedback",
+        "stability-workflow"
+      ],
+      "visual": "ae-35",
+      "visualTask": "「補償與穩定驗收：小訊號、大訊號和負載分開」讀圖：從兩極點模型求交越，再解釋相位餘裕與振鈴的關係及限制。再按本節條件回答：沒有在一次步階中看到持續振盪，是否足以證明所有負載與工作點都穩定？"
+    },
+    {
+      "id": "061-active-filter",
+      "group": "analog-functions",
+      "title": "主動低通與Sallen-Key：Q與增益的關係",
+      "summary": "先推指定拓撲，再選濾波規格，不把兩顆RC隨便相乘。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "analog-functions",
+        "active-filter"
+      ],
+      "visual": "ae-37",
+      "visualTask": "「主動低通與Sallen-Key：Q與增益的關係」讀圖：追第一節點KCL的回授電容項，說明為何不能只當兩段無緩衝RC。再按本節條件回答：等值Sallen-Key要Butterworth的Q，理想增益K應是多少？",
+      "example": "lab20.py"
+    },
+    {
+      "id": "062-integrator-differentiator",
+      "group": "analog-functions",
+      "title": "實用積分器、微分器與頻帶限制",
+      "summary": "理想數學功能需要在有限頻帶內實現，避免DC累積與高頻噪聲無界放大。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "analog-functions",
+        "integrator-differentiator"
+      ],
+      "visual": "ae-38",
+      "visualTask": "「實用積分器、微分器與頻帶限制」讀圖：用回授阻抗寫傳遞函數，再指出低頻與積分頻帶。再按本節條件回答：理想積分器零輸入時，為何實體輸出仍可能慢慢漂到飽和？"
+    },
+    {
+      "id": "063-comparators-hysteresis",
+      "group": "analog-functions",
+      "title": "比較器與Schmitt遲滯：兩個門檻依狀態切換",
+      "summary": "比較器用途是切換，不應套線性虛短；正回授可減少門檻附近抖動。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "analog-functions",
+        "comparators-hysteresis"
+      ],
+      "visual": "ae-39",
+      "visualTask": "「比較器與Schmitt遲滯：兩個門檻依狀態切換」讀圖：分別假設輸出高、低，計算正相端門檻並追蹤切換方向。再按本節條件回答：輸出正負五伏特、β零點二，輸入在零伏特時輸出一定是哪一態嗎？"
+    },
+    {
+      "id": "064-wien-oscillator",
+      "group": "analog-functions",
+      "title": "Wien振盪器：啟振條件與振幅穩定不同",
+      "summary": "迴路相位和增益讓振盪可能成長，非線性才決定最後幅度。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "analog-functions",
+        "wien-oscillator"
+      ],
+      "visual": "ae-49",
+      "visualTask": "「Wien振盪器：啟振條件與振幅穩定不同」讀圖：沿正回授RC與負回授電阻兩條路徑追蹤，分清頻率選擇與幅度設定。再按本節條件回答：迴路在某頻率增益一、相移零，是否已決定穩定振盪幅度？"
+    },
+    {
+      "id": "065-sampling-interface",
+      "group": "analog-functions",
+      "title": "類比到取樣：抗混疊、驅動與建立",
+      "summary": "數位處理之前，頻帶、源阻抗和充電時間已經影響可恢復資訊。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "analog-functions",
+        "sampling-interface"
+      ],
+      "visual": "ae-37",
+      "visualTask": "「類比到取樣：抗混疊、驅動與建立」讀圖：追第一節點KCL的回授電容項，說明為何不能只當兩段無緩衝RC。再按本節條件回答：十千赫茲取樣後看到三千赫茲，能否保證原始類比只有三千赫茲？"
+    },
+    {
+      "id": "066-noise-density",
+      "group": "noise-distortion",
+      "title": "熱雜訊、散粒與閃爍：密度和RMS不同",
+      "summary": "隨機訊號需用統計與頻譜描述，不能把密度當成一個固定峰值。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "noise-distortion",
+        "noise-density"
+      ],
+      "visual": "ae-40",
+      "visualTask": "「熱雜訊、散粒與閃爍：密度和RMS不同」讀圖：比較白雜訊與閃爍區，指出改變頻帶上下限的影響。再按本節條件回答：電阻雜訊標成每平方根赫茲，能否直接當作時域峰值？",
+      "example": "lab21.py"
+    },
+    {
+      "id": "067-noise-budget",
+      "group": "noise-distortion",
+      "title": "雜訊積分、來源阻抗與輸入等效",
+      "summary": "不相關源加功率，經各自傳遞路徑後才能合成輸出。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "noise-distortion",
+        "noise-budget"
+      ],
+      "visual": "ae-40",
+      "visualTask": "「雜訊積分、來源阻抗與輸入等效」讀圖：比較白雜訊與閃爍區，指出改變頻帶上下限的影響。再按本節條件回答：兩個不相關相同密度源相加，合成幅度密度是兩倍嗎？",
+      "example": "lab21.py"
+    },
+    {
+      "id": "068-snr-dynamic-range",
+      "group": "noise-distortion",
+      "title": "SNR、動態範圍與增益配置",
+      "summary": "先說量測頻帶與參考平面，再比較訊號和隨機誤差。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "noise-distortion",
+        "snr-dynamic-range"
+      ],
+      "visual": "ae-40",
+      "visualTask": "「SNR、動態範圍與增益配置」讀圖：比較白雜訊與閃爍區，指出改變頻帶上下限的影響。再按本節條件回答：無噪聲放大器把來源訊號與來源雜訊都放大十倍，來源SNR變多少？"
+    },
+    {
+      "id": "069-thd-fft",
+      "group": "noise-distortion",
+      "title": "THD、THD+N與FFT：相干取樣先成立",
+      "summary": "頻譜的每根柱子都有定義，不能把洩漏或雜訊全叫作諧波。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "noise-distortion",
+        "thd-fft"
+      ],
+      "visual": "ae-41",
+      "visualTask": "「THD、THD+N與FFT：相干取樣先成立」讀圖：由柱高求諧波比，說明FFT取樣不相干時洩漏會如何誤導。再按本節條件回答：基波峰值一、二次零點一、其餘零，同樣慣例下THD多少？",
+      "example": "lab22.py"
+    },
+    {
+      "id": "070-nonlinear-distortion",
+      "group": "noise-distortion",
+      "title": "非線性、削波與互調：增益不是越大越好",
+      "summary": "小訊號線性化、單音諧波和多音互調需要不同驗收。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "noise-distortion",
+        "nonlinear-distortion"
+      ],
+      "visual": "ae-42",
+      "visualTask": "「非線性、削波與互調：增益不是越大越好」讀圖：指出削波區，再說明為何小訊號AC 1仍可能回報很大線性增益。再按本節條件回答：同一放大器小訊號AC增益不變，輸入加大後THD升高，是否互相矛盾？"
+    },
+    {
+      "id": "071-output-classes",
+      "group": "implementation",
+      "title": "A、B、AB輸出級：導通角、效率與線性",
+      "summary": "功率放大同時處理負載電流、熱與交越，不只求電壓增益。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "implementation",
+        "output-classes"
+      ],
+      "visual": "ae-43",
+      "visualTask": "「A、B、AB輸出級：導通角、效率與線性」讀圖：辨識正半週與負半週的主要導通元件，追蹤溫度對靜態電流的影響。再按本節條件回答：理想B類最大效率78.54%，是否代表小輸出功率時效率也相同？",
+      "example": "lab23.py"
+    },
+    {
+      "id": "072-ab-thermal",
+      "group": "implementation",
+      "title": "AB偏壓、交越失真與熱穩定",
+      "summary": "偏壓太少有死區，偏壓太多可能造成過大靜態電流。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "implementation",
+        "ab-thermal"
+      ],
+      "visual": "ae-43",
+      "visualTask": "「AB偏壓、交越失真與熱穩定」讀圖：辨識正半週與負半週的主要導通元件，追蹤溫度對靜態電流的影響。再按本節條件回答：提高AB偏壓能減少交越失真，為何仍不能無限制增加？"
+    },
+    {
+      "id": "073-linear-regulators",
+      "group": "implementation",
+      "title": "線性調整器、壓差與熱：電壓穩定也有功耗代價",
+      "summary": "閉迴路調整輸出，通過元件承擔輸入輸出的壓差。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "implementation",
+        "linear-regulators"
+      ],
+      "visual": "ae-44",
+      "visualTask": "「線性調整器、壓差與熱：電壓穩定也有功耗代價」讀圖：在0.1安培讀出0.7瓦，說明有足夠電壓不等於有足夠散熱。再按本節條件回答：12降5伏特、0.1安培，輸出穩定是否就代表不用檢查熱？",
+      "example": "lab23.py"
+    },
+    {
+      "id": "074-layout-decoupling",
+      "group": "implementation",
+      "title": "去耦、回流、寄生與佈局",
+      "summary": "理想原理圖之外，實際連線阻抗會把輸出和供電耦回輸入。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "implementation",
+        "layout-decoupling"
+      ],
+      "visual": "ae-45",
+      "visualTask": "「去耦、回流、寄生與佈局」讀圖：沿供電與回流畫閉合路徑，指出共同阻抗可能如何耦入輸入。再按本節條件回答：工作頻率不高，是否可以完全忽略連線寄生電感？"
+    },
+    {
+      "id": "075-measurement-troubleshooting",
+      "group": "implementation",
+      "title": "量測與排錯：先確認供電、偏壓與探棒",
+      "summary": "每次只改可歸因的一件事，保留原始波形與條件。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "implementation",
+        "measurement-troubleshooting"
+      ],
+      "visual": "ae-45",
+      "visualTask": "「量測與排錯：先確認供電、偏壓與探棒」讀圖：沿供電與回流畫閉合路徑，指出共同阻抗可能如何耦入輸入。再按本節條件回答：一接探棒高頻增益就變了，應先懷疑什麼？"
+    },
+    {
+      "id": "076-analogbench-model",
+      "group": "project",
+      "title": "AnalogBench：完整共射極前置放大器",
+      "summary": "用同一拓撲連起偏壓、來源負載、頻率、失真與雜訊。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "project",
+        "analogbench-model"
+      ],
+      "visual": "ae-46",
+      "visualTask": "「AnalogBench：完整共射極前置放大器」讀圖：先解DC，再辨識交流旁路後留下哪一段射極電阻。再按本節條件回答：專題手算和QP模擬略有差異，為何不直接把較完整模型的寄生關掉來湊相同？",
+      "example": "lab24.py"
+    },
+    {
+      "id": "077-run-tools",
+      "group": "project",
+      "title": "從零執行：Python、ngspice與可信網表",
+      "summary": "核心計算零第三方依賴，完整非線性模擬需另外安裝正式ngspice47。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "project",
+        "run-tools"
+      ],
+      "visual": "ae-47",
+      "visualTask": "「從零執行：Python、ngspice與可信網表」讀圖：指出哪些元件支配低頻、高頻，並與忽略寄生的中頻手算比較。再按本節條件回答：不提供ngspice路徑而只跑專題，會得到什麼？"
+    },
+    {
+      "id": "078-read-project-results",
+      "group": "project",
+      "title": "讀取專題結果：把數字還原成電路行為",
+      "summary": "每個結果要能對回端點、條件與驗收目的。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "project",
+        "read-project-results"
+      ],
+      "visual": "ae-48",
+      "visualTask": "「讀取專題結果：把數字還原成電路行為」讀圖：辨識歸一化後的波形差，解釋同一AC增益為何不能預測大訊號削波。再按本節條件回答：專題報THD約0.219%，是否代表特定2N3904在任何負載下都有這個性能？"
+    },
+    {
+      "id": "079-debug-models",
+      "group": "project",
+      "title": "整合排錯：沒有波形、奇怪增益或缺少噪聲資料",
+      "summary": "先核對模型和設定，再談求解器精度。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "project",
+        "debug-models"
+      ],
+      "visual": "ae-47",
+      "visualTask": "「整合排錯：沒有波形、奇怪增益或缺少噪聲資料」讀圖：指出哪些元件支配低頻、高頻，並與忽略寄生的中頻手算比較。再按本節條件回答：SPICE自適應時間輸出有幾萬列，是否可以直接把每列當成等間隔FFT樣本？"
+    },
+    {
+      "id": "080-sources",
+      "group": "project",
+      "title": "版本、來源、結業練習與後續課程",
+      "summary": "讓每個公式、圖與驗證都有可追溯的條件。",
+      "tags": [
+        "電子學",
+        "類比電路",
+        "project",
+        "sources"
+      ],
+      "visual": "ae-48",
+      "visualTask": "「版本、來源、結業練習與後續課程」讀圖：辨識歸一化後的波形差，解釋同一AC增益為何不能預測大訊號削波。再按本節條件回答：19個固定案例通過，是否代表所有器件、模型、溫度與硬體都已驗證？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "ae-01",
+      "title": "模型是有條件的近似",
+      "file": "assets/figures/01.svg",
+      "alt": "二極體電流與負載線交點，用來說明元件式必須和外部電路一起解。",
+      "caption": "模型是有條件的近似。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "在兩條關係的交點讀電壓與電流，指出少了哪一式就不能定工作點。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-02",
+      "title": "工作點附近的切線才是小訊號",
+      "file": "assets/figures/02.svg",
+      "alt": "二極體非線性曲線與工作點切線，在附近接近、遠離時不同。",
+      "caption": "工作點附近的切線才是小訊號。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "比較局部斜率與直流電壓電流比，觀察偏離工作點後的誤差。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-03",
+      "title": "先把電晶體放在完整偏壓網路",
+      "file": "assets/figures/03.svg",
+      "alt": "9伏特分壓偏壓NPN，基極分壓、集極電阻、射極回授共同設定狀態。",
+      "caption": "先把電晶體放在完整偏壓網路。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "指出來源、偏壓、訊號與負載的位置，不把增益式當成偏壓式。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-04",
+      "title": "PN接面：固定離子與載子分開",
+      "file": "assets/figures/04.svg",
+      "alt": "P在左N在右，空乏區左為負受主離子、右為正施主離子，內建電場由N往P。",
+      "caption": "PN接面：固定離子與載子分開。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "分辨固定離子與可移動載子，指出內建電場方向。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-05",
+      "title": "二極體不是固定0.7伏特",
+      "file": "assets/figures/05.svg",
+      "alt": "相同模型改變正向電流，正向電壓也隨之改變。",
+      "caption": "二極體不是固定0.7伏特。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "預測電流加倍造成的電壓改變，說明固定壓降何時只是近似。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-06",
+      "title": "正向偏壓、反向偏壓與LED限流",
+      "file": "assets/figures/06.svg",
+      "alt": "來源串一千歐姆與二極體，陽極在來源側，陰極以直線標記。",
+      "caption": "正向偏壓、反向偏壓與LED限流。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "指出陰極，並用來源最高、正向壓降最低情境求最大限流電流。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-07",
+      "title": "橋式整流：每次有兩顆二極體導通",
+      "file": "assets/figures/07.svg",
+      "alt": "四二極體形成橋，交流接左右、負載接上下，輸出上正下負。",
+      "caption": "橋式整流：每次有兩顆二極體導通。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "沿兩個半週分別追電流，證明負載電流方向相同。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-08",
+      "title": "儲能電容填補整流波峰間隔",
+      "file": "assets/figures/08.svg",
+      "alt": "整流峰值間電容向負載放電，波峰附近來源補充電荷。",
+      "caption": "儲能電容填補整流波峰間隔。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "指出充電區段與放電區段，分辨漣波近似與SPICE模擬。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-09",
+      "title": "齊納並聯參考仍需要限流",
+      "file": "assets/figures/09.svg",
+      "alt": "12伏特經一千歐姆，反向齊納與負載並聯；來源電流分成兩路。",
+      "caption": "齊納並聯參考仍需要限流。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "在負載加重與來源升高時，分別判斷齊納電流變化。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-10",
+      "title": "BJT端點和箭頭決定方向",
+      "file": "assets/figures/10.svg",
+      "alt": "NPN與PNP以射極箭頭區分，箭頭指傳統電流方向；不代表封裝腳位。",
+      "caption": "BJT端點和箭頭決定方向。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "分辨集極、基極、射極；為電流標參考並核對KCL。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-11",
+      "title": "BJT區域要看兩個接面",
+      "file": "assets/figures/11.svg",
+      "alt": "教學NPN輸出族曲線，低VCE飽和、足夠VCE進入主動區，Early效應造成斜率。",
+      "caption": "BJT區域要看兩個接面。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "用接面偏壓解釋為何開關導通飽和時不能繼續套固定β。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-12",
+      "title": "DC負載線和交流擺幅不是同一條",
+      "file": "assets/figures/12.svg",
+      "alt": "集極到射極回路在近似忽略基極電流時形成DC負載線。",
+      "caption": "DC負載線和交流擺幅不是同一條。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "從截距讀截止與飽和近似極限，再標工作點。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-13",
+      "title": "射極回授讓偏壓更穩健",
+      "file": "assets/figures/13.svg",
+      "alt": "分壓器有有限等效內阻，基極電流會讓分壓電位下降。",
+      "caption": "射極回授讓偏壓更穩健。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "比較空載基極分壓與實際基極電位，指出負回授路徑。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-14",
+      "title": "β變動時，工作點仍要重新檢查",
+      "file": "assets/figures/14.svg",
+      "alt": "原創指數模型下，β從50到300，含射極回授的集極電流變化較小。",
+      "caption": "β變動時，工作點仍要重新檢查。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "讀出最小最大工作點，再檢查主動區與擺幅，不只看名目β。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-15",
+      "title": "簡單BJT電流鏡也有基極電流誤差",
+      "file": "assets/figures/15.svg",
+      "alt": "兩顆匹配NPN共用基極，左顆集極與基極相連；參考電流分給兩基極。",
+      "caption": "簡單BJT電流鏡也有基極電流誤差。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "追蹤參考節點KCL，指出為何輸出不精確等於參考電流。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-16",
+      "title": "hybrid-π小訊號模型",
+      "file": "assets/figures/16.svg",
+      "alt": "基射極間rπ、集射極受控電流gm乘vπ；ro在需要時另加入。",
+      "caption": "hybrid-π小訊號模型。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "用元件斜率建立gm與rπ，說明ro來自哪個效應。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-17",
+      "title": "共射極放大會反相",
+      "file": "assets/figures/17.svg",
+      "alt": "原創小訊號正弦示意，輸入增大使集極壓降增加、集極電位降低。",
+      "caption": "共射極放大會反相。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "從電阻壓降與電晶體電流方向解釋負電壓增益。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-18",
+      "title": "射極跟隨器：電壓增益近一不等於沒作用",
+      "file": "assets/figures/18.svg",
+      "alt": "NPN集極接供電、射極電阻到0，訊號由基極輸入、射極輸出。",
+      "caption": "射極跟隨器：電壓增益近一不等於沒作用。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "沿輸入擾動追蹤射極回授，說明增益為何略小於一。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-19",
+      "title": "NMOS四端與閘極控制",
+      "file": "assets/figures/19.svg",
+      "alt": "閘極與通道隔離，D/S/B需要各自的偏壓；圖上標出體端。",
+      "caption": "NMOS四端與閘極控制。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "標出VGS與VDS，避免把閘極電壓對0直接當成控制電壓。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-20",
+      "title": "MOS截止、三極區、飽和區",
+      "file": "assets/figures/20.svg",
+      "alt": "長通道平方律的輸出族曲線，區域邊界在VDS等於過驅電壓。",
+      "caption": "MOS截止、三極區、飽和區。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "為三條曲線標過驅電壓，說明BJT與MOS的「飽和」不是同一狀態。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-21",
+      "title": "VGS(th)不是充分導通的保證",
+      "file": "assets/figures/21.svg",
+      "alt": "長通道模型中，接近閾值時通道很弱；實體RDS(on)需查指定閘壓與溫度。",
+      "caption": "VGS(th)不是充分導通的保證。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "比較剛超過閾值與足夠過驅的差異，列出還要查的規格條件。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-22",
+      "title": "共源極與源極退化",
+      "file": "assets/figures/22.svg",
+      "alt": "NMOS汲極電阻接9伏特、源極電阻到0，閘極偏壓與訊號另定。",
+      "caption": "共源極與源極退化。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "從源極回授推負增益，檢查工作點是否仍在MOS飽和區。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-23",
+      "title": "源極跟隨器要解VGS而非固定壓降",
+      "file": "assets/figures/23.svg",
+      "alt": "閘極2伏特、9伏特汲極、一千歐姆源極電阻，平方律模型輸出約0.730伏特。",
+      "caption": "源極跟隨器要解VGS而非固定壓降。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "以電阻電流等於MOS電流解出輸出，再檢查區域。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-24",
+      "title": "CMOS反相器：轉換區也會耗靜態電流",
+      "file": "assets/figures/24.svg",
+      "alt": "互補長通道教學模型，五伏特供電、對稱尺寸，繪出直流傳輸曲線。",
+      "caption": "CMOS反相器：轉換區也會耗靜態電流。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "比較邏輯端點與轉換區，說明類比模型如何連到數位抽象。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-25",
+      "title": "耦合電容看兩側電阻",
+      "file": "assets/figures/25.svg",
+      "alt": "來源內阻與放大器輸入阻抗隔著耦合電容，低頻極點取決於兩側總電阻。",
+      "caption": "耦合電容看兩側電阻。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "指出電容兩側各自到交流地的電阻，不把兩側誤當並聯。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-26",
+      "title": "Miller效應：跨輸入輸出的電容會被增益放大",
+      "file": "assets/figures/26.svg",
+      "alt": "反相增益A的兩端跨電容Cf，輸入等效約Cf乘一減A。",
+      "caption": "Miller效應：跨輸入輸出的電容會被增益放大。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "利用電容電流依兩端電壓差，解釋反相增益造成輸入電容放大。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-27",
+      "title": "低頻與高頻限制共同形成通帶",
+      "file": "assets/figures/27.svg",
+      "alt": "耦合高通與Miller低通形成簡化通帶，最大增益與帶寬要一起看。",
+      "caption": "低頻與高頻限制共同形成通帶。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "指出低頻耦合與高頻寄生各支配哪一段斜率。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-28",
+      "title": "差動對：尾電流在兩支路間重新分配",
+      "file": "assets/figures/28.svg",
+      "alt": "兩顆匹配NPN共射極，集極各接電阻，理想尾源從共射極抽走固定電流。",
+      "caption": "差動對：尾電流在兩支路間重新分配。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "比較差動與共模輸入，追蹤尾電流如何分配。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-29",
+      "title": "差動轉向的tanh關係",
+      "file": "assets/figures/29.svg",
+      "alt": "理想匹配BJT尾電流兩毫安、β100，差動電壓增加時一側逐漸接管電流。",
+      "caption": "差動轉向的tanh關係。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "指出小訊號區與完全轉向區，計算零差動時每支路電流。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-30",
+      "title": "主動負載用高輸出電阻提高電壓增益",
+      "file": "assets/figures/30.svg",
+      "alt": "集極或汲極端的小訊號負載同時包含主動源輸出電阻、器件ro與外部負載。",
+      "caption": "主動負載用高輸出電阻提高電壓增益。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "比較電阻負載與有限輸出阻抗主動負載，指出增益與擺幅取捨。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-31",
+      "title": "單主極點運放：增益隨頻率下降",
+      "file": "assets/figures/31.svg",
+      "alt": "開迴路十萬、主極點十赫茲的教學模型，閉迴路十倍增益約十萬赫茲轉折。",
+      "caption": "單主極點運放：增益隨頻率下降。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "讀DC增益與轉折，分辨開迴路增益和閉迴路訊號增益。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-32",
+      "title": "轉換速率限制的是最大斜率",
+      "file": "assets/figures/32.svg",
+      "alt": "純正弦與限制每取樣變化量的示意波形，大振幅可能比小訊號頻寬更早受限。",
+      "caption": "轉換速率限制的是最大斜率。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "固定頻率增加振幅，預測斜率要求與可能的波形失真。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-33",
+      "title": "輸入失調由噪聲增益放大",
+      "file": "assets/figures/33.svg",
+      "alt": "反相輸入訊號增益與輸入失調的噪聲增益不同，偏置電流另經電阻產生誤差。",
+      "caption": "輸入失調由噪聲增益放大。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "分開輸入訊號、失調電壓和偏置電流對輸出的貢獻。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-34",
+      "title": "負回授的迴路增益決定誤差抑制",
+      "file": "assets/figures/34.svg",
+      "alt": "單位回授係數配合開迴路兩極點，增益交越附近需要檢查相位。",
+      "caption": "負回授的迴路增益決定誤差抑制。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "找零分貝交越，再對照下一張圖的相角。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-35",
+      "title": "第二極點越早出現，相位餘裕通常越小",
+      "file": "assets/figures/35.svg",
+      "alt": "相同低頻迴路增益，改變第二極點位置，讀各自在交越處的相位。",
+      "caption": "第二極點越早出現，相位餘裕通常越小。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "從兩極點模型求交越，再解釋相位餘裕與振鈴的關係及限制。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-36",
+      "title": "容性負載和隔離電阻的回授取樣點",
+      "file": "assets/figures/36.svg",
+      "alt": "運放跟隨器輸出經隔離電阻到電容負載，回授從電阻前取樣。",
+      "caption": "容性負載和隔離電阻的回授取樣點。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "指出電容加入的極點與隔離電阻位置，別只移動元件卻不追回授。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-37",
+      "title": "等值Sallen-Key低通：Q由回授增益決定",
+      "file": "assets/figures/37.svg",
+      "alt": "兩串R、輸入中點到輸出的C、第二節點到0的C，理想VCVS增益K。",
+      "caption": "等值Sallen-Key低通：Q由回授增益決定。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "追第一節點KCL的回授電容項，說明為何不能只當兩段無緩衝RC。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-38",
+      "title": "實用積分器要限制DC增益",
+      "file": "assets/figures/38.svg",
+      "alt": "輸入電阻、回授電容與並聯洩放電阻，避免理想積分器對DC持續累積。",
+      "caption": "實用積分器要限制DC增益。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "用回授阻抗寫傳遞函數，再指出低頻與積分頻帶。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-39",
+      "title": "Schmitt比較器用正回授建立兩個門檻",
+      "file": "assets/figures/39.svg",
+      "alt": "輸入接反相端，正相端從輸出分壓，輸出高低狀態對應不同切換門檻。",
+      "caption": "Schmitt比較器用正回授建立兩個門檻。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "分別假設輸出高、低，計算正相端門檻並追蹤切換方向。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-40",
+      "title": "雜訊密度要平方積分，不能直接乘帶寬",
+      "file": "assets/figures/40.svg",
+      "alt": "白雜訊加閃爍雜訊的示意密度曲線，低頻角落和有效帶寬決定總量。",
+      "caption": "雜訊密度要平方積分，不能直接乘帶寬。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "比較白雜訊與閃爍區，指出改變頻帶上下限的影響。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-41",
+      "title": "THD的分子是諧波，不包含所有雜訊",
+      "file": "assets/figures/41.svg",
+      "alt": "原創相干取樣算例，基波峰值一、二次零點一、三次零點零二、四次零點零零五。",
+      "caption": "THD的分子是諧波，不包含所有雜訊。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "由柱高求諧波比，說明FFT取樣不相干時洩漏會如何誤導。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-42",
+      "title": "大訊號削波不由AC線性化呈現",
+      "file": "assets/figures/42.svg",
+      "alt": "線性正弦與理想限幅示意，用於辨認削波增加高次諧波。",
+      "caption": "大訊號削波不由AC線性化呈現。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "指出削波區，再說明為何小訊號AC 1仍可能回報很大線性增益。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-43",
+      "title": "推挽級的偏壓與交越失真",
+      "file": "assets/figures/43.svg",
+      "alt": "互補射極跟隨器，上NPN、下PNP，共用輸出，基極需要合適偏壓。",
+      "caption": "推挽級的偏壓與交越失真。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "辨識正半週與負半週的主要導通元件，追蹤溫度對靜態電流的影響。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-44",
+      "title": "線性調整器的壓差變成熱",
+      "file": "assets/figures/44.svg",
+      "alt": "固定十二伏特輸入、五伏特輸出，通過元件耗能隨負載電流增加。",
+      "caption": "線性調整器的壓差變成熱。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "在0.1安培讀出0.7瓦，說明有足夠電壓不等於有足夠散熱。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-45",
+      "title": "去耦與回流路徑是電路的一部分",
+      "file": "assets/figures/45.svg",
+      "alt": "供電到放大器的回路，近端電容提供瞬態電流，輸入回流應避免共用大電流阻抗。",
+      "caption": "去耦與回流路徑是電路的一部分。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "沿供電與回流畫閉合路徑，指出共同阻抗可能如何耦入輸入。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-46",
+      "title": "AnalogBench的偏壓與訊號路徑",
+      "file": "assets/figures/46.svg",
+      "alt": "九伏特BJT前置放大器，以分壓偏壓、射極退化、耦合與負載構成完整主線。",
+      "caption": "AnalogBench的偏壓與訊號路徑。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "先解DC，再辨識交流旁路後留下哪一段射極電阻。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    },
+    {
+      "id": "ae-47",
+      "title": "AnalogBench實際掃頻：通帶與高頻衰減",
+      "file": "assets/figures/47.svg",
+      "alt": "ngspice47對原創QP教學模型求得頻率響應，含耦合、旁路與接面電容。",
+      "caption": "AnalogBench實際掃頻：通帶與高頻衰減。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "指出哪些元件支配低頻、高頻，並與忽略寄生的中頻手算比較。",
+      "source": "原創網表AnalogBench；本次實際ngspice47輸出，未作硬體量測。"
+    },
+    {
+      "id": "ae-48",
+      "title": "AnalogBench實際暫態：輸入加大後偏離線性",
+      "file": "assets/figures/48.svg",
+      "alt": "小振幅與大振幅輸出各除以自己的輸入峰值，便於比較增益與波形。",
+      "caption": "AnalogBench實際暫態：輸入加大後偏離線性。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "辨識歸一化後的波形差，解釋同一AC增益為何不能預測大訊號削波。",
+      "source": "原創網表AnalogBench；本次實際ngspice47暫態，解析為相干取樣諧波比，未作硬體量測。"
+    },
+    {
+      "id": "ae-49",
+      "title": "Wien網路：啟振還需要振幅控制",
+      "file": "assets/figures/49.svg",
+      "alt": "運放非反相架構，輸出經串聯RC回正相端，正相端並聯RC到0，另一側負回授設定增益。",
+      "caption": "Wien網路：啟振還需要振幅控制。端點、箭頭與參數依圖示，非比例。",
+      "readingTask": "沿正回授RC與負回授電阻兩條路徑追蹤，分清頻率選擇與幅度設定。",
+      "source": "原創理想模型圖；依對應教材方程核對，非實體量測。"
+    }
+  ]
+}

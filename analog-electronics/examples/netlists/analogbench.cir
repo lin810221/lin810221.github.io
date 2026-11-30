@@ -1,0 +1,32 @@
+* AnalogBench: original low-voltage CE preamplifier model, not a vendor device
+.temp 26.85
+.param AMP=.005
+VCC vcc 0 9
+VIN in 0 DC 0 AC 1 SIN(0 {AMP} 1000)
+RS in source 1k
+CIN source b 1u
+Rtop vcc b 68k
+Rbot b 0 15k
+RC vcc c 3.3k
+REa e ex 100
+REb ex 0 900
+CE ex 0 100u
+COUT c out 10u
+RL out 0 10k
+Q1 c b e QP
+.model QP NPN(IS=1e-15 BF=100 VAF=100 CJE=30p CJC=8p TF=500p TNOM=26.85)
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+op
+wrdata op.dat v(b) v(c) v(e) i(VCC)
+ac dec 12 1 10Meg
+wrdata ac.dat v(out)
+tran 1u .06 .04 1u
+wrdata tran.dat v(out)
+noise v(out) VIN dec 12 1 10Meg
+setplot noise1
+wrdata noise.dat onoise_spectrum
+quit
+.endc
+.end

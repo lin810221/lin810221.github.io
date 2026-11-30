@@ -1,0 +1,341 @@
+{
+  "baseline": "ngspice47, 300 K, original teaching models",
+  "cases": [
+    {
+      "case": "diode_dc",
+      "rows": 1,
+      "kind": "analytic_dc",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": 0.5741940164086,
+          "expected": 0.574191497965443,
+          "absolute_error": 2.518443157017991e-06,
+          "unit": "V"
+        },
+        {
+          "actual": -0.004425805983591,
+          "expected": -0.004425808502034557,
+          "absolute_error": 2.5184435569966523e-09,
+          "unit": "A"
+        }
+      ],
+      "max_absolute_error": null,
+      "error_unit": null,
+      "scope": "Shockley plus load-line root, no breakdown or parasitics"
+    },
+    {
+      "case": "diode_ac",
+      "rows": 1,
+      "kind": "analytic_ac",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": 25.85185395359,
+          "expected": 25.851999760583535,
+          "absolute_error": 0.00014580699353672344,
+          "unit": "ohm"
+        },
+        {
+          "actual": 0.0,
+          "expected": 0,
+          "absolute_error": 0.0,
+          "unit": "ohm"
+        }
+      ],
+      "max_absolute_error": 0.00014580699353672344,
+      "error_unit": "ohm",
+      "scope": "AC 1 is a formal derivative probe, not a physical one-amp excitation"
+    },
+    {
+      "case": "bridge",
+      "rows": 12525,
+      "kind": "bounded_transient",
+      "acceptance": "declared operating bounds",
+      "comparisons": [],
+      "max_absolute_error": null,
+      "error_unit": null,
+      "scope": "full bridge with reservoir, polarity and settled ripple bounds; not an exact ripple formula"
+    },
+    {
+      "case": "clipper",
+      "rows": 5008,
+      "kind": "bounded_transient",
+      "acceptance": "declared operating bounds",
+      "comparisons": [],
+      "max_absolute_error": null,
+      "error_unit": null,
+      "scope": "antiparallel diode nonlinear clipping, voltage is current dependent"
+    },
+    {
+      "case": "zener",
+      "rows": 1,
+      "kind": "bounded_dc",
+      "acceptance": "declared operating bounds",
+      "comparisons": [],
+      "max_absolute_error": null,
+      "error_unit": null,
+      "scope": "educational avalanche model, not a regulator accuracy claim"
+    },
+    {
+      "case": "bjt_bias",
+      "rows": 1,
+      "kind": "analytic_dc",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": 1.526964549392,
+          "expected": 1.526964460644902,
+          "absolute_error": 8.87470981147942e-08,
+          "unit": "V"
+        },
+        {
+          "actual": 6.327017248003,
+          "expected": 6.327016252023396,
+          "absolute_error": 9.959796036795865e-07,
+          "unit": "V"
+        },
+        {
+          "actual": 0.8180947105352,
+          "expected": 0.8180950258958696,
+          "absolute_error": 3.1536066957826847e-07,
+          "unit": "V"
+        }
+      ],
+      "max_absolute_error": 9.959796036795865e-07,
+      "error_unit": "V",
+      "scope": "exponential base-current root, active region verified"
+    },
+    {
+      "case": "ce_degenerated",
+      "rows": 1,
+      "kind": "analytic_ac",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": -3.174997566217,
+          "expected": -3.1749964270456044,
+          "absolute_error": 1.1391713954367333e-06,
+          "unit": "V/V"
+        },
+        {
+          "actual": 0.0,
+          "expected": 0.0,
+          "absolute_error": 0.0,
+          "unit": "V/V"
+        }
+      ],
+      "max_absolute_error": 1.1391713954367333e-06,
+      "error_unit": "V/V",
+      "scope": "ideal base drive, emitter degeneration, finite beta; no Early effect"
+    },
+    {
+      "case": "ce_bypassed",
+      "rows": 1,
+      "kind": "analytic_ac",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": -112.3562184189,
+          "expected": -112.35477486387096,
+          "absolute_error": 0.0014435550290414767,
+          "unit": "V/V"
+        },
+        {
+          "actual": -0.0006149244968095,
+          "expected": -0.0006149086937022891,
+          "absolute_error": 1.580310721085304e-08,
+          "unit": "V/V"
+        }
+      ],
+      "max_absolute_error": 0.0014435550290414767,
+      "error_unit": "V/V",
+      "scope": "one-farad bypass is a model limit probe, not a recommended hardware value"
+    },
+    {
+      "case": "emitter_follower",
+      "rows": 1,
+      "kind": "analytic_ac",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": 0.9717416836023,
+          "expected": 0.9717413307018365,
+          "absolute_error": 3.5290046340730186e-07,
+          "unit": "V/V"
+        },
+        {
+          "actual": 0.0,
+          "expected": 0.0,
+          "absolute_error": 0.0,
+          "unit": "V/V"
+        }
+      ],
+      "max_absolute_error": 3.5290046340730186e-07,
+      "error_unit": "V/V",
+      "scope": "finite-beta follower, ideal base drive"
+    },
+    {
+      "case": "differential_pair",
+      "rows": 1,
+      "kind": "analytic_dc",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": 4.52829315796,
+          "expected": 4.528293550047991,
+          "absolute_error": 3.920879905194852e-07,
+          "unit": "V"
+        },
+        {
+          "actual": 6.937053316229,
+          "expected": 6.937052984605474,
+          "absolute_error": 3.3162352597315703e-07,
+          "unit": "V"
+        }
+      ],
+      "max_absolute_error": 3.920879905194852e-07,
+      "error_unit": "V",
+      "scope": "matched BJT differential steering, finite beta tail conversion"
+    },
+    {
+      "case": "current_mirror",
+      "rows": 1,
+      "kind": "analytic_dc",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": -0.0009803921622939,
+          "expected": -0.000980392156862745,
+          "absolute_error": 5.431154874793731e-12,
+          "unit": "A"
+        }
+      ],
+      "max_absolute_error": 5.431154874793731e-12,
+      "error_unit": "A",
+      "scope": "simple mirror includes both base currents, no Early effect"
+    },
+    {
+      "case": "mos_saturation",
+      "rows": 1,
+      "kind": "analytic_dc",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": -0.00250000000301,
+          "expected": -0.0025,
+          "absolute_error": 3.00999980148986e-12,
+          "unit": "A"
+        }
+      ],
+      "max_absolute_error": 3.00999980148986e-12,
+      "error_unit": "A",
+      "scope": "long-channel level1 saturation, beta includes W/L"
+    },
+    {
+      "case": "mos_triode",
+      "rows": 1,
+      "kind": "analytic_dc",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": -0.00090000000011,
+          "expected": -0.0009,
+          "absolute_error": 1.1000000823407907e-13,
+          "unit": "A"
+        }
+      ],
+      "max_absolute_error": 1.1000000823407907e-13,
+      "error_unit": "A",
+      "scope": "long-channel level1 triode, not Vth as on-resistance specification"
+    },
+    {
+      "case": "mos_transconductance",
+      "rows": 1,
+      "kind": "analytic_ac",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": -0.01,
+          "expected": -0.01,
+          "absolute_error": 0.0,
+          "unit": "A/V"
+        },
+        {
+          "actual": 0.0,
+          "expected": 0,
+          "absolute_error": 0.0,
+          "unit": "A/V"
+        }
+      ],
+      "max_absolute_error": 0.0,
+      "error_unit": "A/V",
+      "scope": "AC current derivative at fixed drain voltage"
+    },
+    {
+      "case": "source_follower",
+      "rows": 1,
+      "kind": "analytic_ac",
+      "acceptance": "analytic value",
+      "comparisons": [
+        {
+          "actual": 0.8438262385872,
+          "expected": 0.8438262381113939,
+          "absolute_error": 4.758060612175541e-10,
+          "unit": "V/V"
+        },
+        {
+          "actual": 0.0,
+          "expected": 0,
+          "absolute_error": 0.0,
+          "unit": "V/V"
+        }
+      ],
+      "max_absolute_error": 4.758060612175541e-10,
+      "error_unit": "V/V",
+      "scope": "zero body effect in this teaching model; not an arbitrary discrete MOSFET"
+    },
+    {
+      "case": "opamp_bandwidth",
+      "rows": 57,
+      "kind": "analytic_ac",
+      "acceptance": "analytic value",
+      "comparisons": [],
+      "max_absolute_error": 1.2336178779190585e-12,
+      "error_unit": "V/V",
+      "scope": "single-pole linear opamp A0=100000, fp=10Hz; no rails/slew/noise"
+    },
+    {
+      "case": "sallen_key",
+      "rows": 41,
+      "kind": "analytic_ac",
+      "acceptance": "analytic value",
+      "comparisons": [],
+      "max_absolute_error": 5.010131330960714e-13,
+      "error_unit": "V/V",
+      "scope": "equal-component ideal VCVS Sallen-Key, not a full opamp model"
+    },
+    {
+      "case": "resistor_noise",
+      "rows": 41,
+      "kind": "analytic_noise",
+      "acceptance": "analytic value",
+      "comparisons": [],
+      "max_absolute_error": 7.075555217049391e-16,
+      "error_unit": "V/sqrt(Hz)",
+      "scope": "single resistor thermal noise through an RC low-pass; K=300"
+    },
+    {
+      "case": "cmos_inverter",
+      "rows": 51,
+      "kind": "bounded_dc_sweep",
+      "acceptance": "declared operating bounds",
+      "comparisons": [],
+      "max_absolute_error": null,
+      "error_unit": null,
+      "scope": "symmetric level1 CMOS with channel-length modulation; static transfer only"
+    }
+  ],
+  "result": "PASS",
+  "hardware": "not measured"
+}

@@ -1,0 +1,15 @@
+* emitter_follower: original bounded teaching fixture
+.temp 26.85
+.include teaching.lib
+VCC vcc 0 9
+VB b 0 DC 1.6 AC 1
+RE e 0 1k
+Q1 vcc b e QN
+.control
+set wr_singlescale wr_vecnames
+set numdgt=12
+ac lin 1 1000 1000
+wrdata result.dat v(e)
+quit
+.endc
+.end
