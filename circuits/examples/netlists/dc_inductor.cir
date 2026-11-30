@@ -1,0 +1,12 @@
+dc_inductor: trusted low-voltage teaching fixture
+V1 in 0 1
+R1 in out 100
+L1 out 0 10m
+.control
+set wr_singlescale
+set wr_vecnames
+op
+wrdata result.dat v(out) i(L1)
+quit
+.endc
+.end

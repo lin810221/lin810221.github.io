@@ -1,0 +1,13 @@
+spice_suffix: trusted low-voltage teaching fixture
+V1 a 0 1
+V2 b 0 1
+R1 a 0 1M
+R2 b 0 1Meg
+.control
+set wr_singlescale
+set wr_vecnames
+op
+wrdata result.dat i(V1) i(V2)
+quit
+.endc
+.end

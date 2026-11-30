@@ -1,0 +1,14 @@
+ccvs: trusted low-voltage teaching fixture
+V1 in 0 1
+R1 in sense 1k
+Vsen sense 0 0
+H1 out 0 Vsen 1k
+R2 out 0 1k
+.control
+set wr_singlescale
+set wr_vecnames
+op
+wrdata result.dat v(out)
+quit
+.endc
+.end

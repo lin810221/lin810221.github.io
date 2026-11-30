@@ -1,0 +1,12 @@
+vccs: trusted low-voltage teaching fixture
+V1 in 0 1
+G1 out 0 in 0 2m
+R1 out 0 1k
+.control
+set wr_singlescale
+set wr_vecnames
+op
+wrdata result.dat v(out)
+quit
+.endc
+.end

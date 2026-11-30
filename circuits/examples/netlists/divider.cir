@@ -1,0 +1,12 @@
+divider: trusted low-voltage teaching fixture
+V1 in 0 12
+R1 in out 1k
+R2 out 0 2k
+.control
+set wr_singlescale
+set wr_vecnames
+op
+wrdata result.dat v(out) i(V1)
+quit
+.endc
+.end

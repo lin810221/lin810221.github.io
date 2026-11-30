@@ -1,0 +1,91 @@
+{
+  "baseline": "ngspice 47",
+  "cases": [
+    {
+      "case": "divider",
+      "mode": "dc",
+      "rows": 1,
+      "max_absolute_error": 0.0
+    },
+    {
+      "case": "supernode",
+      "mode": "dc",
+      "rows": 1,
+      "max_absolute_error": 0.0
+    },
+    {
+      "case": "vcvs",
+      "mode": "dc",
+      "rows": 1,
+      "max_absolute_error": 0.0
+    },
+    {
+      "case": "vccs",
+      "mode": "dc",
+      "rows": 1,
+      "max_absolute_error": 0.0
+    },
+    {
+      "case": "cccs",
+      "mode": "dc",
+      "rows": 1,
+      "max_absolute_error": 0.0
+    },
+    {
+      "case": "ccvs",
+      "mode": "dc",
+      "rows": 1,
+      "max_absolute_error": 0.0
+    },
+    {
+      "case": "dc_inductor",
+      "mode": "dc",
+      "rows": 1,
+      "max_absolute_error": 0.0
+    },
+    {
+      "case": "spice_suffix",
+      "mode": "dc",
+      "rows": 1,
+      "max_absolute_error": 0.0
+    },
+    {
+      "case": "rc_ac",
+      "mode": "ac",
+      "rows": 46,
+      "max_absolute_error": 1.0575208064933626e-09
+    },
+    {
+      "case": "rc_step",
+      "mode": "transient",
+      "rows": 511,
+      "max_absolute_error": 2.9371117088450305e-06
+    },
+    {
+      "case": "rl_step",
+      "mode": "transient",
+      "rows": 511,
+      "max_absolute_error": 2.9371117087929888e-08
+    },
+    {
+      "case": "rlc_under",
+      "mode": "transient",
+      "rows": 1015,
+      "max_absolute_error": 1.5450510661318972e-05
+    },
+    {
+      "case": "rlc_critical",
+      "mode": "transient",
+      "rows": 1015,
+      "max_absolute_error": 3.687967317908547e-06
+    },
+    {
+      "case": "rlc_over",
+      "mode": "transient",
+      "rows": 1015,
+      "max_absolute_error": 2.99088300283884e-06
+    }
+  ],
+  "result": "PASS",
+  "scope": "ideal linear circuits; no hardware measurements"
+}

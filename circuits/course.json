@@ -1,0 +1,1891 @@
+{
+  "slug": "circuits",
+  "title": "電路學完整教學",
+  "shortTitle": "電路學",
+  "updated": "2026-11-30",
+  "baseline": "ngspice 47 · Python 3.15.2 選讀 · 圖解與手算主線",
+  "footerLabel": "THE CIRCUIT THEORY FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleFileExtensions": [
+    ".cir"
+  ],
+  "exampleExcludeDirectories": [
+    ".runtime"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 100,
+  "searchHint": "搜尋 KCL、超節點、戴維寧、RLC、相量、拉氏、二埠…",
+  "groups": [
+    {
+      "id": "foundations",
+      "number": "01",
+      "title": "電路量、符號與模型",
+      "description": "從電荷、方向到理想集總模型。"
+    },
+    {
+      "id": "resistors",
+      "number": "02",
+      "title": "電阻網路與量測",
+      "description": "串並聯、分壓、負載與真實來源。"
+    },
+    {
+      "id": "kirchhoff",
+      "number": "03",
+      "title": "KCL、KVL 與拓撲",
+      "description": "用守恆建立可核對的方程。"
+    },
+    {
+      "id": "nodal",
+      "number": "04",
+      "title": "節點分析與受控源",
+      "description": "超節點、四種受控源與MNA。"
+    },
+    {
+      "id": "mesh",
+      "number": "05",
+      "title": "網目分析與線性方法",
+      "description": "超網目、疊加、源轉換與方法選擇。"
+    },
+    {
+      "id": "equivalents",
+      "number": "06",
+      "title": "等效電路與負載",
+      "description": "戴維寧、諾頓、測試源與最大功率。"
+    },
+    {
+      "id": "storage",
+      "number": "07",
+      "title": "電容、電感與初始狀態",
+      "description": "元件微分關係、能量與連續條件。"
+    },
+    {
+      "id": "rc",
+      "number": "08",
+      "title": "RC 一階暫態",
+      "description": "自然、步階、負載與分段切換。"
+    },
+    {
+      "id": "rl",
+      "number": "09",
+      "title": "RL 一階暫態",
+      "description": "電流連續、續流路徑與能量。"
+    },
+    {
+      "id": "rlc",
+      "number": "10",
+      "title": "RLC 二階系統",
+      "description": "初值、三種阻尼、振盪與數值檢查。"
+    },
+    {
+      "id": "phasors",
+      "number": "11",
+      "title": "正弦穩態與相量",
+      "description": "複數、RMS、阻抗與交流節點法。"
+    },
+    {
+      "id": "power",
+      "number": "12",
+      "title": "交流功率與三相入門",
+      "description": "複功率、功因、補償與共軛匹配。"
+    },
+    {
+      "id": "frequency",
+      "number": "13",
+      "title": "頻率響應與濾波",
+      "description": "傳遞函數、Bode、諧振與級聯負載。"
+    },
+    {
+      "id": "laplace",
+      "number": "14",
+      "title": "拉氏轉換與系統觀點",
+      "description": "單邊轉換、初始源、極點與終值。"
+    },
+    {
+      "id": "networks",
+      "number": "15",
+      "title": "運放、耦合與二埠",
+      "description": "理想與有限模型、點標記與負載。"
+    },
+    {
+      "id": "practice",
+      "number": "16",
+      "title": "CircuitBench 與整合驗證",
+      "description": "從手算、模擬走到誤差與學習地圖。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-lumped-model",
+      "group": "foundations",
+      "title": "電路學在研究什麼：集總模型與學習地圖",
+      "summary": "把實體裝置化成節點與元件，先說清楚模型適用的尺度。",
+      "tags": [
+        "電路學",
+        "foundations",
+        "lumped-model"
+      ],
+      "visual": "cir-01",
+      "visualTask": "「電路學在研究什麼：集總模型與學習地圖」讀圖：沿閉合路徑追蹤參考電流，再解釋負電流的意義。接著回答：一公尺互連、傳播速度每秒兩億公尺，為什麼不能用低時脈頻率保證集總模型有效？"
+    },
+    {
+      "id": "002-charge-current",
+      "group": "foundations",
+      "title": "電荷與電流：先定方向再算正負",
+      "summary": "電流是穿越指定截面的電荷變化率，負號表示相對參考方向反向。",
+      "tags": [
+        "電路學",
+        "foundations",
+        "charge-current"
+      ],
+      "visual": "cir-01",
+      "visualTask": "「電荷與電流：先定方向再算正負」讀圖：沿閉合路徑追蹤參考電流，再解釋負電流的意義。接著回答：電流從零線性上升到4毫安，持續3毫秒，共通過多少電荷？"
+    },
+    {
+      "id": "003-voltage-reference",
+      "group": "foundations",
+      "title": "電壓、電位與參考節點",
+      "summary": "電壓永遠是兩個端點的差；節點0只是計算基準。",
+      "tags": [
+        "電路學",
+        "foundations",
+        "voltage-reference"
+      ],
+      "visual": "cir-02",
+      "visualTask": "「電壓、電位與參考節點」讀圖：指出電壓的正負端，交換表筆後預測讀值。接著回答：輸入12伏特、輸出8伏特，上臂電壓正端在輸出時是多少？"
+    },
+    {
+      "id": "004-passive-sign",
+      "group": "foundations",
+      "title": "被動符號慣例與供電、耗電",
+      "summary": "用電流流入哪個端點決定功率符號，電源也可以吸收能量。",
+      "tags": [
+        "電路學",
+        "foundations",
+        "passive-sign"
+      ],
+      "visual": "cir-02",
+      "visualTask": "「被動符號慣例與供電、耗電」讀圖：指出電壓的正負端，交換表筆後預測讀值。接著回答：十二伏特源以被動參考電流負4毫安工作，吸收或供應多少功率？",
+      "example": "lab01.py"
+    },
+    {
+      "id": "005-energy-units",
+      "group": "foundations",
+      "title": "功率、能量與工程單位",
+      "summary": "伏特乘安培是功率，功率再對時間積分才是能量。",
+      "tags": [
+        "電路學",
+        "foundations",
+        "energy-units"
+      ],
+      "visual": "cir-03",
+      "visualTask": "「功率、能量與工程單位」讀圖：依電流是否流入正端決定每個元件的吸收功率符號。接著回答：32毫瓦持續60秒是多少能量？SPICE 的1M與1Meg相同嗎？"
+    },
+    {
+      "id": "006-schematic-topology",
+      "group": "foundations",
+      "title": "讀電路圖：節點、支路、迴路與理想導線",
+      "summary": "先辨認相同電位，再判斷元件是否真的串聯或並聯。",
+      "tags": [
+        "電路學",
+        "foundations",
+        "schematic-topology"
+      ],
+      "visual": "cir-03",
+      "visualTask": "「讀電路圖：節點、支路、迴路與理想導線」讀圖：依電流是否流入正端決定每個元件的吸收功率符號。接著回答：分壓器中點接一個負載後，上下兩顆電阻還能直接當串聯嗎？"
+    },
+    {
+      "id": "007-ohms-law",
+      "group": "resistors",
+      "title": "歐姆定律與電阻模型",
+      "summary": "線性電阻的電壓和電流成比例；不是每個元件都有固定電阻。",
+      "tags": [
+        "電路學",
+        "resistors",
+        "ohms-law"
+      ],
+      "visual": "cir-04",
+      "visualTask": "「歐姆定律與電阻模型」讀圖：檢查節點是否相同，再判定能否使用串並聯公式。接著回答：固定5伏特，把1千歐姆改成2千歐姆，電流與功率怎麼改變？"
+    },
+    {
+      "id": "008-series-parallel",
+      "group": "resistors",
+      "title": "串聯與並聯等效電阻",
+      "summary": "以相同端口電壓電流關係定義等效，先檢查節點。",
+      "tags": [
+        "電路學",
+        "resistors",
+        "series-parallel"
+      ],
+      "visual": "cir-04",
+      "visualTask": "「串聯與並聯等效電阻」讀圖：檢查節點是否相同，再判定能否使用串並聯公式。接著回答：1千、2千、3千歐姆三顆並聯的等效值是多少？"
+    },
+    {
+      "id": "009-loaded-divider",
+      "group": "resistors",
+      "title": "分壓器與負載效應",
+      "summary": "分壓比取決於真正的下臂等效值，輸出不是固定理想電源。",
+      "tags": [
+        "電路學",
+        "resistors",
+        "loaded-divider"
+      ],
+      "visual": "cir-05",
+      "visualTask": "「分壓器與負載效應」讀圖：先合併下臂與負載，再算輸出並檢查極限情況。接著回答：十二伏特分壓器上1千下2千，接2千負載後為何不是八伏特？",
+      "example": "lab02.py"
+    },
+    {
+      "id": "010-current-divider",
+      "group": "resistors",
+      "title": "分流公式與電導權重",
+      "summary": "並聯電流依電導分配，小電阻支路分到較多電流。",
+      "tags": [
+        "電路學",
+        "resistors",
+        "current-divider"
+      ],
+      "visual": "cir-05",
+      "visualTask": "「分流公式與電導權重」讀圖：先合併下臂與負載，再算輸出並檢查極限情況。接著回答：三毫安流入1千與2千歐姆並聯，兩支路分別多少？",
+      "example": "lab03.py"
+    },
+    {
+      "id": "011-real-sources",
+      "group": "resistors",
+      "title": "理想源、內阻與輸出能力",
+      "summary": "理想源固定一種量，另一種量由整個電路決定。",
+      "tags": [
+        "電路學",
+        "resistors",
+        "real-sources"
+      ],
+      "visual": "cir-06",
+      "visualTask": "「理想源、內阻與輸出能力」讀圖：指出儀表加入的支路，估算對原電路的負載效應。接著回答：12伏特來源內阻3歐姆，接9歐姆負載時，負載電壓與內阻損耗是多少？"
+    },
+    {
+      "id": "012-meters-loading",
+      "group": "resistors",
+      "title": "電壓表、電流表與量測負載",
+      "summary": "量測裝置接入電路後，本身也成為一個支路。",
+      "tags": [
+        "電路學",
+        "resistors",
+        "meters-loading"
+      ],
+      "visual": "cir-06",
+      "visualTask": "「電壓表、電流表與量測負載」讀圖：指出儀表加入的支路，估算對原電路的負載效應。接著回答：端口10伏特、內阻1兆歐姆，接10兆歐姆表會讀多少？"
+    },
+    {
+      "id": "013-kcl-charge",
+      "group": "kirchhoff",
+      "title": "KCL：電荷守恆如何變成節點方程",
+      "summary": "任選一致的流出正方向，節點電流代數和為零。",
+      "tags": [
+        "電路學",
+        "kirchhoff",
+        "kcl-charge"
+      ],
+      "visual": "cir-07",
+      "visualTask": "「KCL：電荷守恆如何變成節點方程」讀圖：將每條支路電流按同一方向記號，驗證節點代數和。接著回答：如果把所有KCL電流方向一起反轉，節點電壓會變嗎？",
+      "example": "lab03.py"
+    },
+    {
+      "id": "014-kvl-energy",
+      "group": "kirchhoff",
+      "title": "KVL：沿閉合路徑追蹤電位變化",
+      "summary": "固定走向後，電壓升與降的代數和為零。",
+      "tags": [
+        "電路學",
+        "kirchhoff",
+        "kvl-energy"
+      ],
+      "visual": "cir-07",
+      "visualTask": "「KVL：沿閉合路徑追蹤電位變化」讀圖：將每條支路電流按同一方向記號，驗證節點代數和。接著回答：12伏特迴路的壓降是4與8伏特，反向走一圈應寫什麼？",
+      "example": "lab04.py"
+    },
+    {
+      "id": "015-independent-equations",
+      "group": "kirchhoff",
+      "title": "獨立方程與拓撲：別重複列未知數",
+      "summary": "導線轉折不是新節點；連通圖的節點方程有一個相依關係。",
+      "tags": [
+        "電路學",
+        "kirchhoff",
+        "independent-equations"
+      ],
+      "visual": "cir-08",
+      "visualTask": "「獨立方程與拓撲：別重複列未知數」讀圖：選一條閉合路徑，逐段寫電位變化並反向檢查。接著回答：連通電路有4節點、6條元件支路，獨立KCL與迴路方程各幾條？"
+    },
+    {
+      "id": "016-orientation-signs",
+      "group": "kirchhoff",
+      "title": "參考方向、負答案與重新標記",
+      "summary": "方向是座標選擇；正負答案是相對該選擇的結果。",
+      "tags": [
+        "電路學",
+        "kirchhoff",
+        "orientation-signs"
+      ],
+      "visual": "cir-08",
+      "visualTask": "「參考方向、負答案與重新標記」讀圖：選一條閉合路徑，逐段寫電位變化並反向檢查。接著回答：2伏特節點到5伏特節點之間接3千歐姆，從前者到後者參考電流與耗能是多少？"
+    },
+    {
+      "id": "017-conservation-checks",
+      "group": "kirchhoff",
+      "title": "手算驗收：KCL、KVL、功率與殘差",
+      "summary": "答案不只是一個數字，還要說明能通過哪些獨立檢查。",
+      "tags": [
+        "電路學",
+        "kirchhoff",
+        "conservation-checks"
+      ],
+      "visual": "cir-09",
+      "visualTask": "「手算驗收：KCL、KVL、功率與殘差」讀圖：數實際節點，避免把畫圖轉折誤認為獨立電位。接著回答：線性求解殘差很小，為什麼仍可能整個答案錯誤？",
+      "example": "lab04.py"
+    },
+    {
+      "id": "018-kirchhoff-workshop",
+      "group": "kirchhoff",
+      "title": "守恆練習：由圖到完整解答",
+      "summary": "先計算，再改參數預測，建立不依賴答案的檢查習慣。",
+      "tags": [
+        "電路學",
+        "kirchhoff",
+        "kirchhoff-workshop"
+      ],
+      "visual": "cir-09",
+      "visualTask": "「守恆練習：由圖到完整解答」讀圖：數實際節點，避免把畫圖轉折誤認為獨立電位。接著回答：把這個練習中的三千歐姆支路移除，輸出與來源電流如何改變？"
+    },
+    {
+      "id": "019-nodal-basic",
+      "group": "nodal",
+      "title": "節點電壓法：把KCL寫成系統",
+      "summary": "未知量選非參考節點電位，電阻電流用端點差表示。",
+      "tags": [
+        "電路學",
+        "nodal",
+        "nodal-basic"
+      ],
+      "visual": "cir-10",
+      "visualTask": "「節點電壓法：把KCL寫成系統」讀圖：辨識超節點的外部支路與內部電壓約束。接著回答：上述網路中a、b電位各是多少，a到b電流是多少？",
+      "example": "lab06.py"
+    },
+    {
+      "id": "020-supernode",
+      "group": "nodal",
+      "title": "超節點：跨兩個未知節點的電壓源",
+      "summary": "將源包在一起列外部KCL，再補一條電壓差約束。",
+      "tags": [
+        "電路學",
+        "nodal",
+        "supernode"
+      ],
+      "visual": "cir-10",
+      "visualTask": "「超節點：跨兩個未知節點的電壓源」讀圖：辨識超節點的外部支路與內部電壓約束。接著回答：超節點中兩節點各1千歐姆到0，注入1毫安且a比b高2伏特，兩電位為何？",
+      "example": "lab05.py"
+    },
+    {
+      "id": "021-dependent-sources",
+      "group": "nodal",
+      "title": "四種受控源：控制量、輸出量與單位",
+      "summary": "受控源代表線性放大關係，必須保留控制端的極性和方向。",
+      "tags": [
+        "電路學",
+        "nodal",
+        "dependent-sources"
+      ],
+      "visual": "cir-11",
+      "visualTask": "「四種受控源：控制量、輸出量與單位」讀圖：為四種源標控制量、輸出量及增益單位。接著回答：跨導2毫西門子、控制1伏特，源箭頭由輸出到0，並聯1千歐姆後輸出為何負？",
+      "example": "lab07.py"
+    },
+    {
+      "id": "022-dependent-nodal",
+      "group": "nodal",
+      "title": "含受控源的節點分析",
+      "summary": "將控制量寫回節點未知數，再和KCL一起求解。",
+      "tags": [
+        "電路學",
+        "nodal",
+        "dependent-nodal"
+      ],
+      "visual": "cir-11",
+      "visualTask": "「含受控源的節點分析」讀圖：為四種源標控制量、輸出量及增益單位。接著回答：端口1千歐姆並聯向上受控源0.5毫西門子乘端口電壓，1毫安測試注入得到何種電阻？",
+      "example": "lab09.py"
+    },
+    {
+      "id": "023-mna-stamping",
+      "group": "nodal",
+      "title": "修正節點分析 MNA：電壓與源電流一起解",
+      "summary": "在節點未知數外加入電壓源電流，讓所有元件有統一表示。",
+      "tags": [
+        "電路學",
+        "nodal",
+        "mna-stamping"
+      ],
+      "visual": "cir-12",
+      "visualTask": "「修正節點分析 MNA：電壓與源電流一起解」讀圖：用KCL和源約束分別核對每一列方程的單位。接著回答：MNA新增電壓源電流後，為什麼還必須新增一條電壓方程？",
+      "example": "lab05.py"
+    },
+    {
+      "id": "024-nodal-workshop",
+      "group": "nodal",
+      "title": "節點分析排錯：浮接、矛盾源與單位",
+      "summary": "看懂失敗條件，才能分辨沒有解、解不唯一與數值不穩定。",
+      "tags": [
+        "電路學",
+        "nodal",
+        "nodal-workshop"
+      ],
+      "visual": "cir-12",
+      "visualTask": "「節點分析排錯：浮接、矛盾源與單位」讀圖：用KCL和源約束分別核對每一列方程的單位。接著回答：兩個相同理想電壓源並聯，為什麼也可能出現奇異矩陣？"
+    },
+    {
+      "id": "025-mesh-currents",
+      "group": "mesh",
+      "title": "網目電流法：共用支路是電流差",
+      "summary": "平面電路每個內部網目指定電流，再用KVL求實際支路量。",
+      "tags": [
+        "電路學",
+        "mesh",
+        "mesh-currents"
+      ],
+      "visual": "cir-13",
+      "visualTask": "「網目電流法：共用支路是電流差」讀圖：用共享電阻的相反參考方向建立兩條網目方程。接著回答：共用兩千歐姆的向下電流為何不是左網目電流？",
+      "example": "lab06.py"
+    },
+    {
+      "id": "026-supermesh",
+      "group": "mesh",
+      "title": "超網目與電流源約束",
+      "summary": "共用支路有理想電流源時，外圈KVL配合電流差關係。",
+      "tags": [
+        "電路學",
+        "mesh",
+        "supermesh"
+      ],
+      "visual": "cir-14",
+      "visualTask": "「超網目與電流源約束」讀圖：先看電流源箭頭，再決定網目差的正負號。接著回答：外圈方程為一千倍左電流加三千倍右電流等於12伏特，右減左為2毫安，兩電流為何？"
+    },
+    {
+      "id": "027-mesh-dependent",
+      "group": "mesh",
+      "title": "受控源與網目：控制支路也要還原",
+      "summary": "受控輸出可以放進KVL，但控制電流可能是兩網目之差。",
+      "tags": [
+        "電路學",
+        "mesh",
+        "mesh-dependent"
+      ],
+      "visual": "cir-11",
+      "visualTask": "「受控源與網目：控制支路也要還原」讀圖：為四種源標控制量、輸出量及增益單位。接著回答：把受控源1000倍電流的壓降關掉，能否得到原電路電流？"
+    },
+    {
+      "id": "028-superposition",
+      "group": "mesh",
+      "title": "疊加原理：電壓電流可相加，功率不行",
+      "summary": "線性關係允許分開獨立激勵，受控源與初始狀態要正確保留。",
+      "tags": [
+        "電路學",
+        "mesh",
+        "superposition"
+      ],
+      "visual": "cir-15",
+      "visualTask": "「疊加原理：電壓電流可相加，功率不行」讀圖：比較總電壓平方與各貢獻平方和，找出交叉項。接著回答：為何兩個來源分別得到八伏特和三分之四伏特，不能把兩次電阻功率直接加？",
+      "example": "lab08.py"
+    },
+    {
+      "id": "029-source-transform",
+      "group": "mesh",
+      "title": "電源轉換：只保留端口關係",
+      "summary": "串聯內阻的電壓源與並聯內阻的電流源，在指定兩端口等效。",
+      "tags": [
+        "電路學",
+        "mesh",
+        "source-transform"
+      ],
+      "visual": "cir-16",
+      "visualTask": "「電源轉換：只保留端口關係」讀圖：接相同負載核對端口電壓、電流，而非比較內部電流。接著回答：十二伏特串三千歐姆轉成諾頓型來源，接六千負載時電流多少？"
+    },
+    {
+      "id": "030-analysis-selection",
+      "group": "mesh",
+      "title": "選擇分析方法與完整作答格式",
+      "summary": "比較未知數數量、來源種類、拓撲和所求端口。",
+      "tags": [
+        "電路學",
+        "mesh",
+        "analysis-selection"
+      ],
+      "visual": "cir-13",
+      "visualTask": "「選擇分析方法與完整作答格式」讀圖：用共享電阻的相反參考方向建立兩條網目方程。接著回答：只問同一網路接不同負載後的端口電壓，適合先做什麼？"
+    },
+    {
+      "id": "031-thevenin",
+      "group": "equivalents",
+      "title": "戴維寧等效：開路電壓與端口電阻",
+      "summary": "線性二端網路可用一個電壓源和串聯阻抗描述外部負載行為。",
+      "tags": [
+        "電路學",
+        "equivalents",
+        "thevenin"
+      ],
+      "visual": "cir-16",
+      "visualTask": "「戴維寧等效：開路電壓與端口電阻」讀圖：接相同負載核對端口電壓、電流，而非比較內部電流。接著回答：十二伏特分壓器上1千下2千，中點端口戴維寧等效為何？",
+      "example": "lab02.py"
+    },
+    {
+      "id": "032-norton",
+      "group": "equivalents",
+      "title": "諾頓等效與短路電流",
+      "summary": "短路電流有方向；理想化計算不等於要求實體短接測試。",
+      "tags": [
+        "電路學",
+        "equivalents",
+        "norton"
+      ],
+      "visual": "cir-16",
+      "visualTask": "「諾頓等效與短路電流」讀圖：接相同負載核對端口電壓、電流，而非比較內部電流。接著回答：開路8伏特、等效電阻約666.7歐姆，諾頓電流是多少？"
+    },
+    {
+      "id": "033-test-source",
+      "group": "equivalents",
+      "title": "受控源端口：用測試源求等效電阻",
+      "summary": "獨立源置零、受控源保留，再以端口電壓電流比求斜率。",
+      "tags": [
+        "電路學",
+        "equivalents",
+        "test-source"
+      ],
+      "visual": "cir-17",
+      "visualTask": "「受控源端口：用測試源求等效電阻」讀圖：為測試源定方向，核對受控源為何改變端口斜率。接著回答：測試電流由0注入端口，為何測試源本身的被動功率常為負？",
+      "example": "lab09.py"
+    },
+    {
+      "id": "034-maximum-power",
+      "group": "equivalents",
+      "title": "最大功率傳輸：匹配與效率不同",
+      "summary": "正的固定來源內阻下，負載功率有明確峰值，但不是最高效率點。",
+      "tags": [
+        "電路學",
+        "equivalents",
+        "maximum-power"
+      ],
+      "visual": "cir-18",
+      "visualTask": "「最大功率傳輸：匹配與效率不同」讀圖：找功率峰值，再比較匹配與大負載時的效率。接著回答：十二伏特、三千歐姆來源，最大負載功率與當時效率是多少？",
+      "example": "lab10.py"
+    },
+    {
+      "id": "035-delta-star",
+      "group": "equivalents",
+      "title": "三角形與星形轉換：橋接網路的工具",
+      "summary": "以三個外部端點的成對電阻一致，建立可化簡的替代網路。",
+      "tags": [
+        "電路學",
+        "equivalents",
+        "delta-star"
+      ],
+      "visual": "cir-49",
+      "visualTask": "「三角形與星形轉換：橋接網路的工具」讀圖：用三組外部兩端電阻核對轉換，中心節點不外接其他支路。接著回答：三角形ab100、bc200、ca300歐姆，星形到a的一臂及a到c看入值為何？",
+      "example": "lab11.py"
+    },
+    {
+      "id": "036-equivalent-tolerance",
+      "group": "equivalents",
+      "title": "端口等效練習與容差敏感度",
+      "summary": "等效參數不是永遠精準不變，容差和負載一起決定輸出範圍。",
+      "tags": [
+        "電路學",
+        "equivalents",
+        "equivalent-tolerance"
+      ],
+      "visual": "cir-05",
+      "visualTask": "「端口等效練習與容差敏感度」讀圖：先合併下臂與負載，再算輸出並檢查極限情況。接著回答：分壓器兩電阻同時增加百分之一、來源固定，未負載輸出如何變？"
+    },
+    {
+      "id": "037-capacitor-law",
+      "group": "storage",
+      "title": "電容：電壓變化率決定電流",
+      "summary": "電容儲存電場能量，電壓是需要保留的狀態。",
+      "tags": [
+        "電路學",
+        "storage",
+        "capacitor-law"
+      ],
+      "visual": "cir-19",
+      "visualTask": "「電容：電壓變化率決定電流」讀圖：依被動符號慣例讀圖，分辨電流與電壓的連續條件。接著回答：一微法電容流入一毫安一毫秒，電壓改變多少？",
+      "example": "lab12.py"
+    },
+    {
+      "id": "038-inductor-law",
+      "group": "storage",
+      "title": "電感：電流變化率決定電壓",
+      "summary": "電感儲存磁場能量，電流是需要保留的狀態。",
+      "tags": [
+        "電路學",
+        "storage",
+        "inductor-law"
+      ],
+      "visual": "cir-20",
+      "visualTask": "「電感：電流變化率決定電壓」讀圖：指出將電感當短路需要的時間與模型條件。接著回答：零點一亨利電感承受一伏特一毫秒，電流增加多少？",
+      "example": "lab12.py"
+    },
+    {
+      "id": "039-stored-energy",
+      "group": "storage",
+      "title": "儲能、吸收功率與釋放能量",
+      "summary": "電容與電感可以暫時吸能再返還，理想模型不產生週期平均損耗。",
+      "tags": [
+        "電路學",
+        "storage",
+        "stored-energy"
+      ],
+      "visual": "cir-20",
+      "visualTask": "「儲能、吸收功率與釋放能量」讀圖：指出將電感當短路需要的時間與模型條件。接著回答：一微法電容由五伏特變十伏特，儲能是原來幾倍？",
+      "example": "lab12.py"
+    },
+    {
+      "id": "040-storage-equivalents",
+      "group": "storage",
+      "title": "電容、電感串並聯與初值限制",
+      "summary": "等效元件關係成立時，仍要保留原來可能存在的初始能量。",
+      "tags": [
+        "電路學",
+        "storage",
+        "storage-equivalents"
+      ],
+      "visual": "cir-21",
+      "visualTask": "「電容、電感串並聯與初值限制」讀圖：從切換前狀態帶入切換後方程，不重新任意設為零。接著回答：兩顆一微法電容串聯，等效容量是多少？是否因此保證各分一半電壓？"
+    },
+    {
+      "id": "041-initial-continuity",
+      "group": "storage",
+      "title": "切換前後：零負、零正與連續條件",
+      "summary": "先解前一段穩態，再把狀態帶入新拓撲。",
+      "tags": [
+        "電路學",
+        "storage",
+        "initial-continuity"
+      ],
+      "visual": "cir-21",
+      "visualTask": "「切換前後：零負、零正與連續條件」讀圖：從切換前狀態帶入切換後方程，不重新任意設為零。接著回答：初始零伏特電容接五伏特源與一千歐姆，剛切換的電容電壓與電流是多少？"
+    },
+    {
+      "id": "042-state-description",
+      "group": "storage",
+      "title": "狀態、階數與微分方程",
+      "summary": "儲能元件數提供線索，獨立狀態數才決定真正階數。",
+      "tags": [
+        "電路學",
+        "storage",
+        "state-description"
+      ],
+      "visual": "cir-21",
+      "visualTask": "「狀態、階數與微分方程」讀圖：從切換前狀態帶入切換後方程，不重新任意設為零。接著回答：兩個初值相容的理想電容直接並聯，通常需要幾個獨立電壓狀態？"
+    },
+    {
+      "id": "043-rc-natural",
+      "group": "rc",
+      "title": "RC自然響應：沒有外部驅動的放電",
+      "summary": "初始電場能量經電阻消散，電壓以時間常數衰減。",
+      "tags": [
+        "電路學",
+        "rc",
+        "rc-natural"
+      ],
+      "visual": "cir-22",
+      "visualTask": "「RC自然響應：沒有外部驅動的放電」讀圖：先找初值、終值與時間常數，再預測電流和電壓波形。接著回答：時間常數一毫秒、初始五伏特，放電一毫秒後是多少？",
+      "example": "lab13.py"
+    },
+    {
+      "id": "044-rc-step",
+      "group": "rc",
+      "title": "RC步階響應：由零充到固定電壓",
+      "summary": "強迫終值加自然衰減，能同時滿足新來源和舊初值。",
+      "tags": [
+        "電路學",
+        "rc",
+        "rc-step"
+      ],
+      "visual": "cir-22",
+      "visualTask": "「RC步階響應：由零充到固定電壓」讀圖：先找初值、終值與時間常數，再預測電流和電壓波形。接著回答：RC零初值五伏特步階，一個時間常數後是終值的幾成？",
+      "example": "lab13.py"
+    },
+    {
+      "id": "045-rc-general",
+      "group": "rc",
+      "title": "一階萬用式：初值、終值與時間常數",
+      "summary": "先找三個量，再檢查它們是否足以描述切換後的線性一階模型。",
+      "tags": [
+        "電路學",
+        "rc",
+        "rc-general"
+      ],
+      "visual": "cir-23",
+      "visualTask": "「一階萬用式：初值、終值與時間常數」讀圖：在非零初值時重新定義63.2%對應哪一段差距。接著回答：初值二、終值五伏特，時間常數一毫秒，一毫秒後電壓為何？",
+      "example": "lab13.py"
+    },
+    {
+      "id": "046-loaded-rc",
+      "group": "rc",
+      "title": "有負載的RC：終值與時間常數一起改變",
+      "summary": "並聯負載不只降低直流增益，也改變電容看入電阻。",
+      "tags": [
+        "電路學",
+        "rc",
+        "loaded-rc"
+      ],
+      "visual": "cir-46",
+      "visualTask": "「有負載的RC：終值與時間常數一起改變」讀圖：用同一拓撲比較DC、AC與暫態，核對負載造成的兩種改變。接著回答：一千歐姆來源、一萬負載、一微法，時間常數是一毫秒嗎？",
+      "example": "lab20.py"
+    },
+    {
+      "id": "047-piecewise-rc",
+      "group": "rc",
+      "title": "分段切換：每一段重新設定初值",
+      "summary": "上一段終點就是下一段起點，時間軸從切換時刻重新計算。",
+      "tags": [
+        "電路學",
+        "rc",
+        "piecewise-rc"
+      ],
+      "visual": "cir-24",
+      "visualTask": "「分段切換：每一段重新設定初值」讀圖：標記切換時刻，寫出第二段時間與初值。接著回答：充電兩毫秒後放電一毫秒，初值零、五伏特來源、時間常數一毫秒，最後是多少？",
+      "example": "lab14.py"
+    },
+    {
+      "id": "048-rc-interpretation",
+      "group": "rc",
+      "title": "63%、10到90%與模擬時間步長",
+      "summary": "用可比較的指標描述波形，分辨解析解、取樣點與實際測量。",
+      "tags": [
+        "電路學",
+        "rc",
+        "rc-interpretation"
+      ],
+      "visual": "cir-23",
+      "visualTask": "「63%、10到90%與模擬時間步長」讀圖：在非零初值時重新定義63.2%對應哪一段差距。接著回答：一階RC時間常數一毫秒，10到90%上升時間是多少？"
+    },
+    {
+      "id": "049-rl-natural",
+      "group": "rl",
+      "title": "RL自然響應與續流回路",
+      "summary": "電感電流不會自行瞬間歸零，需要一條釋放磁場能量的路徑。",
+      "tags": [
+        "電路學",
+        "rl",
+        "rl-natural"
+      ],
+      "visual": "cir-27",
+      "visualTask": "「RL自然響應與續流回路」讀圖：區分有閉合耗能路徑與理想斷路的不同問題。接著回答：零點一亨利、一百歐姆、初始十毫安，切換成閉合放電回路時初始電感電壓是多少？",
+      "example": "lab15.py"
+    },
+    {
+      "id": "050-rl-step",
+      "group": "rl",
+      "title": "RL步階響應：電流從初值走向終值",
+      "summary": "來源電壓先落在電感上，再逐漸轉移到電阻。",
+      "tags": [
+        "電路學",
+        "rl",
+        "rl-step"
+      ],
+      "visual": "cir-25",
+      "visualTask": "「RL步階響應：電流從初值走向終值」讀圖：同時檢查電感電流與電阻電壓，避免把初值終值互換。接著回答：一伏特、一百歐姆、零點一亨利零初值，一個時間常數後電感電壓為何？",
+      "example": "lab15.py"
+    },
+    {
+      "id": "051-rl-equivalent-tau",
+      "group": "rl",
+      "title": "一般RL的看入電阻與時間常數",
+      "summary": "將獨立源置零後，從電感端口看入，保留受控關係。",
+      "tags": [
+        "電路學",
+        "rl",
+        "rl-equivalent-tau"
+      ],
+      "visual": "cir-26",
+      "visualTask": "「一般RL的看入電阻與時間常數」讀圖：逐時點加總兩條波形，驗證KVL。接著回答：五伏特經100歐姆，輸出200歐姆與0.1亨利並聯，電感時間常數多少？"
+    },
+    {
+      "id": "052-rl-switching",
+      "group": "rl",
+      "title": "切換、極性反轉與能量釋放",
+      "summary": "電流連續不代表電壓連續；正確追蹤回路才能判斷尖峰來源。",
+      "tags": [
+        "電路學",
+        "rl",
+        "rl-switching"
+      ],
+      "visual": "cir-27",
+      "visualTask": "「切換、極性反轉與能量釋放」讀圖：區分有閉合耗能路徑與理想斷路的不同問題。接著回答：同一電感初始電流不變，放電電阻加倍，初始電壓和時間常數怎麼變？"
+    },
+    {
+      "id": "053-first-order-duality",
+      "group": "rl",
+      "title": "RC與RL對照：相同方程，不同狀態",
+      "summary": "用初值、終值與極限找共同結構，也保留元件差異。",
+      "tags": [
+        "電路學",
+        "rl",
+        "first-order-duality"
+      ],
+      "visual": "cir-26",
+      "visualTask": "「RC與RL對照：相同方程，不同狀態」讀圖：逐時點加總兩條波形，驗證KVL。接著回答：為何「增加電阻會讓所有電路反應變慢」不成立？"
+    },
+    {
+      "id": "054-rl-workshop",
+      "group": "rl",
+      "title": "一階綜合練習與狀態相容性",
+      "summary": "把圖、方程、初值、終值和能量帳本一起交付。",
+      "tags": [
+        "電路學",
+        "rl",
+        "rl-workshop"
+      ],
+      "visual": "cir-25",
+      "visualTask": "「一階綜合練習與狀態相容性」讀圖：同時檢查電感電流與電阻電壓，避免把初值終值互換。接著回答：初始20毫安的RL切到終值10毫安，新瞬間為何電感仍在供能？",
+      "example": "lab15.py"
+    },
+    {
+      "id": "055-series-rlc-ode",
+      "group": "rlc",
+      "title": "串聯RLC：二階方程怎麼來",
+      "summary": "以電容電壓作輸出，電感電流提供另一個初始條件。",
+      "tags": [
+        "電路學",
+        "rlc",
+        "series-rlc-ode"
+      ],
+      "visual": "cir-28",
+      "visualTask": "「串聯RLC：二階方程怎麼來」讀圖：沿唯一串聯路徑核對元件，不只看元件畫在左右哪邊。接著回答：十毫亨、一百微法串聯，電容零伏特、電感零安培，一伏特步階後電容初始斜率是多少？",
+      "example": "lab16.py"
+    },
+    {
+      "id": "056-rlc-roots",
+      "group": "rlc",
+      "title": "自然頻率、阻尼與特徵根",
+      "summary": "根的位置決定自然響應，先明確是哪一種RLC拓撲。",
+      "tags": [
+        "電路學",
+        "rlc",
+        "rlc-roots"
+      ],
+      "visual": "cir-30",
+      "visualTask": "「自然頻率、阻尼與特徵根」讀圖：將每組極點對應到指數、正弦與重根解。接著回答：十毫亨、一百微法的串聯RLC，臨界電阻是多少？",
+      "example": "lab16.py"
+    },
+    {
+      "id": "057-underdamped",
+      "group": "rlc",
+      "title": "欠阻尼步階：包絡、過衝與振盪",
+      "summary": "複共軛根給出衰減振盪，初始條件決定正弦和餘弦係數。",
+      "tags": [
+        "電路學",
+        "rlc",
+        "underdamped"
+      ],
+      "visual": "cir-29",
+      "visualTask": "「欠阻尼步階：包絡、過衝與振盪」讀圖：比較是否振盪、超越量與回復速度，不以曲線顏色判斷。接著回答：阻尼比零點二的標準二階零初值步階，過衝是否代表產生額外能量？",
+      "example": "lab16.py"
+    },
+    {
+      "id": "058-critical-overdamped",
+      "group": "rlc",
+      "title": "臨界與過阻尼：重根不能套兩個相同指數",
+      "summary": "重根出現時間乘指數項；過阻尼有快慢兩個模態。",
+      "tags": [
+        "電路學",
+        "rlc",
+        "critical-overdamped"
+      ],
+      "visual": "cir-29",
+      "visualTask": "「臨界與過阻尼：重根不能套兩個相同指數」讀圖：比較是否振盪、超越量與回復速度，不以曲線顏色判斷。接著回答：臨界角頻率每秒一千，一伏特零初值步階在一毫秒輸出多少？",
+      "example": "lab16.py"
+    },
+    {
+      "id": "059-rlc-state-energy",
+      "group": "rlc",
+      "title": "RLC初始能量與無阻尼極限",
+      "summary": "非零初值改變自然響應，無電阻不會自動收斂到DC答案。",
+      "tags": [
+        "電路學",
+        "rlc",
+        "rlc-state-energy"
+      ],
+      "visual": "cir-28",
+      "visualTask": "「RLC初始能量與無阻尼極限」讀圖：沿唯一串聯路徑核對元件，不只看元件畫在左右哪邊。接著回答：理想無損LC零初值接一伏特步階，為何不能說最後就是一伏特？"
+    },
+    {
+      "id": "060-rlc-spice",
+      "group": "rlc",
+      "title": "RLC解析解與ngspice交叉驗證",
+      "summary": "同拓撲、同初值、同輸入與同觀測量，才能比較數值誤差。",
+      "tags": [
+        "電路學",
+        "rlc",
+        "rlc-spice"
+      ],
+      "visual": "cir-29",
+      "visualTask": "「RLC解析解與ngspice交叉驗證」讀圖：比較是否振盪、超越量與回復速度，不以曲線顏色判斷。接著回答：兩工具採樣時間不同，應如何比較波形？",
+      "example": "lab16.py"
+    },
+    {
+      "id": "061-sinusoid-rms",
+      "group": "phasors",
+      "title": "正弦波、頻率、相位與RMS",
+      "summary": "峰值、峰對峰值與有效值有不同定義，先確認波形形狀。",
+      "tags": [
+        "電路學",
+        "phasors",
+        "sinusoid-rms"
+      ],
+      "visual": "cir-31",
+      "visualTask": "「正弦波、頻率、相位與RMS」讀圖：由同一波形分別讀峰值、峰對峰值與RMS。接著回答：三伏特DC加二伏特峰值純正弦，有效值是多少？",
+      "example": "lab17.py"
+    },
+    {
+      "id": "062-complex-arithmetic",
+      "group": "phasors",
+      "title": "複數與相量：直角式、極式和乘除",
+      "summary": "直角式適合相加，極式適合乘除，角度與弧度要分清楚。",
+      "tags": [
+        "電路學",
+        "phasors",
+        "complex-arithmetic"
+      ],
+      "visual": "cir-32",
+      "visualTask": "「複數與相量：直角式、極式和乘除」讀圖：分辨正頻率慣例、阻抗相角與電流落後方向。接著回答：十伏特零相位跨三加四倍虛數歐姆，電流大小與角度為何？",
+      "example": "lab18.py"
+    },
+    {
+      "id": "063-phasor-convention",
+      "group": "phasors",
+      "title": "相量慣例：RMS與正指數統一到底",
+      "summary": "選定慣例後，元件符號與複功率公式才不會互相衝突。",
+      "tags": [
+        "電路學",
+        "phasors",
+        "phasor-convention"
+      ],
+      "visual": "cir-32",
+      "visualTask": "「相量慣例：RMS與正指數統一到底」讀圖：分辨正頻率慣例、阻抗相角與電流落後方向。接著回答：相量零點五減零點五倍虛數伏特，時域峰值是多少？"
+    },
+    {
+      "id": "064-impedance-admittance",
+      "group": "phasors",
+      "title": "阻抗與導納：電阻、電感、電容",
+      "summary": "用複數元件關係把同頻微分問題化成代數問題。",
+      "tags": [
+        "電路學",
+        "phasors",
+        "impedance-admittance"
+      ],
+      "visual": "cir-32",
+      "visualTask": "「阻抗與導納：電阻、電感、電容」讀圖：分辨正頻率慣例、阻抗相角與電流落後方向。接著回答：一千赫茲時一微法電容的阻抗是正虛部還是負虛部？",
+      "example": "lab18.py"
+    },
+    {
+      "id": "065-ac-nodal",
+      "group": "phasors",
+      "title": "交流節點分析：複數KCL與相量答案",
+      "summary": "把電阻換成阻抗／導納，節點法的守恆結構不變。",
+      "tags": [
+        "電路學",
+        "phasors",
+        "ac-nodal"
+      ],
+      "visual": "cir-33",
+      "visualTask": "「交流節點分析：複數KCL與相量答案」讀圖：同時核對實部、虛部、幅值和相位。接著回答：RC截止輸出零點五減零點五倍虛數，為什麼不是0.5伏特？",
+      "example": "lab18.py"
+    },
+    {
+      "id": "066-steady-transient",
+      "group": "phasors",
+      "title": "正弦穩態與完整暫態：何時能忽略自然項",
+      "summary": "相量給受迫解，初始條件決定還要補多少自然響應。",
+      "tags": [
+        "電路學",
+        "phasors",
+        "steady-transient"
+      ],
+      "visual": "cir-33",
+      "visualTask": "「正弦穩態與完整暫態：何時能忽略自然項」讀圖：同時核對實部、虛部、幅值和相位。接著回答：RC初始零伏特，但相量穩態零時為0.7071伏特，完整解要補什麼？"
+    },
+    {
+      "id": "067-instant-average-power",
+      "group": "power",
+      "title": "交流瞬時功率與平均功率",
+      "summary": "電壓電流同時變動，平均功率還取決於相位差。",
+      "tags": [
+        "電路學",
+        "power",
+        "instant-average-power"
+      ],
+      "visual": "cir-34",
+      "visualTask": "「交流瞬時功率與平均功率」讀圖：用共軛乘法核對P與Q，不把VA直接當W。接著回答：120伏特RMS、10安培RMS，電流落後且餘弦0.8，平均功率多少？",
+      "example": "lab19.py"
+    },
+    {
+      "id": "068-complex-power",
+      "group": "power",
+      "title": "複功率：實功、虛功與視在功率",
+      "summary": "使用RMS相量和電流共軛，保留能量流與反應性負載的方向。",
+      "tags": [
+        "電路學",
+        "power",
+        "complex-power"
+      ],
+      "visual": "cir-34",
+      "visualTask": "「複功率：實功、虛功與視在功率」讀圖：用共軛乘法核對P與Q，不把VA直接當W。接著回答：用RMS相量算複功率，為什麼電流要取共軛？",
+      "example": "lab19.py"
+    },
+    {
+      "id": "069-power-factor-correction",
+      "group": "power",
+      "title": "功率因數補償：降低來源電流的條件",
+      "summary": "並聯電容抵消感性虛功，但不降低理想負載原本的實功。",
+      "tags": [
+        "電路學",
+        "power",
+        "power-factor-correction"
+      ],
+      "visual": "cir-35",
+      "visualTask": "「功率因數補償：降低來源電流的條件」讀圖：將負載電流分解為同相與無功分量，再相加補償支路。接著回答：補償後來源電流從10降到8安培，是否表示原負載實功也降20%？",
+      "example": "lab19.py"
+    },
+    {
+      "id": "070-ac-matching",
+      "group": "power",
+      "title": "交流最大功率與共軛匹配",
+      "summary": "來源電抗能否被負載抵消，會改變最佳負載條件。",
+      "tags": [
+        "電路學",
+        "power",
+        "ac-matching"
+      ],
+      "visual": "cir-32",
+      "visualTask": "「交流最大功率與共軛匹配」讀圖：分辨正頻率慣例、阻抗相角與電流落後方向。接著回答：來源阻抗三加四倍虛數歐姆，負載只准純電阻，最佳負載為何？"
+    },
+    {
+      "id": "071-balanced-three-phase",
+      "group": "power",
+      "title": "平衡三相入門：相量差產生線電壓",
+      "summary": "分清相電壓、線電壓、星形與三角形接法。",
+      "tags": [
+        "電路學",
+        "power",
+        "balanced-three-phase"
+      ],
+      "visual": "cir-36",
+      "visualTask": "「平衡三相入門：相量差產生線電壓」讀圖：用向量相減取得線電壓，不直接把兩個相幅值相加。接著回答：平衡星形相電壓230伏特、線電流10安培、功因0.8，總實功多少？"
+    },
+    {
+      "id": "072-ac-power-workshop",
+      "group": "power",
+      "title": "交流功率綜合驗收：符號、單位與適用波形",
+      "summary": "將相量、複功率和時域平均放在同一個定義下核對。",
+      "tags": [
+        "電路學",
+        "power",
+        "ac-power-workshop"
+      ],
+      "visual": "cir-34",
+      "visualTask": "「交流功率綜合驗收：符號、單位與適用波形」讀圖：用共軛乘法核對P與Q，不把VA直接當W。接著回答：已知電流10安培RMS、負載九點六加七點二倍虛數歐姆，複功率為何？",
+      "example": "lab19.py"
+    },
+    {
+      "id": "073-transfer-function",
+      "group": "frequency",
+      "title": "傳遞函數：定義輸入、輸出與零初值",
+      "summary": "同一電路選不同觀測端，就會得到不同頻率響應。",
+      "tags": [
+        "電路學",
+        "frequency",
+        "transfer-function"
+      ],
+      "visual": "cir-37",
+      "visualTask": "「傳遞函數：定義輸入、輸出與零初值」讀圖：由低頻和高頻極限推理電壓分配，再選輸出位置。接著回答：同一串聯RC輸出取電容或電阻，傳遞函數會相同嗎？",
+      "example": "lab20.py"
+    },
+    {
+      "id": "074-high-low-pass",
+      "group": "frequency",
+      "title": "低通與高通：取樣位置決定功能",
+      "summary": "用低頻和高頻極限先預測，再推精確幅相。",
+      "tags": [
+        "電路學",
+        "frequency",
+        "high-low-pass"
+      ],
+      "visual": "cir-37",
+      "visualTask": "「低通與高通：取樣位置決定功能」讀圖：由低頻和高頻極限推理電壓分配，再選輸出位置。接著回答：同一時間常數的一階RC低通與高通，在截止頻率相角各為何？",
+      "example": "lab20.py"
+    },
+    {
+      "id": "075-bode-plots",
+      "group": "frequency",
+      "title": "Bode圖：對數頻率、分貝與相位",
+      "summary": "先算精確曲線，再理解漸近線怎麼幫助估計。",
+      "tags": [
+        "電路學",
+        "frequency",
+        "bode-plots"
+      ],
+      "visual": "cir-38",
+      "visualTask": "「Bode圖：對數頻率、分貝與相位」讀圖：指出精確曲線與漸近線在轉折附近的差距。接著回答：負載RC的DC增益為十除以十一，截止是絕對負三分貝嗎？",
+      "example": "lab20.py"
+    },
+    {
+      "id": "076-resonance-bandwidth",
+      "group": "frequency",
+      "title": "串聯RLC共振、品質因數與帶寬",
+      "summary": "共振取決於觀測量；電流峰值和電容電壓峰值不必同頻。",
+      "tags": [
+        "電路學",
+        "frequency",
+        "resonance-bandwidth"
+      ],
+      "visual": "cir-39",
+      "visualTask": "「串聯RLC共振、品質因數與帶寬」讀圖：比較相同共振頻率下Q改變的峰形與半功率帶寬。接著回答：固定串聯RLC的電流共振與電容電壓共振，為何可能不在同頻？"
+    },
+    {
+      "id": "077-cascade-loading",
+      "group": "frequency",
+      "title": "級聯與負載：不能只乘兩段開路增益",
+      "summary": "前級輸出阻抗和後級輸入阻抗會一起改變極點與增益。",
+      "tags": [
+        "電路學",
+        "frequency",
+        "cascade-loading"
+      ],
+      "visual": "cir-50",
+      "visualTask": "「級聯與負載：不能只乘兩段開路增益」讀圖：指出第二顆串聯電阻的電流如何進入第一節點KCL。接著回答：兩段無緩衝同值RC在角頻率乘時間常數等於一時，真實輸出大小是多少？"
+    },
+    {
+      "id": "078-frequency-workshop",
+      "group": "frequency",
+      "title": "頻率響應設計練習：指定基準再選元件",
+      "summary": "從規格推參數，再檢查負載、幅相與暫態代價。",
+      "tags": [
+        "電路學",
+        "frequency",
+        "frequency-workshop"
+      ],
+      "visual": "cir-38",
+      "visualTask": "「頻率響應設計練習：指定基準再選元件」讀圖：指出精確曲線與漸近線在轉折附近的差距。接著回答：一千來源阻、一萬負載，要一千赫茲相對DC截止，電容約多少？",
+      "example": "lab20.py"
+    },
+    {
+      "id": "079-unilateral-laplace",
+      "group": "laplace",
+      "title": "單邊拉氏轉換：把初始狀態帶入代數",
+      "summary": "相量只處理穩態，拉氏域可同時描述切換與自然響應。",
+      "tags": [
+        "電路學",
+        "laplace",
+        "unilateral-laplace"
+      ],
+      "visual": "cir-40",
+      "visualTask": "「單邊拉氏轉換：把初始狀態帶入代數」讀圖：指出初始電容電壓和電感電流分別進入哪個方程。接著回答：單邊拉氏轉換中，導數為何不能只換成s乘轉換量？",
+      "example": "lab21.py"
+    },
+    {
+      "id": "080-initial-sources",
+      "group": "laplace",
+      "title": "s域電容與電感：初始能量等效源",
+      "summary": "只有零初值時，單純阻抗表示才足夠。",
+      "tags": [
+        "電路學",
+        "laplace",
+        "initial-sources"
+      ],
+      "visual": "cir-40",
+      "visualTask": "「s域電容與電感：初始能量等效源」讀圖：指出初始電容電壓和電感電流分別進入哪個方程。接著回答：初始五伏特電容放電，若s域只保留阻抗而漏初始源，會得到什麼錯誤？"
+    },
+    {
+      "id": "081-partial-fractions",
+      "group": "laplace",
+      "title": "部分分式與反轉換：把極點配回時間項",
+      "summary": "先整理分母和初值，再用對照表還原波形。",
+      "tags": [
+        "電路學",
+        "laplace",
+        "partial-fractions"
+      ],
+      "visual": "cir-41",
+      "visualTask": "「部分分式與反轉換：把極點配回時間項」讀圖：把每個極點與時域項配對，再檢查零時與長時間極限。接著回答：為何臨界阻尼解含有時間乘指數？",
+      "example": "lab21.py"
+    },
+    {
+      "id": "082-poles-zeros",
+      "group": "laplace",
+      "title": "極點、零點與穩定性",
+      "summary": "極點描述自然模態，零點影響輸入到指定輸出的傳遞形狀。",
+      "tags": [
+        "電路學",
+        "laplace",
+        "poles-zeros"
+      ],
+      "visual": "cir-30",
+      "visualTask": "「極點、零點與穩定性」讀圖：將每組極點對應到指數、正弦與重根解。接著回答：兩個輸出共用相同極點，是否表示頻率響應大小也相同？"
+    },
+    {
+      "id": "083-value-theorems",
+      "group": "laplace",
+      "title": "初值與終值定理：先查適用條件",
+      "summary": "代入極限只是最後一步，虛軸振盪會讓終值判斷失效。",
+      "tags": [
+        "電路學",
+        "laplace",
+        "value-theorems"
+      ],
+      "visual": "cir-42",
+      "visualTask": "「初值與終值定理：先查適用條件」讀圖：對照虛軸極點與不收斂波形，說明終值定理為何不可用。接著回答：無損LC的s域代零看似得到一，為何不代表有一伏特終值？",
+      "example": "lab21.py"
+    },
+    {
+      "id": "084-laplace-workshop",
+      "group": "laplace",
+      "title": "拉氏綜合練習：非零初值RC",
+      "summary": "同一問題用時域萬用式和s域各解一次。",
+      "tags": [
+        "電路學",
+        "laplace",
+        "laplace-workshop"
+      ],
+      "visual": "cir-41",
+      "visualTask": "「拉氏綜合練習：非零初值RC」讀圖：把每個極點與時域項配對，再檢查零時與長時間極限。接著回答：二伏特初值、五伏特終值RC，在s域哪一項保存初始狀態？",
+      "example": "lab21.py"
+    },
+    {
+      "id": "085-ideal-opamp",
+      "group": "networks",
+      "title": "理想運算放大器：虛短與虛斷的前提",
+      "summary": "高增益只是模型條件之一，還要有穩定負回授和可行輸出。",
+      "tags": [
+        "電路學",
+        "networks",
+        "ideal-opamp"
+      ],
+      "visual": "cir-43",
+      "visualTask": "「理想運算放大器：虛短與虛斷的前提」讀圖：追蹤回授方向，核對反相端KCL與理想條件。接著回答：虛短是否允許把兩個運放輸入腳直接用導線短接？",
+      "example": "lab22.py"
+    },
+    {
+      "id": "086-opamp-circuits",
+      "group": "networks",
+      "title": "反相、非反相、加法器與緩衝器",
+      "summary": "從反相端KCL推增益，再檢查輸出可行性。",
+      "tags": [
+        "電路學",
+        "networks",
+        "opamp-circuits"
+      ],
+      "visual": "cir-43",
+      "visualTask": "「反相、非反相、加法器與緩衝器」讀圖：追蹤回授方向，核對反相端KCL與理想條件。接著回答：反相輸入1伏特、輸入1千、回授10千，理想輸出與輸入電流各為何？",
+      "example": "lab22.py"
+    },
+    {
+      "id": "087-finite-opamp",
+      "group": "networks",
+      "title": "有限增益與實體限制：誤差從哪裡來",
+      "summary": "用受控源有限增益模型量化虛短近似，再列出尚未建模的效應。",
+      "tags": [
+        "電路學",
+        "networks",
+        "finite-opamp"
+      ],
+      "visual": "cir-43",
+      "visualTask": "「有限增益與實體限制：誤差從哪裡來」讀圖：追蹤回授方向，核對反相端KCL與理想條件。接著回答：反相比十、開迴路增益一百萬，增益完全等於負十嗎？",
+      "example": "lab22.py"
+    },
+    {
+      "id": "088-mutual-transformer",
+      "group": "networks",
+      "title": "互感、點標記與理想變壓器",
+      "summary": "端口方向與點標記一起決定互感符號和功率關係。",
+      "tags": [
+        "電路學",
+        "networks",
+        "mutual-transformer"
+      ],
+      "visual": "cir-44",
+      "visualTask": "「互感、點標記與理想變壓器」讀圖：在次側接被動負載時，說明流入次側點端的電流為何可為負。接著回答：匝比次對初0.1、次側負載12歐姆，初側看入阻抗是多少？",
+      "example": "lab23.py"
+    },
+    {
+      "id": "089-two-port",
+      "group": "networks",
+      "title": "二埠參數：保留端口電壓與電流",
+      "summary": "一個電壓增益不足以描述負載效應，二埠用四個變數保留互動。",
+      "tags": [
+        "電路學",
+        "networks",
+        "two-port"
+      ],
+      "visual": "cir-45",
+      "visualTask": "「二埠參數：保留端口電壓與電流」讀圖：從負載電流推得輸入阻抗與負載後增益，不只乘開路增益。接著回答：本課ABCD右側為何使用負的第二端電流？"
+    },
+    {
+      "id": "090-abcd-loading",
+      "group": "networks",
+      "title": "ABCD級聯與負載後增益",
+      "summary": "矩陣相乘後仍須加終端條件，開路增益不是最終輸出。",
+      "tags": [
+        "電路學",
+        "networks",
+        "abcd-loading"
+      ],
+      "visual": "cir-45",
+      "visualTask": "「ABCD級聯與負載後增益」讀圖：從負載電流推得輸入阻抗與負載後增益，不只乘開路增益。接著回答：串一千歐姆、並一毫西門子，再接一千歐姆負載，電壓增益多少？",
+      "example": "lab23.py"
+    },
+    {
+      "id": "091-circuitbench-model",
+      "group": "practice",
+      "title": "CircuitBench專題：用同一拓撲串起三種分析",
+      "summary": "一個負載RC網路，同時交付直流、掃頻與步階報告。",
+      "tags": [
+        "電路學",
+        "practice",
+        "circuitbench-model"
+      ],
+      "visual": "cir-46",
+      "visualTask": "「CircuitBench專題：用同一拓撲串起三種分析」讀圖：用同一拓撲比較DC、AC與暫態，核對負載造成的兩種改變。接著回答：專題AC來源一單位、步階來源五伏特，能否把兩份輸出直接當同一振幅比較？",
+      "example": "lab24.py"
+    },
+    {
+      "id": "092-circuitbench-run",
+      "group": "practice",
+      "title": "從零執行選讀工具：環境、輸出與重現",
+      "summary": "核心不需安裝任何套件，隔離環境和輸出目錄讓結果可追溯。",
+      "tags": [
+        "電路學",
+        "practice",
+        "circuitbench-run"
+      ],
+      "visual": "cir-46",
+      "visualTask": "「從零執行選讀工具：環境、輸出與重現」讀圖：用同一拓撲比較DC、AC與暫態，核對負載造成的兩種改變。接著回答：為何專題不允許直接覆寫既有報告目錄？",
+      "example": "lab24.py"
+    },
+    {
+      "id": "093-ngspice-workflow",
+      "group": "practice",
+      "title": "ngspice47：網表、控制命令與獨立驗算",
+      "summary": "使用正式版本、固定網表和有單位的誤差紀錄。",
+      "tags": [
+        "電路學",
+        "practice",
+        "ngspice-workflow"
+      ],
+      "visual": "cir-48",
+      "visualTask": "「ngspice47：網表、控制命令與獨立驗算」讀圖：逐項寫下每條驗證路線能證明與仍未證明的事。接著回答：SPICE 的1M為何不應拿來表示一兆歐姆？"
+    },
+    {
+      "id": "094-errors-tolerances",
+      "group": "practice",
+      "title": "容差、數值誤差與量測不確定度",
+      "summary": "三種差異有不同來源，不該用同一個誤差百分比混在一起。",
+      "tags": [
+        "電路學",
+        "practice",
+        "errors-tolerances"
+      ],
+      "visual": "cir-47",
+      "visualTask": "「容差、數值誤差與量測不確定度」讀圖：分辨容差掃描、數值誤差與實際儀器的不確定度。接著回答：同一RC模擬波形和實測不同，縮小SPICE步長是否一定能修好？"
+    },
+    {
+      "id": "095-integrated-review",
+      "group": "practice",
+      "title": "總複習與排錯：把一題解到可以被檢查",
+      "summary": "從定義、圖與條件開始，把工具輸出還原成可理解的物理量。",
+      "tags": [
+        "電路學",
+        "practice",
+        "integrated-review"
+      ],
+      "visual": "cir-48",
+      "visualTask": "「總複習與排錯：把一題解到可以被檢查」讀圖：逐項寫下每條驗證路線能證明與仍未證明的事。接著回答：CircuitBench負載電阻減半，DC增益、時間常數與截止頻率各往哪個方向變？",
+      "example": "lab24.py"
+    },
+    {
+      "id": "096-sources",
+      "group": "practice",
+      "title": "版本、來源與後續學習路線",
+      "summary": "基礎定律、正式工具與本課實測證據分開記錄。",
+      "tags": [
+        "電路學",
+        "practice",
+        "sources"
+      ],
+      "visual": "cir-48",
+      "visualTask": "「版本、來源與後續學習路線」讀圖：逐項寫下每條驗證路線能證明與仍未證明的事。接著回答：查核日是2026，是否代表MIT基礎教材、所有工具與全部硬體實驗都有2026新版？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "cir-01",
+      "title": "電流方向是參考，不是猜答案",
+      "file": "assets/figures/01.svg",
+      "alt": "12V電源和兩個串聯電阻，順時針參考電流箭頭；負答案表示反向。",
+      "caption": "電流方向是參考，不是猜答案。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "沿閉合路徑追蹤參考電流，再解釋負電流的意義。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-02",
+      "title": "電壓必須有兩個端點",
+      "file": "assets/figures/02.svg",
+      "alt": "電路節點out對參考節點0，量測正表筆在out、負表筆在0。",
+      "caption": "電壓必須有兩個端點。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "指出電壓的正負端，交換表筆後預測讀值。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-03",
+      "title": "被動符號慣例與功率平衡",
+      "file": "assets/figures/03.svg",
+      "alt": "電阻電流流入正端而吸收功率，12V電源電流流出正端而供電。",
+      "caption": "被動符號慣例與功率平衡。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "依電流是否流入正端決定每個元件的吸收功率符號。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-04",
+      "title": "串聯與並聯由節點決定",
+      "file": "assets/figures/04.svg",
+      "alt": "左側串聯1k與2k，右側同兩節點並聯1k與2k，等效值不同。",
+      "caption": "串聯與並聯由節點決定。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "檢查節點是否相同，再判定能否使用串並聯公式。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-05",
+      "title": "分壓器接負載後會改變",
+      "file": "assets/figures/05.svg",
+      "alt": "12V、上1k、下2k，加2k負載並聯下臂，輸出由8V降為6V。",
+      "caption": "分壓器接負載後會改變。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "先合併下臂與負載，再算輸出並檢查極限情況。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-06",
+      "title": "儀表會成為電路的一部分",
+      "file": "assets/figures/06.svg",
+      "alt": "電壓表內阻並聯在負載上，電流表則需串在量測支路。",
+      "caption": "儀表會成為電路的一部分。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "指出儀表加入的支路，估算對原電路的負載效應。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-07",
+      "title": "KCL：流入等於流出",
+      "file": "assets/figures/07.svg",
+      "alt": "3mA電流源由0注入節點，1k與2k分流，節點電壓2V。",
+      "caption": "KCL：流入等於流出。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "將每條支路電流按同一方向記號，驗證節點代數和。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-08",
+      "title": "KVL：沿閉合路徑計算電位變化",
+      "file": "assets/figures/08.svg",
+      "alt": "同一個12V串聯分壓迴路，順時針跨源上升12V、跨電阻下降4V與8V。",
+      "caption": "KVL：沿閉合路徑計算電位變化。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "選一條閉合路徑，逐段寫電位變化並反向檢查。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-09",
+      "title": "節點圖與獨立方程",
+      "file": "assets/figures/09.svg",
+      "alt": "a、b為兩個非參考節點，0為參考；理想導線上的轉折不增加節點。",
+      "caption": "節點圖與獨立方程。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "數實際節點，避免把畫圖轉折誤認為獨立電位。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-10",
+      "title": "超節點：浮接電壓源的約束",
+      "file": "assets/figures/10.svg",
+      "alt": "a與b之間2V電壓源，兩端各1k接0，1mA注入a。",
+      "caption": "超節點：浮接電壓源的約束。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "辨識超節點的外部支路與內部電壓約束。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-11",
+      "title": "四種受控源的控制量與輸出量",
+      "file": "assets/figures/11.svg",
+      "alt": "菱形代表受控源，分別由電壓或電流控制輸出電壓或電流。",
+      "caption": "四種受控源的控制量與輸出量。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "為四種源標控制量、輸出量及增益單位。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-12",
+      "title": "MNA 同時求節點電壓與源電流",
+      "file": "assets/figures/12.svg",
+      "alt": "電阻KCL方程加上電壓源約束形成區塊矩陣，未知數包含源支路電流。",
+      "caption": "MNA 同時求節點電壓與源電流。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "用KCL和源約束分別核對每一列方程的單位。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-13",
+      "title": "網目電流與共用支路",
+      "file": "assets/figures/13.svg",
+      "alt": "兩個順時針網目共享2k電阻；共享支路實際電流為兩網目差。",
+      "caption": "網目電流與共用支路。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "用共享電阻的相反參考方向建立兩條網目方程。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-14",
+      "title": "超網目與電流源約束",
+      "file": "assets/figures/14.svg",
+      "alt": "電流源位於兩個網目共同支路，先沿外圍列KVL，再寫電流約束。",
+      "caption": "超網目與電流源約束。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "先看電流源箭頭，再決定網目差的正負號。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-15",
+      "title": "疊加適用電壓電流，不適用功率",
+      "file": "assets/figures/15.svg",
+      "alt": "12V源與2mA源貢獻的輸出為8V和1.333V，總輸出9.333V。",
+      "caption": "疊加適用電壓電流，不適用功率。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "比較總電壓平方與各貢獻平方和，找出交叉項。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-16",
+      "title": "戴維寧與諾頓等效的是端口",
+      "file": "assets/figures/16.svg",
+      "alt": "原分壓器端口Vth8V、Rth666.7Ω，諾頓電流12mA。",
+      "caption": "戴維寧與諾頓等效的是端口。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "接相同負載核對端口電壓、電流，而非比較內部電流。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-17",
+      "title": "有受控源時加測試源求端口電阻",
+      "file": "assets/figures/17.svg",
+      "alt": "1k電阻與向上0.5mS受控電流源並聯，測試1mA得到2V。",
+      "caption": "有受控源時加測試源求端口電阻。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "為測試源定方向，核對受控源為何改變端口斜率。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-18",
+      "title": "最大功率不等於最高效率",
+      "file": "assets/figures/18.svg",
+      "alt": "正實數戴維寧電阻固定，負載等於源電阻時負載功率最大。",
+      "caption": "最大功率不等於最高效率。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "找功率峰值，再比較匹配與大負載時的效率。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-19",
+      "title": "電容的電流與儲能",
+      "file": "assets/figures/19.svg",
+      "alt": "電容極板、電壓正負和流入正端電流；理想關係依電壓變化率。",
+      "caption": "電容的電流與儲能。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "依被動符號慣例讀圖，分辨電流與電壓的連續條件。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-20",
+      "title": "電感的電壓與儲能",
+      "file": "assets/figures/20.svg",
+      "alt": "電感線圈、流入正端電流與電壓；有限電壓下電流連續。",
+      "caption": "電感的電壓與儲能。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "指出將電感當短路需要的時間與模型條件。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-21",
+      "title": "儲能狀態在切換瞬間如何連接",
+      "file": "assets/figures/21.svg",
+      "alt": "電容電壓及電感電流在有限激勵切換瞬間保持連續，斜率可改變。",
+      "caption": "儲能狀態在切換瞬間如何連接。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "從切換前狀態帶入切換後方程，不重新任意設為零。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-22",
+      "title": "RC 步階的真正電路",
+      "file": "assets/figures/22.svg",
+      "alt": "5V經1k電阻充電1μF電容，零初始電壓，時間常數1ms。",
+      "caption": "RC 步階的真正電路。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "先找初值、終值與時間常數，再預測電流和電壓波形。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-23",
+      "title": "一個時間常數走完63.2%的差距",
+      "file": "assets/figures/23.svg",
+      "alt": "RC充電零到5V，在一個時間常數到3.161V，五個時間常數約4.966V。",
+      "caption": "一個時間常數走完63.2%的差距。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "在非零初值時重新定義63.2%對應哪一段差距。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-24",
+      "title": "分段切換要接續狀態",
+      "file": "assets/figures/24.svg",
+      "alt": "先朝5V充電兩個時間常數，再經相同電阻朝0V放電，切換處電壓連續。",
+      "caption": "分段切換要接續狀態。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "標記切換時刻，寫出第二段時間與初值。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-25",
+      "title": "RL 步階與電流建立",
+      "file": "assets/figures/25.svg",
+      "alt": "1V、100Ω與0.1H串聯，穩態10mA，時間常數1ms。",
+      "caption": "RL 步階與電流建立。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "同時檢查電感電流與電阻電壓，避免把初值終值互換。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-26",
+      "title": "RL 中兩個電壓相加仍等於源",
+      "file": "assets/figures/26.svg",
+      "alt": "同一時間常數下，電阻電壓上升、電感電壓下降，總和一直1V。",
+      "caption": "RL 中兩個電壓相加仍等於源。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "逐時點加總兩條波形，驗證KVL。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-27",
+      "title": "電感放電需要有電流路徑",
+      "file": "assets/figures/27.svg",
+      "alt": "具有初始電流的電感與電阻形成閉合放電迴路，能量轉為電阻熱。",
+      "caption": "電感放電需要有電流路徑。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "區分有閉合耗能路徑與理想斷路的不同問題。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-28",
+      "title": "串聯 RLC 的二階狀態",
+      "file": "assets/figures/28.svg",
+      "alt": "4Ω、10mH、100μF串聯，觀察電容電壓；初始電流與電壓都為0。",
+      "caption": "串聯 RLC 的二階狀態。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "沿唯一串聯路徑核對元件，不只看元件畫在左右哪邊。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-29",
+      "title": "三種阻尼來自不同極點",
+      "file": "assets/figures/29.svg",
+      "alt": "固定10mH與100μF，R為4、20、40Ω時分別欠阻尼、臨界與過阻尼。",
+      "caption": "三種阻尼來自不同極點。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "比較是否振盪、超越量與回復速度，不以曲線顏色判斷。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-30",
+      "title": "極點位置決定自然響應形式",
+      "file": "assets/figures/30.svg",
+      "alt": "s平面中欠阻尼為共軛複數，臨界重根，過阻尼為兩個負實根。",
+      "caption": "極點位置決定自然響應形式。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "將每組極點對應到指數、正弦與重根解。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-31",
+      "title": "正弦峰值與 RMS 不同",
+      "file": "assets/figures/31.svg",
+      "alt": "10Vrms正弦波峰值約14.14V，RMS是等效電阻平均功率的電壓尺度。",
+      "caption": "正弦峰值與 RMS 不同。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "由同一波形分別讀峰值、峰對峰值與RMS。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-32",
+      "title": "複數阻抗與相量方向",
+      "file": "assets/figures/32.svg",
+      "alt": "Z=3+j4Ω，10Vrms電壓為零度，電流2Arms落後53.13度。",
+      "caption": "複數阻抗與相量方向。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "分辨正頻率慣例、阻抗相角與電流落後方向。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-33",
+      "title": "RC 在截止頻率的相量",
+      "file": "assets/figures/33.svg",
+      "alt": "1Vrms來源、1kΩ與1μF，截止159.15Hz時輸出0.5−j0.5Vrms。",
+      "caption": "RC 在截止頻率的相量。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "同時核對實部、虛部、幅值和相位。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-34",
+      "title": "複功率三角形",
+      "file": "assets/figures/34.svg",
+      "alt": "120Vrms、10Arms、功率因數0.8落後，P960W、Q720var、|S|1200VA。",
+      "caption": "複功率三角形。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "用共軛乘法核對P與Q，不把VA直接當W。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-35",
+      "title": "並聯電容補償降低源電流",
+      "file": "assets/figures/35.svg",
+      "alt": "負載P960W與Q720var，120Vrms60Hz下並聯約132.6μF補償。",
+      "caption": "並聯電容補償降低源電流。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "將負載電流分解為同相與無功分量，再相加補償支路。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-36",
+      "title": "平衡三相的相電壓與線電壓",
+      "file": "assets/figures/36.svg",
+      "alt": "三個230Vrms相電壓相差120度，正序線電壓幅值約398.4Vrms。",
+      "caption": "平衡三相的相電壓與線電壓。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "用向量相減取得線電壓，不直接把兩個相幅值相加。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-37",
+      "title": "低通與高通的取樣端不同",
+      "file": "assets/figures/37.svg",
+      "alt": "低通取電容電壓，高通取電阻電壓；同一串聯RC的觀察端改變。",
+      "caption": "低通與高通的取樣端不同。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "由低頻和高頻極限推理電壓分配，再選輸出位置。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-38",
+      "title": "Bode 幅值以DC增益為基準",
+      "file": "assets/figures/38.svg",
+      "alt": "一階低通以f/fc為橫軸，幅值相對DC為0dB，截止處下降3.0103dB。",
+      "caption": "Bode 幅值以DC增益為基準。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "指出精確曲線與漸近線在轉折附近的差距。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-39",
+      "title": "串聯 RLC 的共振與頻寬",
+      "file": "assets/figures/39.svg",
+      "alt": "以電阻電壓或串聯電流觀察帶通，共振時電感與電容阻抗抵銷。",
+      "caption": "串聯 RLC 的共振與頻寬。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "比較相同共振頻率下Q改變的峰形與半功率帶寬。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-40",
+      "title": "拉氏模型必須保留初始狀態",
+      "file": "assets/figures/40.svg",
+      "alt": "單邊拉氏轉換中，電容與電感的初值會成為等效源，不能只換阻抗。",
+      "caption": "拉氏模型必須保留初始狀態。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "指出初始電容電壓和電感電流分別進入哪個方程。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-41",
+      "title": "部分分式把s域解回到時間",
+      "file": "assets/figures/41.svg",
+      "alt": "RC零初值5V步階，s域可拆成常數項與衰減指數項。",
+      "caption": "部分分式把s域解回到時間。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "把每個極點與時域項配對，再檢查零時與長時間極限。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-42",
+      "title": "終值定理先檢查極點條件",
+      "file": "assets/figures/42.svg",
+      "alt": "有阻尼RC收斂，無阻尼LC的步階持續振盪，不能直接套終值。",
+      "caption": "終值定理先檢查極點條件。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "對照虛軸極點與不收斂波形，說明終值定理為何不可用。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-43",
+      "title": "理想反相運放的負回授",
+      "file": "assets/figures/43.svg",
+      "alt": "1V經1k輸入，10k回授到反相端，正相端接0，理想線性輸出−10V。",
+      "caption": "理想反相運放的負回授。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "追蹤回授方向，核對反相端KCL與理想條件。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-44",
+      "title": "點標記、互感與理想變壓器",
+      "file": "assets/figures/44.svg",
+      "alt": "兩側電壓都以點端為正，電流都以流入點端為正，理想功率平衡有負號。",
+      "caption": "點標記、互感與理想變壓器。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "在次側接被動負載時，說明流入次側點端的電流為何可為負。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-45",
+      "title": "二埠模型與負載關係",
+      "file": "assets/figures/45.svg",
+      "alt": "兩端口電流都流入網路，ABCD使用右側負電流向量，負載電流等於−I2。",
+      "caption": "二埠模型與負載關係。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "從負載電流推得輸入阻抗與負載後增益，不只乘開路增益。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-46",
+      "title": "CircuitBench：真正的負載RC專題",
+      "file": "assets/figures/46.svg",
+      "alt": "5V來源、1k串聯、10k負載與1μF並聯，DC輸出4.545V，τ0.909ms。",
+      "caption": "CircuitBench：真正的負載RC專題。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "用同一拓撲比較DC、AC與暫態，核對負載造成的兩種改變。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-47",
+      "title": "模擬、容差與儀表負載分開",
+      "file": "assets/figures/47.svg",
+      "alt": "電阻容差改變分壓比，電容容差改變時間常數，儀表是新增支路。",
+      "caption": "模擬、容差與儀表負載分開。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "分辨容差掃描、數值誤差與實際儀器的不確定度。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-48",
+      "title": "三條驗證路線各自提供證據",
+      "file": "assets/figures/48.svg",
+      "alt": "手算、獨立MNA與ngspice47互相比對；實體硬體量測另外列條件。",
+      "caption": "三條驗證路線各自提供證據。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "逐項寫下每條驗證路線能證明與仍未證明的事。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-49",
+      "title": "三角形與星形：外部端點保持一致",
+      "file": "assets/figures/49.svg",
+      "alt": "左側三角形ab100、bc200、ca300歐姆；右側星形到a50、到b33.33、到c100歐姆。",
+      "caption": "三角形與星形：外部端點保持一致。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "用三組外部兩端電阻核對轉換，中心節點不外接其他支路。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    },
+    {
+      "id": "cir-50",
+      "title": "兩段RC：級間負載不能省略",
+      "file": "assets/figures/50.svg",
+      "alt": "兩顆相同串聯電阻與兩顆對地電容，後段會負載前段。",
+      "caption": "兩段RC：級間負載不能省略。依圖中參考方向與固定參數讀圖，非硬體量測。",
+      "readingTask": "指出第二顆串聯電阻的電流如何進入第一節點KCL。",
+      "source": "原創；以對應單元官方教材、電路方程及固定案例核對。"
+    }
+  ]
+}

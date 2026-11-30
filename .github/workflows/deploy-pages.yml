@@ -73,6 +73,9 @@ jobs:
       - name: Verify FastAPI sources, diagrams and portable full project
         run: python -m unittest discover -s tools -p test_fastapi_materials.py -v
 
+      - name: Verify circuit schematics, source correspondence and portable downloads
+        run: python -m unittest discover -s tools -p test_circuits_materials.py -v
+
       - name: Validate pages, links, and offline fonts
         run: python tools/validate.py
 
@@ -479,8 +482,23 @@ jobs:
       - name: Verify real ASGI, SQL, auth, jobs, SSE and loopback worker
         run: python -m unittest discover -s fastapi/examples -p test_examples.py -v
 
+  circuits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up current stable circuit calculation runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+      - name: Verify MNA, conservation, transient models and CircuitBench
+        run: python -m unittest discover -s circuits/examples -p test_examples.py -v
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

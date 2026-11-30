@@ -1,0 +1,48 @@
+/* Isolated DOM behavior; distinct from real-browser visual inspection. */
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {parseHTML,Event,HTMLElement} from '../.qa/vendor/linkedom.mjs';
+import {parse} from '../.qa/vendor/acorn.mjs';
+import katex from '../.qa/vendor/katex.mjs';
+const root=new URL('../',import.meta.url),read=f=>readFile(new URL(f,root),'utf8');
+for(const f of ['circuits/assets/overview.js','circuits/assets/course-data.js','assets/reader.js'])parse(await read(f),{ecmaVersion:'latest'});
+const {window,document}=parseHTML(await read('circuits/index.html'));
+const legacy=JSON.stringify({completed:['001-http-contract'],notes:{'001-http-contract':'保留後端筆記'}}),storage=new Map([['learning-notes:fastapi:v1',legacy]]),location={hash:''},q=s=>document.querySelector(s);
+HTMLElement.prototype.focus=function(){};HTMLElement.prototype.scrollIntoView=function(){};window.scrollTo=()=>{};window.print=()=>{};
+q('#search-dialog').showModal=function(){this.open=true;};q('#search-dialog').close=function(){this.open=false;};
+window.katex={render:(tex,el,options)=>{el.innerHTML=katex.renderToString(tex,options);}};
+Object.assign(globalThis,{window,document,location,requestAnimationFrame:fn=>fn(),localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}});
+await import(new URL('assets/math.js',root).href);await import(new URL('circuits/assets/course-data.js',root).href);await import(new URL('circuits/assets/overview.js',root).href);await import(new URL('assets/reader.js',root).href);
+const navigate=id=>{location.hash='#'+id;window.dispatchEvent(new Event('hashchange'));};
+const input=(id,value)=>{q('#cir-'+id).value=String(value);q('#cir-'+id).dispatchEvent(new Event('input'));};
+const model=window.CircuitLab.model,close=(a,b,e=1e-9)=>assert.ok(Math.abs(a-b)<e,`${a} vs ${b}`);
+assert.equal(document.querySelectorAll('.chapter-link').length,96);assert.equal(document.querySelectorAll('.module-row').length,16);assert.equal(document.querySelectorAll('.tf-lab').length,16);assert.equal(document.querySelectorAll('.tf-atlas img').length,50);
+for(const el of document.querySelectorAll('.tf-lab input'))assert.ok(q(`label[for="${el.id}"]`));
+close(model('power',-4).value,-48);input('power',4);assert.equal(q('#power-result').textContent,'48.00000');
+close(model('divider',2).value,6);input('divider',20);assert.ok(Number(q('#divider-result').textContent)>7);
+close(model('kcl',3).value,2);input('kcl',0);assert.equal(q('#kcl-result').textContent,'0.00000');
+close(model('supernode',2).value,1.5);input('supernode',-2);assert.equal(q('#supernode-result').textContent,'-0.50000');
+close(model('mesh',12).value,36/7);input('mesh',0);assert.equal(q('#mesh-result').textContent,'0.00000');
+close(model('thevenin',3).value,12);assert.ok(model('thevenin',1).value<12);input('thevenin',3);assert.equal(q('#thevenin-result').textContent,'12.00000');
+close(model('energy',-5).value,model('energy',5).value);input('energy',0);assert.equal(q('#energy-result').textContent,'0.00000');
+close(model('rc',1).value,5*(1-Math.exp(-1)));input('rc',2);assert.ok(Number(q('#rc-result').textContent)<3);
+close(model('rl',100).value,10*(1-Math.exp(-1)));input('rl',500);assert.ok(Number(q('#rl-result').textContent)<2);
+close(window.CircuitLab.response(0,200),0);close(window.CircuitLab.response(.001,1000),1-2/Math.E);close(window.CircuitLab.response(.1,2000),1);input('rlc',20);assert.ok(q('#rlc-output').textContent.includes('臨界'));
+close(model('phasor',1/(2*Math.PI*.001)).value,Math.SQRT1_2);input('phasor',2000);assert.ok(Number(q('#phasor-result').textContent)<.1);
+close(model('acpower',.8).value,960);input('acpower',1);assert.ok(q('#acpower-output').textContent.includes('Q=0.00'));
+close(model('bode',10).value,1100/(2*Math.PI));input('bode',1);assert.ok(Number(q('#bode-result').textContent)>300);
+assert.ok(model('laplace',0).message.includes('不存在'));input('laplace',1000);assert.ok(q('#laplace-output').textContent.includes('重根'));
+close(model('opamp',1).value,-10);input('opamp',2);assert.ok(q('#opamp-output').textContent.includes('不可達'));
+close(model('twoport',1).value,1/3);input('twoport',10);assert.ok(Number(q('#twoport-result').textContent)>.47);
+for(const [id,x] of [['power',11],['divider',0],['kcl',-1],['supernode',5],['mesh',25],['thevenin',0],['energy',11],['rc',0],['rl',0],['rlc',-1],['phasor',0],['acpower',1.1],['bode',0],['laplace',-1],['opamp',3],['twoport',0],['unknown',1]])assert.throws(()=>model(id,x),RangeError);
+assert.throws(()=>model('rc',NaN),RangeError);assert.throws(()=>model('rc',Infinity),RangeError);
+for(const el of document.querySelectorAll('.tf-lab .math-block'))assert.ok(el.querySelector('.katex'));
+for(const svg of document.querySelectorAll('.cir-plot')){assert.equal(svg.getAttribute('role'),'img');assert.ok(svg.querySelector('title'));assert.ok(!/NaN|Infinity/.test(svg.innerHTML));}
+let equations=0,examples=0;const figures=new Set();
+for(const lesson of window.COURSE.lessons){navigate(lesson.id);assert.equal(q('.lesson-header h1').textContent,lesson.title);assert.ok(q('.tf-task').textContent.includes(lesson.title));figures.add(q('.tf-figure img').getAttribute('src'));assert.equal(document.querySelectorAll('.chapter-link[aria-current="page"]').length,1);for(const a of document.querySelectorAll('.toc-links a'))assert.ok(document.getElementById(a.getAttribute('href').split('/')[1]));if(lesson.example){examples++;assert.equal(q('.example-download a').getAttribute('href'),'examples.zip');}const {document:doc}=parseHTML(`<!doctype html><html><body>${lesson.html}</body></html>`);for(const el of doc.querySelectorAll('.math-source,.math-block')){assert.ok(el.querySelector('.katex'));katex.renderToString(el.getAttribute('data-tex'),{throwOnError:true});equations++;}}
+assert.equal(figures.size,50);assert.ok(examples>20&&examples<96);assert.ok(equations>500);
+navigate('001-lumped-model');q('#complete-lesson').click();assert.equal(q('#progress-count').textContent,'1 / 96');q('#lesson-notes').value='先定方向，再列KCL與功率。';q('#lesson-notes').dispatchEvent(new Event('input'));navigate('055-series-rlc-ode');navigate('001-lumped-model');assert.equal(q('#lesson-notes').value,'先定方向，再列KCL與功率。');assert.equal(storage.get('learning-notes:fastapi:v1'),legacy);
+q('#open-search').click();for(const term of ['受控源','RMS','UIC','47','ABCD']){q('#search-input').value=term;q('#search-input').dispatchEvent(new Event('input'));assert.ok(document.querySelectorAll('.search-result').length,term);}q('#close-search').click();
+q('#menu-toggle').click();assert.equal(q('#menu-toggle').getAttribute('aria-expanded'),'true');q('#sidebar-shade').click();assert.equal(q('#menu-toggle').getAttribute('aria-expanded'),'false');
+navigate('overview');assert.equal(q('#power-result').textContent,'-48.00000');assert.equal(q('#divider-result').textContent,'6.00000');const ids=[...document.querySelectorAll('[id]')].map(el=>el.id);assert.equal(new Set(ids).size,ids.length);
+export const report={slug:'circuits',modules:16,units:96,figures:50,equations,examples,labs:'16 circuit, waveform and frequency mechanisms PASS',reader:'math/search/notes/progress/downloads/menu/remount PASS',isolation:'FastAPI notes preserved',limit:'DOM emulation, not real-browser layout'};

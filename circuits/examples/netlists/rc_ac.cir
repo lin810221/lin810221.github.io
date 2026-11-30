@@ -1,0 +1,12 @@
+RC frequency response; AC 1 is a formal amplitude
+V1 in 0 DC 0 AC 1
+R1 in out 1k
+C1 out 0 1u
+.control
+set wr_singlescale
+set wr_vecnames
+ac dec 15 10 10000
+wrdata result.dat vr(out) vi(out)
+quit
+.endc
+.end

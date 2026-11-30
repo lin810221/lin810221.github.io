@@ -1,0 +1,116 @@
+[
+  {
+    "name": "divider",
+    "mode": "dc",
+    "outputs": [
+      "v(out)",
+      "i(V1)"
+    ],
+    "expected": [
+      8,
+      -0.004
+    ]
+  },
+  {
+    "name": "supernode",
+    "mode": "dc",
+    "outputs": [
+      "v(a)",
+      "v(b)"
+    ],
+    "expected": [
+      1.5,
+      -0.5
+    ]
+  },
+  {
+    "name": "vcvs",
+    "mode": "dc",
+    "outputs": [
+      "v(out)"
+    ],
+    "expected": [
+      3
+    ]
+  },
+  {
+    "name": "vccs",
+    "mode": "dc",
+    "outputs": [
+      "v(out)"
+    ],
+    "expected": [
+      -2
+    ]
+  },
+  {
+    "name": "cccs",
+    "mode": "dc",
+    "outputs": [
+      "v(out)",
+      "i(Vsen)"
+    ],
+    "expected": [
+      -2,
+      0.001
+    ]
+  },
+  {
+    "name": "ccvs",
+    "mode": "dc",
+    "outputs": [
+      "v(out)"
+    ],
+    "expected": [
+      1
+    ]
+  },
+  {
+    "name": "dc_inductor",
+    "mode": "dc",
+    "outputs": [
+      "v(out)",
+      "i(L1)"
+    ],
+    "expected": [
+      0,
+      0.01
+    ]
+  },
+  {
+    "name": "spice_suffix",
+    "mode": "dc",
+    "outputs": [
+      "i(V1)",
+      "i(V2)"
+    ],
+    "expected": [
+      -1000,
+      -1e-06
+    ]
+  },
+  {
+    "name": "rc_ac",
+    "mode": "ac"
+  },
+  {
+    "name": "rc_step",
+    "mode": "transient"
+  },
+  {
+    "name": "rl_step",
+    "mode": "transient"
+  },
+  {
+    "name": "rlc_under",
+    "mode": "transient"
+  },
+  {
+    "name": "rlc_critical",
+    "mode": "transient"
+  },
+  {
+    "name": "rlc_over",
+    "mode": "transient"
+  }
+]

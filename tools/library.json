@@ -37,13 +37,14 @@
     },
     {
       "id": "engineering",
-      "title": "軟體與資料工程",
-      "english": "SOFTWARE & DATA ENGINEERING",
+      "title": "工程與技術",
+      "english": "ENGINEERING & TECHNOLOGY",
       "symbol": "⌘",
-      "description": "從可靠的資料，到能測試與維護的完整服務。",
+      "description": "從電路與系統，到可靠資料和可維護的完整服務。",
       "groups": [
         "資料庫與資料工程",
-        "網站開發"
+        "網站開發",
+        "電子電路與半導體"
       ]
     },
     {
@@ -102,7 +103,10 @@
     "sql": "SQL",
     "data-engineering": "資料工程",
     "multimodal": "多模態",
-    "documents": "文件 AI"
+    "documents": "文件 AI",
+    "circuits": "電路",
+    "electronics": "電子工程",
+    "simulation": "模擬與建模"
   },
   "featuredTags": [
     "python",
@@ -1107,6 +1111,38 @@
           "12 個互動實驗"
         ],
         "action": "從請求契約，走到可靠交付",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "circuits": {
+      "domain": "engineering",
+      "group": "電子電路與半導體",
+      "level": "intro",
+      "order": 10,
+      "title": "電路學",
+      "prerequisite": "代數與基本函數即可開始；微積分、複數與矩陣逐步引入，程式為選讀",
+      "tags": [
+        "circuits",
+        "electronics",
+        "simulation",
+        "evaluation"
+      ],
+      "description": "從電壓電流、KCL與KVL，走到暫態、交流功率、濾波、拉氏與二埠。沿電路圖與波形手算，再選讀MNA和ngspice交叉驗證。",
+      "coverCaption": "CONNECT → SOLVE → UNDERSTAND",
+      "classicOrder": 29,
+      "classic": {
+        "name": "Circuit Theory",
+        "subtitle": "電路學",
+        "eyebrow": "CIRCUIT THEORY",
+        "description": "從一個節點和一條支路，走到RC、RL、RLC、相量、功率與頻率響應。用原創電路圖、互動波形與CircuitBench，建立能自行驗算的電路基礎。",
+        "extraMeta": [
+          "50 張原創圖解・手算與圖解主線",
+          "16 個互動實驗・24 個選讀計算"
+        ],
+        "action": "從讀圖開始，理解電路如何運作",
         "artClasses": [
           "subject-art",
           "transformer-art"

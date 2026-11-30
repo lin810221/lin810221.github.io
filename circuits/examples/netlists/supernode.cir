@@ -1,0 +1,13 @@
+supernode: trusted low-voltage teaching fixture
+V1 a b 2
+I1 0 a 1m
+R1 a 0 1k
+R2 b 0 1k
+.control
+set wr_singlescale
+set wr_vecnames
+op
+wrdata result.dat v(a) v(b)
+quit
+.endc
+.end

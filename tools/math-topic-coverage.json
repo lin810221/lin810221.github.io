@@ -3501,6 +3501,887 @@
         ]
       },
       "policy": "期限、重試、上下文預算、冪等識別、SSE游標、限流、Little定律、尾延遲與程序記憶體使用LaTeX定義符號、範圍、假設及算例；API程式碼保留程式碼格式。"
+    },
+    "circuits": {
+      "units": 96,
+      "formulaSections": {
+        "001-lumped-model": [
+          {
+            "heading": "尺度條件與反例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "002-charge-current": [
+          {
+            "heading": "定義和單位",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "直接算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "003-voltage-reference": [
+          {
+            "heading": "電壓的兩個端點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "選擇參考不改變物理差值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "004-passive-sign": [
+          {
+            "heading": "先標電壓再標電流",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "十二伏特分壓器",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "守恆檢查",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-energy-units": [
+          {
+            "heading": "從瞬間變化到累積能量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "前綴與量綱",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-schematic-topology": [
+          {
+            "heading": "串聯與並聯的必要條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-ohms-law": [
+          {
+            "heading": "模型與適用條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "斜率與功率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-series-parallel": [
+          {
+            "heading": "串聯由共同電流推出",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "並聯由共同電壓推出",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-loaded-divider": [
+          {
+            "heading": "未負載分壓",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "負載後重建網路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-current-divider": [
+          {
+            "heading": "由KCL推分流",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-real-sources": [
+          {
+            "heading": "電壓源加串聯內阻",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-meters-loading": [
+          {
+            "heading": "電壓表是並聯負載",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-kcl-charge": [
+          {
+            "heading": "守恆到方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "未知電壓的例子",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-kvl-energy": [
+          {
+            "heading": "電位差的望遠鏡和",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "串聯分壓算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-independent-equations": [
+          {
+            "heading": "數清楚節點與支路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-orientation-signs": [
+          {
+            "heading": "電阻支路的完整記法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-conservation-checks": [
+          {
+            "heading": "四種有不同目的的檢查",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "有量綱的誤差要按列比較",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-kirchhoff-workshop": [
+          {
+            "heading": "練習網路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-nodal-basic": [
+          {
+            "heading": "列式的固定步驟",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "兩未知節點算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-supernode": [
+          {
+            "heading": "完整兩條方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-dependent-sources": [
+          {
+            "heading": "四種理想關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-dependent-nodal": [
+          {
+            "heading": "單端口受控算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-mna-stamping": [
+          {
+            "heading": "為何加入電流未知數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-nodal-workshop": [
+          {
+            "heading": "矛盾的來源",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-mesh-currents": [
+          {
+            "heading": "完整算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-supermesh": [
+          {
+            "heading": "約束方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "二網目算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-mesh-dependent": [
+          {
+            "heading": "一網目受控算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-superposition": [
+          {
+            "heading": "分開來源算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "功率有交叉項",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-source-transform": [
+          {
+            "heading": "兩種表示如何對應",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-analysis-selection": [
+          {
+            "heading": "完整解答的六步",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-thevenin": [
+          {
+            "heading": "端口關係先定方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "分壓器算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-norton": [
+          {
+            "heading": "電流源表示",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-test-source": [
+          {
+            "heading": "為何只合併電阻會錯",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "受控算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-maximum-power": [
+          {
+            "heading": "正電阻負載的功率函數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "035-delta-star": [
+          {
+            "heading": "三端口參數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "反向公式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-equivalent-tolerance": [
+          {
+            "heading": "容差不是量測不確定度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-capacitor-law": [
+          {
+            "heading": "元件關係與方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-inductor-law": [
+          {
+            "heading": "元件關係與方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-stored-energy": [
+          {
+            "heading": "從功率積分推能量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-storage-equivalents": [
+          {
+            "heading": "無耦合電容等效",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "無互感電感等效",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-initial-continuity": [
+          {
+            "heading": "三個時間記號",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-state-description": [
+          {
+            "heading": "為什麼需要狀態",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "RC的一個狀態",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-rc-natural": [
+          {
+            "heading": "從KCL到微分方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-rc-step": [
+          {
+            "heading": "建立方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "零初值五伏特算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-rc-general": [
+          {
+            "heading": "一般形式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-loaded-rc": [
+          {
+            "heading": "真正拓撲",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一起算兩個量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "047-piecewise-rc": [
+          {
+            "heading": "分段式的結構",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-rc-interpretation": [
+          {
+            "heading": "指標需要定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-rl-natural": [
+          {
+            "heading": "封閉電阻電感回路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-rl-step": [
+          {
+            "heading": "建立一階方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-rl-equivalent-tau": [
+          {
+            "heading": "電感端的等效",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-rl-switching": [
+          {
+            "heading": "切換前後的狀態",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-first-order-duality": [
+          {
+            "heading": "同一種一階形狀",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-rl-workshop": [
+          {
+            "heading": "練習條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "055-series-rlc-ode": [
+          {
+            "heading": "從KVL消去電流",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "初始導數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-rlc-roots": [
+          {
+            "heading": "正規化串聯方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-underdamped": [
+          {
+            "heading": "欠阻尼零初值步階",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "峰值和過衝",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-critical-overdamped": [
+          {
+            "heading": "臨界零初值步階",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "過阻尼的兩個模態",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-rlc-state-energy": [
+          {
+            "heading": "狀態形式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "無來源能量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-rlc-spice": [
+          {
+            "heading": "逐點比較",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-sinusoid-rms": [
+          {
+            "heading": "正弦表示",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "RMS定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-complex-arithmetic": [
+          {
+            "heading": "複數的兩種表示",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "三加四倍虛數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "063-phasor-convention": [
+          {
+            "heading": "本課的統一定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "064-impedance-admittance": [
+          {
+            "heading": "由元件式推阻抗",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-ac-nodal": [
+          {
+            "heading": "複數方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "RC截止例子",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-steady-transient": [
+          {
+            "heading": "完整解的組成",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-instant-average-power": [
+          {
+            "heading": "從相乘推平均",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-complex-power": [
+          {
+            "heading": "統一定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "正負與功率三角形",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "069-power-factor-correction": [
+          {
+            "heading": "單頻理想補償",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "070-ac-matching": [
+          {
+            "heading": "一般複負載",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "負載只能純電阻時",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-balanced-three-phase": [
+          {
+            "heading": "正相序的相量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "三相功率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "072-ac-power-workshop": [
+          {
+            "heading": "可獨立重算的例子",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "073-transfer-function": [
+          {
+            "heading": "零初值輸入輸出比",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "RC低通推導",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "074-high-low-pass": [
+          {
+            "heading": "一階RC低通",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "高通的取法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "075-bode-plots": [
+          {
+            "heading": "電壓增益的分貝",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "076-resonance-bandwidth": [
+          {
+            "heading": "串聯電流共振",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "077-cascade-loading": [
+          {
+            "heading": "兩段同值無緩衝RC",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "078-frequency-workshop": [
+          {
+            "heading": "負載RC設計情境",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "079-unilateral-laplace": [
+          {
+            "heading": "轉換定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "常用對照",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "080-initial-sources": [
+          {
+            "heading": "電容轉換",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "電感轉換",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "081-partial-fractions": [
+          {
+            "heading": "RC零初值步階",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一般單根留數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "082-poles-zeros": [
+          {
+            "heading": "定義與消去",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "083-value-theorems": [
+          {
+            "heading": "初值定理",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "終值定理",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "084-laplace-workshop": [
+          {
+            "heading": "完整題目",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "085-ideal-opamp": [
+          {
+            "heading": "開迴路模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "086-opamp-circuits": [
+          {
+            "heading": "反相增益",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "非反相與緩衝",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "087-finite-opamp": [
+          {
+            "heading": "有限直流增益的反相器",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "頻寬與轉換速率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "088-mutual-transformer": [
+          {
+            "heading": "耦合電感關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "理想變壓器端口",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "089-two-port": [
+          {
+            "heading": "端口方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "級聯用ABCD",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "090-abcd-loading": [
+          {
+            "heading": "基本元件鏈矩陣",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "負載條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "091-circuitbench-model": [
+          {
+            "heading": "共同解析基準",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "092-circuitbench-run": [
+          {
+            "heading": "雜湊驗證",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "094-errors-tolerances": [
+          {
+            "heading": "一階時間常數敏感度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "095-integrated-review": [
+          {
+            "heading": "守恆與極限",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "096-sources": [
+          {
+            "heading": "可重現資料的界線",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "電路量、守恆、元件、等效、暫態、相量、功率、頻率響應、拉氏、運放與二埠的公式都在對應小節定義符號、條件及算例；API與指令維持程式碼格式。"
     }
   }
 }

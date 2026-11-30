@@ -1,0 +1,13 @@
+rlc_over: known initial state; do not replace UIC by default operating point
+V1 in 0 DC 1
+R1 in mid 40
+L1 mid out 10m IC=0
+C1 out 0 100u IC=0
+.control
+set wr_singlescale
+set wr_vecnames
+tran 10u 10m 0 10u uic
+wrdata result.dat v(out)
+quit
+.endc
+.end
