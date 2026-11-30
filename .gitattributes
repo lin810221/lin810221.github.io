@@ -12,3 +12,5 @@
 *.woff2 binary
 *.ttf binary
 *.onnx binary
+# Recorded numerical evidence manifests hash original bytes, including newlines.
+semiconductors/examples/verification/* -text whitespace=cr-at-eol

@@ -1,0 +1,29 @@
+{
+  "checked": "2026-11-30",
+  "python": "3.15.2",
+  "dependencies": {},
+  "units": 72,
+  "figures": 54,
+  "labs": 18,
+  "coreTests": 47,
+  "referenceEntrypoints": 12,
+  "model": "1D equilibrium Poisson; nondegenerate, fully ionized Si at 300 K",
+  "gridNodes": [
+    257,
+    513,
+    1025
+  ],
+  "referenceNodes": 2049,
+  "hardware": "not measured",
+  "biasedTCAD": "not executed",
+  "quantum": "not executed",
+  "browser": "No connected browser: selection failed and discovery returned none; DOM and SVG raster previews checked separately",
+  "constants": "NIST CODATA2022, latest available adjustment checked on authoring date",
+  "roadmap": "IRDS2026 edition still publishing; no unpublished More Moore claims",
+  "parameters": {
+    "ni_cm3": 10000000000.0,
+    "eps_relative": 11.7,
+    "calibration": "explicit teaching parameters, not process guarantee"
+  },
+  "glossaryTerms": 109
+}

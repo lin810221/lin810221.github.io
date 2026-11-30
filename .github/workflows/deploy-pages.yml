@@ -54,6 +54,8 @@ jobs:
           python tools/fetch_qa.py
           python tools/digital_reference_vectors.py --output .qa/digital-reference-vectors.json
           node tools/test-digital-reader.mjs
+          python tools/semiconductor_reference_vectors.py --output .qa/semiconductor-reference-vectors.json
+          node tools/test-semiconductor-reader.mjs
           node tools/test-library.mjs
 
       - name: Verify math boundaries, encoding and all-course illustration coverage
@@ -88,6 +90,9 @@ jobs:
 
       - name: Verify digital logic source, diagrams and reproducible evidence
         run: python -m unittest discover -s tools -p test_digital_materials.py -v
+
+      - name: Verify semiconductor physics diagrams and numerical evidence
+        run: python -m unittest discover -s tools -p test_semiconductor_materials.py -v
 
       - name: Validate pages, links, and offline fonts
         run: python tools/validate.py
@@ -557,8 +562,25 @@ jobs:
       - name: Confirm known defects are rejected by testbenches
         run: python digital-logic/examples/verify_mutations.py --report .qa/digital-mutations.json
 
+  semiconductors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up validated stable runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+      - name: Check stable limits and charge conservation
+        run: python -m unittest discover -s semiconductors/examples -p test_examples.py -v
+      - name: Execute equilibrium Poisson and grid study
+        run: python semiconductors/examples/devicebench.py --output .qa/semiconductor-report
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

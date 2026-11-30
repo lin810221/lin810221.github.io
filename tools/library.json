@@ -107,7 +107,8 @@
     "circuits": "電路",
     "electronics": "電子工程",
     "simulation": "模擬與建模",
-    "digital-logic": "數位邏輯"
+    "digital-logic": "數位邏輯",
+    "semiconductors": "半導體"
   },
   "featuredTags": [
     "python",
@@ -245,6 +246,18 @@
         "analog-electronics"
       ],
       "note": "三課都有獨立主線；這是跨觀點閱讀順序，不是要求先學半導體才能開始數位邏輯。"
+    },
+    {
+      "id": "device-physics",
+      "domain": "engineering",
+      "title": "從載子到電路行為",
+      "description": "先理解元件物理，再接上偏壓、放大與電路分析。",
+      "courses": [
+        "semiconductors",
+        "analog-electronics",
+        "circuits"
+      ],
+      "note": "三門課皆有獨立主線；順序依物理問題串聯，並非要求先修完半導體才能學電路。"
     }
   ],
   "courses": {
@@ -1231,6 +1244,37 @@
           "18 個互動實驗・12 個實測HDL案例"
         ],
         "action": "讀懂位元，設計狀態與時間",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "semiconductors": {
+      "domain": "engineering",
+      "group": "電子電路與半導體",
+      "level": "foundation",
+      "order": 30,
+      "title": "半導體物理與元件",
+      "prerequisite": "可由圖解開始；建議高中物理與微積分，必要斜率和積分隨課解釋",
+      "tags": [
+        "semiconductors",
+        "electronics",
+        "simulation"
+      ],
+      "description": "從晶體、能帶、載子與Poisson，到PN、MOS、BJT、功率、光電與GAA。以54張圖、18個互動實驗和真正數值解連起物理與電性。",
+      "coverCaption": "BANDS → CARRIERS → DEVICES",
+      "classicOrder": 32,
+      "classic": {
+        "name": "Semiconductor Devices",
+        "subtitle": "半導體物理與元件",
+        "eyebrow": "SEMICONDUCTOR PHYSICS & DEVICES",
+        "description": "看懂能帶與載子如何形成電流，用剖面、場與特性曲線理解PN、MOS與BJT，再走到功率、光電和現代結構。用可重現Poisson專題檢查近似。",
+        "extraMeta": [
+          "54 張圖解・72 個閱讀單元",
+          "18 個互動實驗・DeviceBench數值專題"
+        ],
+        "action": "從能帶與載子，讀懂元件",
         "artClasses": [
           "subject-art",
           "transformer-art"

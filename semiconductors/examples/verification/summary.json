@@ -1,0 +1,75 @@
+{
+  "model": "1D equilibrium Poisson, Boltzmann, fully ionized, 300 K silicon",
+  "python": "3.15.2",
+  "temperature_K": 300,
+  "ni_m3": 1e+16,
+  "na_m3": 1e+22,
+  "nd_m3": 1e+23,
+  "half_length_m": 1.2e-06,
+  "eps_relative": 11.7,
+  "reference_nodes": 2049,
+  "grid_records": [
+    {
+      "iterations": 4,
+      "normalized_residual": 1.468451795970241e-12,
+      "built_in": 0.7738435813203384,
+      "peak_field": 4446062.196167932,
+      "gauss_error": 7.041642525647774e-13,
+      "integrated_charge": -3.4223715504880566e-15,
+      "boundary_flux": 2.0434797155432393e-14,
+      "mass_action_error": 3.3306690738754696e-16,
+      "nodes": 257
+    },
+    {
+      "iterations": 4,
+      "normalized_residual": 3.920425795704488e-13,
+      "built_in": 0.7738435813203384,
+      "peak_field": 4487170.523453029,
+      "gauss_error": 6.887734041182846e-13,
+      "integrated_charge": -5.2391305557490356e-15,
+      "boundary_flux": 1.959689318369917e-14,
+      "mass_action_error": 3.3306690738754696e-16,
+      "nodes": 513
+    },
+    {
+      "iterations": 4,
+      "normalized_residual": 1.0158982538891849e-13,
+      "built_in": 0.7738435813203384,
+      "peak_field": 4509072.800219134,
+      "gauss_error": 6.843735771539717e-13,
+      "integrated_charge": -5.7896457533738694e-15,
+      "boundary_flux": 1.939079088904151e-14,
+      "mass_action_error": 3.3306690738754696e-16,
+      "nodes": 1025
+    }
+  ],
+  "potential_max_difference_to_reference_V": [
+    0.000479128995870326,
+    0.00011387716866761988,
+    2.273099651728394e-05
+  ],
+  "depletion": {
+    "vbi": 0.7738435813203123,
+    "barrier": 0.7738435813203123,
+    "width": 3.317798693872305e-07,
+    "xp": 3.016180630793005e-07,
+    "xn": 3.0161806307930047e-08,
+    "emax": 4664801.289780095,
+    "capacitance": 0.0003122371398580914
+  },
+  "depletion_peak_relative_difference": 0.03338373488751589,
+  "source_hash_mode": "SHA256 of UTF-8 source with CRLF normalized to LF",
+  "source_sha256": {
+    "device_core.py": "d204bca2fdbe5999d43a1a6868547596ca6abffdb68d4e015d76d6c15a489c41",
+    "devicebench.py": "a368f02bef88654afc78ccbace13709095f8269126bc65c618f10f9d4cbfd482",
+    "run_models.py": "61d8011b464534d89d27faa8eb0014df9c65cf471a6277cb3895a9951bd7e211",
+    "test_examples.py": "9ba9f8e3d690bc1ec7e8b4232f6bf2949d460bf17c4c5ae3d6675b0c5e8bd261"
+  },
+  "limits": [
+    "no applied bias",
+    "no current continuity solve",
+    "no degeneracy",
+    "no quantum confinement",
+    "no measured hardware"
+  ]
+}

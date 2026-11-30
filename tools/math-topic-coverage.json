@@ -5336,6 +5336,629 @@
         ]
       },
       "policy": "數制、布林、化簡、算術、狀態、時序、握手與功耗在對應段落定義符號、範圍、條件和算例；硬體介面與四態語意不以裸算式或程式碼取代數學。"
+    },
+    "semiconductors": {
+      "units": 72,
+      "formulaSections": {
+        "001-scope": [
+          {
+            "heading": "用量綱檢查模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "002-units": [
+          {
+            "heading": "從厘米轉到米",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "體量、面量與總量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "003-energy-potential": [
+          {
+            "heading": "先固定正電荷定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "同材質能帶的彎曲",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "004-approximations": [
+          {
+            "heading": "兩種誤差分別驗收",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-crystal-bonds": [
+          {
+            "heading": "從週期到能帶",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-bands-gap": [
+          {
+            "heading": "導帶與價帶",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "電洞是有用的準粒子",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-effective-mass": [
+          {
+            "heading": "橫軸先看清楚",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-direct-indirect": [
+          {
+            "heading": "光子的能量與動量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-density-states": [
+          {
+            "heading": "能態與佔據分別處理",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "有效態密度是積分後的簡化",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-fermi-dirac": [
+          {
+            "heading": "機率在費米能階為一半",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "低佔據才近似指數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-intrinsic": [
+          {
+            "heading": "平衡下的兩個關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-fermi-level": [
+          {
+            "heading": "濃度與費米位置",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "每十倍濃度對應約60mV",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-donors-acceptors": [
+          {
+            "heading": "游離後誰在移動",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "多數近似與少數補算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-compensation": [
+          {
+            "heading": "同時解兩個條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-temperature-ionization": [
+          {
+            "heading": "三個溫區是機制，不是固定溫度表",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "高摻雜的另一條界線",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-fermi-doping": [
+          {
+            "heading": "費米移動是對數關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-drift": [
+          {
+            "heading": "負電荷的兩次負號",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-diffusion": [
+          {
+            "heading": "從粒子通量推電流",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "完整輸運方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-einstein-hall": [
+          {
+            "heading": "同一局部平衡的兩個輸運係數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "Hall係數的條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-scattering-highfield": [
+          {
+            "heading": "為何提高場不會永遠線性增速",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "長度尺度也會使近似失效",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-generation-recombination": [
+          {
+            "heading": "平衡中也有生成與復合",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "陷阱輔助SRH",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-lifetime-length": [
+          {
+            "heading": "均勻低注入的時間衰減",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "半無限穩態的空間衰減",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-continuity": [
+          {
+            "heading": "電子與電洞的符號不同",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-quasi-fermi": [
+          {
+            "heading": "兩種載子的統計參數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-poisson": [
+          {
+            "heading": "電場與電位的連結",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-debye": [
+          {
+            "heading": "小擾動線性化",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-band-bending": [
+          {
+            "heading": "畫圖的固定順序",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-equilibrium-balance": [
+          {
+            "heading": "直接代回輸運式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-built-in": [
+          {
+            "heading": "接觸前後的改變",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-depletion-width": [
+          {
+            "heading": "分段固定電荷",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-pn-field": [
+          {
+            "heading": "從電荷積分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "面積是電位差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-junction-capacitance": [
+          {
+            "heading": "每面積電容",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-minority-boundary": [
+          {
+            "heading": "邊界由接面決定",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "再由復合與遠端接點決定尾巴",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-shockley": [
+          {
+            "heading": "從兩側少數載子斜率得到總電流",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "035-diode-dynamics": [
+          {
+            "heading": "工作點附近的電導",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "儲存電荷與擴散電容",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-breakdown": [
+          {
+            "heading": "兩種高場機制",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-schottky": [
+          {
+            "heading": "功函數與電子親和力",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-ohmic": [
+          {
+            "heading": "低電阻接觸的不同方法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-heterojunction": [
+          {
+            "heading": "先定義位差方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-contact-identification": [
+          {
+            "heading": "等效電路只是觀察起點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-mos-flatband": [
+          {
+            "heading": "先定義p型體、n通道案例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-mos-regimes": [
+          {
+            "heading": "p型體的三段變化",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "強反轉的常用定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-mos-charge": [
+          {
+            "heading": "理想平衡的電荷關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "空乏近似給入門門檻",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-mos-cv": [
+          {
+            "heading": "兩個電容串聯的來源",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-mosfet-structure": [
+          {
+            "heading": "從MOS電容多出沿通道方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-mosfet-current": [
+          {
+            "heading": "線性區積分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "夾止後的理想飽和",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "047-transconductance": [
+          {
+            "heading": "兩個不同方向的斜率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "簡化輸出斜率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-body-effect": [
+          {
+            "heading": "源體反偏提高NMOS門檻",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-subthreshold": [
+          {
+            "heading": "半對數曲線的斜率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-dibl-short-channel": [
+          {
+            "heading": "區分三個概念",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-mobility-capacitance": [
+          {
+            "heading": "電容來自端電荷",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-variability": [
+          {
+            "heading": "對數電流放大門檻差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-bjt-injection": [
+          {
+            "heading": "NPN主動區的偏壓",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-bjt-base": [
+          {
+            "heading": "先定義短基極條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "055-bjt-regions": [
+          {
+            "heading": "一組一致的端點約定",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-early-transit": [
+          {
+            "heading": "有效基寬隨偏壓改變",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "速度需要處理儲存電荷",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-drift-region": [
+          {
+            "heading": "一維單邊漂移區估計",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-power-mos-igbt": [
+          {
+            "heading": "垂直功率MOS的多個電阻",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-sic-gan": [
+          {
+            "heading": "相同條件比較損耗",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-thermal-soa": [
+          {
+            "heading": "穩態與暫態分開",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-absorption": [
+          {
+            "heading": "能量與深度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-led": [
+          {
+            "heading": "復合通道的競爭",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "從內部到外部",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "063-photodiode": [
+          {
+            "heading": "量子效率到響應度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "反偏的好處和代價",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "064-solar-cell": [
+          {
+            "heading": "明確定義輸出方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "最大功率和填充因子",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-finfet-gaa": [
+          {
+            "heading": "幾何寬度的教學估計",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-highk-soi": [
+          {
+            "heading": "等效氧化層厚度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-compact-quantum": [
+          {
+            "heading": "量子侷限何時不可忽略",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-roadmap": [
+          {
+            "heading": "比較指標必須同時固定",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "069-devicebench-spec": [
+          {
+            "heading": "本專題實際解什麼",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "070-newton-poisson": [
+          {
+            "heading": "離散殘差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-verify-project": [
+          {
+            "heading": "三個互相獨立的檢查",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "各主題分別列出展示公式、符號、模型假設與算例；能量與電位、載子與傳統電流方向、每面積與總量不可混用。"
     }
   }
 }
