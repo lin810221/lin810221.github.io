@@ -108,7 +108,8 @@
     "electronics": "電子工程",
     "simulation": "模擬與建模",
     "digital-logic": "數位邏輯",
-    "semiconductors": "半導體"
+    "semiconductors": "半導體",
+    "signals": "訊號與系統"
   },
   "featuredTags": [
     "python",
@@ -270,6 +271,18 @@
         "packaging-reliability"
       ],
       "note": "三門課保留各自完整定義；由元件物理、晶圓製程走到封裝、測試與可靠度，不把模型計算當實體製造或資格驗證。"
+    },
+    {
+      "id": "signal-foundations",
+      "title": "訊號到電路響應",
+      "description": "先建立時間與頻率表示，再把系統模型接回電路與放大器。",
+      "courses": [
+        "signals-systems",
+        "circuits",
+        "analog-electronics"
+      ],
+      "domain": "engineering",
+      "note": "訊號與電路可交錯讀；物理電路近似條件仍須另外驗證。"
     }
   ],
   "courses": {
@@ -1351,6 +1364,38 @@
           "22 個互動實驗・PackageBench整合專題"
         ],
         "action": "看懂結構，讀懂測試與可靠度證據",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "signals-systems": {
+      "domain": "engineering",
+      "group": "電子電路與半導體",
+      "level": "foundation",
+      "order": 15,
+      "title": "訊號與系統",
+      "prerequisite": "必要複數與積分隨課解釋；建議高中數學與微積分，程式為選讀",
+      "tags": [
+        "signals",
+        "electronics",
+        "data-analysis",
+        "evaluation"
+      ],
+      "description": "從CT／DT訊號、LTI與卷積，到傅立葉、取樣、拉普拉斯、Z轉換與濾波。以波形、頻譜、極零圖和可重算音訊專題串起觀念。",
+      "coverCaption": "TIME → FREQUENCY → RESPONSE",
+      "classicOrder": 35,
+      "classic": {
+        "name": "Signals & Systems",
+        "subtitle": "訊號與系統",
+        "eyebrow": "THE SIGNALS & SYSTEMS FIELD GUIDE",
+        "description": "在時間、頻率和複平面之間來回理解。先用波形與手算建立LTI和卷積，再以轉換、ROC、取樣與濾波分析系統。",
+        "extraMeta": [
+          "72 張原創圖解・96 個閱讀單元",
+          "24 個互動實驗・SignalBench與合成音訊"
+        ],
+        "action": "讀懂波形、頻譜與系統響應",
         "artClasses": [
           "subject-art",
           "transformer-art"

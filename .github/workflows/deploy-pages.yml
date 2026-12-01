@@ -60,7 +60,12 @@ jobs:
           node tools/test-fabrication-reader.mjs
           python tools/package_reference_vectors.py --output .qa/package-reference-vectors.json
           node tools/test-package-reader.mjs
+          python tools/signals_reference_vectors.py --output .qa/signals-reference-vectors.json
+          node tools/test-signals-reader.mjs
           node tools/test-library.mjs
+
+      - name: Verify signals formulas, source correspondence and portable audio/data bundles
+        run: python -m unittest discover -s tools -p test_signals_materials.py -v
 
       - name: Verify math boundaries, encoding and all-course illustration coverage
         run: python -m unittest discover -s tools -p 'test_site_*.py' -v
@@ -623,8 +628,25 @@ jobs:
       - name: Execute thermal, censored life and guard analyses on explicit synthetic data
         run: python packaging-reliability/examples/packagebench.py --output .qa/package-report
 
+  signals_systems:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up validated stable signal calculation runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+      - name: Verify transform conventions, identities, ROC and initial states
+        run: python -m unittest discover -s signals-systems/examples -p test_examples.py -v
+      - name: Execute synthetic convolution, spectra, PCM and convergence analysis
+        run: python signals-systems/examples/signalbench.py --output .qa/signals-report
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -1,0 +1,21 @@
+{
+  "checked": "2026-12-01",
+  "python": "3.15.2",
+  "pythonSource": "https://www.python.org/downloads/release/python-3152/",
+  "dependencies": "standard library only",
+  "tests": 66,
+  "cliModels": 16,
+  "chapters": 24,
+  "units": 96,
+  "figures": 72,
+  "browserLabs": 24,
+  "glossaryTerms": 132,
+  "physicalMeasurement": "not executed",
+  "audio": "synthetic mono PCM16, shared gain, full causal output",
+  "originalSources": [
+    "MIT6.003 Fall2011",
+    "MIT RES6.007 Spring2011 public resource; developed1987",
+    "Steven W Smith DSP Guide"
+  ],
+  "browserVisual": "not verified without a connected browser"
+}

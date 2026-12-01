@@ -1,0 +1,74 @@
+{
+  "provenance": "Original analytic synthetic signals; NOT acquired audio or laboratory observations",
+  "python": "3.15.2",
+  "sample_rate_hz": 8192,
+  "input_samples": 4096,
+  "fir_taps": 65,
+  "full_output_samples": 4160,
+  "fft_convolution_length": 8192,
+  "spectrum_block_start": 128,
+  "spectrum_block_samples": 2048,
+  "spectrum_bin_hz": 4.0,
+  "max_fft_linear_convolution_error": 3.342289240931595e-14,
+  "max_fir_prefix_error": 5.551115123125783e-16,
+  "parseval_absolute_error": 2.751221472863108e-11,
+  "fir_delay_samples": 32,
+  "tone_results": [
+    {
+      "frequency_hz": 440,
+      "input_amplitude": 0.5499999999999985,
+      "output_amplitude": 0.5510582885461844,
+      "analytic_output_amplitude": 0.5510582885461868,
+      "gain_db": 0.016696991328549342
+    },
+    {
+      "frequency_hz": 2800,
+      "input_amplitude": 0.25000000000000017,
+      "output_amplitude": 7.63436059450462e-06,
+      "analytic_output_amplitude": 7.634360594510249e-06,
+      "gain_db": -90.30334679001056
+    }
+  ],
+  "alias_max_sample_difference": 6.150635556423367e-14,
+  "ct_convergence": [
+    {
+      "panels": 10,
+      "max_error_over_0_to_5s": 0.0003973123953597002
+    },
+    {
+      "panels": 20,
+      "max_error_over_0_to_5s": 9.939373407628904e-05
+    },
+    {
+      "panels": 40,
+      "max_error_over_0_to_5s": 2.4852540564473946e-05
+    },
+    {
+      "panels": 80,
+      "max_error_over_0_to_5s": 6.213391907233801e-06
+    },
+    {
+      "panels": 160,
+      "max_error_over_0_to_5s": 1.553364025880244e-06
+    }
+  ],
+  "window_record_samples": 128,
+  "window_record_rate_hz": 1024,
+  "window_zero_padded_fft": 1024,
+  "source_hash_mode": "SHA256 of UTF-8 sources with CRLF normalized to LF",
+  "source_sha256": {
+    "signal_core.py": "f8cd1a0b8268cf321b87eabef91b5c57781ac99e1f575497258b1282336a6701",
+    "signalbench.py": "67c7f9355485f32477de846e8f8255e143dd253cba55a4e5826b611fc0d7b5e9",
+    "run_models.py": "0c50f4c94d7da5ca7e66fb1ca65be167dda4dd10b3061a67c37cffadd9f44f55",
+    "test_examples.py": "a16cdb50835f7c08958841cdfa53350e1ceac65642b362b3d2d27856b5b34c75"
+  },
+  "limits": [
+    "finite sampled records are not full CT transforms",
+    "FIR full output preserves startup and tail",
+    "spectrum compares coherent steady-state interior blocks",
+    "window zero padding interpolates a finite record transform and does not create resolving power",
+    "finite sinc interpolation omits unobserved tails",
+    "no physical ADC, microphone or circuit measurement",
+    "audio is normalized synthetic PCM16 with shared gain; play only on user request"
+  ]
+}

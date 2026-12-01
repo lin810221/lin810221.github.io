@@ -1,0 +1,2308 @@
+{
+  "slug": "signals-systems",
+  "title": "訊號與系統完整教學",
+  "shortTitle": "訊號與系統",
+  "updated": "2026-12-01",
+  "baseline": "時間、頻率、轉換與系統響應",
+  "footerLabel": "THE SIGNALS & SYSTEMS FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleFileExtensions": [
+    ".wav"
+  ],
+  "exampleExcludeDirectories": [
+    ".runtime",
+    "reports"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md",
+    "assets/audio/input.wav",
+    "assets/audio/filtered.wav"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 60,
+  "searchHint": "搜尋 卷積、傅立葉、ROC、取樣、混疊、Laplace、Z轉換、FFT…",
+  "groups": [
+    {
+      "id": "map",
+      "number": "01",
+      "title": "訊號、系統與分析的共同語言",
+      "description": "時間、索引、單位、能量與模型證據。"
+    },
+    {
+      "id": "complex",
+      "number": "02",
+      "title": "複數、複指數與正交",
+      "description": "相位、Euler公式、模態與內積。"
+    },
+    {
+      "id": "ct-signals",
+      "number": "03",
+      "title": "連續時間基本訊號",
+      "description": "階躍、矩形、正弦與Dirac脈衝。"
+    },
+    {
+      "id": "dt-signals",
+      "number": "04",
+      "title": "離散時間基本訊號",
+      "description": "單位脈衝、幾何序列、頻率等價與週期。"
+    },
+    {
+      "id": "operations",
+      "number": "05",
+      "title": "訊號變換與分解",
+      "description": "平移、反轉、伸縮、奇偶及共軛。"
+    },
+    {
+      "id": "properties",
+      "number": "06",
+      "title": "系統性質與反例",
+      "description": "線性、時不變、因果、記憶與BIBO。"
+    },
+    {
+      "id": "lti",
+      "number": "07",
+      "title": "LTI與脈衝響應",
+      "description": "由疊加得到卷積、階躍及系統組合。"
+    },
+    {
+      "id": "ct-convolution",
+      "number": "08",
+      "title": "連續卷積與數值積分",
+      "description": "翻轉平移、重疊、解析解與收斂。"
+    },
+    {
+      "id": "dt-convolution",
+      "number": "09",
+      "title": "離散卷積、相關與索引",
+      "description": "完整線性結果、複數共軛與多項式。"
+    },
+    {
+      "id": "equations",
+      "number": "10",
+      "title": "微分、差分與初始狀態",
+      "description": "總響應、自然模式、零輸入與零狀態。"
+    },
+    {
+      "id": "series",
+      "number": "11",
+      "title": "連續傅立葉級數",
+      "description": "係數、正交、Gibbs及週期輸入響應。"
+    },
+    {
+      "id": "ctft",
+      "number": "12",
+      "title": "連續傅立葉轉換",
+      "description": "定義、轉換對、分布與存在條件。"
+    },
+    {
+      "id": "fourier-properties",
+      "number": "13",
+      "title": "傅立葉性質與能量",
+      "description": "延遲、調變、卷積、Parseval與對偶。"
+    },
+    {
+      "id": "dtft",
+      "number": "14",
+      "title": "離散時間傅立葉轉換",
+      "description": "二π週期、幾何序列、相位與LTI。"
+    },
+    {
+      "id": "dft",
+      "number": "15",
+      "title": "DFT、FFT與有限記錄",
+      "description": "頻率格點、循環、窗與補零。"
+    },
+    {
+      "id": "sampling",
+      "number": "16",
+      "title": "取樣、混疊與重建",
+      "description": "頻譜副本、Nyquist邊界、sinc與ADC。"
+    },
+    {
+      "id": "applications",
+      "number": "17",
+      "title": "調變、濾波與訊號鏈",
+      "description": "同步解調、頻域相乘及應用限制。"
+    },
+    {
+      "id": "laplace",
+      "number": "18",
+      "title": "雙側拉普拉斯與ROC",
+      "description": "複平面、支撐、極點與轉換規則。"
+    },
+    {
+      "id": "ct-systems",
+      "number": "19",
+      "title": "拉氏法分析連續系統",
+      "description": "單側初值、因果穩定、模態與最終值。"
+    },
+    {
+      "id": "z-transform",
+      "number": "20",
+      "title": "雙側Z轉換與ROC",
+      "description": "幾何展開、單位圓、移位與邊界。"
+    },
+    {
+      "id": "dt-systems",
+      "number": "21",
+      "title": "Z法分析離散系統",
+      "description": "極點模式、初值、相消與內部穩定。"
+    },
+    {
+      "id": "filters",
+      "number": "22",
+      "title": "FIR、IIR與相位取捨",
+      "description": "窗法、頻響、遞迴與離線零相位。"
+    },
+    {
+      "id": "workflow",
+      "number": "23",
+      "title": "建模、離散化與數值驗證",
+      "description": "頻率單位、ZOH、Euler、恆等與實測邊界。"
+    },
+    {
+      "id": "project",
+      "number": "24",
+      "title": "SignalBench整合專題",
+      "description": "實算卷積、頻譜、聲音、混疊與積分收斂。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-scope",
+      "group": "map",
+      "title": "訊號、系統與三種時間描述",
+      "summary": "先知道自己分析的是物理訊號、抽象序列還是有限記錄，後面的公式才不會用錯。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "map",
+        "scope"
+      ],
+      "visual": "ss-01",
+      "visualTask": "「訊號、系統與三種時間描述」：指出取樣和截取各失去什麼資訊，說明序列索引不是秒。再用本節條件回答：只有一串數字、沒有取樣率，可以唯一標出每個樣本的秒數和頻率Hz嗎？"
+    },
+    {
+      "id": "002-units",
+      "group": "map",
+      "title": "赫茲、角頻率與取樣率的換算",
+      "summary": "符號相似但單位不同，是訊號計算最常見的錯誤來源。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "map",
+        "units"
+      ],
+      "visual": "ss-02",
+      "visualTask": "「赫茲、角頻率與取樣率的換算」：把10Hz、取樣率100Hz換成每秒弧度和每樣本弧度。再用本節條件回答：100Hz取樣的10Hz訊號，其離散角頻率是$20\\pi$每樣本弧度嗎？"
+    },
+    {
+      "id": "003-energy-power",
+      "group": "map",
+      "title": "能量、平均功率與有限記錄RMS",
+      "summary": "有限資料一定能算平方和，但原訊號的能量分類需要考慮完整時間範圍。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "map",
+        "energy-power"
+      ],
+      "visual": "ss-03",
+      "visualTask": "「能量、平均功率與有限記錄RMS」：分辨有限記錄的平方和與原訊號無限時間的能量或平均功率。再用本節條件回答：有限檔案的平方和是有限，就能宣布原來持續正弦是能量訊號嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "004-analysis-contract",
+      "group": "map",
+      "title": "分析前先列出你的訊號契約",
+      "summary": "起點、支撐、初值和比例不是小細節，它們會直接決定答案。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "map",
+        "analysis-contract"
+      ],
+      "visual": "ss-01",
+      "visualTask": "「分析前先列出你的訊號契約」：指出取樣和截取各失去什麼資訊，說明序列索引不是秒。再用本節條件回答：FFT再逆FFT完全回到原樣本，能證明原訊號沒有混疊嗎？"
+    },
+    {
+      "id": "005-complex-plane",
+      "group": "complex",
+      "title": "複數、模長、共軛與相位象限",
+      "summary": "用複平面保留兩個分量，比只記一個反正切公式更可靠。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "complex",
+        "complex-plane"
+      ],
+      "visual": "ss-04",
+      "visualTask": "「複數、模長、共軛與相位象限」：先算模長，再判相位象限，避免只用單值反正切。再用本節條件回答：模長為零的頻譜點，其相位可以當成可靠的延遲資訊嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "006-euler",
+      "group": "complex",
+      "title": "Euler公式、正弦與相量表示",
+      "summary": "複指數把微分和線性系統的正弦響應整理成容易運算的形式。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "complex",
+        "euler"
+      ],
+      "visual": "ss-05",
+      "visualTask": "「Euler公式、正弦與相量表示」：指出複數表示不是多了一個可直接量到的物理通道。再用本節條件回答：兩個相同頻率、幅度一且反相的訊號，總幅度是不是二？"
+    },
+    {
+      "id": "007-exponential-modes",
+      "group": "complex",
+      "title": "複指數、衰減與成長模式",
+      "summary": "實部控制包絡、虛部控制振盪，兩者都是系統模式的重要資訊。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "complex",
+        "exponential-modes"
+      ],
+      "visual": "ss-06",
+      "visualTask": "「複指數、衰減與成長模式」：比較成長和衰減，說明頻率不等於包絡變化率。再用本節條件回答：只看到正時間曲線衰減，就能宣布雙側訊號絕對可積嗎？"
+    },
+    {
+      "id": "008-orthogonality",
+      "group": "complex",
+      "title": "內積、正交與投影係數",
+      "summary": "傅立葉不是任意把很多正弦堆上去，而是用正交基底計算各分量。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "complex",
+        "orthogonality"
+      ],
+      "visual": "ss-05",
+      "visualTask": "「內積、正交與投影係數」：指出複數表示不是多了一個可直接量到的物理通道。再用本節條件回答：兩個不同頻率正弦在任意短窗口都一定正交嗎？"
+    },
+    {
+      "id": "009-ct-step",
+      "group": "ct-signals",
+      "title": "連續階躍、符號與分段描述",
+      "summary": "用階躍寫支撐能讓積分範圍清楚，但要保留端點約定。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-signals",
+        "ct-step"
+      ],
+      "visual": "ss-07",
+      "visualTask": "「連續階躍、符號與分段描述」：用積分說明脈衝面積，區分CT的Dirac與DT的Kronecker。再用本節條件回答：把在一到三秒為2的矩形寫成兩個開啟階躍相加，會在哪裡出錯？"
+    },
+    {
+      "id": "010-ct-pulses",
+      "group": "ct-signals",
+      "title": "矩形、斜坡、三角形與支撐",
+      "summary": "一個波形的定義包含幅度和位置，不能只背形狀名稱。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-signals",
+        "ct-pulses"
+      ],
+      "visual": "ss-08",
+      "visualTask": "「矩形、斜坡、三角形與支撐」：列出非零區間和面積，不要把圖的端點慣例當作積分差異。再用本節條件回答：中心三角形$\\max(1-|t|/T,0)$、$T>0$的完整支撐寬度是$T$嗎？"
+    },
+    {
+      "id": "011-ct-sinusoid",
+      "group": "ct-signals",
+      "title": "連續正弦、週期與共同基頻",
+      "summary": "有週期與看起來重複相似不同，必須對所有時間成立。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-signals",
+        "ct-sinusoid"
+      ],
+      "visual": "ss-09",
+      "visualTask": "「連續正弦、週期與共同基頻」：由一個完整循環讀出週期，再轉成赫茲。再用本節條件回答：2Hz與3Hz的和，基本週期是各自週期相加嗎？"
+    },
+    {
+      "id": "012-dirac",
+      "group": "ct-signals",
+      "title": "Dirac脈衝、篩選性質與尺度",
+      "summary": "連續脈衝不是某個很高但有限的普通函數，箭頭標的是權重。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-signals",
+        "dirac"
+      ],
+      "visual": "ss-07",
+      "visualTask": "「Dirac脈衝、篩選性質與尺度」：用積分說明脈衝面積，區分CT的Dirac與DT的Kronecker。再用本節條件回答：用步長$\\Delta t$的一個值為一的網格點，就代表面積一的CT脈衝嗎？"
+    },
+    {
+      "id": "013-dt-impulse",
+      "group": "dt-signals",
+      "title": "離散單位脈衝、階躍與樣本身份",
+      "summary": "索引可以是負數；陣列位置只是儲存方式，不是數學定義。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-signals",
+        "dt-impulse"
+      ],
+      "visual": "ss-10",
+      "visualTask": "「離散單位脈衝、階躍與樣本身份」：定位非零索引，說明負索引仍可有定義。再用本節條件回答：三格陣列起點為負一，第二格對應哪個數學索引？"
+    },
+    {
+      "id": "014-geometric",
+      "group": "dt-signals",
+      "title": "幾何序列、交錯與複數離散模式",
+      "summary": "模長決定包絡，角度決定每步旋轉，支撐則決定整體收斂。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-signals",
+        "geometric"
+      ],
+      "visual": "ss-11",
+      "visualTask": "「幾何序列、交錯與複數離散模式」：以極點模長判斷包絡，符號決定是否交錯。再用本節條件回答：$a=-0.5$的右側序列，是否因為正負交錯就沒有能量或不穩定？"
+    },
+    {
+      "id": "015-dt-frequency",
+      "group": "dt-signals",
+      "title": "離散頻率等價、正負與混疊",
+      "summary": "整數索引讓頻率出現週期，不能再把任意兩個不同角頻率當不同訊號。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-signals",
+        "dt-frequency"
+      ],
+      "visual": "ss-12",
+      "visualTask": "「離散頻率等價、正負與混疊」：比較兩列數值，指出離散頻率的週期性而非畫線相似。再用本節條件回答：每樣本$0.4\\pi$和$2.4\\pi$不同，就代表兩串複指數樣本必然不同嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "016-dt-period",
+      "group": "dt-signals",
+      "title": "離散正弦的週期與有理數條件",
+      "summary": "連續正弦一定有週期的直覺，不能直接搬到任意離散正弦。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-signals",
+        "dt-period"
+      ],
+      "visual": "ss-12",
+      "visualTask": "「離散正弦的週期與有理數條件」：比較兩列數值，指出離散頻率的週期性而非畫線相似。再用本節條件回答：每樣本角頻率為$2\\pi\\sqrt2$的複指數，是否有有限整數週期？"
+    },
+    {
+      "id": "017-time-operations",
+      "group": "operations",
+      "title": "連續訊號的平移、反轉與伸縮",
+      "summary": "處理複合自變數時，先追蹤原來的重要時間點，比憑圖像猜方向可靠。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "operations",
+        "time-operations"
+      ],
+      "visual": "ss-13",
+      "visualTask": "「連續訊號的平移、反轉與伸縮」：把原端點逐一代入新的自變數，先找支撐再畫。再用本節條件回答：原支撐一到三秒，代入$x(2t-4)$後的新支撐在哪裡？"
+    },
+    {
+      "id": "018-dt-resampling",
+      "group": "operations",
+      "title": "離散縮放、抽取、插零與插值",
+      "summary": "未定義的非整數索引不能靠畫線自動補出來。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "operations",
+        "dt-resampling"
+      ],
+      "visual": "ss-14",
+      "visualTask": "「離散縮放、抽取、插零與插值」：列出所用原索引，分清抽取、插零與插值。再用本節條件回答：將資料取樣率標示加倍但不改數值，可以當作完成插值嗎？"
+    },
+    {
+      "id": "019-even-odd",
+      "group": "operations",
+      "title": "奇偶分解與正負時間",
+      "summary": "任何適當訊號都可分解，但前提是你有完整的正負自變數定義。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "operations",
+        "even-odd"
+      ],
+      "visual": "ss-15",
+      "visualTask": "「奇偶分解與正負時間」：在正負時間核對奇偶，再驗證加總。再用本節條件回答：只儲存正時間資料，能在不加假設下算出原完整訊號的奇偶部嗎？"
+    },
+    {
+      "id": "020-complex-symmetry",
+      "group": "operations",
+      "title": "實部、虛部、共軛與對稱",
+      "summary": "複數分解和時間奇偶是兩個維度，不要把虛部直接叫奇部。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "operations",
+        "complex-symmetry"
+      ],
+      "visual": "ss-04",
+      "visualTask": "「實部、虛部、共軛與對稱」：先算模長，再判相位象限，避免只用單值反正切。再用本節條件回答：一個複數訊號的虛部，是否必定是時間奇函數？"
+    },
+    {
+      "id": "021-linearity",
+      "group": "properties",
+      "title": "線性、仿射與零輸入反例",
+      "summary": "線性談的是對輸入的疊加規則，不是輸出波形長得像直線。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "properties",
+        "linearity"
+      ],
+      "visual": "ss-16",
+      "visualTask": "「線性、仿射與零輸入反例」：寫出兩條路徑，分清反例與對所有輸入的證明。再用本節條件回答：$y(t)=t x(t)$會隨時間變，是否因此必定非線性？"
+    },
+    {
+      "id": "022-time-invariance",
+      "group": "properties",
+      "title": "時不變的兩條路徑測試",
+      "summary": "時間平移前後必須對所有合法輸入給出相同結果。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "properties",
+        "time-invariance"
+      ],
+      "visual": "ss-17",
+      "visualTask": "「時不變的兩條路徑測試」：找出兩條路徑差在哪個時間因子，不能只測零輸入。再用本節條件回答：只用零輸入測兩條延遲路徑都為零，可以證明系統時不變嗎？"
+    },
+    {
+      "id": "023-causality-memory",
+      "group": "properties",
+      "title": "記憶、因果與可逆性",
+      "summary": "依賴過去、依賴未來和能否還原輸入，是不同問題。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "properties",
+        "causality-memory"
+      ],
+      "visual": "ss-18",
+      "visualTask": "「記憶、因果與可逆性」：為提前器和積分器各指出一個性質，避免把因果當成穩定。再用本節條件回答：純延遲的逆系統存在，就代表它可以在即時系統無等待地還原嗎？"
+    },
+    {
+      "id": "024-bibo",
+      "group": "properties",
+      "title": "BIBO穩定與有界輸入反例",
+      "summary": "穩定需對所有有界輸入成立，衰減的一個測例不足以證明。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "properties",
+        "bibo"
+      ],
+      "visual": "ss-18",
+      "visualTask": "「BIBO穩定與有界輸入反例」：為提前器和積分器各指出一個性質，避免把因果當成穩定。再用本節條件回答：因果積分器對單位階躍產生斜坡，這能否否定它的BIBO穩定？"
+    },
+    {
+      "id": "025-impulse-expansion",
+      "group": "lti",
+      "title": "由離散脈衝展開得到卷積",
+      "summary": "LTI的每個輸入樣本會產生同一響應的加權平移。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "lti",
+        "impulse-expansion"
+      ],
+      "visual": "ss-19",
+      "visualTask": "「由離散脈衝展開得到卷積」：追蹤每個係數與位置如何進入卷積。再用本節條件回答：把每個樣本的響應相加這一步，分別用到了哪兩個系統性質？"
+    },
+    {
+      "id": "026-ct-superposition",
+      "group": "lti",
+      "title": "連續疊加與卷積積分的由來",
+      "summary": "從小區間的權重走到積分，可以看出時間步長為何不能省。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "lti",
+        "ct-superposition"
+      ],
+      "visual": "ss-20",
+      "visualTask": "「連續疊加與卷積積分的由來」：指出區間寬不能漏掉，分清CT和DT權重單位。再用本節條件回答：以普通DT卷積處理CT取樣波形後，為何常需再乘時間步長？"
+    },
+    {
+      "id": "027-step-response",
+      "group": "lti",
+      "title": "脈衝、階躍與累積關係",
+      "summary": "不同標準輸入揭露同一LTI系統的不同面貌。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "lti",
+        "step-response"
+      ],
+      "visual": "ss-21",
+      "visualTask": "「脈衝、階躍與累積關係」：比較同一系統的兩種響應，核對初始與最終值。再用本節條件回答：一階系統經過一個時間常數，就已完全到達階躍最終值嗎？"
+    },
+    {
+      "id": "028-lti-composition",
+      "group": "lti",
+      "title": "串接、並聯與回授的系統關係",
+      "summary": "系統圖可以化成代數或卷積，但每一步都帶存在和良定義條件。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "lti",
+        "lti-composition"
+      ],
+      "visual": "ss-20",
+      "visualTask": "「串接、並聯與回授的系統關係」：指出區間寬不能漏掉，分清CT和DT權重單位。再用本節條件回答：卷積可交換，就能把兩個會飽和的真實放大器任意交換而保證完全相同嗎？"
+    },
+    {
+      "id": "029-ct-convolution",
+      "group": "ct-convolution",
+      "title": "卷積的翻轉、平移與有效積分範圍",
+      "summary": "每一個輸出時間都對應一個重疊問題，積分變數不是輸出時間。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-convolution",
+        "ct-convolution"
+      ],
+      "visual": "ss-22",
+      "visualTask": "「卷積的翻轉、平移與有效積分範圍」：分清固定的τ軸和你正在掃描的輸出時間t。再用本節條件回答：兩個原訊號都只在非負時間有支撐，卷積可在負時間有普通非零值嗎？"
+    },
+    {
+      "id": "030-rectangle-convolution",
+      "group": "ct-convolution",
+      "title": "矩形卷積：三角形與梯形",
+      "summary": "重疊面積讓卷積有直接幾何意義，但寬度不同時形狀會改。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-convolution",
+        "rectangle-convolution"
+      ],
+      "visual": "ss-23",
+      "visualTask": "「矩形卷積：三角形與梯形」：在零、半秒、一秒及兩秒手算重疊面積。再用本節條件回答：寬一秒和寬兩秒的矩形卷積，最高處一定只有一個尖點嗎？"
+    },
+    {
+      "id": "031-exponential-convolution",
+      "group": "ct-convolution",
+      "title": "因果指數卷積與相同率極限",
+      "summary": "一個完整算例能同時檢查支撐、積分與數值穩定。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-convolution",
+        "exponential-convolution"
+      ],
+      "visual": "ss-24",
+      "visualTask": "「因果指數卷積與相同率極限」：用積分上下限核對支撐，說明為何不能直接把兩函數點乘。再用本節條件回答：兩個衰減率相同時，把一般分式直接算成除以零，是否表示卷積不存在？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "032-quadrature",
+      "group": "ct-convolution",
+      "title": "數值CT卷積與時間步長收斂",
+      "summary": "離散積分是近似，需要同時控制比例、支撐與誤差。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-convolution",
+        "quadrature"
+      ],
+      "visual": "ss-24",
+      "visualTask": "「數值CT卷積與時間步長收斂」：用積分上下限核對支撐，說明為何不能直接把兩函數點乘。再用本節條件回答：只增加面板數卻漏掉時間步長因子，結果會因為點更多而自動正確嗎？"
+    },
+    {
+      "id": "033-dt-convolution",
+      "group": "dt-convolution",
+      "title": "離散卷積的索引、長度與支撐",
+      "summary": "數值陣列與數學序列之間，需要一個明確的起點對應。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-convolution",
+        "dt-convolution"
+      ],
+      "visual": "ss-25",
+      "visualTask": "「離散卷積的索引、長度與支撐」：對指定輸出索引列出所有有效配對，確認沒有漏掉負起點。再用本節條件回答：輸入長三點、$h$長兩點，完整線性卷積有幾點？若起點負一和二，輸出起點為何？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "034-dt-manual",
+      "group": "dt-convolution",
+      "title": "逐點手算與程式核對",
+      "summary": "一個小而完整的算例，比只看大型圖更容易抓出翻轉和索引錯誤。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-convolution",
+        "dt-manual"
+      ],
+      "visual": "ss-26",
+      "visualTask": "「逐點手算與程式核對」：手算每一點並核對輸出長度等於兩長度相加減一。再用本節條件回答：本例若只保留與輸入同長的三點，最後一點負一消失，還能直接用完整輸出總和檢查嗎？"
+    },
+    {
+      "id": "035-correlation",
+      "group": "dt-convolution",
+      "title": "相關、共軛與延遲方向",
+      "summary": "相關用來比較相似，但符號和規一化在不同來源中不完全一致。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-convolution",
+        "correlation"
+      ],
+      "visual": "ss-27",
+      "visualTask": "「相關、共軛與延遲方向」：先寫本課相關約定，再從峰值解讀哪個訊號延遲。再用本節條件回答：複數自相關在零lag，若省略共軛，仍保證等於非負能量嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "036-polynomial-convolution",
+      "group": "dt-convolution",
+      "title": "多項式乘法、線性卷積與循環折回",
+      "summary": "代數提供另一個索引檢查，也鋪路到Z轉換和FFT實作。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-convolution",
+        "polynomial-convolution"
+      ],
+      "visual": "ss-44",
+      "visualTask": "「多項式乘法、線性卷積與循環折回」：把尾端索引按N取模，核對首點多出的來源。再用本節條件回答：前例三點循環卷積為何首點是四，而完整線性卷積首點是一？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "037-ct-equations",
+      "group": "equations",
+      "title": "一階微分方程與總響應",
+      "summary": "微分方程要配初值和輸入，只有係數還不足以決定唯一解。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "equations",
+        "ct-equations"
+      ],
+      "visual": "ss-28",
+      "visualTask": "「一階微分方程與總響應」：零輸入仍可有輸出，說明非零初始條件對總映射的影響。再用本節條件回答：單位階躍、時間常數一秒、初值二的系統，輸出是否從零上升到一？"
+    },
+    {
+      "id": "038-difference-equations",
+      "group": "equations",
+      "title": "一階差分、因果遞迴與初始索引",
+      "summary": "同一遞迴係數，配不同過去狀態就會得到不同輸出。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "equations",
+        "difference-equations"
+      ],
+      "visual": "ss-29",
+      "visualTask": "「一階差分、因果遞迴與初始索引」：把極點大小和模式包絡對起來，不只看係數正負。再用本節條件回答：遞迴式已給$y[-1]=2$，第一筆輸出$y[0]$是否也一定是2？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "039-natural-modes",
+      "group": "equations",
+      "title": "特徵根、重複根與自然模式",
+      "summary": "根的位置描述模式，模式係數則由初始和邊界條件決定。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "equations",
+        "natural-modes"
+      ],
+      "visual": "ss-30",
+      "visualTask": "「特徵根、重複根與自然模式」：指出包絡與振盪頻率，重複極點多出的時間因子是什麼。再用本節條件回答：二重CT根負一的自然解，只寫兩個常數乘$e^{-t}$就足夠嗎？"
+    },
+    {
+      "id": "040-state-space",
+      "group": "equations",
+      "title": "狀態、初始能量與輸出映射",
+      "summary": "狀態讓系統記憶有明確身份，也說明外部傳遞函數可能看不見某些內部模式。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "equations",
+        "state-space"
+      ],
+      "visual": "ss-28",
+      "visualTask": "「狀態、初始能量與輸出映射」：零輸入仍可有輸出，說明非零初始條件對總映射的影響。再用本節條件回答：矩陣指數$e^{At}$可以把$A$每個元素各自取指數嗎？"
+    },
+    {
+      "id": "041-fourier-series",
+      "group": "series",
+      "title": "複指數傅立葉級數與係數",
+      "summary": "先固定週期和比例，才能談每個諧波到底有多少權重。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "series",
+        "fourier-series"
+      ],
+      "visual": "ss-31",
+      "visualTask": "「複指數傅立葉級數與係數」：指出基頻、諧波和跳躍點，分清點態與能量意義。再用本節條件回答：幅度二的零相位餘弦，雙側複數級數在正一諧波的係數是二嗎？"
+    },
+    {
+      "id": "042-series-coefficients",
+      "group": "series",
+      "title": "實正弦級數、複數係數與對稱",
+      "summary": "不同教材的常數項約定不同，換形式前要先看定義。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "series",
+        "series-coefficients"
+      ],
+      "visual": "ss-32",
+      "visualTask": "「實正弦級數、複數係數與對稱」：區分係數的複數形式與正弦形式，避免多一倍幅度。再用本節條件回答：把方波正弦係數$4/\\pi$當成正頻率複數係數模長，會多幾倍？"
+    },
+    {
+      "id": "043-gibbs",
+      "group": "series",
+      "title": "部分和、跳躍與Gibbs現象",
+      "summary": "增加諧波改善整體近似，卻不保證跳躍附近每一點誤差單調下降。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "series",
+        "gibbs"
+      ],
+      "visual": "ss-33",
+      "visualTask": "「部分和、跳躍與Gibbs現象」：說明增加階數可改善哪裡，不能保證每點單調接近。再用本節條件回答：正負一方波的Gibbs峰約1.179，是否和「跳躍高度約9%超越」矛盾？"
+    },
+    {
+      "id": "044-periodic-lti",
+      "group": "series",
+      "title": "週期輸入通過LTI系統",
+      "summary": "每個諧波各乘相應複數增益，輸出波形可能因此改變。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "series",
+        "periodic-lti"
+      ],
+      "visual": "ss-32",
+      "visualTask": "「週期輸入通過LTI系統」：區分係數的複數形式與正弦形式，避免多一倍幅度。再用本節條件回答：低通對不同諧波衰減不同，輸出一定只是原波形等比例縮小嗎？"
+    },
+    {
+      "id": "045-ctft",
+      "group": "ctft",
+      "title": "CT傅立葉轉換的定義與反轉換",
+      "summary": "固定一套完整比例，是理解性質和比較軟體輸出的第一步。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ctft",
+        "ctft"
+      ],
+      "visual": "ss-34",
+      "visualTask": "「CT傅立葉轉換的定義與反轉換」：讀出零頻值，再核對共軛對稱與正負頻率。再用本節條件回答：使用角頻率前向不縮放的約定，反向是否也可以不加比例？"
+    },
+    {
+      "id": "046-ctft-pairs",
+      "group": "ctft",
+      "title": "衰減指數與矩形的轉換對",
+      "summary": "一個有理頻譜與一個sinc頻譜，能檢查大量比例與寬度直覺。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ctft",
+        "ctft-pairs"
+      ],
+      "visual": "ss-35",
+      "visualTask": "「衰減指數與矩形的轉換對」：由第一個頻譜零點反推寬度，同時追蹤面積。再用本節條件回答：中心矩形寬度加倍且高度固定，頻譜零頻值和首零點如何變？"
+    },
+    {
+      "id": "047-distribution-spectra",
+      "group": "ctft",
+      "title": "常數、純音與脈衝的廣義頻譜",
+      "summary": "理想週期訊號不能假裝成一個普通可積的窄峰。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ctft",
+        "distribution-spectra"
+      ],
+      "visual": "ss-36",
+      "visualTask": "「常數、純音與脈衝的廣義頻譜」：分辨Dirac權重與普通頻譜值，也不要把負頻當成另一顆實體振盪器。再用本節條件回答：FFT把有限純音畫出一個有限高峰，是否就是理想Dirac在該頻率的幅度？"
+    },
+    {
+      "id": "048-transform-existence",
+      "group": "ctft",
+      "title": "通常轉換、能量意義與形式代入",
+      "summary": "一個分式寫得出來，不代表它就是原訊號的有效傅立葉轉換。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ctft",
+        "transform-existence"
+      ],
+      "visual": "ss-34",
+      "visualTask": "「通常轉換、能量意義與形式代入」：讀出零頻值，再核對共軛對稱與正負頻率。再用本節條件回答：將成長指數形式代入衰減指數的分式，就能證明它有通常CTFT嗎？"
+    },
+    {
+      "id": "049-transform-properties",
+      "group": "fourier-properties",
+      "title": "平移、伸縮與微分：先檢查轉換條件",
+      "summary": "時移改變相位，伸縮同時改變頻率軸與振幅比例。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "fourier-properties",
+        "transform-properties"
+      ],
+      "visual": "ss-37",
+      "visualTask": "「平移、伸縮與微分：先檢查轉換條件」：核對延遲符號與角頻率單位，指出模長零處相位未定義。再用本節條件回答：把矩形脈衝向右移3秒，幅度頻譜會改變嗎？"
+    },
+    {
+      "id": "050-modulation-theorem",
+      "group": "fourier-properties",
+      "title": "調變、卷積與乘積：兩個域之間的交換",
+      "summary": "記住轉換約定，才不會漏掉乘積定理的比例。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "fourier-properties",
+        "modulation-theorem"
+      ],
+      "visual": "ss-38",
+      "visualTask": "「調變、卷積與乘積：兩個域之間的交換」：分辨複指數單向平移與餘弦雙側平移的半倍係數。再用本節條件回答：時間相乘的轉換為何不是直接把兩個頻譜相乘？"
+    },
+    {
+      "id": "051-parseval",
+      "group": "fourier-properties",
+      "title": "Parseval：能量在兩個域中的一致帳目",
+      "summary": "相同能量、不同積分變數，縮放不可混用。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "fourier-properties",
+        "parseval"
+      ],
+      "visual": "ss-39",
+      "visualTask": "「Parseval：能量在兩個域中的一致帳目」：在DT的DFT情況確認要除記錄長度，在CT確認二π因子。再用本節條件回答：長度4序列能量是10，未縮放DFT的平方模總和應是多少？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "052-duality-width",
+      "group": "fourier-properties",
+      "title": "對偶、頻寬與時間集中：定義寬度才談限制",
+      "summary": "脈衝越短常需要更寬頻譜，但「寬」必須先有定義。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "fourier-properties",
+        "duality-width"
+      ],
+      "visual": "ss-35",
+      "visualTask": "「對偶、頻寬與時間集中：定義寬度才談限制」：由第一個頻譜零點反推寬度，同時追蹤面積。再用本節條件回答：把Gaussian時間尺度放大2倍，能量標準差頻寬如何改變？"
+    },
+    {
+      "id": "053-dtft-definition",
+      "group": "dtft",
+      "title": "DTFT：無限序列與連續的週期頻率軸",
+      "summary": "離散的是時間索引，頻率仍是一個連續變數。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dtft",
+        "dtft-definition"
+      ],
+      "visual": "ss-40",
+      "visualTask": "「DTFT：無限序列與連續的週期頻率軸」：指出這裡是頻率連續、時域離散，和DFT格點不同。再用本節條件回答：兩點序列的DTFT能在$\\Omega=0.3$評估嗎？"
+    },
+    {
+      "id": "054-dtft-geometric",
+      "group": "dtft",
+      "title": "幾何序列的頻譜與穩定響應",
+      "summary": "從可收斂的幾何和推導，不先背有理式。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dtft",
+        "dtft-geometric"
+      ],
+      "visual": "ss-41",
+      "visualTask": "「幾何序列的頻譜與穩定響應」：核對已乘直流規一化係數，別把兩條峰高誤當不同增益定義。再用本節條件回答：把$a=0.5$改為0.9，脈衝響應尾巴會變長嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "055-phase-delay",
+      "group": "dtft",
+      "title": "相位、相位延遲與群延遲",
+      "summary": "波形的時間對齊不能只靠幅度圖判斷。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dtft",
+        "phase-delay"
+      ],
+      "visual": "ss-42",
+      "visualTask": "「相位、相位延遲與群延遲」：用負斜率定義群延遲，區分弧度相位與樣本延遲。再用本節條件回答：三樣本純延遲的幅度和群延遲是多少？"
+    },
+    {
+      "id": "056-dtft-lti",
+      "group": "dtft",
+      "title": "用DTFT求穩態響應與共軛對稱",
+      "summary": "複指數是LTI的特徵輸入，真實餘弦需要合併正負頻率。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dtft",
+        "dtft-lti"
+      ],
+      "visual": "ss-50",
+      "visualTask": "「用DTFT求穩態響應與共軛對稱」：指出輸入和系統各自定義，零初始與穩定條件也要保留。再用本節條件回答：平均濾波器能把奈奎斯特交替序列完全消掉嗎？"
+    },
+    {
+      "id": "057-dft-bins",
+      "group": "dft",
+      "title": "DFT與頻率格點：有限資料的精確座標",
+      "summary": "DFT不是另一種物理頻率，而是有限序列的座標變換。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dft",
+        "dft-bins"
+      ],
+      "visual": "ss-43",
+      "visualTask": "「DFT與頻率格點：有限資料的精確座標」：用取樣率除長度得到bin間距，但不要直接當作可分辨兩音的充分條件。再用本節條件回答：長度8的常數2，單邊直流振幅是多少？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "058-circular-convolution",
+      "group": "dft",
+      "title": "循環卷積、線性卷積與補零長度",
+      "summary": "頻域相乘的結果是否正確，取決於你要的邊界模型。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dft",
+        "circular-convolution"
+      ],
+      "visual": "ss-44",
+      "visualTask": "「循環卷積、線性卷積與補零長度」：把尾端索引按N取模，核對首點多出的來源。再用本節條件回答：兩個長度5與3的序列，至少要幾點DFT才能完整線性卷積？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "059-window-padding",
+      "group": "dft",
+      "title": "窗、洩漏與補零：分開看格點密度和分辨能力",
+      "summary": "更密的頻譜曲線，不代表取得更多時間資訊。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dft",
+        "window-padding"
+      ],
+      "visual": "ss-45",
+      "visualTask": "「窗、洩漏與補零：分開看格點密度和分辨能力」：分辨更密頻率格點、窗主瓣寬度與真正觀察長度。再用本節條件回答：128點補零到1024點，新增了896次量測嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "060-fft-algorithm",
+      "group": "dft",
+      "title": "FFT是計算DFT的方法：複雜度與實作契約",
+      "summary": "演算法加速不改變轉換定義，也不修復混疊。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dft",
+        "fft-algorithm"
+      ],
+      "visual": "ss-43",
+      "visualTask": "「FFT是計算DFT的方法：複雜度與實作契約」：用取樣率除長度得到bin間距，但不要直接當作可分辨兩音的充分條件。再用本節條件回答：本課FFT拒絕長度6，代表長度6的DFT不存在嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "061-sampling-replicas",
+      "group": "sampling",
+      "title": "取樣定理與頻譜副本：理想條件缺一不可",
+      "summary": "先看頻譜會不會重疊，再談能不能重建。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "sampling",
+        "sampling-replicas"
+      ],
+      "visual": "ss-46",
+      "visualTask": "「取樣定理與頻譜副本：理想條件缺一不可」：判斷副本是否重疊，說明防混疊需在不可逆重疊前處理。再用本節條件回答：最高100Hz的訊號採200Hz取樣，能無條件保證所有相位都可還原嗎？"
+    },
+    {
+      "id": "062-aliasing",
+      "group": "sampling",
+      "title": "混疊、負頻率與Nyquist的邊界反例",
+      "summary": "樣本相同時，事後演算法沒有足夠資訊判斷原頻率。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "sampling",
+        "aliasing"
+      ],
+      "visual": "ss-47",
+      "visualTask": "「混疊、負頻率與Nyquist的邊界反例」：說明僅從樣本無法知道原本是哪個連續頻率。再用本節條件回答：已經取到全零樣本，能判斷原訊號一定為零嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "063-sinc-reconstruction",
+      "group": "sampling",
+      "title": "sinc重建：理想無限和與有限截斷的差別",
+      "summary": "連起樣本不等於已完成理想帶限重建。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "sampling",
+        "sinc-reconstruction"
+      ],
+      "visual": "ss-48",
+      "visualTask": "「sinc重建：理想無限和與有限截斷的差別」：分辨理想無限重建定理與有限資料近似。再用本節條件回答：有限sinc和在已知樣本點吻合，是否代表整段連續曲線精確？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "064-adc-chain",
+      "group": "sampling",
+      "title": "ADC、抗混疊與量化：時間和振幅是兩個步驟",
+      "summary": "理想取樣、保持與數位編碼各有不同誤差來源。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "sampling",
+        "adc-chain"
+      ],
+      "visual": "ss-46",
+      "visualTask": "「ADC、抗混疊與量化：時間和振幅是兩個步驟」：判斷副本是否重疊，說明防混疊需在不可逆重疊前處理。再用本節條件回答：提高位元數能消除因取樣率不足造成的混疊嗎？"
+    },
+    {
+      "id": "065-am",
+      "group": "applications",
+      "title": "振幅調變：把低頻資訊搬到載波附近",
+      "summary": "用乘積定理看懂上下邊帶，不只記住一張頻譜圖。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "applications",
+        "am"
+      ],
+      "visual": "ss-49",
+      "visualTask": "「振幅調變：把低頻資訊搬到載波附近」：說明乘法與卷積不同，頻域平移要保留半倍副本。再用本節條件回答：訊息餘弦振幅為2，抑制載波調變後兩個邊帶的餘弦振幅各是多少？"
+    },
+    {
+      "id": "066-frequency-filtering",
+      "group": "applications",
+      "title": "頻域濾波：每個頻率的增益與相位",
+      "summary": "穩定LTI系統改變已有成分，不憑空產生新頻率。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "applications",
+        "frequency-filtering"
+      ],
+      "visual": "ss-50",
+      "visualTask": "「頻域濾波：每個頻率的增益與相位」：指出輸入和系統各自定義，零初始與穩定條件也要保留。再用本節條件回答：一階低通在截止頻率的幅度衰減是零嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "067-demodulation",
+      "group": "applications",
+      "title": "同步解調：相位與低通為何缺一不可",
+      "summary": "搬回基頻不只要相同頻率，也要管理相位。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "applications",
+        "demodulation"
+      ],
+      "visual": "ss-51",
+      "visualTask": "「同步解調：相位與低通為何缺一不可」：若本地載波相位偏移，解調幅度如何改變。再用本節條件回答：相位誤差90度時，同相同步解調的理想輸出如何？"
+    },
+    {
+      "id": "068-signal-applications",
+      "group": "applications",
+      "title": "音訊、影像與感測：共同數學與不同證據",
+      "summary": "同一個卷積結構可以跨領域，資料意義卻不能照抄。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "applications",
+        "signal-applications"
+      ],
+      "visual": "ss-49",
+      "visualTask": "「音訊、影像與感測：共同數學與不同證據」：說明乘法與卷積不同，頻域平移要保留半倍副本。再用本節條件回答：影像頻譜的每像素週期可以直接標為Hz嗎？"
+    },
+    {
+      "id": "069-laplace-definition",
+      "group": "laplace",
+      "title": "雙側拉普拉斯：以指數權重擴大可分析範圍",
+      "summary": "一個完整的轉換答案包含代數式與收斂區域。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "laplace",
+        "laplace-definition"
+      ],
+      "visual": "ss-52",
+      "visualTask": "「雙側拉普拉斯：以指數權重擴大可分析範圍」：核對虛軸是否位於ROC，再決定可否取傅立葉響應。再用本節條件回答：對$e^{2t}u(t)$，代數式與ROC是什麼？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "070-laplace-sidedness",
+      "group": "laplace",
+      "title": "相同代數式、不同訊號：左右側由ROC決定",
+      "summary": "不要把有理式單獨當成唯一的時域答案。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "laplace",
+        "laplace-sidedness"
+      ],
+      "visual": "ss-53",
+      "visualTask": "「相同代數式、不同訊號：左右側由ROC決定」：說明為何只給一個分式不足以唯一決定雙側反轉換。再用本節條件回答：已知$X(s)=1/(s+2)$但沒有ROC，能唯一判斷時域嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "071-laplace-poles",
+      "group": "laplace",
+      "title": "極點、零點與ROC：代數結構如何約束時間行為",
+      "summary": "極點提示自然模式，ROC選擇支撐與收斂。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "laplace",
+        "laplace-poles"
+      ],
+      "visual": "ss-54",
+      "visualTask": "「極點、零點與ROC：代數結構如何約束時間行為」：區分極點圖的複平面位置與時域波形。再用本節條件回答：兩個負實極點是否無條件代表BIBO穩定？"
+    },
+    {
+      "id": "072-laplace-properties",
+      "group": "laplace",
+      "title": "拉氏性質與微分：雙側邊界不等於單側初值",
+      "summary": "先說積分範圍，才知道邊界項該怎麼寫。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "laplace",
+        "laplace-properties"
+      ],
+      "visual": "ss-55",
+      "visualTask": "「拉氏性質與微分：雙側邊界不等於單側初值」：在一階式中指出初值項來自微分轉換規則。再用本節條件回答：在雙側微分公式硬加$x(0)$有何問題？"
+    },
+    {
+      "id": "073-unilateral-laplace",
+      "group": "ct-systems",
+      "title": "單側拉普拉斯與初始條件：總響應一次算清楚",
+      "summary": "輸入輸出傳遞函數只描述零狀態部分。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-systems",
+        "unilateral-laplace"
+      ],
+      "visual": "ss-55",
+      "visualTask": "「單側拉普拉斯與初始條件：總響應一次算清楚」：在一階式中指出初值項來自微分轉換規則。再用本節條件回答：一階低通初值2、單位階躍輸入，時間常數1秒，輸出為何？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "074-ct-causal-stable",
+      "group": "ct-systems",
+      "title": "因果、穩定與虛軸：極點判準的前提",
+      "summary": "極點在左半平面，是帶有因果與有理模型假設的結論。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-systems",
+        "ct-causal-stable"
+      ],
+      "visual": "ss-56",
+      "visualTask": "「因果、穩定與虛軸：極點判準的前提」：找一個因果但不穩定、以及穩定但非因果的例子。再用本節條件回答：因果積分器對常數1輸入的輸出為何，能證明什麼？"
+    },
+    {
+      "id": "075-inverse-laplace",
+      "group": "ct-systems",
+      "title": "反拉氏、重根與共軛模式：用時域再驗算",
+      "summary": "部分分式處理代數，ROC處理左右側。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-systems",
+        "inverse-laplace"
+      ],
+      "visual": "ss-57",
+      "visualTask": "「反拉氏、重根與共軛模式：用時域再驗算」：辨認超越、衰減與最終值定理所需條件。再用本節條件回答：因果$1/(s+2)^2$的脈衝響應為何？"
+    },
+    {
+      "id": "076-value-theorems",
+      "group": "ct-systems",
+      "title": "初值與終值定理：先查極點再取極限",
+      "summary": "極限式能算出一個數，不代表原時間極限存在。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "ct-systems",
+        "value-theorems"
+      ],
+      "visual": "ss-57",
+      "visualTask": "「初值與終值定理：先查極點再取極限」：辨認超越、衰減與最終值定理所需條件。再用本節條件回答：正弦的$sY(s)$在0的極限是0，為何不能說最後趨近0？"
+    },
+    {
+      "id": "077-z-definition",
+      "group": "z-transform",
+      "title": "雙側Z轉換：把離散模態放進複平面",
+      "summary": "Z轉換不只有一個分式，還有決定收斂的環域。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "z-transform",
+        "z-definition"
+      ],
+      "visual": "ss-58",
+      "visualTask": "「雙側Z轉換：把離散模態放進複平面」：判定單位圓是否在ROC，不能把角度和半徑混為一談。再用本節條件回答：$2^nu[n]$能把$z$直接設在單位圓來當DTFT嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "078-z-sidedness",
+      "group": "z-transform",
+      "title": "左右側Z轉換：同一極點的不同時間方向",
+      "summary": "環域與支撐一起決定序列，負號仍然重要。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "z-transform",
+        "z-sidedness"
+      ],
+      "visual": "ss-59",
+      "visualTask": "「左右側Z轉換：同一極點的不同時間方向」：先列支撐，再使用幾何級數展開，不只查代數表。再用本節條件回答：$a=2$時，哪個支撐能讓ROC包含單位圓？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "079-unit-circle",
+      "group": "z-transform",
+      "title": "單位圓、DTFT與頻率響應的存在",
+      "summary": "在圓上代入的有理值，需要原序列的收斂支持。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "z-transform",
+        "unit-circle"
+      ],
+      "visual": "ss-60",
+      "visualTask": "「單位圓、DTFT與頻率響應的存在」：分辨掃描角度Ω與極點半徑，單位圓外不能直接代成穩定頻響。再用本節條件回答：代數分母在某個頻率不為零，就能保證整個系統有DTFT嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "080-z-properties",
+      "group": "z-transform",
+      "title": "Z轉換的移位、卷積與ROC邊界",
+      "summary": "樣本索引的正負方向，會直接改變延遲因子。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "z-transform",
+        "z-properties"
+      ],
+      "visual": "ss-58",
+      "visualTask": "「Z轉換的移位、卷積與ROC邊界」：判定單位圓是否在ROC，不能把角度和半徑混為一談。再用本節條件回答：雙側延遲2樣本乘什麼因子，能直接代替單側初值公式嗎？"
+    },
+    {
+      "id": "081-dt-causal-stable",
+      "group": "dt-systems",
+      "title": "離散因果穩定系統：極點必須在單位圓內",
+      "summary": "把模態衰減、ROC與有界輸入的輸出連起來。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-systems",
+        "dt-causal-stable"
+      ],
+      "visual": "ss-61",
+      "visualTask": "「離散因果穩定系統：極點必須在單位圓內」：比較接近一的極點為何響應更慢，並核對初始索引。再用本節條件回答：極點負0.8的因果一階系統穩定嗎？"
+    },
+    {
+      "id": "082-unilateral-z",
+      "group": "dt-systems",
+      "title": "單側Z轉換與歷史樣本：不要丟掉初始狀態",
+      "summary": "遞迴的第一步需要先知道索引負一的狀態。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-systems",
+        "unilateral-z"
+      ],
+      "visual": "ss-62",
+      "visualTask": "「單側Z轉換與歷史樣本：不要丟掉初始狀態」：指定過去輸出y[-1]，不能把它混成當下y[0]。再用本節條件回答：在上述例子中，$y[-1]=2$、第一個輸入1，第一個輸出是多少？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "083-cancellation",
+      "group": "dt-systems",
+      "title": "零極點相消與內部穩定：外部安靜不代表狀態衰減",
+      "summary": "有理式約分正確，仍可能隱藏實現中的模式。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-systems",
+        "cancellation"
+      ],
+      "visual": "ss-63",
+      "visualTask": "「零極點相消與內部穩定：外部安靜不代表狀態衰減」：說明係數誤差與初始狀態為何能重新暴露被相消模式。再用本節條件回答：上述模型輸出有界時，第二個狀態一定有界嗎？"
+    },
+    {
+      "id": "084-inverse-z",
+      "group": "dt-systems",
+      "title": "反Z轉換與部分分式：代數、ROC、索引三重核對",
+      "summary": "同一分式可以有不同序列；因果性是額外指定。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "dt-systems",
+        "inverse-z"
+      ],
+      "visual": "ss-58",
+      "visualTask": "「反Z轉換與部分分式：代數、ROC、索引三重核對」：判定單位圓是否在ROC，不能把角度和半徑混為一談。再用本節條件回答：給定此因果模型，脈衝響應的首項和第二項是多少？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "085-fir-design",
+      "group": "filters",
+      "title": "FIR窗法：從理想低通到有限長係數",
+      "summary": "原理、歸一化、延遲與規格驗收要一起看。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "filters",
+        "fir-design"
+      ],
+      "visual": "ss-64",
+      "visualTask": "「FIR窗法：從理想低通到有限長係數」：由長度求樣本延遲，說明負係數不等於不穩定。再用本節條件回答：65點對稱因果FIR的群延遲幾個樣本？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "086-filter-response",
+      "group": "filters",
+      "title": "讀濾波器頻響：振幅、dB與相位各回答什麼",
+      "summary": "對兩個音有效，不等於已驗收整個頻帶。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "filters",
+        "filter-response"
+      ],
+      "visual": "ss-65",
+      "visualTask": "「讀濾波器頻響：振幅、dB與相位各回答什麼」：比較通帶、過渡帶、阻帶，指出單一頻點不能代表整個阻帶。再用本節條件回答：2800Hz這一點衰減約90dB，可說整個阻帶都有90dB嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "087-iir-implementation",
+      "group": "filters",
+      "title": "IIR與遞迴實作：係數、歷史與數值條件",
+      "summary": "短係數不等於沒有長尾，也不保證數值穩健。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "filters",
+        "iir-implementation"
+      ],
+      "visual": "ss-66",
+      "visualTask": "「IIR與遞迴實作：係數、歷史與數值條件」：說明相同低通目的不表示同一延遲或形狀保真。再用本節條件回答：分母係數為$[2,-1]$、分子為$[2]$，正規化後是什麼遞迴？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "088-phase-tradeoffs",
+      "group": "filters",
+      "title": "FIR、IIR與前後向濾波：延遲、幅度和因果的取捨",
+      "summary": "零相位通常代表離線策略，不是免費消掉所有代價。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "filters",
+        "phase-tradeoffs"
+      ],
+      "visual": "ss-66",
+      "visualTask": "「FIR、IIR與前後向濾波：延遲、幅度和因果的取捨」：說明相同低通目的不表示同一延遲或形狀保真。再用本節條件回答：單次增益為0.8，理想前後向後的增益是多少？"
+    },
+    {
+      "id": "089-physical-units",
+      "group": "workflow",
+      "title": "把DFT接回物理時間：取樣間隔與索引原點",
+      "summary": "數學座標正確之後，還要恢復量綱與時間位置。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "workflow",
+        "physical-units"
+      ],
+      "visual": "ss-67",
+      "visualTask": "「把DFT接回物理時間：取樣間隔與索引原點」：使用取樣率換算，避免把每樣本角頻率當每秒角頻率。再用本節條件回答：取樣間隔減半而記錄物理訊號範圍不變，CT能量近似還能只比較平方和嗎？"
+    },
+    {
+      "id": "090-zoh-euler",
+      "group": "workflow",
+      "title": "精確ZOH與Euler：離散化會改變極點",
+      "summary": "離散模型的穩定性，不能只從連續模型繼承。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "workflow",
+        "zoh-euler"
+      ],
+      "visual": "ss-68",
+      "visualTask": "「精確ZOH與Euler：離散化會改變極點」：比較精確指數極點和一步近似，說明近似有步長限制。再用本節條件回答：步長為時間常數的2.5倍，精確ZOH和Euler極點各是多少？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "091-verification",
+      "group": "workflow",
+      "title": "驗證設計：恆等式、獨立方法與網格收斂",
+      "summary": "不同檢查各自抓不同錯誤，不能只看曲線像不像。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "workflow",
+        "verification"
+      ],
+      "visual": "ss-69",
+      "visualTask": "「驗證設計：恆等式、獨立方法與網格收斂」：為卷積、FFT和取樣各列一個能抓錯的獨立檢查。再用本節條件回答：FFT往返通過，為什麼還要比直接DFT？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "092-workflow-check",
+      "group": "workflow",
+      "title": "從問題到結果：一份可重現的訊號分析紀錄",
+      "summary": "先定義要回答的問題，再挑圖、公式與程式。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "workflow",
+        "workflow-check"
+      ],
+      "visual": "ss-50",
+      "visualTask": "「從問題到結果：一份可重現的訊號分析紀錄」：指出輸入和系統各自定義，零初始與穩定條件也要保留。再用本節條件回答：一份頻譜圖沒有取樣率，能知道峰值的物理Hz嗎？"
+    },
+    {
+      "id": "093-signalbench",
+      "group": "project",
+      "title": "SignalBench：可重算的雙音、低通與聲音",
+      "summary": "從原始數值到完整輸出，所有資料都明確標示為合成。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "project",
+        "signalbench"
+      ],
+      "visual": "ss-70",
+      "visualTask": "「SignalBench：可重算的雙音、低通與聲音」：指出32樣本延遲及尾端資料，不能先對齊後宣稱原始無延遲。再用本節條件回答：輸出為什麼比輸入多64點，能直接裁成同長嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "094-spectral-project",
+      "group": "project",
+      "title": "專題驗證：完整卷積、穩態頻譜與Parseval",
+      "summary": "同一份專題同時用三條可交叉驗算的路徑。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "project",
+        "spectral-project"
+      ],
+      "visual": "ss-71",
+      "visualTask": "「專題驗證：完整卷積、穩態頻譜與Parseval」：核對起始樣本、4Hz格點與理論頻響，不把單頻抑制叫成全阻帶規格。再用本節條件回答：為何頻譜不直接使用完整4160點輸出？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "095-convergence-project",
+      "group": "project",
+      "title": "專題延伸：混疊、窗與連續卷積收斂",
+      "summary": "資料展示可驗證哪些結論，也要標出不能外推的部分。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "project",
+        "convergence-project"
+      ],
+      "visual": "ss-72",
+      "visualTask": "「專題延伸：混疊、窗與連續卷積收斂」：比較面板加倍的誤差比，說明這是該案例的數值結果。再用本節條件回答：梯形誤差每次約除以4，能推論任何含跳躍的卷積也如此嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "096-sources",
+      "group": "project",
+      "title": "來源、版本與下一步：保留經典年份與實測範圍",
+      "summary": "經典數學沒有虛構年度新版；軟體環境則記錄當日穩定版。",
+      "tags": [
+        "訊號與系統",
+        "訊號",
+        "LTI",
+        "project",
+        "sources"
+      ],
+      "visual": "ss-72",
+      "visualTask": "「來源、版本與下一步：保留經典年份與實測範圍」：比較面板加倍的誤差比，說明這是該案例的數值結果。再用本節條件回答：引用MIT公開課時，應寫2026最新版嗎？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "ss-01",
+      "title": "一個現象可以有連續、離散與有限記錄三種表示",
+      "file": "assets/figures/01.svg",
+      "alt": "物理訊號、取樣序列與有限資料記錄依序連接，各有時間與模型範圍。",
+      "caption": "有限圖形不是整個無限時域訊號；資料必須保留取樣率和時間起點。",
+      "readingTask": "指出取樣和截取各失去什麼資訊，說明序列索引不是秒。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-02",
+      "title": "赫茲、每秒弧度與每樣本弧度",
+      "file": "assets/figures/02.svg",
+      "alt": "同一頻率經取樣率換成不同單位，連續與離散角頻率分別標記。",
+      "caption": "後文小寫ω用於連續時間，大寫Ω用於離散時間；不混用兩種橫軸。",
+      "readingTask": "把10Hz、取樣率100Hz換成每秒弧度和每樣本弧度。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-03",
+      "title": "有限能量與非零平均功率是不同分類",
+      "file": "assets/figures/03.svg",
+      "alt": "衰減脈衝能量累積趨於有限；持續正弦的能量隨觀察時間增長。",
+      "caption": "持續正弦示平均增長尺度，不代表每一個短窗口能量精確等於半倍時長。",
+      "readingTask": "分辨有限記錄的平方和與原訊號無限時間的能量或平均功率。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-04",
+      "title": "複數平面把幅度與相位放在同一圖",
+      "file": "assets/figures/04.svg",
+      "alt": "實軸與虛軸上從原點指向複數，虛線投影標出兩個分量。",
+      "caption": "箭頭長度是模長、方向是相位；相位在模長為零時未定義。",
+      "readingTask": "先算模長，再判相位象限，避免只用單值反正切。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-05",
+      "title": "旋轉相量的實部形成餘弦",
+      "file": "assets/figures/05.svg",
+      "alt": "複指數在單位圓上旋轉，實部隨時間形成正弦型曲線。",
+      "caption": "以複數簡化線性系統運算，實際輸出需回到指定的實部或物理量。",
+      "readingTask": "指出複數表示不是多了一個可直接量到的物理通道。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-06",
+      "title": "複指數的實部控制包絡、虛部控制振盪",
+      "file": "assets/figures/06.svg",
+      "alt": "正弦乘上指數包絡後可能衰減或成長，時間軸和參數分開。",
+      "caption": "成長示意不代表物理系統可無限成長；線性模型有適用範圍。",
+      "readingTask": "比較成長和衰減，說明頻率不等於包絡變化率。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-07",
+      "title": "連續階躍與Dirac脈衝的不同意義",
+      "file": "assets/figures/07.svg",
+      "alt": "階躍是函數，脈衝以箭頭和面積一標示，不把箭高視為有限幅度。",
+      "caption": "脈衝以廣義函數理解；t等於零的階躍約定不改變一般積分。",
+      "readingTask": "用積分說明脈衝面積，區分CT的Dirac與DT的Kronecker。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-08",
+      "title": "矩形脈衝的寬度、位置與端點",
+      "file": "assets/figures/08.svg",
+      "alt": "兩個等幅不同寬度的矩形脈衝，以明列時間支撐比較。",
+      "caption": "為辨識重疊將第二條幅度設0.7；面積需用各自幅度乘寬度。",
+      "readingTask": "列出非零區間和面積，不要把圖的端點慣例當作積分差異。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-09",
+      "title": "連續正弦的頻率與週期",
+      "file": "assets/figures/09.svg",
+      "alt": "同一時間範圍內，較高頻正弦有較多週期，兩條曲線幅度相同。",
+      "caption": "連續正弦任意實數頻率有相應週期；離散序列週期要另外檢查有理性。",
+      "readingTask": "由一個完整循環讀出週期，再轉成赫茲。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-10",
+      "title": "離散脈衝只在一個整數位置為一",
+      "file": "assets/figures/10.svg",
+      "alt": "DT樣本用stem和圓點，沒有宣稱樣本間存在同一條連續曲線。",
+      "caption": "離散單位脈衝是普通序列；不像CT Dirac以面積定義。",
+      "readingTask": "定位非零索引，說明負索引仍可有定義。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-11",
+      "title": "離散幾何序列的衰減與成長",
+      "file": "assets/figures/11.svg",
+      "alt": "三種實極點尺度的序列分別正向衰減、交錯衰減及增長。",
+      "caption": "只畫右側序列；同樣代數式若支撐和ROC不同，穩定性結論也可能不同。",
+      "readingTask": "以極點模長判斷包絡，符號決定是否交錯。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-12",
+      "title": "不同離散角頻率可能給出相同樣本",
+      "file": "assets/figures/12.svg",
+      "alt": "相差二π的角頻率在整數索引產生相同複指數與餘弦樣本。",
+      "caption": "兩組點重合是解析恆等；若回到連續訊號，還需要取樣率與頻帶假設。",
+      "readingTask": "比較兩列數值，指出離散頻率的週期性而非畫線相似。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-13",
+      "title": "平移與反轉要追蹤支撐端點",
+      "file": "assets/figures/13.svg",
+      "alt": "不對稱脈衝經延遲與反轉後的位置不同，不能只看形狀。",
+      "caption": "延遲用自變數減去正時間；反轉與平移順序需以整個括號判斷。",
+      "readingTask": "把原端點逐一代入新的自變數，先找支撐再畫。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-14",
+      "title": "離散時間縮放可能需要未存在的索引",
+      "file": "assets/figures/14.svg",
+      "alt": "抽取偶數索引與插入零是不同操作，不假裝任意非整數索引有原樣本。",
+      "caption": "DT的非整數索引需另定義；不能把CT伸縮規則無條件照搬。",
+      "readingTask": "列出所用原索引，分清抽取、插零與插值。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-15",
+      "title": "偶部與奇部加回原訊號",
+      "file": "assets/figures/15.svg",
+      "alt": "不對稱訊號分成對稱與反對稱部分，兩者相加重建原曲線。",
+      "caption": "分解使用正負時間的值，不能只拿右半邊就認定已知完整奇偶性。",
+      "readingTask": "在正負時間核對奇偶，再驗證加總。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-16",
+      "title": "線性測試比較先加再過系統與先過再加",
+      "file": "assets/figures/16.svg",
+      "alt": "兩條路徑在同條件下比較，非零初始狀態會讓總映射可能成仿射。",
+      "caption": "可用一個合法反例否定線性；不能只看輸入輸出的圖像像不像直線。",
+      "readingTask": "寫出兩條路徑，分清反例與對所有輸入的證明。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-17",
+      "title": "時間變動系統的延遲測試",
+      "file": "assets/figures/17.svg",
+      "alt": "乘上時間的系統，輸入延遲與輸出延遲產生不同結果。",
+      "caption": "示例系統是輸出等於時間乘輸入；它可線性但不時不變。",
+      "readingTask": "找出兩條路徑差在哪個時間因子，不能只測零輸入。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-18",
+      "title": "因果與BIBO穩定檢查不同條件",
+      "file": "assets/figures/18.svg",
+      "alt": "因果檢查是否用未來，穩定檢查有界輸入是否總有有界輸出。",
+      "caption": "LTI下可用脈衝支撐判因果、絕對可積／可和判BIBO；純延遲含Dirac需廣義處理。",
+      "readingTask": "為提前器和積分器各指出一個性質，避免把因果當成穩定。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-19",
+      "title": "離散訊號分解為加權平移脈衝",
+      "file": "assets/figures/19.svg",
+      "alt": "三個樣本各對應一個位置的單位脈衝，LTI輸出是相應響應加總。",
+      "caption": "每個平移脈衝經LTI變成同樣平移的h，這是卷積和式的由來。",
+      "readingTask": "追蹤每個係數與位置如何進入卷積。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-20",
+      "title": "連續疊加以窄區間逼近積分",
+      "file": "assets/figures/20.svg",
+      "alt": "許多平移響應依輸入與區間寬加權，極限形成卷積積分。",
+      "caption": "離散數值估CT積分需乘時間步長；普通DT卷積不自動有這個因子。",
+      "readingTask": "指出區間寬不能漏掉，分清CT和DT權重單位。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-21",
+      "title": "階躍響應是脈衝響應的累積",
+      "file": "assets/figures/21.svg",
+      "alt": "因果一階系統的衰減脈衝與上升階躍響應形成微分／積分關係。",
+      "caption": "固定一秒時間常數、零初始；脈衝與階躍不同單位，規一化後同圖比較。",
+      "readingTask": "比較同一系統的兩種響應，核對初始與最終值。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-22",
+      "title": "卷積先反轉，再按輸出時間平移",
+      "file": "assets/figures/22.svg",
+      "alt": "一個矩形在積分變數軸上反轉平移，和固定矩形的重疊決定輸出。",
+      "caption": "為辨識把第二個矩形畫成0.8；重疊積分須使用實際兩個幅度。",
+      "readingTask": "分清固定的τ軸和你正在掃描的輸出時間t。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-23",
+      "title": "兩個單位寬矩形卷積成三角形",
+      "file": "assets/figures/23.svg",
+      "alt": "重疊長度先增加再減少，支撐由兩個原支撐相加。",
+      "caption": "兩個原脈衝皆在零到一秒、幅度一；端點單點約定不改變積分。",
+      "readingTask": "在零、半秒、一秒及兩秒手算重疊面積。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-24",
+      "title": "兩個因果指數的卷積有不同時間尺度",
+      "file": "assets/figures/24.svg",
+      "alt": "解析卷積由零上升再衰減，相同率時對應時間乘指數。",
+      "caption": "曲線由解析式計算；數值積分要另外檢查步長收斂。",
+      "readingTask": "用積分上下限核對支撐，說明為何不能直接把兩函數點乘。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-25",
+      "title": "離散卷積每個輸出只加索引吻合的乘積",
+      "file": "assets/figures/25.svg",
+      "alt": "有限樣本翻轉平移後，以整數位置對齊相乘加總。",
+      "caption": "陣列起點資料是卷積定義的一部分；顯示順序不等於真實索引。",
+      "readingTask": "對指定輸出索引列出所有有效配對，確認沒有漏掉負起點。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-26",
+      "title": "有限序列線性卷積保留完整長度",
+      "file": "assets/figures/26.svg",
+      "alt": "三點與兩點卷積形成四點，尾端沒有被截成原輸入長度。",
+      "caption": "輸入起點負一、脈衝響應起點零；截取前綴是額外操作。",
+      "readingTask": "手算每一點並核對輸出長度等於兩長度相加減一。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-27",
+      "title": "相關用延遲比較相似，定義需含共軛",
+      "file": "assets/figures/27.svg",
+      "alt": "模板在輸入中延遲兩點，相關峰值位於正二的lag。",
+      "caption": "本課以輸入乘共軛平移模板；不同軟體lag符號可能相反，需先查定義。",
+      "readingTask": "先寫本課相關約定，再從峰值解讀哪個訊號延遲。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-28",
+      "title": "總響應分成零輸入與零狀態",
+      "file": "assets/figures/28.svg",
+      "alt": "一階微分系統的初始狀態衰減和受迫階躍響應相加。",
+      "caption": "固定一秒時間常數；傳遞函數乘輸入通常描述零初始的零狀態部分。",
+      "readingTask": "零輸入仍可有輸出，說明非零初始條件對總映射的影響。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-29",
+      "title": "遞迴系統的極點控制右側自然模式",
+      "file": "assets/figures/29.svg",
+      "alt": "單位脈衝輸入後，正負穩定極點和單位圓外極點有不同樣本行為。",
+      "caption": "右側因果有限維有理模型下，極點在單位圓內才支持相應BIBO穩定結論。",
+      "readingTask": "把極點大小和模式包絡對起來，不只看係數正負。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-30",
+      "title": "重複與複數極點形成不同自然模式",
+      "file": "assets/figures/30.svg",
+      "alt": "簡單指數、時間乘指數與衰減振盪並列，不將所有響應都視為單一時間常數。",
+      "caption": "模式形狀不等於每個系統的完整輸出，係數與初始狀態需另外求。",
+      "readingTask": "指出包絡與振盪頻率，重複極點多出的時間因子是什麼。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-31",
+      "title": "傅立葉級數以諧波重建週期波形",
+      "file": "assets/figures/31.svg",
+      "alt": "方波用不同數量奇次正弦疊加，跳躍附近仍有振鈴。",
+      "caption": "理想跳躍附近的Gibbs超越不隨諧波數直接消失，寬度則縮小。",
+      "readingTask": "指出基頻、諧波和跳躍點，分清點態與能量意義。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-32",
+      "title": "級數頻譜是離散諧波係數",
+      "file": "assets/figures/32.svg",
+      "alt": "實方波的正弦係數只在奇次非零，頻率位置來自共同基頻。",
+      "caption": "本圖畫正弦級數係數，未將它冒稱雙側複數係數的模長。",
+      "readingTask": "區分係數的複數形式與正弦形式，避免多一倍幅度。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-33",
+      "title": "Gibbs是跳躍附近變窄但不消失的超越",
+      "file": "assets/figures/33.svg",
+      "alt": "不同部分和在跳躍附近的峰值仍超過左右平台，區域隨階數縮小。",
+      "caption": "理想方波兩平台差為2，超越約為跳躍高度的9%，不是平台值的9%。",
+      "readingTask": "說明增加階數可改善哪裡，不能保證每點單調接近。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-34",
+      "title": "因果衰減指數的CT傅立葉轉換",
+      "file": "assets/figures/34.svg",
+      "alt": "實部偶、虛部奇的頻譜來自同一實值時域訊號。",
+      "caption": "時域為每秒衰減率一的因果指數；轉換採前向無比例、反向除二π。",
+      "readingTask": "讀出零頻值，再核對共軛對稱與正負頻率。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-35",
+      "title": "矩形脈衝與sinc頻譜的寬窄關係",
+      "file": "assets/figures/35.svg",
+      "alt": "較寬矩形有更窄主瓣與較高零頻值，不能任意把高度也規一化掉。",
+      "caption": "中心矩形採幅度一，sinc在本課定義為sin(πx)除πx。",
+      "readingTask": "由第一個頻譜零點反推寬度，同時追蹤面積。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-36",
+      "title": "常數與純正弦的頻譜以脈衝線表示",
+      "file": "assets/figures/36.svg",
+      "alt": "零頻常數與正負頻率純音用箭頭標示權重，不畫成有限高度細峰。",
+      "caption": "各箭頭代表形式頻譜的權重，未使用有限記錄FFT假扮理想Dirac。",
+      "readingTask": "分辨Dirac權重與普通頻譜值，也不要把負頻當成另一顆實體振盪器。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-37",
+      "title": "時間延遲改變相位，不改變頻譜模長",
+      "file": "assets/figures/37.svg",
+      "alt": "相同幅度頻譜搭配線性相位，延遲量從相位斜率辨識。",
+      "caption": "此為純延遲相位，模長恆一；不是所有濾波器相位都線性。",
+      "readingTask": "核對延遲符號與角頻率單位，指出模長零處相位未定義。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-38",
+      "title": "乘上複指數會平移頻譜",
+      "file": "assets/figures/38.svg",
+      "alt": "基頻脈衝頻譜平移到較高頻，實餘弦調變則有兩個平移副本。",
+      "caption": "此圖以高斯包絡作解析示意，調變公式的比例需依選定轉換約定。",
+      "readingTask": "分辨複指數單向平移與餘弦雙側平移的半倍係數。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-39",
+      "title": "Parseval把同一能量放在兩種座標核對",
+      "file": "assets/figures/39.svg",
+      "alt": "時域能量和依約定縮放後的頻域能量並列，單位與比例不可漏。",
+      "caption": "有限DFT有精確代數恆等；數值CT積分還有截斷與步長誤差。",
+      "readingTask": "在DT的DFT情況確認要除記錄長度，在CT確認二π因子。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-40",
+      "title": "DTFT在每樣本二π後重複",
+      "file": "assets/figures/40.svg",
+      "alt": "有限離散序列的DTFT在不同週期呈相同連續頻率曲線。",
+      "caption": "離散時間造成頻率週期性；並非連續時域訊號的頻譜自動週期。",
+      "readingTask": "指出這裡是頻率連續、時域離散，和DFT格點不同。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-41",
+      "title": "因果幾何序列的DTFT與極點距離",
+      "file": "assets/figures/41.svg",
+      "alt": "極點更靠近單位圓時，低頻響應更尖、時域衰減更慢。",
+      "caption": "只對因果且模長小於一的幾何脈衝響應，單位圓在ROC內。",
+      "readingTask": "核對已乘直流規一化係數，別把兩條峰高誤當不同增益定義。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-42",
+      "title": "純延遲的展開相位與群延遲",
+      "file": "assets/figures/42.svg",
+      "alt": "延遲三點的相位隨角頻率線性下降，群延遲為三樣本。",
+      "caption": "群延遲須在相位可微且幅度有意義處使用；一般相位不能直接當時域延遲。",
+      "readingTask": "用負斜率定義群延遲，區分弧度相位與樣本延遲。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-43",
+      "title": "DFT把有限記錄映到有限頻率格點",
+      "file": "assets/figures/43.svg",
+      "alt": "整數bin純音的單側幅度落在指定格點，頻率軸由取樣率決定。",
+      "caption": "單側幅度縮放與DC／Nyquist例外需明列；DFT不是CTFT。",
+      "readingTask": "用取樣率除長度得到bin間距，但不要直接當作可分辨兩音的充分條件。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-44",
+      "title": "循環卷積將線性卷積尾端折回",
+      "file": "assets/figures/44.svg",
+      "alt": "三點循環結果與四點線性結果分開，折回不是數值錯誤。",
+      "caption": "FFT相乘回來是循環卷積；補足兩長度相加減一才可取得完整線性結果。",
+      "readingTask": "把尾端索引按N取模，核對首點多出的來源。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-45",
+      "title": "窗函數與補零改變的是有限記錄的呈現",
+      "file": "assets/figures/45.svg",
+      "alt": "相同128點非整數bin餘弦，矩形與Hann窗經補零到1024點顯示主旁瓣。",
+      "caption": "實算101Hz合成餘弦；修正coherent gain不保證非整數bin峰值等於真幅度。",
+      "readingTask": "分辨更密頻率格點、窗主瓣寬度與真正觀察長度。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-46",
+      "title": "取樣在連續頻域形成週期副本",
+      "file": "assets/figures/46.svg",
+      "alt": "基頻帶限頻譜和取樣後的平移副本並列，間隔由取樣角頻率決定。",
+      "caption": "圖略去整體取樣率比例以比較位置；正式公式保留取樣週期因子。",
+      "readingTask": "判斷副本是否重疊，說明防混疊需在不可逆重疊前處理。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-47",
+      "title": "700Hz與負300Hz在1000Hz取樣下樣本相同",
+      "file": "assets/figures/47.svg",
+      "alt": "兩個不同連續餘弦在相同取樣點重合，使用相同相位與振幅。",
+      "caption": "資料由解析合成；樣本誤差只在浮點捨入尺度，不是實體ADC量測。",
+      "readingTask": "說明僅從樣本無法知道原本是哪個連續頻率。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-48",
+      "title": "有限sinc重建仍缺少記錄外的樣本",
+      "file": "assets/figures/48.svg",
+      "alt": "截取有限樣本的sinc和與原解析餘弦在邊緣偏離，樣本點仍可插值。",
+      "caption": "未觀察尾端造成截斷誤差；增加畫圖密度不能補回未知樣本。",
+      "readingTask": "分辨理想無限重建定理與有限資料近似。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-49",
+      "title": "餘弦調變把訊號搬到載波附近",
+      "file": "assets/figures/49.svg",
+      "alt": "慢訊號乘快載波，包絡與載波振盪可分辨。",
+      "caption": "此為抑制載波型乘法示例，不等於所有AM廣播格式或完整通訊系統。",
+      "readingTask": "說明乘法與卷積不同，頻域平移要保留半倍副本。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-50",
+      "title": "LTI濾波在頻域逐頻率相乘",
+      "file": "assets/figures/50.svg",
+      "alt": "輸入頻譜乘上系統響應後，輸出不同頻率有不同幅度與相位。",
+      "caption": "這是LTI零狀態關係；非線性、時間變動或非零初始總響應不能直接套用。",
+      "readingTask": "指出輸入和系統各自定義，零初始與穩定條件也要保留。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-51",
+      "title": "同步解調需要相位與低通條件",
+      "file": "assets/figures/51.svg",
+      "alt": "再次乘載波產生基頻與雙載波項，再經適當低通保留基頻。",
+      "caption": "沒有實際無線通道、載波同步或雜訊校準；此為解析調變機制。",
+      "readingTask": "若本地載波相位偏移，解調幅度如何改變。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-52",
+      "title": "拉普拉斯轉換的ROC是收斂條件",
+      "file": "assets/figures/52.svg",
+      "alt": "右側衰減指數的ROC位於負一實部界線右方，界線本身不包含。",
+      "caption": "此圖為衰減率一的右側指數，虛線是開邊界；ROC不包含極點。",
+      "readingTask": "核對虛軸是否位於ROC，再決定可否取傅立葉響應。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-53",
+      "title": "同一代數式，左右側支撐不同",
+      "file": "assets/figures/53.svg",
+      "alt": "相同有理式依ROC可以代表右側衰減或左側成長的不同訊號。",
+      "caption": "左側例子使用負號，使代數式與右側相同；兩者時域支撐和穩定性不同。",
+      "readingTask": "說明為何只給一個分式不足以唯一決定雙側反轉換。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-54",
+      "title": "連續極點的實部與虛部對應模式",
+      "file": "assets/figures/54.svg",
+      "alt": "左半平面的共軛極點對應衰減振盪，右半平面對應成長模式。",
+      "caption": "對因果適當有理零狀態模型，左半平面極點支持BIBO；仍需檢查相消與實作。",
+      "readingTask": "區分極點圖的複平面位置與時域波形。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-55",
+      "title": "單側拉氏把初始條件保留下來",
+      "file": "assets/figures/55.svg",
+      "alt": "初始狀態與輸入經不同路徑形成總輸出，不能只剩傳遞函數乘輸入。",
+      "caption": "零初始傳遞函數不會自動包含非零初始能量。",
+      "readingTask": "在一階式中指出初值項來自微分轉換規則。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-56",
+      "title": "因果與穩定是ROC的兩個不同要求",
+      "file": "assets/figures/56.svg",
+      "alt": "因果有理系統取最右極點右方ROC，穩定還要包含整條虛軸。",
+      "caption": "一般雙側系統可穩定但非因果；極點全在左邊只對相應因果適當模型充分。",
+      "readingTask": "找一個因果但不穩定、以及穩定但非因果的例子。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-57",
+      "title": "階躍響應的暫態與穩態要檢查極點",
+      "file": "assets/figures/57.svg",
+      "alt": "一階、重複極點與欠阻尼的單位DC響應形狀不同。",
+      "caption": "最後一式為明列穩定共軛極點的解析示意；不同DC增益需另縮放。",
+      "readingTask": "辨認超越、衰減與最終值定理所需條件。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-58",
+      "title": "Z轉換的ROC以半徑條件描述",
+      "file": "assets/figures/58.svg",
+      "alt": "右側幾何序列在極點半徑外收斂，單位圓另外標記。",
+      "caption": "右側幾何比0.6的ROC在半徑0.6外；有限端點與零、無限遠需依序列判斷。",
+      "readingTask": "判定單位圓是否在ROC，不能把角度和半徑混為一談。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-59",
+      "title": "同一Z有理式可代表不同方向的序列",
+      "file": "assets/figures/59.svg",
+      "alt": "右側與左側幾何序列使用不同ROC，左側包含特定負號和負索引。",
+      "caption": "本例限制非零幾何比，避免把退化成有限序列的ROC細節混入。",
+      "readingTask": "先列支撐，再使用幾何級數展開，不只查代數表。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-60",
+      "title": "DTFT是Z轉換在單位圓上的值",
+      "file": "assets/figures/60.svg",
+      "alt": "單位圓沿角度掃描，只有在ROC含它時才有相應通常DTFT。",
+      "caption": "條件不滿足時，形式代入得到的分式不代表原序列的通常DTFT。",
+      "readingTask": "分辨掃描角度Ω與極點半徑，單位圓外不能直接代成穩定頻響。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-61",
+      "title": "一階DT穩定濾波的極點與階躍收斂",
+      "file": "assets/figures/61.svg",
+      "alt": "不同正極點使時間尺度不同，直流規一化後最終值相同。",
+      "caption": "遞迴式的輸出n等於零已含第一筆輸入；與ZOH狀態y(0)的索引不同。",
+      "readingTask": "比較接近一的極點為何響應更慢，並核對初始索引。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-62",
+      "title": "初始狀態在離散系統仍產生零輸入響應",
+      "file": "assets/figures/62.svg",
+      "alt": "零輸入時前一筆輸出不為零，後續沿極點模式衰減。",
+      "caption": "本圖初始歷史放在負一；單側Z轉換需保留相應初值項。",
+      "readingTask": "指定過去輸出y[-1]，不能把它混成當下y[0]。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-63",
+      "title": "傳遞函數相消不代表內部所有狀態安全",
+      "file": "assets/figures/63.svg",
+      "alt": "外部可見零狀態映射和內部實作模式分開，避免以精確相消隱藏不穩定。",
+      "caption": "BIBO與內部穩定需分辨；不宣稱任何相消都必定不安全。",
+      "readingTask": "說明係數誤差與初始狀態為何能重新暴露被相消模式。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-64",
+      "title": "對稱FIR係數讓相位具有線性結構",
+      "file": "assets/figures/64.svg",
+      "alt": "65點係數以中心對稱，負旁瓣和中心位置都保留。",
+      "caption": "FIR由明列窗法建立並規一化DC，線性相位延遲32樣本。",
+      "readingTask": "由長度求樣本延遲，說明負係數不等於不穩定。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-65",
+      "title": "FIR低通有過渡帶與有限阻帶抑制",
+      "file": "assets/figures/65.svg",
+      "alt": "實算65點FIR的頻率響應，不把截止附近畫成理想垂直牆。",
+      "caption": "專題2800Hz抑制只對該明列頻點，不當作全阻帶最差保證。",
+      "readingTask": "比較通帶、過渡帶、阻帶，指出單一頻點不能代表整個阻帶。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-66",
+      "title": "FIR與IIR在延遲和幅度上有不同取捨",
+      "file": "assets/figures/66.svg",
+      "alt": "對稱FIR有固定群延遲，一階IIR的相位一般非線性。",
+      "caption": "前後向濾波另屬離線且非因果操作，不等同實時IIR。",
+      "readingTask": "說明相同低通目的不表示同一延遲或形狀保真。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-67",
+      "title": "同一樣本頻率在不同取樣率代表不同赫茲",
+      "file": "assets/figures/67.svg",
+      "alt": "固定離散角頻率，改取樣率會改變實際連續頻率。",
+      "caption": "沒有取樣率的數列可做DT分析，但無法唯一標成實際秒和Hz。",
+      "readingTask": "使用取樣率換算，避免把每樣本角頻率當每秒角頻率。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-68",
+      "title": "ZOH精確取樣與Euler近似不是同一離散化",
+      "file": "assets/figures/68.svg",
+      "alt": "相同CT時間常數，不同取樣週期下Euler極點可能跑到不穩定範圍。",
+      "caption": "原CT一階穩定，不代表任意步長Euler數值模型也穩定。",
+      "readingTask": "比較精確指數極點和一步近似，說明近似有步長限制。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-69",
+      "title": "數值、模型與量測三層驗證分開",
+      "file": "assets/figures/69.svg",
+      "alt": "恆等、收斂及物理代表性各有不同證據，任何一層不能取代其他層。",
+      "caption": "本課執行合成分析與測試，未連接麥克風、ADC或電路儀器。",
+      "readingTask": "為卷積、FFT和取樣各列一個能抓錯的獨立檢查。",
+      "source": "本課原創解析圖或明列合成訊號。連續曲線、離散樣本與形式頻譜各自標示；非實體量測。"
+    },
+    {
+      "id": "ss-70",
+      "title": "SignalBench保留FIR起始與尾端的完整輸出",
+      "file": "assets/figures/70.svg",
+      "alt": "合成雙音輸入與因果FIR完整輸出疊加，記錄尾端沒有被靜默裁掉。",
+      "caption": "由4096點輸入與65點FIR實算4160點完整輸出；圖僅放大起始區域。",
+      "readingTask": "指出32樣本延遲及尾端資料，不能先對齊後宣稱原始無延遲。",
+      "source": "本課原創解析圖或明列合成訊號。專題數據由隨附SignalBench實際計算。"
+    },
+    {
+      "id": "ss-71",
+      "title": "實算穩態內段頻譜核對兩個合成純音",
+      "file": "assets/figures/71.svg",
+      "alt": "同一2048點內段的輸入與輸出頻譜，在440和2800Hz用相同單側縮放比較。",
+      "caption": "內段從樣本128開始，已避開FIR起始且未含尾端；解析頻響與實算幅度一致。",
+      "readingTask": "核對起始樣本、4Hz格點與理論頻響，不把單頻抑制叫成全阻帶規格。",
+      "source": "本課原創解析圖或明列合成訊號。專題數據由隨附SignalBench實際計算。"
+    },
+    {
+      "id": "ss-72",
+      "title": "數值CT卷積以解析解和步長收斂核對",
+      "file": "assets/figures/72.svg",
+      "alt": "梯形積分面板數增加時，對固定時間範圍解析卷積的最大誤差下降。",
+      "caption": "在零到五秒的51點比較，非所有連續時間的嚴格一致誤差上界。",
+      "readingTask": "比較面板加倍的誤差比，說明這是該案例的數值結果。",
+      "source": "本課原創解析圖或明列合成訊號。專題數據由隨附SignalBench實際計算。"
+    }
+  ]
+}

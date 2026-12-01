@@ -6673,6 +6673,892 @@
         ]
       },
       "policy": "每一個定量主題在當節定義符號、範圍、條件和算例；設限、熱路、加速與測試錯誤分母不可互換。"
+    },
+    "signals-systems": {
+      "units": 96,
+      "formulaSections": {
+        "001-scope": [
+          {
+            "heading": "訊號與系統各是什麼",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "002-units": [
+          {
+            "heading": "三種頻率分別保留單位",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "003-energy-power": [
+          {
+            "heading": "連續與離散的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-complex-plane": [
+          {
+            "heading": "代數與幾何同時看",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-euler": [
+          {
+            "heading": "從複指數取實部",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-exponential-modes": [
+          {
+            "heading": "連續時間的複指數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-orthogonality": [
+          {
+            "heading": "共軛讓複數內積有合理能量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-ct-step": [
+          {
+            "heading": "單位階躍的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-ct-pulses": [
+          {
+            "heading": "矩形與斜坡",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-ct-sinusoid": [
+          {
+            "heading": "週期定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-dirac": [
+          {
+            "heading": "用作用於函數的積分理解",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-dt-impulse": [
+          {
+            "heading": "DT基本序列",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-geometric": [
+          {
+            "heading": "右側序列的基本行為",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-dt-frequency": [
+          {
+            "heading": "複指數的頻率週期",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-dt-period": [
+          {
+            "heading": "用整數平移檢查",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-time-operations": [
+          {
+            "heading": "以原座標反解新座標",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-dt-resampling": [
+          {
+            "heading": "抽取與插零分開定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-even-odd": [
+          {
+            "heading": "偶部與奇部",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-complex-symmetry": [
+          {
+            "heading": "共軛分出實虛",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-linearity": [
+          {
+            "heading": "一個規則同時涵蓋可加和齊次",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-time-invariance": [
+          {
+            "heading": "平移與系統交換順序",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-causality-memory": [
+          {
+            "heading": "記憶和因果的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-bibo": [
+          {
+            "heading": "有界到有界",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-impulse-expansion": [
+          {
+            "heading": "先把輸入拆成基本片段",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-ct-superposition": [
+          {
+            "heading": "脈衝表示與LTI",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-step-response": [
+          {
+            "heading": "CT與DT分別累積",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-lti-composition": [
+          {
+            "heading": "串接與並聯",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "回授先確認訊號正負",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-ct-convolution": [
+          {
+            "heading": "固定t後再積分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "支撐交集決定上下限",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-rectangle-convolution": [
+          {
+            "heading": "以重疊長度計算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-exponential-convolution": [
+          {
+            "heading": "先由支撐取得積分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-quadrature": [
+          {
+            "heading": "梯形法的比例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-dt-convolution": [
+          {
+            "heading": "從定義列有效配對",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-dt-manual": [
+          {
+            "heading": "四點輸出的每一項",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "035-correlation": [
+          {
+            "heading": "本課採用的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-polynomial-convolution": [
+          {
+            "heading": "係數相乘的同次方相加",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-ct-equations": [
+          {
+            "heading": "一階低通模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-difference-equations": [
+          {
+            "heading": "每個當下輸出的規則",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-natural-modes": [
+          {
+            "heading": "微分與差分的基本型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-state-space": [
+          {
+            "heading": "用有限維向量記憶過去",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "零輸入和受迫部分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-fourier-series": [
+          {
+            "heading": "一對完整定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-series-coefficients": [
+          {
+            "heading": "本課的實形式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "理想奇方波算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-gibbs": [
+          {
+            "heading": "有限部分和的角色",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-periodic-lti": [
+          {
+            "heading": "逐個特徵函數處理",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-ctft": [
+          {
+            "heading": "本課使用角頻率約定",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-ctft-pairs": [
+          {
+            "heading": "因果指數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "中心矩形與本課sinc",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "047-distribution-spectra": [
+          {
+            "heading": "保留二π與權重",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-transform-existence": [
+          {
+            "heading": "不同存在框架",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-transform-properties": [
+          {
+            "heading": "平移與伸縮的正確比例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "微分與邊界",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-modulation-theorem": [
+          {
+            "heading": "卷積為何變乘法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "時間相乘與頻譜搬移",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-parseval": [
+          {
+            "heading": "連續時間的能量恆等式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "離散時間與有限DFT",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-duality-width": [
+          {
+            "heading": "對偶與反轉",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "以能量二階矩衡量寬度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-dtft-definition": [
+          {
+            "heading": "定義與反變換",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "有限序列的連續頻譜",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-dtft-geometric": [
+          {
+            "heading": "收斂條件先於代數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "幅度、直流與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "055-phase-delay": [
+          {
+            "heading": "純延遲的參考答案",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "相位分支與兩種延遲",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-dtft-lti": [
+          {
+            "heading": "特徵函數的推導",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "實數餘弦的增益與相位",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-dft-bins": [
+          {
+            "heading": "定義、反變換與格點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "與離散傅立葉級數DTFS的關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "實數單邊振幅的邊界",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-circular-convolution": [
+          {
+            "heading": "週期邊界產生回捲",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "線性結果需要足夠長度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-window-padding": [
+          {
+            "heading": "截斷就是乘窗",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "補零與增益校正",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-fft-algorithm": [
+          {
+            "heading": "奇偶拆分的核心",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "本課實作與驗證範圍",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-sampling-replicas": [
+          {
+            "heading": "脈衝取樣的頻譜",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "不重疊的充分條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-aliasing": [
+          {
+            "heading": "頻率等價類",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "完全相同的樣本與消失的訊號",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "063-sinc-reconstruction": [
+          {
+            "heading": "理想重建式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "有限記錄與邊界",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "064-adc-chain": [
+          {
+            "heading": "量化誤差的條件模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-am": [
+          {
+            "heading": "抑制載波雙邊帶",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "帶載波AM與包絡條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-frequency-filtering": [
+          {
+            "heading": "一階低通的算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-demodulation": [
+          {
+            "heading": "再乘一次載波",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "相位誤差與頻率誤差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-signal-applications": [
+          {
+            "heading": "共同結構與自變數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "感測流程與可解釋範圍",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "069-laplace-definition": [
+          {
+            "heading": "複變數與加權積分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "由積分推出半平面",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "070-laplace-sidedness": [
+          {
+            "heading": "右側與左側的兩個積分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-laplace-poles": [
+          {
+            "heading": "有理式的根與例子",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "可能的收斂帶與頻率響應",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "072-laplace-properties": [
+          {
+            "heading": "雙側微分與時間平移",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "卷積與指數加權",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "073-unilateral-laplace": [
+          {
+            "heading": "使用原點之前的狀態",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一階系統的完整解",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "074-ct-causal-stable": [
+          {
+            "heading": "穩定性與頻率響應存在",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "因果有理系統的快速判準",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "075-inverse-laplace": [
+          {
+            "heading": "簡單極點與因果反變換",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "共軛極點與實數振盪",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "076-value-theorems": [
+          {
+            "heading": "初值定理的適用範圍",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "終值定理與反例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "077-z-definition": [
+          {
+            "heading": "定義與幾何加權",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "右側幾何序列",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "078-z-sidedness": [
+          {
+            "heading": "兩種幾何展開",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "079-unit-circle": [
+          {
+            "heading": "沿單位圓評估",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "極點距離與增益",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "080-z-properties": [
+          {
+            "heading": "雙側移位與指數乘法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "卷積與共同環域",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "081-dt-causal-stable": [
+          {
+            "heading": "因果有理系統的判準",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一階階躍響應",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "082-unilateral-z": [
+          {
+            "heading": "延遲的邊界項",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一階總響應",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "083-cancellation": [
+          {
+            "heading": "一個可檢查的狀態反例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "相消、最小實現與誤差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "084-inverse-z": [
+          {
+            "heading": "兩個簡單極點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "085-fir-design": [
+          {
+            "heading": "截斷理想低通",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "086-filter-response": [
+          {
+            "heading": "直接從係數求響應",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "實算的兩個工作點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "087-iir-implementation": [
+          {
+            "heading": "一般差分方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "088-phase-tradeoffs": [
+          {
+            "heading": "前向再反向的理想內部模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "089-physical-units": [
+          {
+            "heading": "連續轉換的有限近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "報告與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "090-zoh-euler": [
+          {
+            "heading": "分段常數輸入的精確取樣",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "前向Euler的步長限制",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "091-verification": [
+          {
+            "heading": "三類有數學依據的檢查",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "收斂與誤差尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "092-workflow-check": [
+          {
+            "heading": "分析前的最小資訊",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一個完整工作流程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "093-signalbench": [
+          {
+            "heading": "固定輸入與濾波器",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "094-spectral-project": [
+          {
+            "heading": "線性卷積的獨立比對",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "穩態區塊與能量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "095-convergence-project": [
+          {
+            "heading": "有解析解的連續卷積",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "096-sources": [
+          {
+            "heading": "軟體與驗證紀錄",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "定義、符號、單位、條件、支撐與算例放在當節。CT／DT、頻率約定、ROC和初值不能省略，也不以有限FFT代替完整CT轉換。"
     }
   }
 }
