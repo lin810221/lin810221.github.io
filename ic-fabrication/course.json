@@ -1,0 +1,1829 @@
+{
+  "slug": "ic-fabrication",
+  "title": "積體電路製程與半導體製造完整教學",
+  "shortTitle": "積體電路製程與半導體製造",
+  "updated": "2026-12-01",
+  "baseline": "製程剖面、整合與變異控制",
+  "footerLabel": "THE IC FABRICATION FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    ".runtime",
+    "reports"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 45,
+  "searchHint": "搜尋 微影、ALD、蝕刻、CMP、熱預算、GAA、良率、DOE…",
+  "groups": [
+    {
+      "id": "map",
+      "number": "01",
+      "title": "從晶圓到晶片的製程地圖",
+      "description": "FEOL、MOL、BEOL與製程整合的共同語言。"
+    },
+    {
+      "id": "wafer",
+      "number": "02",
+      "title": "晶體成長與晶圓材料",
+      "description": "純化、CZ／FZ、晶向、缺陷、拋光與外延。"
+    },
+    {
+      "id": "fab",
+      "number": "03",
+      "title": "無塵室與污染控制",
+      "description": "微粒、分子、金屬、交叉污染與作業邊界。"
+    },
+    {
+      "id": "reactors",
+      "number": "04",
+      "title": "真空、反應器、電漿與熱",
+      "description": "壓力、傳輸、表面反應、能量與均勻性。"
+    },
+    {
+      "id": "surface",
+      "number": "05",
+      "title": "清洗、表面與介面準備",
+      "description": "去除物、選擇性、終止狀態與再污染。"
+    },
+    {
+      "id": "oxidation",
+      "number": "06",
+      "title": "熱氧化與介電層",
+      "description": "生長、擴散限制、矽消耗與氧化品質。"
+    },
+    {
+      "id": "films",
+      "number": "07",
+      "title": "薄膜沉積與外延",
+      "description": "PVD、CVD、ALD、覆蓋、應力與選擇性。"
+    },
+    {
+      "id": "lithography",
+      "number": "08",
+      "title": "微影與圖案轉移",
+      "description": "光罩、光阻、曝光、顯影與對準。"
+    },
+    {
+      "id": "patterning",
+      "number": "09",
+      "title": "進階微影與多重圖案化",
+      "description": "EUV、High-NA、OPC、自對準與隨機缺陷。"
+    },
+    {
+      "id": "etch",
+      "number": "10",
+      "title": "蝕刻與輪廓控制",
+      "description": "濕乾、選擇比、側壁、端點與高深寬比。"
+    },
+    {
+      "id": "doping",
+      "number": "11",
+      "title": "植入、擴散與活化",
+      "description": "劑量、深度、損傷、退火與熱預算。"
+    },
+    {
+      "id": "cmp",
+      "number": "12",
+      "title": "CMP與表面平坦化",
+      "description": "移除機制、端點、密度效應與刮傷。"
+    },
+    {
+      "id": "cmos",
+      "number": "13",
+      "title": "平面CMOS整合流程",
+      "description": "從隔離與井到閘極、接面、矽化與接觸。"
+    },
+    {
+      "id": "advanced-feol",
+      "number": "14",
+      "title": "先進FEOL與結構形成",
+      "description": "高介電金屬閘、FinFET、GAA與整合取捨。"
+    },
+    {
+      "id": "interconnect",
+      "number": "15",
+      "title": "接觸與多層互連",
+      "description": "MOL、鑲嵌、阻障、低介電與RC限制。"
+    },
+    {
+      "id": "metrology",
+      "number": "16",
+      "title": "量測、檢測與證據",
+      "description": "厚度、CD、overlay、缺陷、電性與不確定量。"
+    },
+    {
+      "id": "control",
+      "number": "17",
+      "title": "SPC、DOE與製程窗口",
+      "description": "穩定性、能力、交互作用、曲率與回饋。"
+    },
+    {
+      "id": "yield",
+      "number": "18",
+      "title": "缺陷、良率與可靠度",
+      "description": "隨機系統性失效、分布、篩選與資格驗證。"
+    },
+    {
+      "id": "integration",
+      "number": "19",
+      "title": "記憶體、背面與先進整合",
+      "description": "DRAM、3D NAND、TSV、接合與熱機械界面。"
+    },
+    {
+      "id": "project",
+      "number": "20",
+      "title": "FabFlowBench製程分析專題",
+      "description": "以明列合成資料擬合、檢查缺項並畫共同窗口。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-scope",
+      "group": "map",
+      "title": "這門課如何把設計變成實體結構",
+      "summary": "製造不是把電路圖印上矽，而是反覆形成材料、圖案與接觸。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "map",
+        "scope"
+      ],
+      "visual": "fab-01",
+      "visualTask": "「這門課如何把設計變成實體結構」：追蹤本次圖案在光罩、光阻與實體膜層的不同載體。再檢查：畫出一張正確的MOSFET剖面，是否已證明能製造？"
+    },
+    {
+      "id": "002-feol-mol-beol",
+      "group": "map",
+      "title": "FEOL、MOL、BEOL與封裝邊界",
+      "summary": "把元件、局部接觸與多層連線分開，流程責任就容易看清楚。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "map",
+        "feol-mol-beol"
+      ],
+      "visual": "fab-02",
+      "visualTask": "「FEOL、MOL、BEOL與封裝邊界」：指出每層的功能，並說明各家分界命名可以不同。再檢查：為何「這一步單獨做得出來」仍不足以判斷整合可行？"
+    },
+    {
+      "id": "003-cross-section",
+      "group": "map",
+      "title": "俯視圖、剖面圖與光罩極性",
+      "summary": "先找到剖線和材料圖例，再推加工結果，避免靠顏色猜功能。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "map",
+        "cross-section"
+      ],
+      "visual": "fab-03",
+      "visualTask": "「俯視圖、剖面圖與光罩極性」：先找到剖線，再判斷圖形對應保留區或開口。再檢查：正光阻曝光之後，下面的氧化層是否已經形成開口？"
+    },
+    {
+      "id": "004-traveler",
+      "group": "map",
+      "title": "流程卡、製程模組與整合依賴",
+      "summary": "一份可檢查的流程，應能說明每次加工前表面、材料和驗收條件。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "map",
+        "traveler"
+      ],
+      "visual": "fab-03",
+      "visualTask": "「流程卡、製程模組與整合依賴」：先找到剖線，再判斷圖形對應保留區或開口。再檢查：為何要把重要量測放在不可逆步驟之前？"
+    },
+    {
+      "id": "005-silicon-growth",
+      "group": "wafer",
+      "title": "電子級材料、CZ與FZ長晶",
+      "summary": "材料純化、晶體成長與表面加工是不同任務。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "wafer",
+        "silicon-growth"
+      ],
+      "visual": "fab-04",
+      "visualTask": "「電子級材料、CZ與FZ長晶」：沿材料路徑指出純化、晶體與表面幾何各自解決什麼問題。再檢查：分配係數小於一，是否代表整根晶棒摻雜必然均勻？"
+    },
+    {
+      "id": "006-wafer-finishing",
+      "group": "wafer",
+      "title": "切片、研磨、拋光與邊緣排除",
+      "summary": "晶圓幾何不是只有直徑，厚度、平坦度、粗糙與邊緣都影響後續。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "wafer",
+        "wafer-finishing"
+      ],
+      "visual": "fab-05",
+      "visualTask": "「切片、研磨、拋光與邊緣排除」：區分晶體缺陷、顆粒、全域翹曲與局部表面粗糙。再檢查：有效面積除以單顆面積，就能精確算出完整晶粒數嗎？"
+    },
+    {
+      "id": "007-crystal-defects",
+      "group": "wafer",
+      "title": "晶向、氧、缺陷與電阻率分布",
+      "summary": "缺陷可能影響散射、漏電或機械行為，需按種類和位置辨識。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "wafer",
+        "crystal-defects"
+      ],
+      "visual": "fab-05",
+      "visualTask": "「晶向、氧、缺陷與電阻率分布」：區分晶體缺陷、顆粒、全域翹曲與局部表面粗糙。再檢查：晶圓電阻率不均，是否必然是施體濃度不均？"
+    },
+    {
+      "id": "008-epi-soi",
+      "group": "wafer",
+      "title": "外延、SOI與材料堆疊",
+      "summary": "外延強調晶體延續；SOI強調薄矽與基板之間的絕緣界面。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "wafer",
+        "epi-soi"
+      ],
+      "visual": "fab-06",
+      "visualTask": "「外延、SOI與材料堆疊」：指出連續晶體、材料界面與絕緣層，別把所有加膜都叫外延。再檢查：多晶矽沉積在單晶矽上，能否只憑基板種類宣稱外延？"
+    },
+    {
+      "id": "009-particles",
+      "group": "fab",
+      "title": "微粒與關鍵面積：有缺陷不等於必然失效",
+      "summary": "顆粒是否致命，取決於尺寸、位置、材料和圖案。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "fab",
+        "particles"
+      ],
+      "visual": "fab-07",
+      "visualTask": "「微粒與關鍵面積：有缺陷不等於必然失效」：在缺陷周圍找敏感區，說明顆粒數不等於失效晶粒數。再檢查：晶圓上檢出100顆粒，是否一定損失100個晶粒？"
+    },
+    {
+      "id": "010-contamination",
+      "group": "fab",
+      "title": "分子、金屬與交叉污染",
+      "summary": "空氣看似乾淨，表面仍可能有足以改變介面與電性的殘留。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "fab",
+        "contamination"
+      ],
+      "visual": "fab-08",
+      "visualTask": "「分子、金屬與交叉污染」：追蹤一條金屬污染路徑，指出哪個管制點能阻斷它。再檢查：金屬污染、空氣微粒和晶體缺陷可以用一個數值通吃嗎？"
+    },
+    {
+      "id": "011-cleanroom-flow",
+      "group": "fab",
+      "title": "載具、機台與等待時間的控制",
+      "summary": "每次轉移都可能改變表面，物流與排程也有物理後果。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "fab",
+        "cleanroom-flow"
+      ],
+      "visual": "fab-08",
+      "visualTask": "「載具、機台與等待時間的控制」：追蹤一條金屬污染路徑，指出哪個管制點能阻斷它。再檢查：同一台機器同一設定，為何兩批薄膜仍可能不同？"
+    },
+    {
+      "id": "012-ehs",
+      "group": "fab",
+      "title": "製造場域的危害與工程控制",
+      "summary": "化學、熱、真空、電能和機械危害需要合格設備與受訓程序。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "fab",
+        "ehs"
+      ],
+      "visual": "fab-09",
+      "visualTask": "「製造場域的危害與工程控制」：按危害來源指出隔離、監測與應變的不同責任。再檢查：為何製程變更不能只看晶圓結果是否合格？"
+    },
+    {
+      "id": "013-vacuum",
+      "group": "reactors",
+      "title": "真空、平均自由程與流動區域",
+      "summary": "壓力降低通常減少碰撞，但抽氣與腔體傳輸還受幾何限制。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "reactors",
+        "vacuum"
+      ],
+      "visual": "fab-10",
+      "visualTask": "「真空、平均自由程與流動區域」：將平均自由程和腔體尺寸比較，說明分子流與黏滯流的分界要看幾何。再檢查：壓力降低一百倍，固定溫度與氣體的平均自由程如何改變？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "014-surface-reaction",
+      "group": "reactors",
+      "title": "質傳、表面反應與速率限制",
+      "summary": "供應得到表面與表面能反應，是兩個不同瓶頸。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "reactors",
+        "surface-reaction"
+      ],
+      "visual": "fab-11",
+      "visualTask": "「質傳、表面反應與速率限制」：指出質傳與表面反應各在何處，解釋升溫不一定使速率同比增加。再檢查：把溫度提高使表面反應更快，沉積速率是否必定同比增加？"
+    },
+    {
+      "id": "015-plasma",
+      "group": "reactors",
+      "title": "電漿、鞘層、自由基與離子能量",
+      "summary": "化學反應性與方向性可以分別控制，也可能互相耦合。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "reactors",
+        "plasma"
+      ],
+      "visual": "fab-12",
+      "visualTask": "「電漿、鞘層、自由基與離子能量」：區分電漿密度與基板偏壓，指出化學反應與轟擊損傷的取捨。再檢查：電漿密度提高是否就等於離子撞擊能量必定提高？"
+    },
+    {
+      "id": "016-thermal-uniformity",
+      "group": "reactors",
+      "title": "晶圓溫度、熱傳與設備均勻性",
+      "summary": "設定溫度不等於每個位置的真實熱歷史。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "reactors",
+        "thermal-uniformity"
+      ],
+      "visual": "fab-11",
+      "visualTask": "「晶圓溫度、熱傳與設備均勻性」：指出質傳與表面反應各在何處，解釋升溫不一定使速率同比增加。再檢查：兩批最高溫一樣，是否可說熱預算一樣？"
+    },
+    {
+      "id": "017-clean-targets",
+      "group": "surface",
+      "title": "清洗先定義去除物與保護物",
+      "summary": "同一表面可能同時有有機物、粒子、金屬和原生氧化層。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "surface",
+        "clean-targets"
+      ],
+      "visual": "fab-13",
+      "visualTask": "「清洗先定義去除物與保護物」：先找要去除與必須保留的材料，再決定量測終點。再檢查：清洗後粒子變少，是否足以證明介面品質改善？"
+    },
+    {
+      "id": "018-surface-termination",
+      "group": "surface",
+      "title": "表面終止、原生氧化與等待限制",
+      "summary": "下一步成長常由前一步留下的表面決定。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "surface",
+        "surface-termination"
+      ],
+      "visual": "fab-14",
+      "visualTask": "「表面終止、原生氧化與等待限制」：在兩步間加入等待時間，說明queue time為何是流程的一部分。再檢查：100循環膜厚偏薄，就能直接把每循環成長率調高嗎？"
+    },
+    {
+      "id": "019-drying-collapse",
+      "group": "surface",
+      "title": "乾燥、毛細力與圖案倒塌",
+      "summary": "液體移除也能改變細結構，製程結束不等於形狀已被保住。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "surface",
+        "drying-collapse"
+      ],
+      "visual": "fab-15",
+      "visualTask": "「乾燥、毛細力與圖案倒塌」：指出間距、剛性與界面曲率如何改變風險；別把機制圖當作量測。再檢查：蝕刻完形狀正確，乾燥後是否必定仍正確？"
+    },
+    {
+      "id": "020-surface-verification",
+      "group": "surface",
+      "title": "清洗與表面工程的驗收設計",
+      "summary": "好的對照會把去除、損傷和後續成長的影響拆開。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "surface",
+        "surface-verification"
+      ],
+      "visual": "fab-14",
+      "visualTask": "「清洗與表面工程的驗收設計」：在兩步間加入等待時間，說明queue time為何是流程的一部分。再檢查：見證片的薄膜合格，是否代表產品深孔底部介面也合格？"
+    },
+    {
+      "id": "021-oxidation-interface",
+      "group": "oxidation",
+      "title": "熱氧化與矽消耗",
+      "summary": "熱氧化在介面生成氧化層，會消耗原有矽。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "oxidation",
+        "oxidation-interface"
+      ],
+      "visual": "fab-16",
+      "visualTask": "「熱氧化與矽消耗」：比較原始表面、最終氧化層頂與新介面，指出氧從哪邊進入。再檢查：100nm熱氧化層是否表示原始表面向外抬高100nm？"
+    },
+    {
+      "id": "022-deal-grove",
+      "group": "oxidation",
+      "title": "Deal–Grove成長式與線性拋物區",
+      "summary": "氧化層越厚，氧化物種穿越它的阻力通常越明顯。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "oxidation",
+        "deal-grove"
+      ],
+      "visual": "fab-17",
+      "visualTask": "「Deal–Grove成長式與線性拋物區」：由曲線斜率比較初期與後期；說明超薄介面不應無條件套此模型。再檢查：兩次各30分鐘氧化的厚度，能把兩次裸矽成長厚度直接相加嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "023-oxidation-variation",
+      "group": "oxidation",
+      "title": "氧化均勻性、晶向與應力",
+      "summary": "平均成長式描述不了所有局部幾何和晶圓分布。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "oxidation",
+        "oxidation-variation"
+      ],
+      "visual": "fab-17",
+      "visualTask": "「氧化均勻性、晶向與應力」：由曲線斜率比較初期與後期；說明超薄介面不應無條件套此模型。再檢查：兩份報告都寫2%均勻性，可以直接比較嗎？"
+    },
+    {
+      "id": "024-oxide-quality",
+      "group": "oxidation",
+      "title": "氧化層電性與介面品質",
+      "summary": "厚度合格只是其中一項；固定電荷、陷阱與缺陷會改變元件。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "oxidation",
+        "oxide-quality"
+      ],
+      "visual": "fab-18",
+      "visualTask": "「氧化層電性與介面品質」：把每個品質問題連到相應量測，說明單一厚度合格仍可能失效。再檢查：同樣平均氧化厚度，為何漏電可能差很多？"
+    },
+    {
+      "id": "025-pvd",
+      "group": "films",
+      "title": "PVD：蒸鍍、濺鍍與方向性",
+      "summary": "材料從來源到晶圓的傳輸，影響覆蓋、損傷與組成。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "films",
+        "pvd"
+      ],
+      "visual": "fab-19",
+      "visualTask": "「PVD：蒸鍍、濺鍍與方向性」：逐一指出來源、表面與副產物，別用工具名稱保證覆蓋率。再檢查：底部覆蓋率100%是否就保證深孔無空洞？"
+    },
+    {
+      "id": "026-cvd",
+      "group": "films",
+      "title": "CVD、LPCVD與PECVD的取捨",
+      "summary": "表面反應與能量供應，決定薄膜能否在合適熱預算下形成。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "films",
+        "cvd"
+      ],
+      "visual": "fab-19",
+      "visualTask": "「CVD、LPCVD與PECVD的取捨」：逐一指出來源、表面與副產物，別用工具名稱保證覆蓋率。再檢查：PECVD可降低沉積溫度，是否代表整合一定更好？"
+    },
+    {
+      "id": "027-ald",
+      "group": "films",
+      "title": "ALD循環、自限反應與成核",
+      "summary": "自限靠表面反應和足夠暴露，不是把任意脈衝重複就算ALD。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "films",
+        "ald"
+      ],
+      "visual": "fab-20",
+      "visualTask": "「ALD循環、自限反應與成核」：說明為何要分離反應物，找出成核延遲與未飽和暴露的可能影響。再檢查：平面片100循環有10nm，能直接保證深孔底部也是10nm嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "028-films-integration",
+      "group": "films",
+      "title": "保形、填充、選擇性、應力與附著",
+      "summary": "把膜長得均勻、把孔填滿和只長在指定位置，是不同任務。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "films",
+        "films-integration"
+      ],
+      "visual": "fab-21",
+      "visualTask": "「保形、填充、選擇性、應力與附著」：比較側壁和底部，指出頂端先封口如何留下空洞。再檢查：保形膜的厚度到處相同，為何仍可能夾空？"
+    },
+    {
+      "id": "029-resist-stack",
+      "group": "lithography",
+      "title": "光罩、光阻與硬遮罩的分工",
+      "summary": "光阻把光學圖案轉成可選擇加工的表面，硬遮罩再承接較嚴苛條件。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "lithography",
+        "resist-stack"
+      ],
+      "visual": "fab-22",
+      "visualTask": "「光罩、光阻與硬遮罩的分工」：追蹤透明窗到開口，若換負光阻時要反轉哪個對應。再檢查：加硬遮罩是否只有好處？"
+    },
+    {
+      "id": "030-rayleigh",
+      "group": "lithography",
+      "title": "解析度、NA與焦深",
+      "summary": "短波長和高NA改善特徵尺度，也改變對焦與材料要求。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "lithography",
+        "rayleigh"
+      ],
+      "visual": "fab-23",
+      "visualTask": "「解析度、NA與焦深」：分別讀兩個量的單位，說明平坦度與對焦為何更重要。再檢查：NA提高20%，固定其他條件時焦深約變成多少？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "031-expose-develop",
+      "group": "lithography",
+      "title": "塗阻、烘烤、曝光與顯影的窗口",
+      "summary": "影像只是起點，化學與材料傳輸決定光阻最後的剖面。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "lithography",
+        "expose-develop"
+      ],
+      "visual": "fab-22",
+      "visualTask": "「塗阻、烘烤、曝光與顯影的窗口」：追蹤透明窗到開口，若換負光阻時要反轉哪個對應。再檢查：曝光劑量相同，就能保證所有光阻圖案相同嗎？"
+    },
+    {
+      "id": "032-overlay",
+      "group": "lithography",
+      "title": "對準、overlay與包覆預算",
+      "summary": "同一層的尺寸和兩層的相對位置，需要分別量測。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "lithography",
+        "overlay"
+      ],
+      "visual": "fab-24",
+      "visualTask": "「對準、overlay與包覆預算」：指出線寬相同但偏移的情況，估算哪一側包覆先變小。再檢查：overlay平均為零，是否表示每個接點都在中心？"
+    },
+    {
+      "id": "033-duv-euv",
+      "group": "patterning",
+      "title": "DUV與EUV：光源、光罩與光學路徑",
+      "summary": "短波長改變整個成像系統，不是只更換燈泡。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "patterning",
+        "duv-euv"
+      ],
+      "visual": "fab-25",
+      "visualTask": "「DUV與EUV：光源、光罩與光學路徑」：說明為何EUV不能只把DUV透鏡換成較短波長光源。再檢查：EUV波長較短，是否所有成像問題都一起消失？"
+    },
+    {
+      "id": "034-high-na",
+      "group": "patterning",
+      "title": "High-NA的解析、焦深與曝光場取捨",
+      "summary": "光學收集能力提高，也提高對材料、平坦度與整合的要求。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "patterning",
+        "high-na"
+      ],
+      "visual": "fab-23",
+      "visualTask": "「High-NA的解析、焦深與曝光場取捨」：分別讀兩個量的單位，說明平坦度與對焦為何更重要。再檢查：High-NA讓解析尺度縮小，為何平坦化反而可能更重要？"
+    },
+    {
+      "id": "035-multiple-patterning",
+      "group": "patterning",
+      "title": "多重圖案化、spacer與cut圖案",
+      "summary": "自對準減少部分位置誤差，但不等於整套圖案不再需要對準。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "patterning",
+        "multiple-patterning"
+      ],
+      "visual": "fab-26",
+      "visualTask": "「多重圖案化、spacer與cut圖案」：逐步指出mandrel、間隔層與被移除材料，解釋間距減半仍需cut圖案。再檢查：SADP形成兩倍密度線，就代表所有線端與接點都自動完成嗎？"
+    },
+    {
+      "id": "036-stochastics",
+      "group": "patterning",
+      "title": "線邊粗糙、隨機缺陷與光阻轉移",
+      "summary": "平均CD可以很好，局部橋接或缺孔仍可能決定良率。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "patterning",
+        "stochastics"
+      ],
+      "visual": "fab-27",
+      "visualTask": "「線邊粗糙、隨機缺陷與光阻轉移」：區分平均偏移與隨機事件，說明只看均值會漏掉什麼。再檢查：左右邊同時向右偏5nm，線寬一定增加5nm嗎？"
+    },
+    {
+      "id": "037-wet-dry-etch",
+      "group": "etch",
+      "title": "濕蝕刻、乾蝕刻與等向性",
+      "summary": "材料去除的化學與方向性，決定遮罩如何變成剖面。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "etch",
+        "wet-dry-etch"
+      ],
+      "visual": "fab-28",
+      "visualTask": "「濕蝕刻、乾蝕刻與等向性」：圈出遮罩下方的側向移除，分辨遮罩寬度和最終底部寬度。再檢查：乾蝕刻是否必定垂直且完全沒有側向移除？"
+    },
+    {
+      "id": "038-selectivity",
+      "group": "etch",
+      "title": "選擇比、遮罩損失與過蝕預算",
+      "summary": "不同材料暴露時間不同，損失應分段計算。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "etch",
+        "selectivity"
+      ],
+      "visual": "fab-29",
+      "visualTask": "「選擇比、遮罩損失與過蝕預算」：分別算遮罩總損失與下層過蝕損失，勿用同一暴露時間。再檢查：過蝕20%時，下層和遮罩是否都只消耗20%的時間？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "039-rie-icp",
+      "group": "etch",
+      "title": "RIE、ICP、側壁鈍化與輪廓",
+      "summary": "化學移除和離子輔助反應，讓底部與側壁有不同條件。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "etch",
+        "rie-icp"
+      ],
+      "visual": "fab-28",
+      "visualTask": "「RIE、ICP、側壁鈍化與輪廓」：圈出遮罩下方的側向移除，分辨遮罩寬度和最終底部寬度。再檢查：底部有殘留，為何不能第一反應就一直延長蝕刻？"
+    },
+    {
+      "id": "040-arde-endpoint",
+      "group": "etch",
+      "title": "高深寬比、微負載與端點判讀",
+      "summary": "全域看似清除，最窄或最密位置仍可能沒到終點。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "etch",
+        "arde-endpoint"
+      ],
+      "visual": "fab-30",
+      "visualTask": "「高深寬比、微負載與端點判讀」：比較孤立與密集孔，指出全域訊號不一定代表每個孔都清除。再檢查：端點訊號出現，就能保證所有高深寬比孔都清乾淨嗎？"
+    },
+    {
+      "id": "041-implant-dose",
+      "group": "doping",
+      "title": "離子植入：劑量、能量與射程",
+      "summary": "加入多少雜質、分布多深和多少變成有效載子，是三件事。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "doping",
+        "implant-dose"
+      ],
+      "visual": "fab-31",
+      "visualTask": "「離子植入：劑量、能量與射程」：找峰值、展寬與表面，說明channeling尾巴不在這個模型內。再檢查：植入劑量相同，是否代表接面深度和有效載子濃度相同？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "042-diffusion",
+      "group": "doping",
+      "title": "Fick擴散、有限源與固定表面源",
+      "summary": "不同邊界給不同濃度剖面，不可只記一條曲線。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "doping",
+        "diffusion"
+      ],
+      "visual": "fab-32",
+      "visualTask": "「Fick擴散、有限源與固定表面源」：先看總積分再看峰值，解釋為何退火可同時活化又模糊接面。再檢查：擴散後峰值下降，是否必然代表雜質劑量流失？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "043-activation",
+      "group": "doping",
+      "title": "退火、活化、損傷修復與TED",
+      "summary": "化學雜質進入晶格後，仍需辨認有效佔位、缺陷和後續變化。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "doping",
+        "activation"
+      ],
+      "visual": "fab-33",
+      "visualTask": "「退火、活化、損傷修復與TED」：把三個目的分開，指出低熱預算不等於所有反應都停止。再檢查：SIMS量到雜質每立方厘米十的二十次方，就能說電子也同濃度嗎？"
+    },
+    {
+      "id": "044-thermal-budget",
+      "group": "doping",
+      "title": "熱預算、接面深度與後續步驟",
+      "summary": "所有後續加熱都可能改變已形成的接面，並非只有專門退火算數。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "doping",
+        "thermal-budget"
+      ],
+      "visual": "fab-33",
+      "visualTask": "「熱預算、接面深度與後續步驟」：把三個目的分開，指出低熱預算不等於所有反應都停止。再檢查：把退火時間減半，接面深度一定減半嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "045-cmp-preston",
+      "group": "cmp",
+      "title": "CMP原理與Preston關係",
+      "summary": "化學改質與機械接觸共同移除材料，局部壓力和圖案會改變結果。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "cmp",
+        "cmp-preston"
+      ],
+      "visual": "fab-34",
+      "visualTask": "「CMP原理與Preston關係」：指出高點先接觸與化學改質，說明純機械磨削不是完整CMP。再檢查：壓力增加兩倍，是否保證實際CMP速率和品質都改善兩倍？"
+    },
+    {
+      "id": "046-dishing-erosion",
+      "group": "cmp",
+      "title": "Dishing、erosion與圖案密度",
+      "summary": "相同平均移除量，局部圖案仍可能出現不同的凹陷與厚度。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "cmp",
+        "dishing-erosion"
+      ],
+      "visual": "fab-35",
+      "visualTask": "「Dishing、erosion與圖案密度」：分別找比較基準面，說明圖案密度與線寬如何影響局部結果。再檢查：金屬區厚度下降，為何即使外觀仍連續也可能不合格？"
+    },
+    {
+      "id": "047-cmp-endpoint",
+      "group": "cmp",
+      "title": "端點、刮傷、殘留與後清洗",
+      "summary": "量到材料轉換訊號，不代表所有局部位置同時完成。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "cmp",
+        "cmp-endpoint"
+      ],
+      "visual": "fab-36",
+      "visualTask": "「端點、刮傷、殘留與後清洗」：先說明要停在哪層，再判斷端點訊號和局部最差位置。再檢查：全域端點到達，為何仍可能需要局部剖面或電性檢查？"
+    },
+    {
+      "id": "048-planarity-budget",
+      "group": "cmp",
+      "title": "平坦化如何連到下一層微影",
+      "summary": "每一步留下的表面，都是下一步的輸入條件。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "cmp",
+        "planarity-budget"
+      ],
+      "visual": "fab-36",
+      "visualTask": "「平坦化如何連到下一層微影」：先說明要停在哪層，再判斷端點訊號和局部最差位置。再檢查：微影焦深60nm，是否就能允許晶圓表面任意起伏60nm？"
+    },
+    {
+      "id": "049-cmos-integration",
+      "group": "cmos",
+      "title": "先定義教學CMOS流程與剖面",
+      "summary": "完整整合要能追蹤材料、遮罩、端點和量測，不能只列設備。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "cmos",
+        "cmos-integration"
+      ],
+      "visual": "fab-37",
+      "visualTask": "「先定義教學CMOS流程與剖面」：指出n井、p區、STI和可形成通道的位置，避免把隔離氧化層當閘氧。再檢查：一張剖面沒畫出閘接觸孔，能直接認定設計漏接嗎？"
+    },
+    {
+      "id": "050-wells-sti",
+      "group": "cmos",
+      "title": "井、STI、作用區與寄生隔離",
+      "summary": "元件形成之前，先建立可用體區與不希望導通的邊界。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "cmos",
+        "wells-sti"
+      ],
+      "visual": "fab-37",
+      "visualTask": "「井、STI、作用區與寄生隔離」：指出n井、p區、STI和可形成通道的位置，避免把隔離氧化層當閘氧。再檢查：STI填滿且平坦，是否能省略隔離電性檢查？"
+    },
+    {
+      "id": "051-gate-spacer-junction",
+      "group": "cmos",
+      "title": "閘極、延伸區、spacer與源汲",
+      "summary": "自對準讓結構彼此定位，但仍受材料厚度和轉移誤差影響。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "cmos",
+        "gate-spacer-junction"
+      ],
+      "visual": "fab-38",
+      "visualTask": "「閘極、延伸區、spacer與源汲」：追蹤哪些區域先形成，說明spacer為何能改變接面到閘的距離。再檢查：自對準源汲是不是完全沒有尺寸變異？"
+    },
+    {
+      "id": "052-silicide-contacts",
+      "group": "cmos",
+      "title": "矽化、介電層、接觸孔與金屬塞",
+      "summary": "接點要低電阻又不能短路，表面狀態和幾何同時重要。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "cmos",
+        "silicide-contacts"
+      ],
+      "visual": "fab-39",
+      "visualTask": "「矽化、介電層、接觸孔與金屬塞」：指出哪裡必須導通、哪裡必須絕緣，檢查是否出現跨閘短路。再檢查：接觸孔深度達標，為何仍可能不導通？"
+    },
+    {
+      "id": "053-hkmg-rmg",
+      "group": "advanced-feol",
+      "title": "高介電金屬閘與gate-first／gate-last",
+      "summary": "閘堆疊材料和高溫步驟順序，決定介面與功函數是否能被保住。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "advanced-feol",
+        "hkmg-rmg"
+      ],
+      "visual": "fab-40",
+      "visualTask": "「高介電金屬閘與gate-first／gate-last」：指出假閘移除留下的空間，以及哪些表面必須在替換時保持乾淨。再檢查：Gate-last是否表示所有熱問題都解決了？"
+    },
+    {
+      "id": "054-fin-process",
+      "group": "advanced-feol",
+      "title": "FinFET：從鰭片幾何到多面控制",
+      "summary": "能形成細鰭只是起點，後續隔離、閘與接點還要保持一致。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "advanced-feol",
+        "fin-process"
+      ],
+      "visual": "fab-41",
+      "visualTask": "「FinFET：從鰭片幾何到多面控制」：指出犧牲層與通道層，說明選擇比、支撐與乾燥風險。再檢查：把鰭片寬度減半，總電流一定減半嗎？"
+    },
+    {
+      "id": "055-gaa-release",
+      "group": "advanced-feol",
+      "title": "GAA奈米片、inner spacer與通道釋放",
+      "summary": "先建立可選擇移除的堆疊，才能在最後讓閘極環繞通道。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "advanced-feol",
+        "gaa-release"
+      ],
+      "visual": "fab-42",
+      "visualTask": "「GAA奈米片、inner spacer與通道釋放」：為每項結構列出一個收益、一個新增限制和一項可用量測。再檢查：犧牲層已移除，就能說GAA完成了嗎？"
+    },
+    {
+      "id": "056-dtco",
+      "group": "advanced-feol",
+      "title": "先進整合的PPA、變異與製程協同",
+      "summary": "結構看似更先進，不代表每個產品與指標都同時改善。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "advanced-feol",
+        "dtco"
+      ],
+      "visual": "fab-42",
+      "visualTask": "「先進整合的PPA、變異與製程協同」：為每項結構列出一個收益、一個新增限制和一項可用量測。再檢查：元件驅動改善10%，能直接推論整顆晶片加速10%嗎？"
+    },
+    {
+      "id": "057-mol-beol",
+      "group": "interconnect",
+      "title": "MOL、通孔、線層與介電結構",
+      "summary": "把端點接出與跨晶片布線，是不同尺度但相依的任務。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "interconnect",
+        "mol-beol"
+      ],
+      "visual": "fab-43",
+      "visualTask": "「MOL、通孔、線層與介電結構」：說明銅互連為何常以鑲嵌而非直接沿用鋁線蝕刻思維。再檢查：互連線寬縮小一半，電阻一定只變兩倍嗎？"
+    },
+    {
+      "id": "058-damascene",
+      "group": "interconnect",
+      "title": "鑲嵌與雙鑲嵌：先挖再填",
+      "summary": "材料可加工性改變圖案轉移順序，銅線不宜直接套用所有鋁線思路。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "interconnect",
+        "damascene"
+      ],
+      "visual": "fab-43",
+      "visualTask": "「鑲嵌與雙鑲嵌：先挖再填」：說明銅互連為何常以鑲嵌而非直接沿用鋁線蝕刻思維。再檢查：表面銅已被CMP清乾淨，是否代表孔內沒有空洞？"
+    },
+    {
+      "id": "059-barrier-size",
+      "group": "interconnect",
+      "title": "阻障、襯層、尺寸電阻率與替代金屬",
+      "summary": "縮小互連時，非主導電材料占比和界面散射都更重要。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "interconnect",
+        "barrier-size"
+      ],
+      "visual": "fab-44",
+      "visualTask": "「阻障、襯層、尺寸電阻率與替代金屬」：比較幾何面積與有效導電面積，避免只用線寬縮小比例估電阻。再檢查：某金屬體電阻率比銅高，是否就不可能在細線整合中有優勢？"
+    },
+    {
+      "id": "060-lowk-em",
+      "group": "interconnect",
+      "title": "低介電、RC、電遷移與熱",
+      "summary": "改善電容的材料，也可能增加機械與介面敏感度。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "interconnect",
+        "lowk-em"
+      ],
+      "visual": "fab-45",
+      "visualTask": "「低介電、RC、電遷移與熱」：沿一條線找電阻與耦合電容，說明低介電材料也有機械和整合代價。再檢查：把介電常數降低，是否所有系統延遲一定同比降低？"
+    },
+    {
+      "id": "061-measurement-inspection",
+      "group": "metrology",
+      "title": "量測、檢測與缺陷複判",
+      "summary": "量數值、找異常與判根因，是三個不同工作。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "metrology",
+        "measurement-inspection"
+      ],
+      "visual": "fab-46",
+      "visualTask": "「量測、檢測與缺陷複判」：把precision、bias、靈敏度與誤警分開，指出哪個結果能支持哪個結論。再檢查：同一樣本重複量得很一致，是否等於絕對尺寸一定正確？"
+    },
+    {
+      "id": "062-thickness-optics",
+      "group": "metrology",
+      "title": "膜厚、折射率與光學反推",
+      "summary": "光學量到的是訊號，厚度往往來自模型擬合。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "metrology",
+        "thickness-optics"
+      ],
+      "visual": "fab-47",
+      "visualTask": "「膜厚、折射率與光學反推」：指出待估參數與已知假設，說明多種堆疊可能得到相近訊號。再檢查：擬合殘差接近零，是否就證明厚度模型唯一？"
+    },
+    {
+      "id": "063-sem-tem-cd",
+      "group": "metrology",
+      "title": "CD-SEM、TEM、AFM與代表性",
+      "summary": "影像不是沒有觀察條件的真值，工具也會影響樣本。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "metrology",
+        "sem-tem-cd"
+      ],
+      "visual": "fab-47",
+      "visualTask": "「CD-SEM、TEM、AFM與代表性」：指出待估參數與已知假設，說明多種堆疊可能得到相近訊號。再檢查：一張TEM看到沒有void，能否證明整片沒有void？"
+    },
+    {
+      "id": "064-electrical-test",
+      "group": "metrology",
+      "title": "片電阻、接觸鏈與元件電性",
+      "summary": "製程是否成功，最終要連到材料和結構需要的功能。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "metrology",
+        "electrical-test"
+      ],
+      "visual": "fab-48",
+      "visualTask": "「片電阻、接觸鏈與元件電性」：選一項製程偏移，列出至少兩種交叉驗證與可能混淆因素。再檢查：把量測失敗碼當成零電阻放進平均，會造成什麼問題？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "065-spc",
+      "group": "control",
+      "title": "SPC：穩定性、控制界限與合理子組",
+      "summary": "先辨認流程是否穩定，再討論它能否持續符合規格。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "control",
+        "spc"
+      ],
+      "visual": "fab-49",
+      "visualTask": "「SPC：穩定性、控制界限與合理子組」：找出穩定但偏離規格，以及在規格內但失控的兩種情況。再檢查：資料都在產品規格內，是否就能說流程受統計控制？"
+    },
+    {
+      "id": "066-capability",
+      "group": "control",
+      "title": "Cp、Cpk、Pp與Ppk的適用條件",
+      "summary": "能力指標是有假設的摘要，不是看到數字漂亮就能放行。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "control",
+        "capability"
+      ],
+      "visual": "fab-49",
+      "visualTask": "「Cp、Cpk、Pp與Ppk的適用條件」：找出穩定但偏離規格，以及在規格內但失控的兩種情況。再檢查：Cp高但Cpk低，最先看哪個面向？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "067-doe",
+      "group": "control",
+      "title": "DOE、交互作用、曲率與可識別性",
+      "summary": "同時有兩個旋鈕時，單次只改一項可能漏掉重要聯合作用。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "control",
+        "doe"
+      ],
+      "visual": "fab-50",
+      "visualTask": "「DOE、交互作用、曲率與可識別性」：數出獨立項與不同設定，解釋重複、隨機化和區組各解決什麼。再檢查：四角加中心有五種設定，能估含截距的六個完整二次係數嗎？"
+    },
+    {
+      "id": "068-process-window",
+      "group": "control",
+      "title": "製程窗口、誤差預算與回饋控制",
+      "summary": "可行點要同時滿足多個條件，還要能容忍實際輸入變動。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "control",
+        "process-window"
+      ],
+      "visual": "fab-51",
+      "visualTask": "「製程窗口、誤差預算與回饋控制」：將每項限制畫成區域，再考慮設備變異如何侵蝕邊界。再檢查：窗口面積較大，是否必然表示量產良率較高？"
+    },
+    {
+      "id": "069-defect-map",
+      "group": "yield",
+      "title": "隨機、系統性與空間缺陷地圖",
+      "summary": "圖形能提出假說，但不能自己證明哪台設備造成失效。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "yield",
+        "defect-map"
+      ],
+      "visual": "fab-52",
+      "visualTask": "「隨機、系統性與空間缺陷地圖」：比較三種分布，提出可否定的設備、材料與量測假說。再檢查：所有失敗都在晶圓外圈，就能證明是邊緣曝光失焦嗎？"
+    },
+    {
+      "id": "070-yield-models",
+      "group": "yield",
+      "title": "良率分母、Poisson與群聚模型",
+      "summary": "先定義什麼通過、以什麼為分母，再選合適缺陷分布。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "yield",
+        "yield-models"
+      ],
+      "visual": "fab-53",
+      "visualTask": "「良率分母、Poisson與群聚模型」：檢查面積與缺陷密度單位，再說明群聚模型較高並非缺陷變有益。再檢查：負二項模型比Poisson給高良率，是否表示應該增加缺陷群聚？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "071-reliability",
+      "group": "yield",
+      "title": "初始良率、可靠度與加速應力",
+      "summary": "今天能工作和在指定任務下能持續工作，是不同驗收。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "yield",
+        "reliability"
+      ],
+      "visual": "fab-54",
+      "visualTask": "「初始良率、可靠度與加速應力」：指出加速應力的機制假設，說明高應力失效不必代表同一使用機制。再檢查：高溫試驗失效快一百倍，就能直接保證常溫壽命一百倍嗎？"
+    },
+    {
+      "id": "072-qualification",
+      "group": "yield",
+      "title": "製程資格、變更管理與可追溯性",
+      "summary": "成熟製造需要讓材料、設備、模型與測試的改變可被檢查。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "yield",
+        "qualification"
+      ],
+      "visual": "fab-54",
+      "visualTask": "「製程資格、變更管理與可追溯性」：指出加速應力的機制假設，說明高應力失效不必代表同一使用機制。再檢查：只改量測演算法，為何仍可能需要重新評估控制和規格對應？"
+    },
+    {
+      "id": "073-memory-manufacturing",
+      "group": "integration",
+      "title": "DRAM與3D NAND：不同結構帶來不同製程瓶頸",
+      "summary": "記憶體不能只當縮小版邏輯元件，儲存與陣列有自己的結構。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "integration",
+        "memory-manufacturing"
+      ],
+      "visual": "fab-55",
+      "visualTask": "「DRAM與3D NAND：不同結構帶來不同製程瓶頸」：指出高深寬比、膜厚累積與接觸各在哪種結構成為挑戰。再檢查：3D NAND層數加倍，是否就只需要把同一步驟時間加倍？"
+    },
+    {
+      "id": "074-bonding-tsv",
+      "group": "integration",
+      "title": "晶圓接合、TSV、減薄與混合接合",
+      "summary": "晶片之間的界面，需要同時滿足電、熱、機械與潔淨。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "integration",
+        "bonding-tsv"
+      ],
+      "visual": "fab-56",
+      "visualTask": "「晶圓接合、TSV、減薄與混合接合」：逐層追蹤導電與絕緣，指出何處需liner、阻障、接點或接合品質。再檢查：接合後電性導通，就能證明長期機械和熱可靠度嗎？"
+    },
+    {
+      "id": "075-backside",
+      "group": "integration",
+      "title": "背面供電、前背面對準與熱路徑",
+      "summary": "把供電移到背面，會重排布線和製造界面。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "integration",
+        "backside"
+      ],
+      "visual": "fab-56",
+      "visualTask": "「背面供電、前背面對準與熱路徑」：逐層追蹤導電與絕緣，指出何處需liner、阻障、接點或接合品質。再檢查：背面供電降低某段IR drop，是否就能直接說系統總功耗同幅下降？"
+    },
+    {
+      "id": "076-roadmap",
+      "group": "integration",
+      "title": "如何讀節點、路線圖與製程公開資料",
+      "summary": "結構示範、PDK、風險試產和量產是不同階段。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "integration",
+        "roadmap"
+      ],
+      "visual": "fab-57",
+      "visualTask": "「如何讀節點、路線圖與製程公開資料」：把目標年、公開日期、產品範圍與實測條件分欄讀。再檢查：PDK可用能否直接當作大規模量產良率已公開的證據？"
+    },
+    {
+      "id": "077-fabbench-spec",
+      "group": "project",
+      "title": "FabFlowBench：合成資料與分析契約",
+      "summary": "這個專題真的執行分析，但資料刻意由明列教學律構造。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "project",
+        "fabbench-spec"
+      ],
+      "visual": "fab-58",
+      "visualTask": "「FabFlowBench：合成資料與分析契約」：分辨合成真值、加入的擾動、擬合值和實際量測。再檢查：這裡保留點誤差很小，為何不能稱為真實製程預測成功？"
+    },
+    {
+      "id": "078-qr-fit",
+      "group": "project",
+      "title": "QR擬合、殘差與缺少曲率的反例",
+      "summary": "參數能算出來之前，先確認設計提供足夠獨立資訊。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "project",
+        "qr-fit"
+      ],
+      "visual": "fab-60",
+      "visualTask": "「QR擬合、殘差與缺少曲率的反例」：把誤差與模型缺項連結，說明二次精確來自已知合成律而非真實預測成功。再檢查：增加相同四角點的重複次數，能否讓兩個平方項變可識別？"
+    },
+    {
+      "id": "079-run-project",
+      "group": "project",
+      "title": "執行、共同窗口與下載包重現",
+      "summary": "完整解壓後，用同一入口重跑資料、模型與驗收。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "project",
+        "run-project"
+      ],
+      "visual": "fab-59",
+      "visualTask": "「執行、共同窗口與下載包重現」：在相同CD下比較殘厚，說明為何不能只沿單一最佳曲線選點。再檢查：987除以1681，可以直接當成這項製程的良率嗎？"
+    },
+    {
+      "id": "080-sources",
+      "group": "project",
+      "title": "來源、版本、模型界線與後續路線",
+      "summary": "把製造原理、近期進展與實作證據分開，課程才能可靠更新。",
+      "tags": [
+        "積體電路製程",
+        "半導體製造",
+        "project",
+        "sources"
+      ],
+      "visual": "fab-58",
+      "visualTask": "「來源、版本、模型界線與後續路線」：分辨合成真值、加入的擾動、擬合值和實際量測。再檢查：為何真實製造驗證和本課數值測試必須分開記錄？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "fab-01",
+      "title": "製程是反覆的圖案轉移迴圈",
+      "file": "assets/figures/01.svg",
+      "alt": "沉積、塗阻、曝光顯影、蝕刻與去阻形成重複迴圈，量測回饋穿過各步。",
+      "caption": "製程順序、材料與量測共同定義結果，並非工具名稱的清單。",
+      "readingTask": "追蹤本次圖案在光罩、光阻與實體膜層的不同載體。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-02",
+      "title": "FEOL、MOL與BEOL的位置",
+      "file": "assets/figures/02.svg",
+      "alt": "由下往上是矽中元件、局部接觸與多層金屬互連，封裝位於另一層整合尺度。",
+      "caption": "本圖只表示功能層次；金屬連線與介電層細節在互連章展開。",
+      "readingTask": "指出每層的功能，並說明各家分界命名可以不同。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-03",
+      "title": "剖面、俯視圖與光罩層不是同一張圖",
+      "file": "assets/figures/03.svg",
+      "alt": "左側俯視矩形圖案由剖線轉成右側堆疊剖面，光罩極性另行標註。",
+      "caption": "實際mask需定義明暗場、光阻極性與轉移步驟，不能只看輪廓。",
+      "readingTask": "先找到剖線，再判斷圖形對應保留區或開口。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-04",
+      "title": "由熔體長晶到晶圓",
+      "file": "assets/figures/04.svg",
+      "alt": "熔體液面、旋轉拉晶的晶棒與後續切片分開示意；CZ與FZ的污染與製程條件不同。",
+      "caption": "機制圖不包含長晶設備操作參數；不同方法須分別看純度、氧與缺陷。",
+      "readingTask": "沿材料路徑指出純化、晶體與表面幾何各自解決什麼問題。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-05",
+      "title": "晶向、缺陷與表面平坦度",
+      "file": "assets/figures/05.svg",
+      "alt": "晶圓中有局部缺陷與晶向參考，側邊輪廓顯示bow與局部粗糙度是不同量。",
+      "caption": "缺陷種類、密度與位置影響不同；單一表面數字不能代表晶圓全部品質。",
+      "readingTask": "區分晶體缺陷、顆粒、全域翹曲與局部表面粗糙。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-06",
+      "title": "外延、SOI與起始材料選擇",
+      "file": "assets/figures/06.svg",
+      "alt": "外延層長在晶體基底上，SOI則有埋氧隔離；兩者可有不同摻雜與厚度控制。",
+      "caption": "外延強調晶體延續；材料、缺陷與熱路徑要和後續結構一起選。",
+      "readingTask": "指出連續晶體、材料界面與絕緣層，別把所有加膜都叫外延。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-07",
+      "title": "顆粒如何變成短路或斷路",
+      "file": "assets/figures/07.svg",
+      "alt": "同一顆粒在不同圖案位置可能橋接兩線、阻擋曝光或造成開路。",
+      "caption": "位置、尺寸、材質與關鍵面積共同決定風險；不是所有可見顆粒都致命。",
+      "readingTask": "在缺陷周圍找敏感區，說明顆粒數不等於失效晶粒數。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-08",
+      "title": "污染路徑與材料分流",
+      "file": "assets/figures/08.svg",
+      "alt": "人員、環境、設備腔體和材料都可引入污染，分流與隔離減少交叉傳遞。",
+      "caption": "實際清潔與設備操作依合格無塵室程序；課程不提供危害化學配方。",
+      "readingTask": "追蹤一條金屬污染路徑，指出哪個管制點能阻斷它。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-09",
+      "title": "良好作業是多重工程控制",
+      "file": "assets/figures/09.svg",
+      "alt": "密閉、局部排氣、監測與人員程序共同管理化學、真空、熱與電能。",
+      "caption": "概念性安全管理；不提供自行操作腐蝕性、毒性或高能設備的步驟。",
+      "readingTask": "按危害來源指出隔離、監測與應變的不同責任。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-10",
+      "title": "真空壓力改變碰撞長度",
+      "file": "assets/figures/10.svg",
+      "alt": "壓力下降時平均自由程增加；比較的是氣體碰撞尺度而非抽氣速度。",
+      "caption": "碰撞直徑0.37nm僅作教學參數；實際氣體、溫度與幾何會改變結果。",
+      "readingTask": "將平均自由程和腔體尺寸比較，說明分子流與黏滯流的分界要看幾何。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-11",
+      "title": "表面反應與傳輸誰比較慢",
+      "file": "assets/figures/11.svg",
+      "alt": "氣體由體相穿過邊界層到達表面，反應產物再離開；兩種阻力可串聯。",
+      "caption": "反應限制與傳輸限制對均勻性、溫度及壓力的敏感度不同。",
+      "readingTask": "指出質傳與表面反應各在何處，解釋升溫不一定使速率同比增加。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-12",
+      "title": "電漿的離子與自由基角色",
+      "file": "assets/figures/12.svg",
+      "alt": "反應性自由基供應化學反應，鞘層電場使離子具方向性撞擊表面。",
+      "caption": "示意帶電粒子與鞘層；未計算真實能量分布、電位或反應器場。",
+      "readingTask": "區分電漿密度與基板偏壓，指出化學反應與轟擊損傷的取捨。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-13",
+      "title": "清洗目標與保護材料要一起列",
+      "file": "assets/figures/13.svg",
+      "alt": "同一表面可能有有機物、微粒、金屬或原生氧化層，不同去除目標可能損傷其他材料。",
+      "caption": "清洗是選擇性工程；去得更多不必然代表介面更好。",
+      "readingTask": "先找要去除與必須保留的材料，再決定量測終點。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-14",
+      "title": "去除、終止狀態與再污染",
+      "file": "assets/figures/14.svg",
+      "alt": "表面清潔後的化學終止會隨等待和環境改變，空氣暴露可再生成氧化或吸附物。",
+      "caption": "不把清潔結果簡化為肉眼看起來乾淨；需表面與電性證據。",
+      "readingTask": "在兩步間加入等待時間，說明queue time為何是流程的一部分。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-15",
+      "title": "濕製程乾燥與細結構倒塌",
+      "file": "assets/figures/15.svg",
+      "alt": "液體界面在相鄰高細結構之間形成毛細力，乾燥方式影響圖案穩定。",
+      "caption": "乾燥選擇需依相容材料與合格設備程序；不提供化學操作配方。",
+      "readingTask": "指出間距、剛性與界面曲率如何改變風險；別把機制圖當作量測。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-16",
+      "title": "熱氧化會消耗矽，不是單純加膜",
+      "file": "assets/figures/16.svg",
+      "alt": "原始矽表面以虛線標出，氧化成長後一部分往外、一部分消耗原矽。",
+      "caption": "緻密熱氧化二氧化矽常以矽消耗約為氧化厚度0.44倍作一階估計。",
+      "readingTask": "比較原始表面、最終氧化層頂與新介面，指出氧從哪邊進入。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-17",
+      "title": "Deal–Grove：薄時線性、厚時擴散限制",
+      "file": "assets/figures/17.svg",
+      "alt": "氧化厚度隨時間增加但速率下降，既有氧化層也會影響追加成長。",
+      "caption": "線性速率每秒0.01奈米、拋物常數每秒1平方奈米均為教學參數，不是設備recipe。",
+      "readingTask": "由曲線斜率比較初期與後期；說明超薄介面不應無條件套此模型。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-18",
+      "title": "氧化層品質不只看厚度",
+      "file": "assets/figures/18.svg",
+      "alt": "厚度、介面態、固定電荷、缺陷與漏電共同影響MOS行為。",
+      "caption": "不同量測對不同缺陷敏感；不把示意符號當成真實缺陷密度。",
+      "readingTask": "把每個品質問題連到相應量測，說明單一厚度合格仍可能失效。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-19",
+      "title": "PVD與CVD的到達與反應",
+      "file": "assets/figures/19.svg",
+      "alt": "PVD由來源輸送材料，CVD靠前驅物在表面反應；覆蓋性受方向與反應機制影響。",
+      "caption": "濺鍍、蒸鍍、熱CVD與PECVD各有不同能量、方向性和相容性。",
+      "readingTask": "逐一指出來源、表面與副產物，別用工具名稱保證覆蓋率。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-20",
+      "title": "ALD以表面半反應循環成長",
+      "file": "assets/figures/20.svg",
+      "alt": "前驅物A、吹掃、反應物B、吹掃形成循環；自限是表面機制而非任意固定時間。",
+      "caption": "理想自限循環不等於所有深孔都已充分暴露；不可直接套固定單層厚度。",
+      "readingTask": "說明為何要分離反應物，找出成核延遲與未飽和暴露的可能影響。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-21",
+      "title": "深孔覆蓋、夾空與薄膜應力",
+      "file": "assets/figures/21.svg",
+      "alt": "左側深槽頂部厚而底部薄，右側近似等厚覆蓋；填滿與保形是不同目標。",
+      "caption": "示意非同一材料量測；實際保形度、應力、缺陷和成核需分別驗收。",
+      "readingTask": "比較側壁和底部，指出頂端先封口如何留下空洞。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-22",
+      "title": "正光阻的曝光、顯影與轉移",
+      "file": "assets/figures/22.svg",
+      "alt": "透明光罩區曝光後，正光阻對應區被顯影移除，露出下面待蝕刻膜。",
+      "caption": "光罩明暗、光阻極性、曝光與顯影要成套定義；本圖未示意真實光學比例。",
+      "readingTask": "追蹤透明窗到開口，若換負光阻時要反轉哪個對應。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-23",
+      "title": "解析度與焦深不能同時免費改善",
+      "file": "assets/figures/23.svg",
+      "alt": "提高數值孔徑可縮小Rayleigh特徵尺度，也使焦深按平方反比縮小。",
+      "caption": "波長193奈米、解析係數0.35、焦深係數0.5為明列教學條件；不是特定線寬量產保證。",
+      "readingTask": "分別讀兩個量的單位，說明平坦度與對焦為何更重要。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-24",
+      "title": "CD與overlay量的是不同誤差",
+      "file": "assets/figures/24.svg",
+      "alt": "CD是單層寬度，overlay是兩層相對位置，接觸包覆還要同時計入兩者。",
+      "caption": "不同抽樣、量測目標與誤差預算；量到平均對準不代表每顆接點都包覆充足。",
+      "readingTask": "指出線寬相同但偏移的情況，估算哪一側包覆先變小。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-25",
+      "title": "DUV透射與EUV反射光學",
+      "file": "assets/figures/25.svg",
+      "alt": "DUV示意以透射透鏡成像，EUV以多層膜反射鏡與反射光罩轉向，在真空中傳播。",
+      "caption": "光路為概念折線，非真實機台鏡數或幾何；量產採用狀態需另核對日期與產品。",
+      "readingTask": "說明為何EUV不能只把DUV透鏡換成較短波長光源。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-26",
+      "title": "多重圖案化與自對準間距",
+      "file": "assets/figures/26.svg",
+      "alt": "核心線兩側沉積間隔層並各向異性回蝕，移除核心後留下較密的側牆圖案。",
+      "caption": "自對準改善部分相對位置，但不能消除所有CD、切線與邊緣誤差。",
+      "readingTask": "逐步指出mandrel、間隔層與被移除材料，解釋間距減半仍需cut圖案。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-27",
+      "title": "隨機缺陷、光子統計與共同窗口",
+      "file": "assets/figures/27.svg",
+      "alt": "平均CD可合格但仍有局部缺孔或橋接，劑量、光阻與蝕刻共同影響邊緣。",
+      "caption": "本圖為原創缺陷示意，不是實際EUV失效機率或製程量測。",
+      "readingTask": "區分平均偏移與隨機事件，說明只看均值會漏掉什麼。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-28",
+      "title": "等向與方向性蝕刻的剖面差異",
+      "file": "assets/figures/28.svg",
+      "alt": "遮罩相同，濕式等向示意會側向掏蝕，方向性乾蝕刻較接近垂直輪廓。",
+      "caption": "輪廓為機制對照，非所有濕蝕刻都等向，也非所有電漿都完美垂直。",
+      "readingTask": "圈出遮罩下方的側向移除，分辨遮罩寬度和最終底部寬度。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-29",
+      "title": "選擇比：遮罩一直消耗，下層只在露出後消耗",
+      "file": "assets/figures/29.svg",
+      "alt": "時間軸先清除目標層，再進入過蝕；遮罩暴露全程，下層僅暴露後段。",
+      "caption": "選擇比定義需指明目標與對象材料；不是只有一個無方向的數字。",
+      "readingTask": "分別算遮罩總損失與下層過蝕損失，勿用同一暴露時間。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-30",
+      "title": "深寬比、微負載與端點",
+      "file": "assets/figures/30.svg",
+      "alt": "窄孔傳輸困難與密集圖案反應物消耗，會造成局部速率差；端點只量到特定訊號。",
+      "caption": "形狀僅示意ARDE與微負載；真實速率和方向依化學、傳輸與表面而定。",
+      "readingTask": "比較孤立與密集孔，指出全域訊號不一定代表每個孔都清除。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-31",
+      "title": "植入劑量、平均射程與展寬",
+      "file": "assets/figures/31.svg",
+      "alt": "高斯近似在有限深度有峰值，化學濃度不等於電性活化濃度。",
+      "caption": "每平方厘米劑量十的十三次方、射程60nm、展寬20nm是教學參數；非特定離子設備設定。",
+      "readingTask": "找峰值、展寬與表面，說明channeling尾巴不在這個模型內。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-32",
+      "title": "有限源擴散：劑量守恆、表面濃度下降",
+      "file": "assets/figures/32.svg",
+      "alt": "相同總劑量隨熱預算增加而展寬，表面濃度下降，兩曲線面積相同。",
+      "caption": "半無限一維、固定總劑量、常數有效擴散；未含界面偏析、濃度依賴與TED。",
+      "readingTask": "先看總積分再看峰值，解釋為何退火可同時活化又模糊接面。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-33",
+      "title": "活化、損傷修復與熱預算競爭",
+      "file": "assets/figures/33.svg",
+      "alt": "植入後退火可修復晶格與活化，也可能帶來擴散、團簇與材料反應。",
+      "caption": "RTA、尖峰與雷射等有不同空間時間特性，未提供操作recipe。",
+      "readingTask": "把三個目的分開，指出低熱預算不等於所有反應都停止。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-34",
+      "title": "CMP是化學與機械共同移除",
+      "file": "assets/figures/34.svg",
+      "alt": "拋光墊、漿料與晶圓接觸，壓力、相對速度與表面反應一起決定移除。",
+      "caption": "Preston關係只是一階速率模型，不能取代局部圖案、漿料與墊狀態的校準。",
+      "readingTask": "指出高點先接觸與化學改質，說明純機械磨削不是完整CMP。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-35",
+      "title": "Dishing與erosion不是同一種凹陷",
+      "file": "assets/figures/35.svg",
+      "alt": "金屬寬線中心凹陷示意dishing，密集區介電與金屬一起降低示意erosion。",
+      "caption": "剖面非比例；實際量測需明列參考面、圖案密度與後清洗狀態。",
+      "readingTask": "分別找比較基準面，說明圖案密度與線寬如何影響局部結果。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-36",
+      "title": "平坦化端點與後清洗",
+      "file": "assets/figures/36.svg",
+      "alt": "夠用的去除需要兼顧殘膜、阻障層、下層損失與刮傷；後清洗還可能改變表面。",
+      "caption": "端點與過拋依材料系統和工具校準；本課不宣稱量測過實際晶圓。",
+      "readingTask": "先說明要停在哪層，再判斷端點訊號和局部最差位置。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-37",
+      "title": "CMOS整合前段：井、隔離與作用區",
+      "file": "assets/figures/37.svg",
+      "alt": "同一矽基底用井與STI隔出nMOS和pMOS作用區，平面圖案和剖面必須對應。",
+      "caption": "教學平面CMOS剖面，不代表某一製程節點的專有步驟或尺寸。",
+      "readingTask": "指出n井、p區、STI和可形成通道的位置，避免把隔離氧化層當閘氧。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-38",
+      "title": "CMOS閘極、延伸區與spacer自對準",
+      "file": "assets/figures/38.svg",
+      "alt": "閘極和側牆作為後續接面形成的幾何參考，延伸與深接面位於不同距離。",
+      "caption": "示意自對準與側牆角色；不同閘整合及接面方案步驟可能不同。",
+      "readingTask": "追蹤哪些區域先形成，說明spacer為何能改變接面到閘的距離。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-39",
+      "title": "CMOS接觸：矽化、介電層與局部連線",
+      "file": "assets/figures/39.svg",
+      "alt": "矽化在暴露矽區降低接觸路徑電阻，介電層覆蓋後以開孔與金屬接點連出。",
+      "caption": "簡化剖面只畫源汲接點；閘接點在其他位置，不把兩端短接。",
+      "readingTask": "指出哪裡必須導通、哪裡必須絕緣，檢查是否出現跨閘短路。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-40",
+      "title": "Gate-last：假閘移除與替換金屬閘",
+      "file": "assets/figures/40.svg",
+      "alt": "先保留假閘承受部分高溫步驟，平坦化後移除假閘並填入閘堆疊。",
+      "caption": "Gate-first與gate-last各有熱與介面取捨；順序需看完整整合方案。",
+      "readingTask": "指出假閘移除留下的空間，以及哪些表面必須在替換時保持乾淨。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-41",
+      "title": "Fin與GAA的形成是材料選擇性問題",
+      "file": "assets/figures/41.svg",
+      "alt": "鰭片從體材料定形，奈米片堆疊則須釋放犧牲層再形成環繞閘；受控移除不可損傷通道。",
+      "caption": "幾何為教學堆疊，非實際廠商材料厚度；多片數不等於理想線性性能。",
+      "readingTask": "指出犧牲層與通道層，說明選擇比、支撐與乾燥風險。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-42",
+      "title": "先進FEOL要一起驗收的限制",
+      "file": "assets/figures/42.svg",
+      "alt": "通道、閘堆疊、源汲、內側牆與接觸各自改善一項，也可能增加其他寄生或製程風險。",
+      "caption": "最新節點與量產狀態需官方且有日期的資料；示意不補成機密製程事實。",
+      "readingTask": "為每項結構列出一個收益、一個新增限制和一項可用量測。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-43",
+      "title": "鑲嵌互連：先挖介電層再填金屬",
+      "file": "assets/figures/43.svg",
+      "alt": "介電層先形成槽與通孔，孔底連到下層接點，再填金屬並CMP；未把互連孔誤畫成蝕入矽。",
+      "caption": "鑲嵌流程示意；阻障、種子與填充選擇依金屬與結構，不一定同一方案。",
+      "readingTask": "說明銅互連為何常以鑲嵌而非直接沿用鋁線蝕刻思維。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-44",
+      "title": "阻障、襯層與種子會占用導電截面",
+      "file": "assets/figures/44.svg",
+      "alt": "互連外尺寸固定時，內部功能層減少主金屬截面；尺寸效應也改變電阻率。",
+      "caption": "剖面示意非實際厚度；Co、Ru等替代方案需比較填充、界面與可靠度條件。",
+      "readingTask": "比較幾何面積與有效導電面積，避免只用線寬縮小比例估電阻。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-45",
+      "title": "互連RC、串擾與可靠度",
+      "file": "assets/figures/45.svg",
+      "alt": "長平行線有對地與互耦電容，電阻造成延遲，電流密度與熱則影響可靠度。",
+      "caption": "線寬、厚度、阻障和尺寸依賴電阻率需一起計入；不以節點名稱替代幾何。",
+      "readingTask": "沿一條線找電阻與耦合電容，說明低介電材料也有機械和整合代價。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-46",
+      "title": "量測與缺陷檢測是不同任務",
+      "file": "assets/figures/46.svg",
+      "alt": "量測估計厚度、寬度、位置等數值；檢測尋找異常，缺陷複判再連到失效機制。",
+      "caption": "示意量測證據層次，不把顯微圖或模型擬合視為唯一真值。",
+      "readingTask": "把precision、bias、靈敏度與誤警分開，指出哪個結果能支持哪個結論。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-47",
+      "title": "厚度與CD量測有模型與抽樣",
+      "file": "assets/figures/47.svg",
+      "alt": "光學量測由反射訊號反推材料堆疊，電子顯微量測受輪廓與互動影響；抽樣位置同樣重要。",
+      "caption": "取樣不足可能漏掉邊緣或局部異常；非破壞量測也有模型相依。",
+      "readingTask": "指出待估參數與已知假設，說明多種堆疊可能得到相近訊號。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-48",
+      "title": "測試結構把製程轉成電性證據",
+      "file": "assets/figures/48.svg",
+      "alt": "片電阻、接觸鏈、電容與晶體管各自對不同製程分量敏感。",
+      "caption": "本課不提供實測晶圓資料；FabFlowBench資料清楚標為合成。",
+      "readingTask": "選一項製程偏移，列出至少兩種交叉驗證與可能混淆因素。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-49",
+      "title": "控制界限與規格界限的不同目的",
+      "file": "assets/figures/49.svg",
+      "alt": "時間序列繞製程中心變化，統計控制界限用於偵測變化，規格來自產品需求。",
+      "caption": "人工序列；控制線與產品規格分開示意。資料可仍在規格內，卻已出現均值改變。",
+      "readingTask": "找出穩定但偏離規格，以及在規格內但失控的兩種情況。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-50",
+      "title": "DOE需要交互作用與曲率辨識",
+      "file": "assets/figures/50.svg",
+      "alt": "兩因子的九個組合可估完整二次模型，只有四角加中心不足以分離所有二次項。",
+      "caption": "圖是設計空間，不是執行順序；真實試驗需處理漂移、區組與隨機化。",
+      "readingTask": "數出獨立項與不同設定，解釋重複、隨機化和區組各解決什麼。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-51",
+      "title": "共同製程窗口是多個限制的交集",
+      "file": "assets/figures/51.svg",
+      "alt": "CD、光阻殘厚與其他條件各自可行區相交才是共同窗口，中心最佳不等於最穩健。",
+      "caption": "窗口面積與網格合格比例不是量產良率，還缺真實輸入分布和缺陷模型。",
+      "readingTask": "將每項限制畫成區域，再考慮設備變異如何侵蝕邊界。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-52",
+      "title": "缺陷地圖的空間型態",
+      "file": "assets/figures/52.svg",
+      "alt": "隨機散布、晶圓邊緣及成群分布可能暗示不同路徑，但圖形本身不能唯一證明原因。",
+      "caption": "原創人工地圖，非真實工廠晶圓；辨識空間相關不等於已證明因果。",
+      "readingTask": "比較三種分布，提出可否定的設備、材料與量測假說。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-53",
+      "title": "面積與缺陷良率模型",
+      "file": "assets/figures/53.svg",
+      "alt": "在固定缺陷密度下，晶粒面積增加使無致命缺陷機率下降；群聚模型和Poisson假設不同。",
+      "caption": "每平方厘米密度一個的教學假設；只算指定隨機缺陷，未含系統性與參數失效。",
+      "readingTask": "檢查面積與缺陷密度單位，再說明群聚模型較高並非缺陷變有益。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-54",
+      "title": "可靠度驗證與篩選不能互相替代",
+      "file": "assets/figures/54.svg",
+      "alt": "製程資格、設計驗證、出貨篩選與使用壽命有不同樣本和應力條件。",
+      "caption": "不提供未量測製程的壽命數字；可靠度和初始良率分別驗收。",
+      "readingTask": "指出加速應力的機制假設，說明高應力失效不必代表同一使用機制。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-55",
+      "title": "DRAM與3D NAND製造的結構差異",
+      "file": "assets/figures/55.svg",
+      "alt": "DRAM以儲存電容和存取元件為核心，3D NAND以多層堆疊和垂直通道形成串列儲存。",
+      "caption": "概念對照非實際bitcell或廠商堆疊；製造步驟依架構而異。",
+      "readingTask": "指出高深寬比、膜厚累積與接觸各在哪種結構成為挑戰。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-56",
+      "title": "TSV、接合與背面製程的界面",
+      "file": "assets/figures/56.svg",
+      "alt": "穿矽通孔連接不同表面，晶圓接合與減薄引入對準、應力、潔淨和熱路徑限制。",
+      "caption": "背面供電與封裝互連非同一概念；熱與機械耦合不能由單張連線圖保證。",
+      "readingTask": "逐層追蹤導電與絕緣，指出何處需liner、阻障、接點或接合品質。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-57",
+      "title": "整合路線圖要對照可取得的證據",
+      "file": "assets/figures/57.svg",
+      "alt": "結構示範、模型、PDK、風險試產與量產狀態是不同階段，節點名稱不等於所有尺寸。",
+      "caption": "近期進展以官方已公開資料為準；未公開細節保留未知，不猜製程recipe。",
+      "readingTask": "把目標年、公開日期、產品範圍與實測條件分欄讀。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。"
+    },
+    {
+      "id": "fab-58",
+      "title": "FabFlowBench資料與實際分析",
+      "file": "assets/figures/58.svg",
+      "alt": "18筆合成DOE進入QR擬合，再用保留點檢查與共同規格求窗口。",
+      "caption": "程式、資料字典、CSV、來源雜湊與下載包一併提供。",
+      "readingTask": "分辨合成真值、加入的擾動、擬合值和實際量測。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。使用隨附明列合成資料與實際QR分析。"
+    },
+    {
+      "id": "fab-59",
+      "title": "實算合成窗口：亮色為共同可行點",
+      "file": "assets/figures/59.svg",
+      "alt": "以已執行QR模型在1681個網格點計算CD與光阻殘厚，亮色為共同規格內。",
+      "caption": "合成規格：線寬38至42nm、殘厚至少75nm；987個網格點合格，不是量產良率。",
+      "readingTask": "在相同CD下比較殘厚，說明為何不能只沿單一最佳曲線選點。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。使用隨附明列合成資料與實際QR分析。"
+    },
+    {
+      "id": "fab-60",
+      "title": "缺少曲率會在保留點留下誤差",
+      "file": "assets/figures/60.svg",
+      "alt": "線性模型和二次模型在五個合成保留點的CD誤差對照，缺少曲率的線性模型偏差較大。",
+      "caption": "二次律由本課構造；真實製程仍需獨立量測、確認批次、穩定性與外推限制。",
+      "readingTask": "把誤差與模型缺項連結，說明二次精確來自已知合成律而非真實預測成功。",
+      "source": "本課原創製程與關係圖；剖面非比例、非實際晶圓影像。使用隨附明列合成資料與實際QR分析。"
+    }
+  ]
+}

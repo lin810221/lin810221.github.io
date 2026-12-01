@@ -1,0 +1,141 @@
+{
+  "provenance": "Original deterministic synthetic teaching data; NOT fab measurements",
+  "python": "3.15.2",
+  "model": "two coded factors, full quadratic QR regression, two responses",
+  "factor_range": [
+    -1,
+    1
+  ],
+  "design_rows": 18,
+  "distinct_settings": 9,
+  "replicates": 2,
+  "features": [
+    "intercept",
+    "dose",
+    "focus",
+    "dose_focus",
+    "dose_squared",
+    "focus_squared"
+  ],
+  "responses": {
+    "cd_nm": {
+      "coefficients": [
+        40.00000000000001,
+        -1.9999999999999996,
+        0.0,
+        0.7999999999999965,
+        0.6000000000000023,
+        3.9999999999999996
+      ],
+      "sse": 0.3575999999999907,
+      "residuals": [
+        -0.12000000000000455,
+        0.11999999999999034,
+        -0.1600000000000037,
+        0.15999999999998948,
+        -0.14000000000000767,
+        0.13999999999999346,
+        -0.14000000000000767,
+        0.13999999999999346,
+        -0.12000000000000455,
+        0.11999999999999034,
+        -0.1600000000000037,
+        0.15999999999998948,
+        -0.1600000000000037,
+        0.15999999999998948,
+        -0.14000000000000767,
+        0.13999999999999346,
+        -0.12000000000000455,
+        0.11999999999999034
+      ],
+      "degrees_of_freedom": 12
+    },
+    "resist_nm": {
+      "coefficients": [
+        90.00000000000001,
+        -8.0,
+        0.0,
+        1.4999999999999982,
+        -8.881784197001252e-16,
+        -10.0
+      ],
+      "sse": 1.4303999999999628,
+      "residuals": [
+        0.23999999999998067,
+        -0.2400000000000091,
+        0.31999999999997897,
+        -0.3200000000000074,
+        0.2799999999999869,
+        -0.28000000000001535,
+        0.2799999999999869,
+        -0.28000000000001535,
+        0.23999999999998067,
+        -0.2400000000000091,
+        0.31999999999997897,
+        -0.3200000000000074,
+        0.31999999999997897,
+        -0.3200000000000074,
+        0.2799999999999869,
+        -0.28000000000001535,
+        0.23999999999998067,
+        -0.2400000000000091
+      ],
+      "degrees_of_freedom": 12
+    }
+  },
+  "linear_cd": {
+    "coefficients": [
+      43.06666666666667,
+      -1.9999999999999996,
+      0.0
+    ],
+    "sse": 70.91759999999996,
+    "residuals": [
+      2.213333333333331,
+      2.453333333333326,
+      -2.626666666666665,
+      -2.306666666666672,
+      0.5933333333333337,
+      0.8733333333333348,
+      0.7933333333333294,
+      1.0733333333333306,
+      -3.1866666666666674,
+      -2.9466666666666725,
+      0.7733333333333334,
+      1.0933333333333266,
+      0.5733333333333377,
+      0.8933333333333309,
+      -2.606666666666669,
+      -2.326666666666668,
+      2.213333333333331,
+      2.453333333333326
+    ],
+    "degrees_of_freedom": 15
+  },
+  "holdout_rows": 5,
+  "quadratic_cd_max_error_nm": 7.105427357601002e-15,
+  "linear_cd_max_error_nm": 2.329166666666673,
+  "grid_points_per_axis": 41,
+  "grid_rows": 1681,
+  "passing_grid_points": 987,
+  "specifications": {
+    "cd_min_nm": 38,
+    "cd_max_nm": 42,
+    "resist_min_nm": 75,
+    "classification_roundoff_tolerance_nm": 1e-09
+  },
+  "source_hash_mode": "SHA256 of UTF-8 sources with CRLF normalized to LF",
+  "source_sha256": {
+    "fab_core.py": "a836af53c98c63e81987e5ed848153902aa005bb7d4418bc0b114ab92fbef5d2",
+    "fabbench.py": "d6c10d153141667b911231d47406e1c2bd0b299aea3b6508add35f0a4589e655",
+    "run_models.py": "f738ab720ee7a17d62788259c84e55174d152e7b8fd7ac900423c7c8700f9eab",
+    "test_examples.py": "d45b88d31dd0c6932bb9a100fdd67ce18da01b10b9584dbb584240ae4621a346"
+  },
+  "limits": [
+    "synthetic response law known by construction",
+    "no process calibration",
+    "no physical lithography simulator",
+    "no wafer fabrication",
+    "grid-point fraction is not yield"
+  ]
+}

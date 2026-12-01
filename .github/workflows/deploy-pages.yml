@@ -56,6 +56,8 @@ jobs:
           node tools/test-digital-reader.mjs
           python tools/semiconductor_reference_vectors.py --output .qa/semiconductor-reference-vectors.json
           node tools/test-semiconductor-reader.mjs
+          python tools/fabrication_reference_vectors.py --output .qa/fabrication-reference-vectors.json
+          node tools/test-fabrication-reader.mjs
           node tools/test-library.mjs
 
       - name: Verify math boundaries, encoding and all-course illustration coverage
@@ -93,6 +95,9 @@ jobs:
 
       - name: Verify semiconductor physics diagrams and numerical evidence
         run: python -m unittest discover -s tools -p test_semiconductor_materials.py -v
+
+      - name: Verify fabrication source, process diagrams and synthetic evidence
+        run: python -m unittest discover -s tools -p test_fabrication_materials.py -v
 
       - name: Validate pages, links, and offline fonts
         run: python tools/validate.py
@@ -579,8 +584,25 @@ jobs:
       - name: Execute equilibrium Poisson and grid study
         run: python semiconductors/examples/devicebench.py --output .qa/semiconductor-report
 
+  ic_fabrication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up validated stable runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+      - name: Verify analytic limits, conservation and identifiable designs
+        run: python -m unittest discover -s ic-fabrication/examples -p test_examples.py -v
+      - name: Execute actual QR analysis on explicit synthetic DOE
+        run: python ic-fabrication/examples/fabbench.py --output .qa/fabrication-report
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

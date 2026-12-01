@@ -5959,6 +5959,445 @@
         ]
       },
       "policy": "各主題分別列出展示公式、符號、模型假設與算例；能量與電位、載子與傳統電流方向、每面積與總量不可混用。"
+    },
+    "ic-fabrication": {
+      "units": 80,
+      "formulaSections": {
+        "005-silicon-growth": [
+          {
+            "heading": "分配係數的直覺",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-wafer-finishing": [
+          {
+            "heading": "有效面積不等於所有位置可放晶粒",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-crystal-defects": [
+          {
+            "heading": "電阻率不唯一決定摻雜",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-epi-soi": [
+          {
+            "heading": "幾何與失配的尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-particles": [
+          {
+            "heading": "最簡單的隨機缺陷估計",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-vacuum": [
+          {
+            "heading": "平均自由程的一階模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-surface-reaction": [
+          {
+            "heading": "串聯的傳輸阻力",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-plasma": [
+          {
+            "heading": "不同粒子做不同工作",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-thermal-uniformity": [
+          {
+            "heading": "反應對溫度常很敏感",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-surface-termination": [
+          {
+            "heading": "用薄膜成長回看起始條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-drying-collapse": [
+          {
+            "heading": "毛細壓力的尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-oxidation-interface": [
+          {
+            "heading": "生長和沉積的差別",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-deal-grove": [
+          {
+            "heading": "先分反應與擴散限制",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "有初始氧化層的穩定計算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-oxidation-variation": [
+          {
+            "heading": "參數不是全空間固定真值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-oxide-quality": [
+          {
+            "heading": "從厚度接到電容",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-pvd": [
+          {
+            "heading": "保形度先定義位置",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-cvd": [
+          {
+            "heading": "成長和均勻性",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-ald": [
+          {
+            "heading": "半反應分開的意義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-films-integration": [
+          {
+            "heading": "應力和附著的整合後果",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-resist-stack": [
+          {
+            "heading": "遮罩厚度的第一個估算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-rayleigh": [
+          {
+            "heading": "Rayleigh尺度關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-expose-develop": [
+          {
+            "heading": "曝光劑量與顯影後的驗收",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-overlay": [
+          {
+            "heading": "CD與overlay不是同一誤差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-duv-euv": [
+          {
+            "heading": "相同能量不等於相同光子數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-high-na": [
+          {
+            "heading": "先比較物理尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "035-multiple-patterning": [
+          {
+            "heading": "誤差如何傳遞",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-stochastics": [
+          {
+            "heading": "平均與尾端是兩個問題",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-wet-dry-etch": [
+          {
+            "heading": "分別量化側向與垂直移除",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-selectivity": [
+          {
+            "heading": "先定義選擇比方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-arde-endpoint": [
+          {
+            "heading": "兩類位置依賴",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-implant-dose": [
+          {
+            "heading": "電流積分到劑量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-diffusion": [
+          {
+            "heading": "擴散方程與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "半無限有限源解",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "固定表面源的另一個解",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-activation": [
+          {
+            "heading": "電性量測交叉比對",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-thermal-budget": [
+          {
+            "heading": "用累積擴散尺度記錄",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-cmp-preston": [
+          {
+            "heading": "一階移除模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-dishing-erosion": [
+          {
+            "heading": "從厚度連到電阻",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-planarity-budget": [
+          {
+            "heading": "平坦度要對照焦深",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-silicide-contacts": [
+          {
+            "heading": "由元件端點走到可連線的表面",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-hkmg-rmg": [
+          {
+            "heading": "電容相同不代表材料相同",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-fin-process": [
+          {
+            "heading": "圖案轉成三維通道",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "055-gaa-release": [
+          {
+            "heading": "幾何與寄生一起驗收",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-mol-beol": [
+          {
+            "heading": "從接觸到多層網路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-barrier-size": [
+          {
+            "heading": "幾何先算清楚",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-lowk-em": [
+          {
+            "heading": "電容與延遲尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "電流密度與可靠度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-measurement-inspection": [
+          {
+            "heading": "三種任務與證據",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-thickness-optics": [
+          {
+            "heading": "厚度和材料參數可能耦合",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "063-sem-tem-cd": [
+          {
+            "heading": "量測預算要涵蓋抽樣",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "064-electrical-test": [
+          {
+            "heading": "測試結構各有敏感度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-spc": [
+          {
+            "heading": "控制界限不是產品規格",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-capability": [
+          {
+            "heading": "散布和置中分開",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-doe": [
+          {
+            "heading": "編碼因子與模型項",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-process-window": [
+          {
+            "heading": "交集而非單一最佳點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "070-yield-models": [
+          {
+            "heading": "兩個隨機缺陷模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-reliability": [
+          {
+            "heading": "失效機制需要相應條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "073-memory-manufacturing": [
+          {
+            "heading": "DRAM與儲存電容",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "074-bonding-tsv": [
+          {
+            "heading": "幾何尺度與整合代價",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "075-backside": [
+          {
+            "heading": "解決的問題與新增模組",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "077-fabbench-spec": [
+          {
+            "heading": "兩因子、兩回應",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "078-qr-fit": [
+          {
+            "heading": "實際求解的問題",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "氧化、傳輸、微影、選擇比、擴散、熱預算、平坦化、量測、能力、良率與DOE各在本節定義公式、符號、前提及算例；純流程圖解不湊公式。"
     }
   }
 }

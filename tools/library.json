@@ -258,6 +258,17 @@
         "circuits"
       ],
       "note": "三門課皆有獨立主線；順序依物理問題串聯，並非要求先修完半導體才能學電路。"
+    },
+    {
+      "id": "materials-to-manufacturing",
+      "domain": "engineering",
+      "title": "從元件物理到製造整合",
+      "description": "先看材料與載子如何工作，再看結構如何形成與被驗收。",
+      "courses": [
+        "semiconductors",
+        "ic-fabrication"
+      ],
+      "note": "兩門課各有完整定義；製程課聚焦材料、步驟、量測和變異，不把模型計算當實際製造。"
     }
   ],
   "courses": {
@@ -1275,6 +1286,38 @@
           "18 個互動實驗・DeviceBench數值專題"
         ],
         "action": "從能帶與載子，讀懂元件",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "ic-fabrication": {
+      "domain": "engineering",
+      "group": "電子電路與半導體",
+      "level": "foundation",
+      "order": 40,
+      "title": "積體電路製程與半導體製造",
+      "prerequisite": "建議半導體元件與材料基礎；以剖面從零解釋各模組，程式為選讀",
+      "tags": [
+        "semiconductors",
+        "electronics",
+        "evaluation",
+        "data-analysis"
+      ],
+      "description": "從晶圓、清洗、氧化、薄膜、微影、蝕刻與CMP，到CMOS、互連、量測與良率。用加工前後剖面和共同窗口理解製程整合。",
+      "coverCaption": "PATTERN → BUILD → VERIFY",
+      "classicOrder": 33,
+      "classic": {
+        "name": "IC Fabrication",
+        "subtitle": "積體電路製程與半導體製造",
+        "eyebrow": "IC FABRICATION & SEMICONDUCTOR MANUFACTURING",
+        "description": "一層一層追蹤晶片如何形成。從材料與表面、圖案轉移到CMOS與先進整合，讀懂熱預算、量測、製程窗口和良率的不同責任。",
+        "extraMeta": [
+          "60 張圖解・80 個閱讀單元",
+          "20 個互動實驗・FabFlowBench分析專題"
+        ],
+        "action": "看懂剖面，串起製程與驗收",
         "artClasses": [
           "subject-art",
           "transformer-art"
