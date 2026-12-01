@@ -283,6 +283,18 @@
       ],
       "domain": "engineering",
       "note": "訊號與電路可交錯讀；物理電路近似條件仍須另外驗證。"
+    },
+    {
+      "id": "statistics-to-causality",
+      "domain": "math",
+      "title": "從統計推論到因果判斷",
+      "description": "先讀懂不確定性，再建立反事實與研究設計，最後評估實際研究宣稱。",
+      "courses": [
+        "applied-statistics",
+        "causal-inference",
+        "evidence-health"
+      ],
+      "note": "各課保留獨立主線；因果課的識別方法可跨經濟、健康與技術應用。"
     }
   ],
   "courses": {
@@ -1396,6 +1408,39 @@
           "24 個互動實驗・SignalBench與合成音訊"
         ],
         "action": "讀懂波形、頻譜與系統響應",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "causal-inference": {
+      "domain": "math",
+      "group": "統計與資料分析",
+      "level": "foundation",
+      "order": 20,
+      "title": "因果推論",
+      "prerequisite": "可從因果問題與圖解開始；建議機率、統計與迴歸基礎，必要觀念隨課回顧",
+      "tags": [
+        "causality",
+        "research",
+        "data-analysis",
+        "evaluation",
+        "policy"
+      ],
+      "description": "從潛在結果、DAG和隨機實驗，到AIPW、交叉擬合、DiD、RDD、IV、縱向處置與敏感度。每個方法連回目標、假設與可重算反例。",
+      "coverCaption": "QUESTION → IDENTIFY → ESTIMATE",
+      "classicOrder": 36,
+      "classic": {
+        "name": "Causal Inference",
+        "subtitle": "因果推論",
+        "eyebrow": "THE CAUSAL INFERENCE FIELD GUIDE",
+        "description": "先問比較誰與什麼策略，再問憑什麼從資料知道。用因果圖、反事實、研究設計與合成專題，分清關聯、識別與有限估計。",
+        "extraMeta": [
+          "72 張原創圖解・96 個閱讀單元",
+          "24 個互動實驗・CausalBench合成專題"
+        ],
+        "action": "從相關走向可批判的因果判斷",
         "artClasses": [
           "subject-art",
           "transformer-art"

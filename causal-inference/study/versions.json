@@ -1,0 +1,20 @@
+{
+  "checked": "2026-12-01",
+  "python": "3.15.2",
+  "pythonSource": "https://www.python.org/downloads/release/python-3152/",
+  "dependencies": "standard library only",
+  "tests": 80,
+  "cliModels": 18,
+  "chapters": 24,
+  "units": 96,
+  "figures": 72,
+  "browserLabs": 24,
+  "glossaryTerms": 190,
+  "realPolicyEvaluation": "not executed",
+  "thirdPartyCausalPackages": "not executed",
+  "rdRobustBiasCorrectedInference": "not executed",
+  "whatIfLinkedFile": "hernanrobins_WhatIf_19aug26.pdf",
+  "whatIfFormalCitation": "author page cites 2020; linked revision is not asserted as a new formal edition",
+  "remixSecondEdition": "online work-in-progress, separate from first edition and formal papers",
+  "browserVisual": "requires connected browser; DOM and SVG previews reported separately"
+}

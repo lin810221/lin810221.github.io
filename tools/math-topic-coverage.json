@@ -7559,6 +7559,590 @@
         ]
       },
       "policy": "定義、符號、單位、條件、支撐與算例放在當節。CT／DT、頻率約定、ROC和初值不能省略，也不以有限FFT代替完整CT轉換。"
+    },
+    "causal-inference": {
+      "units": 96,
+      "formulaSections": {
+        "001-scope": [
+          {
+            "heading": "描述、預測與介入",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "002-potential-outcomes": [
+          {
+            "heading": "同一單位的兩種可能",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "003-estimands": [
+          {
+            "heading": "常見目標各自定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-expectation": [
+          {
+            "heading": "由分層表看平均",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "觀察兩組使用的權重通常不同",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-effect-scales": [
+          {
+            "heading": "先定義介入風險",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-sampling": [
+          {
+            "heading": "三個不應混稱的量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-simpson": [
+          {
+            "heading": "一張可手算的表",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-consistency": [
+          {
+            "heading": "觀察值如何連到潛在結果",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-exchangeability": [
+          {
+            "heading": "隨機分派與條件可交換",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-positivity": [
+          {
+            "heading": "目標決定需要哪種支撐",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-sutva": [
+          {
+            "heading": "無隱藏版本與無干擾",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-dag": [
+          {
+            "heading": "圖是模型，不是相關網路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-d-separation": [
+          {
+            "heading": "路徑開閉的完整規則",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-backdoor": [
+          {
+            "heading": "後門是充分條件，不是全套識別方法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-frontdoor": [
+          {
+            "heading": "三個關鍵條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-intervention": [
+          {
+            "heading": "介入替換的是生成規則",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-do-calculus": [
+          {
+            "heading": "三種圖記號與轉換",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "刪除介入與實際用途",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-randomization": [
+          {
+            "heading": "兩種常見分派機制",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-blocked-cluster": [
+          {
+            "heading": "區集與配對分派",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-itt": [
+          {
+            "heading": "保留隨機分派的目標",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "為何不能直接刪除不遵從者",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-randomization-test": [
+          {
+            "heading": "讓缺失結果在虛無下可補齊",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-confidence": [
+          {
+            "heading": "均值差的常用估計",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "常態近似與其他分數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-precision-power": [
+          {
+            "heading": "簡單兩組常態近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-bootstrap-multiplicity": [
+          {
+            "heading": "重抽樣的是哪個獨立單位",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-regression": [
+          {
+            "heading": "先定條件模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-gcomputation": [
+          {
+            "heading": "三個明確步驟",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-propensity-definition": [
+          {
+            "heading": "真實傾向分數的角色",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-propensity-estimation": [
+          {
+            "heading": "從有限分層到模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "035-balance": [
+          {
+            "heading": "固定分母的標準化差異",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-matching": [
+          {
+            "heading": "明列配對規則",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-subclassification": [
+          {
+            "heading": "分層估計的組成",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-matching-target": [
+          {
+            "heading": "保留者效果需要重新命名",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-ht-hajek": [
+          {
+            "heading": "ATE的Horvitz–Thompson形式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "Hájek分別歸一化兩臂",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-weight-diagnostics": [
+          {
+            "heading": "量化權重集中",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-att-overlap": [
+          {
+            "heading": "ATT保留處置者分布",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "重疊權重與ATO",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-aipw": [
+          {
+            "heading": "明確的ATE分數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-double-robustness": [
+          {
+            "heading": "把候選模型放進期望",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "047-influence": [
+          {
+            "heading": "ATE的有效影響函數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "推論的額外要求",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-cross-fitting": [
+          {
+            "heading": "分折後的估計分數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-dml": [
+          {
+            "heading": "部分線性模型的殘差化",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-cate": [
+          {
+            "heading": "條件平均與辨識尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-policy-value": [
+          {
+            "heading": "固定政策規則的目標",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-did-definition": [
+          {
+            "heading": "兩組兩期的可估差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "用反事實推導",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-parallel-trends": [
+          {
+            "heading": "一個可重算的偏差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-did-inference": [
+          {
+            "heading": "兩期個體變化的特殊情形",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-group-time": [
+          {
+            "heading": "群組與時間目標",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-twfe": [
+          {
+            "heading": "平衡面板中的殘差化",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-event-study": [
+          {
+            "heading": "由群組時間轉事件時間",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-sharp-rd": [
+          {
+            "heading": "處置規則與局部極限",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-local-linear": [
+          {
+            "heading": "兩側各自配適",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "063-fuzzy-rd": [
+          {
+            "heading": "一個局部Wald比率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-iv-assumptions": [
+          {
+            "heading": "二元工具的基本條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-late": [
+          {
+            "heading": "四種潛在接受類型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-two-stage": [
+          {
+            "heading": "結構設計與工具矩陣",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-weak-iv": [
+          {
+            "heading": "一個明確的排除違反",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "069-fixed-effects": [
+          {
+            "heading": "固定效果模型的責任",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "070-interrupted-series": [
+          {
+            "heading": "分段模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-synthetic-control": [
+          {
+            "heading": "經典凸組合",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "072-panel-placebos": [
+          {
+            "heading": "空間與時間placebo",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "073-time-varying": [
+          {
+            "heading": "為何一般控制會兩難",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "074-longitudinal-gformula": [
+          {
+            "heading": "簡化無基線例子",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "可手算的二元機率模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "075-msm": [
+          {
+            "heading": "歷史機率的乘積",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "076-dynamic-regimes": [
+          {
+            "heading": "可執行的動態規則",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "077-mediation-definitions": [
+          {
+            "heading": "先引入中介反事實",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一組天然分解",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "078-mediation-identification": [
+          {
+            "heading": "一種常用識別表示",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "079-mediation-linear": [
+          {
+            "heading": "加上處置中介交互作用",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "080-interventional-mediation": [
+          {
+            "heading": "分布介入的想法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "082-missingness": [
+          {
+            "heading": "區分觀察指標與真正結果",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "084-transportability": [
+          {
+            "heading": "先定移植的目標",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "085-omitted-bias": [
+          {
+            "heading": "線性模型中的偏差方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "強度、基準與替代假說",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "086-e-value": [
+          {
+            "heading": "明列風險比強度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "E-value與解讀",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "087-bounds": [
+          {
+            "heading": "只有一致性時的界",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "090-interference-design": [
+          {
+            "heading": "以配置或暴露映射定義結果",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "093-causalbench": [
+          {
+            "heading": "生成模型與資料界線",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "每個定量主題定義估計目標、符號、識別條件、估計式與算例。ATE、ATT、ATO、LATE和局部門檻效果不得混稱；識別、有限估計與不確定性各自說明。"
     }
   }
 }

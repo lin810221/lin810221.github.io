@@ -1,0 +1,217 @@
+{
+  "provenance": "Original synthetic DGPs and exact probability laws; NOT real observations or evidence of a real policy effect",
+  "python": "3.15.2",
+  "observational_n": 2400,
+  "randomized_n": 2400,
+  "seed_observational": 20261201,
+  "seed_randomized": 20261202,
+  "fold_seed": 101,
+  "crossfit_folds": 4,
+  "population_ate": 1.75,
+  "population_att": 2.044117647058824,
+  "population_ato": 1.8480392156862746,
+  "finite_observational_oracle_ate": 1.7533333333333334,
+  "finite_observational_oracle_att": 2.0397286821705425,
+  "aipw": {
+    "estimate": 1.8326441714860346,
+    "se_iid_asymptotic": 0.05455992408946707,
+    "normal_95_interval": [
+      1.7257086852714398,
+      1.9395796577006295
+    ]
+  },
+  "estimates": [
+    {
+      "method": "naive_difference",
+      "estimand": "observed arm association",
+      "estimate": 4.13253223784962,
+      "oracle_population_reference": "",
+      "se_iid_asymptotic": ""
+    },
+    {
+      "method": "cell_gformula",
+      "estimand": "ATE",
+      "estimate": 1.8325128421991772,
+      "oracle_population_reference": 1.75,
+      "se_iid_asymptotic": ""
+    },
+    {
+      "method": "ipw_ht_crossfit",
+      "estimand": "ATE",
+      "estimate": 1.8327451727672086,
+      "oracle_population_reference": 1.75,
+      "se_iid_asymptotic": ""
+    },
+    {
+      "method": "ipw_hajek_crossfit",
+      "estimand": "ATE",
+      "estimate": 1.8324385882742824,
+      "oracle_population_reference": 1.75,
+      "se_iid_asymptotic": ""
+    },
+    {
+      "method": "aipw_crossfit",
+      "estimand": "ATE",
+      "estimate": 1.8326441714860346,
+      "oracle_population_reference": 1.75,
+      "se_iid_asymptotic": 0.05455992408946707
+    },
+    {
+      "method": "ipw_att_crossfit",
+      "estimand": "ATT",
+      "estimate": 2.1199637760808514,
+      "oracle_population_reference": 2.044117647058824,
+      "se_iid_asymptotic": ""
+    },
+    {
+      "method": "overlap_hajek",
+      "estimand": "ATO",
+      "estimate": 1.9268061223997108,
+      "oracle_population_reference": 1.8480392156862746,
+      "se_iid_asymptotic": ""
+    },
+    {
+      "method": "plr_residual_slope",
+      "estimand": "variance-weighted CATE; not general ATE",
+      "estimate": 1.9268512324682625,
+      "oracle_population_reference": 1.8480392156862746,
+      "se_iid_asymptotic": ""
+    },
+    {
+      "method": "nearest_tie_average",
+      "estimand": "ATT of all matched treated",
+      "estimate": 2.1200944864513342,
+      "oracle_population_reference": 2.044117647058824,
+      "se_iid_asymptotic": ""
+    },
+    {
+      "method": "randomized_difference",
+      "estimand": "ATE",
+      "estimate": 1.6301102750610923,
+      "oracle_population_reference": 1.75,
+      "se_iid_asymptotic": 0.11801386699587828
+    }
+  ],
+  "balance": {
+    "x": {
+      "unweighted_smd": 1.0547589496281042,
+      "ipw_smd_fixed_reference_sd": -4.3721751924776584e-05
+    },
+    "w": {
+      "unweighted_smd": 0.14696321058734607,
+      "ipw_smd_fixed_reference_sd": -3.3786454937742275e-05
+    }
+  },
+  "propensity_min": 0.15172413793103448,
+  "propensity_max": 0.6887417218543046,
+  "ess_treated": 709.1675174641977,
+  "ess_control": 1140.6059764731065,
+  "double_robustness_expectations": [
+    {
+      "correct_propensity": 1,
+      "correct_outcome": 1,
+      "expected_aipw": 1.75,
+      "oracle_ate": 1.75
+    },
+    {
+      "correct_propensity": 1,
+      "correct_outcome": 0,
+      "expected_aipw": 1.75,
+      "oracle_ate": 1.75
+    },
+    {
+      "correct_propensity": 0,
+      "correct_outcome": 1,
+      "expected_aipw": 1.75,
+      "oracle_ate": 1.75
+    },
+    {
+      "correct_propensity": 0,
+      "correct_outcome": 0,
+      "expected_aipw": 3.6274999999999995,
+      "oracle_ate": 1.75
+    }
+  ],
+  "did_parallel": 2.0,
+  "did_differential_trend": 3.200000000000001,
+  "twfe_coefficient": 2.3863636363636425,
+  "staggered_treated_weight_sum": 1.0,
+  "staggered_min_treated_weight": -0.0909090909090909,
+  "staggered_group_time_max_truth_error": 1.7763568394002505e-15,
+  "rd_bandwidth_estimates": [
+    {
+      "jump": 1.4977412500000002,
+      "left_intercept": 1.9995482500000001,
+      "right_intercept": 3.4972895000000004,
+      "left_n": 30,
+      "right_n": 30,
+      "bandwidth": 0.15,
+      "note": "Local linear point estimate, not robust bias-corrected RD inference"
+    },
+    {
+      "jump": 1.4937412500000002,
+      "left_intercept": 1.9987482499999998,
+      "right_intercept": 3.4924895,
+      "left_n": 50,
+      "right_n": 50,
+      "bandwidth": 0.25,
+      "note": "Local linear point estimate, not robust bias-corrected RD inference"
+    },
+    {
+      "jump": 1.483991249999999,
+      "left_intercept": 1.9967982499999999,
+      "right_intercept": 3.480789499999999,
+      "left_n": 80,
+      "right_n": 80,
+      "bandwidth": 0.4,
+      "note": "Local linear point estimate, not robust bias-corrected RD inference"
+    },
+    {
+      "jump": 1.4639912499999999,
+      "left_intercept": 1.9927982499999999,
+      "right_intercept": 3.4567894999999997,
+      "left_n": 120,
+      "right_n": 120,
+      "bandwidth": 0.6,
+      "note": "Local linear point estimate, not robust bias-corrected RD inference"
+    },
+    {
+      "jump": 1.4189912500000001,
+      "left_intercept": 1.9837982500000002,
+      "right_intercept": 3.4027895000000004,
+      "left_n": 180,
+      "right_n": 180,
+      "bandwidth": 0.9,
+      "note": "Local linear point estimate, not robust bias-corrected RD inference"
+    }
+  ],
+  "frontdoor": {
+    "risk0": 0.30000000000000004,
+    "risk1": 0.6000000000000002,
+    "difference": 0.30000000000000016
+  },
+  "e_value_rr2": 3.414213562373095,
+  "longitudinal_regime_risks": {
+    "00": 0.13,
+    "01": 0.1,
+    "10": 0.165,
+    "11": 0.135
+  },
+  "source_hash_mode": "SHA256 of UTF-8 source with CRLF normalized to LF",
+  "source_sha256": {
+    "causal_core.py": "51ebc8ed7feede5e6c21a90aa32a68a2176c0d52e231bd145df30ec8489af06b",
+    "causalbench.py": "d1aff2252287cce69307bfa9fae0e23cda6b732ccd3a511e4edc8f80564841db",
+    "run_models.py": "50a866ca6316a7e076c442ab423676830e620fb2bc4e1356e436293ae241edd9",
+    "test_examples.py": "3fa52925d6b8389fc0a410292220a568019afa228e016d6322f8926770f0a79c"
+  },
+  "limits": [
+    "Oracle columns are excluded from all estimator inputs",
+    "Known simulated exchangeability is not a data test of real-world exchangeability",
+    "Cross-fitting uses finite pre-treatment cells, not trained forests or a neural network",
+    "AIPW intervals are iid asymptotic approximations, not finite-sample guarantees",
+    "PLR under heterogeneous effects targets a variance-weighted contrast rather than general ATE",
+    "Group-time DiD uses a balanced deterministic never-treated comparison, not a full modern DiD package",
+    "RD is local-linear point estimation with no robust bias-corrected interval",
+    "No formal weak-IV robust interval, TMLE, causal forest or real policy evaluation executed"
+  ]
+}

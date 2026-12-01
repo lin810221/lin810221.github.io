@@ -1,0 +1,11 @@
+method,estimand,estimate,oracle_population_reference,se_iid_asymptotic
+naive_difference,observed arm association,4.13253223784962,,
+cell_gformula,ATE,1.8325128421991772,1.75,
+ipw_ht_crossfit,ATE,1.8327451727672086,1.75,
+ipw_hajek_crossfit,ATE,1.8324385882742824,1.75,
+aipw_crossfit,ATE,1.8326441714860346,1.75,0.05455992408946707
+ipw_att_crossfit,ATT,2.1199637760808514,2.044117647058824,
+overlap_hajek,ATO,1.9268061223997108,1.8480392156862746,
+plr_residual_slope,variance-weighted CATE; not general ATE,1.9268512324682625,1.8480392156862746,
+nearest_tie_average,ATT of all matched treated,2.1200944864513342,2.044117647058824,
+randomized_difference,ATE,1.6301102750610923,1.75,0.11801386699587828

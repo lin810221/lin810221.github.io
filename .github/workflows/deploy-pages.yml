@@ -62,10 +62,15 @@ jobs:
           node tools/test-package-reader.mjs
           python tools/signals_reference_vectors.py --output .qa/signals-reference-vectors.json
           node tools/test-signals-reader.mjs
+          python tools/causal_reference_vectors.py --output .qa/causal-reference-vectors.json
+          node tools/test-causal-reader.mjs
           node tools/test-library.mjs
 
       - name: Verify signals formulas, source correspondence and portable audio/data bundles
         run: python -m unittest discover -s tools -p test_signals_materials.py -v
+
+      - name: Verify causal definitions, diagrams, source provenance and portable data bundles
+        run: python -m unittest discover -s tools -p test_causal_materials.py -v
 
       - name: Verify math boundaries, encoding and all-course illustration coverage
         run: python -m unittest discover -s tools -p 'test_site_*.py' -v
@@ -645,8 +650,28 @@ jobs:
       - name: Execute synthetic convolution, spectra, PCM and convergence analysis
         run: python signals-systems/examples/signalbench.py --output .qa/signals-report
 
+  causal_inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Set up latest stable causal course baseline
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+
+      - name: Test causal models, graph rules, estimands and cross-fitting isolation
+        run: python -m unittest discover -s causal-inference/examples -p test_examples.py -v
+
+      - name: Independently execute synthetic CausalBench
+        run: python causal-inference/examples/causalbench.py --output /tmp/causalbench-ci
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

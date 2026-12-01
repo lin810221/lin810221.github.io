@@ -1,0 +1,6 @@
+jump,left_intercept,right_intercept,left_n,right_n,bandwidth,note
+1.4977412500000002,1.9995482500000001,3.4972895000000004,30,30,0.15,"Local linear point estimate, not robust bias-corrected RD inference"
+1.4937412500000002,1.9987482499999998,3.4924895,50,50,0.25,"Local linear point estimate, not robust bias-corrected RD inference"
+1.483991249999999,1.9967982499999999,3.480789499999999,80,80,0.4,"Local linear point estimate, not robust bias-corrected RD inference"
+1.4639912499999999,1.9927982499999999,3.4567894999999997,120,120,0.6,"Local linear point estimate, not robust bias-corrected RD inference"
+1.4189912500000001,1.9837982500000002,3.4027895000000004,180,180,0.9,"Local linear point estimate, not robust bias-corrected RD inference"
