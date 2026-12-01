@@ -1,0 +1,2098 @@
+{
+  "slug": "packaging-reliability",
+  "title": "半導體封裝、測試與可靠度完整教學",
+  "shortTitle": "半導體封裝、測試與可靠度",
+  "updated": "2026-12-01",
+  "baseline": "封裝剖面、測試工程與可靠度證據",
+  "footerLabel": "THE PACKAGE, TEST & RELIABILITY GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    ".runtime",
+    "reports"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 40,
+  "searchHint": "搜尋 封裝、KGD、underfill、ATE、UCIe、熱阻、設限、Weibull…",
+  "groups": [
+    {
+      "id": "map",
+      "number": "01",
+      "title": "封裝、測試與可靠度的全貌",
+      "description": "從晶粒到系統，分清組裝、測試、資格驗證與現場證據。"
+    },
+    {
+      "id": "materials",
+      "number": "02",
+      "title": "材料、基板與重分配層",
+      "description": "導線架、基板、RDL、介電、金屬與材料相容性。"
+    },
+    {
+      "id": "wafer-test",
+      "number": "03",
+      "title": "晶圓測試與Known Good Die",
+      "description": "Probe、wafer map、bin、接觸與裸晶測試限制。"
+    },
+    {
+      "id": "die-prep",
+      "number": "04",
+      "title": "薄化、切割、貼晶與追溯",
+      "description": "搬運、黏著、空洞、製程履歷與失效來源。"
+    },
+    {
+      "id": "wire-bond",
+      "number": "05",
+      "title": "打線封裝與接合品質",
+      "description": "線材、bond、loop、破壞模式與接合驗收。"
+    },
+    {
+      "id": "flip-chip",
+      "number": "06",
+      "title": "覆晶、凸塊與底部填充",
+      "description": "UBM、焊料、銅柱、underfill及接點機制。"
+    },
+    {
+      "id": "assembly",
+      "number": "07",
+      "title": "模封、吸濕與板級組裝",
+      "description": "模流、MSL、回焊、焊點與板級邊界。"
+    },
+    {
+      "id": "fan-out",
+      "number": "08",
+      "title": "晶圓級、Fan-in與Fan-out",
+      "description": "重組、RDL、die shift、去載板與平台選擇。"
+    },
+    {
+      "id": "advanced",
+      "number": "09",
+      "title": "2.5D、3D與先進封裝",
+      "description": "介層、橋接、TSV、hybrid bonding與HBM整合。"
+    },
+    {
+      "id": "chiplets",
+      "number": "10",
+      "title": "Chiplet介面與可測試性",
+      "description": "UCIe現況、互通性、DFx及多晶粒測試路徑。"
+    },
+    {
+      "id": "electrical",
+      "number": "11",
+      "title": "訊號、電源與互連寄生",
+      "description": "回流、阻抗、封裝電感、去耦與電性取捨。"
+    },
+    {
+      "id": "thermal",
+      "number": "12",
+      "title": "封裝散熱與熱網路",
+      "description": "熱指標、TIM、雙路散熱、暫態與模型驗收。"
+    },
+    {
+      "id": "mechanical",
+      "number": "13",
+      "title": "熱機械應力與疲勞",
+      "description": "CTE、DNP、翹曲、蠕變與任務載荷。"
+    },
+    {
+      "id": "ate",
+      "number": "14",
+      "title": "ATE與量測工程",
+      "description": "測試cell、DC參數、取樣時序、校準與保護。"
+    },
+    {
+      "id": "dft",
+      "number": "15",
+      "title": "數位、記憶體與DFT測試",
+      "description": "故障模型、scan、ATPG、BIST與覆蓋分母。"
+    },
+    {
+      "id": "quality",
+      "number": "16",
+      "title": "測試品質、良率與成本",
+      "description": "Guard band、GRR、誤放誤殺、重測與多站測試。"
+    },
+    {
+      "id": "mechanisms",
+      "number": "17",
+      "title": "封裝與接點的失效機制",
+      "description": "裂紋、疲勞、金屬反應、電遷移與腐蝕。"
+    },
+    {
+      "id": "failure-analysis",
+      "number": "18",
+      "title": "失效分析與根因證據",
+      "description": "重現、電性定位、X光、SAM、截面與對照。"
+    },
+    {
+      "id": "qualification",
+      "number": "19",
+      "title": "可靠度試驗與資格驗證",
+      "description": "機制導向選試、JEDEC／AEC框架、變更與監控。"
+    },
+    {
+      "id": "life-data",
+      "number": "20",
+      "title": "壽命資料、設限與分布",
+      "description": "生存、危險率、Kaplan–Meier與Weibull MLE。"
+    },
+    {
+      "id": "acceleration",
+      "number": "21",
+      "title": "加速模型、零失效與任務剖面",
+      "description": "Arrhenius、疲勞尺度、信賴界限及外推限制。"
+    },
+    {
+      "id": "project",
+      "number": "22",
+      "title": "PackageBench整合專題",
+      "description": "實算熱暫態、設限壽命與測試縮窗，交付可核對的報告。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-scope",
+      "group": "map",
+      "title": "封裝、測試與可靠度各回答什麼問題",
+      "summary": "晶粒能工作、組裝能連通、出貨能通過測試與長期能使用，是不同層次的工程問題。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "map",
+        "scope"
+      ],
+      "visual": "pk-01",
+      "visualTask": "「封裝、測試與可靠度各回答什麼問題」：由晶粒找到板端；分開圈出電性連接、機械支撐與熱介面。再用本節條件回答：成品在室溫功能測試合格，可以直接宣布五年使用壽命嗎？"
+    },
+    {
+      "id": "002-package-forms",
+      "group": "map",
+      "title": "封裝名稱、外形與內部結構",
+      "summary": "外部有多少端子，和內部用什麼方式連接，是兩個需要分別辨識的問題。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "map",
+        "package-forms"
+      ],
+      "visual": "pk-02",
+      "visualTask": "「封裝名稱、外形與內部結構」：指出回流若被切斷會多出哪些寄生；熱箭頭不要當成電流。再用本節條件回答：有BGA焊球的封裝，內部必定是flip-chip嗎？"
+    },
+    {
+      "id": "003-lifecycle",
+      "group": "map",
+      "title": "從晶圓sort到現場回報的證據鏈",
+      "summary": "每一站的合格都是帶條件的觀察；完整履歷讓不同站點能互相解釋。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "map",
+        "lifecycle"
+      ],
+      "visual": "pk-03",
+      "visualTask": "「從晶圓sort到現場回報的證據鏈」：為每一站列出可觀察與仍看不到的缺陷。再用本節條件回答：兩批都報最終良率99%，是否已可判斷製程品質一樣？"
+    },
+    {
+      "id": "004-engineering-report",
+      "group": "map",
+      "title": "學會寫可核對的工程判斷",
+      "summary": "把觀察、推論、模型與決策分開，才能讓下一位工程師重做你的檢查。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "map",
+        "engineering-report"
+      ],
+      "visual": "pk-03",
+      "visualTask": "「學會寫可核對的工程判斷」：為每一站列出可觀察與仍看不到的缺陷。再用本節條件回答：數值模型殘差很小，可以把假設材料參數寫成已量測值嗎？"
+    },
+    {
+      "id": "005-substrates",
+      "group": "materials",
+      "title": "導線架、有機基板、陶瓷與矽介層",
+      "summary": "材料與路由層次決定可連接什麼，也決定熱、應力與製造成本。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "materials",
+        "substrates"
+      ],
+      "visual": "pk-04",
+      "visualTask": "「導線架、有機基板、陶瓷與矽介層」：追蹤die pad到外部端子的材料與轉接次數，確認die paddle和兩側引腳沒有被錯畫成短路。再用本節條件回答：矽介層是不是等同另一顆有完整邏輯功能的處理器？"
+    },
+    {
+      "id": "006-rdl",
+      "group": "materials",
+      "title": "RDL、via與端點重分配",
+      "summary": "重分配把晶粒細端點轉成系統可用的間距，但路由本身也有電性和製程限制。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "materials",
+        "rdl"
+      ],
+      "visual": "pk-05",
+      "visualTask": "「RDL、via與端點重分配」：沿一個接點追蹤介電層、via與橫向金屬，區分RDL和TSV。再用本節條件回答：RDL平面圖兩條走線交叉，能只用不同顏色當作已電氣隔離嗎？"
+    },
+    {
+      "id": "007-material-properties",
+      "group": "materials",
+      "title": "CTE、模數、導熱、介電與吸濕",
+      "summary": "材料不是只有一個常數；使用溫度、方向和時間會改變你應採用的描述。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "materials",
+        "material-properties"
+      ],
+      "visual": "pk-06",
+      "visualTask": "「CTE、模數、導熱、介電與吸濕」：說明低CTE不代表低應力，並找出需要溫度條件的參數。再用本節條件回答：CTE較接近矽的模封料，能否單憑這點保證接點應力較小？"
+    },
+    {
+      "id": "008-interfaces",
+      "group": "materials",
+      "title": "界面、黏著、污染與相容性",
+      "summary": "多材料系統最需要問的是彼此怎麼接在一起，以及條件改變時接面會發生什麼。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "materials",
+        "interfaces"
+      ],
+      "visual": "pk-06",
+      "visualTask": "「界面、黏著、污染與相容性」：說明低CTE不代表低應力，並找出需要溫度條件的參數。再用本節條件回答：電性還正常的界面剝離，可否直接忽略？"
+    },
+    {
+      "id": "009-wafer-sort",
+      "group": "wafer-test",
+      "title": "晶圓sort、bin與wafer map",
+      "summary": "晶圓測試提供的是帶座標與條件的裸晶觀察，不只是挑出一種顏色的晶粒。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "wafer-test",
+        "wafer-sort"
+      ],
+      "visual": "pk-07",
+      "visualTask": "「晶圓sort、bin與wafer map」：選一顆晶粒，記下座標、bin、測試版本與接觸資訊。再用本節條件回答：Wafer map某角落全fail，第一步就該改製程嗎？"
+    },
+    {
+      "id": "010-probe-contact",
+      "group": "wafer-test",
+      "title": "接觸電阻、pad損傷與重測",
+      "summary": "Probe介面把機械動作和電性量測連在一起，接觸異常能偽裝成晶片故障。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "wafer-test",
+        "probe-contact"
+      ],
+      "visual": "pk-08",
+      "visualTask": "「接觸電阻、pad損傷與重測」：區分DUT本身開路和接觸不良，提出可逆的確認步驟。再用本節條件回答：接觸fail重測後pass，能把第一次記錄刪掉嗎？"
+    },
+    {
+      "id": "011-kgd",
+      "group": "wafer-test",
+      "title": "Known Good Die的意義與限制",
+      "summary": "昂貴多晶粒整合需要先檢查裸晶，但已知良品仍是基於指定測試的判定。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "wafer-test",
+        "kgd"
+      ],
+      "visual": "pk-09",
+      "visualTask": "「Known Good Die的意義與限制」：列出KGD仍無法保證的接合與壽命風險。再用本節條件回答：四顆已測裸晶組起來，為何還需要封裝後測試？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "012-test-partition",
+      "group": "wafer-test",
+      "title": "裸晶、接合後與系統級的測試分配",
+      "summary": "把容易觀察的問題提前，並為封裝後才出現的行為留下驗證入口。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "wafer-test",
+        "test-partition"
+      ],
+      "visual": "pk-09",
+      "visualTask": "「裸晶、接合後與系統級的測試分配」：列出KGD仍無法保證的接合與壽命風險。再用本節條件回答：所有晶粒的BIST都pass，能直接代表die-to-die鏈路已通過嗎？"
+    },
+    {
+      "id": "013-thinning",
+      "group": "die-prep",
+      "title": "晶圓薄化與暫時支撐",
+      "summary": "厚度變化同時改變熱路、剛性、搬運與背面損傷風險。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "die-prep",
+        "thinning"
+      ],
+      "visual": "pk-10",
+      "visualTask": "「晶圓薄化與暫時支撐」：指出表面、邊緣與內部裂紋需要哪些互補檢查。再用本節條件回答：平均厚度符合規格，是否足以判斷薄化後晶粒可安全搬運？"
+    },
+    {
+      "id": "014-dicing",
+      "group": "die-prep",
+      "title": "切割、崩邊與晶粒搬運",
+      "summary": "分割晶粒後新增的邊緣，是後續裂紋與污染分析的重要起點。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "die-prep",
+        "dicing"
+      ],
+      "visual": "pk-11",
+      "visualTask": "「切割、崩邊與晶粒搬運」：比較面積相同但位置不同的空洞，為何熱影響可能不同。再用本節條件回答：裂紋在貼晶後才被看到，是否就能證明貼晶設備造成？"
+    },
+    {
+      "id": "015-die-attach",
+      "group": "die-prep",
+      "title": "貼晶層、厚度、空洞與熱路",
+      "summary": "貼晶材料連接晶粒與載體，厚度和界面品質會同時影響熱與機械行為。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "die-prep",
+        "die-attach"
+      ],
+      "visual": "pk-11",
+      "visualTask": "「貼晶層、厚度、空洞與熱路」：比較面積相同但位置不同的空洞，為何熱影響可能不同。再用本節條件回答：貼晶層總空洞率一樣，能直接判定熱表現相同嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "016-traceability",
+      "group": "die-prep",
+      "title": "材料批次、站點履歷與單位身份",
+      "summary": "追溯不是出了問題才補填欄位，而是後續比較能否成立的前提。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "die-prep",
+        "traceability"
+      ],
+      "visual": "pk-12",
+      "visualTask": "「材料批次、站點履歷與單位身份」：從失效成品逆向找到同批與同條件樣本，保留分母。再用本節條件回答：同一裝置重測三次，良率投入分母可算成三顆嗎？"
+    },
+    {
+      "id": "017-wire-bond",
+      "group": "wire-bond",
+      "title": "Wire bond的接點、線身與迴路",
+      "summary": "把一條弧線拆成可觀察的結構，才能理解電性和可靠度的限制。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "wire-bond",
+        "wire-bond"
+      ],
+      "visual": "pk-13",
+      "visualTask": "「Wire bond的接點、線身與迴路」：沿線圈找出第一接點、線身、頸部與第二接點。再用本節條件回答：線徑加倍後，能否直接說整個封裝寄生和失效風險都降成四分之一？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "018-bond-interface",
+      "group": "wire-bond",
+      "title": "接合界面、金屬反應與pad下方結構",
+      "summary": "接點能導通，只能證明當下存在電性路徑，還不能代表界面長期穩定。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "wire-bond",
+        "bond-interface"
+      ],
+      "visual": "pk-14",
+      "visualTask": "「接合界面、金屬反應與pad下方結構」：說明同一拉力數值為何必須搭配破壞位置。再用本節條件回答：截面出現金屬間反應層，就一定是不良嗎？"
+    },
+    {
+      "id": "019-wire-loop",
+      "group": "wire-bond",
+      "title": "Loop、線偏移與模流的共同限制",
+      "summary": "線圈設計要同時服務電性、製造和機械完整性，不能只追求最短。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "wire-bond",
+        "wire-loop"
+      ],
+      "visual": "pk-13",
+      "visualTask": "「Loop、線偏移與模流的共同限制」：沿線圈找出第一接點、線身、頸部與第二接點。再用本節條件回答：把loop壓低一定能同時改善厚度、電性與機械風險嗎？"
+    },
+    {
+      "id": "020-bond-quality",
+      "group": "wire-bond",
+      "title": "拉力、剪力與接合品質的驗收",
+      "summary": "力量數值要和受力幾何、破壞位置及樣本條件一起讀。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "wire-bond",
+        "bond-quality"
+      ],
+      "visual": "pk-15",
+      "visualTask": "「拉力、剪力與接合品質的驗收」：記錄工具位置、速度、線徑和破壞模式，不能只比平均值。再用本節條件回答：兩組平均拉力相同，但破壞位置不同，可以視為品質等價嗎？"
+    },
+    {
+      "id": "021-flip-chip",
+      "group": "flip-chip",
+      "title": "Flip-chip的作用面、背面與凸塊",
+      "summary": "覆晶改變互連的幾何與可達性，也讓接點和周圍材料更緊密耦合。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "flip-chip",
+        "flip-chip"
+      ],
+      "visual": "pk-16",
+      "visualTask": "「Flip-chip的作用面、背面與凸塊」：指出作用面、背面、UBM與外部焊球是不同層次。再用本節條件回答：Flip-chip背面朝上，就能保證封裝一定從上方有效散熱嗎？"
+    },
+    {
+      "id": "022-bumps-ubm",
+      "group": "flip-chip",
+      "title": "UBM、銅柱、焊料與界面反應",
+      "summary": "接點內各層負責不同功能，電流和熱要穿過的是整個堆疊。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "flip-chip",
+        "bumps-ubm"
+      ],
+      "visual": "pk-18",
+      "visualTask": "「UBM、銅柱、焊料與界面反應」：圈出阻障、潤濕、承載與導電的角色，不能只看金屬名稱。再用本節條件回答：以總電流除名目面積算出的密度，可直接當接點所有位置的局部密度嗎？"
+    },
+    {
+      "id": "023-underfill",
+      "group": "flip-chip",
+      "title": "Underfill、載荷分配與填充缺陷",
+      "summary": "填充材料能分擔某些載荷，也會新增材料與界面需要管理。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "flip-chip",
+        "underfill"
+      ],
+      "visual": "pk-17",
+      "visualTask": "「Underfill、載荷分配與填充缺陷」：比較有無填充的載荷路徑，指出吸濕、界面與重工取捨。再用本節條件回答：Underfill能減少某些接點變形，是否就代表所有界面應力都下降？"
+    },
+    {
+      "id": "024-bump-inspection",
+      "group": "flip-chip",
+      "title": "接合連通、空洞與共面度怎麼驗收",
+      "summary": "每種檢測有不同可見性，驗收計畫需要涵蓋結構與電性兩面。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "flip-chip",
+        "bump-inspection"
+      ],
+      "visual": "pk-18",
+      "visualTask": "「接合連通、空洞與共面度怎麼驗收」：圈出阻障、潤濕、承載與導電的角色，不能只看金屬名稱。再用本節條件回答：Daisy chain電阻正常，能否證明每一個接點界面都沒有潛在缺陷？"
+    },
+    {
+      "id": "025-molding",
+      "group": "assembly",
+      "title": "模封、流動、固化與內部缺陷",
+      "summary": "模封同時改變保護、結構與應力，驗收需看填充前後的差異。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "assembly",
+        "molding"
+      ],
+      "visual": "pk-19",
+      "visualTask": "「模封、流動、固化與內部缺陷」：找出模流可能影響的線圈、狹縫和界面。再用本節條件回答：模封後才發現開路，是否就能直接說模流掃線造成？"
+    },
+    {
+      "id": "026-moisture-msl",
+      "group": "assembly",
+      "title": "吸濕、MSL與回焊敏感性",
+      "summary": "裝配回焊的吸濕風險，和長期使用中的濕熱失效，需要分開學習。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "assembly",
+        "moisture-msl"
+      ],
+      "visual": "pk-20",
+      "visualTask": "「吸濕、MSL與回焊敏感性」：區分MSL處置、預處理與長期濕熱可靠度。再用本節條件回答：MSL較低，是否表示產品已證明可長期在高濕戶外使用？"
+    },
+    {
+      "id": "027-board-assembly",
+      "group": "assembly",
+      "title": "焊球、焊墊、回焊與板級完整性",
+      "summary": "封裝到PCB的接點和封裝內接點，雖都可能用焊料，受力邊界卻不同。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "assembly",
+        "board-assembly"
+      ],
+      "visual": "pk-21",
+      "visualTask": "「焊球、焊墊、回焊與板級完整性」：圈出封裝內接點與板端焊點，說明測試結果不能直接互換。再用本節條件回答：封裝內微凸塊通過循環試驗，就能代替成品PCB上的板級焊點驗證嗎？"
+    },
+    {
+      "id": "028-assembly-controls",
+      "group": "assembly",
+      "title": "組裝良率、返工與變更控制",
+      "summary": "製程改善不只看最後pass數，也要確認新增的熱歷史和損傷沒有被隱藏。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "assembly",
+        "assembly-controls"
+      ],
+      "visual": "pk-21",
+      "visualTask": "「組裝良率、返工與變更控制」：圈出封裝內接點與板端焊點，說明測試結果不能直接互換。再用本節條件回答：返工後功能pass，可以不記錄額外回焊次數嗎？"
+    },
+    {
+      "id": "029-wlcsp",
+      "group": "fan-out",
+      "title": "Fan-in WLCSP與晶粒面積的限制",
+      "summary": "晶圓級流程改變組裝方式，但不會自動消除板級互連與可靠度問題。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "fan-out",
+        "wlcsp"
+      ],
+      "visual": "pk-22",
+      "visualTask": "「Fan-in WLCSP與晶粒面積的限制」：以晶粒外形為界，比較I/O陣列與板端間距限制。再用本節條件回答：可用面積尺度算出100個端點，就能直接交給產線當作已完成可製造設計嗎？"
+    },
+    {
+      "id": "030-fanout",
+      "group": "fan-out",
+      "title": "Fan-out、重組晶圓與封裝面積",
+      "summary": "把接點分配到晶粒外，換來I/O空間，也換來對準與翹曲的新問題。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "fan-out",
+        "fanout"
+      ],
+      "visual": "pk-23",
+      "visualTask": "「Fan-out、重組晶圓與封裝面積」：找出額外空間的來源，列出die shift與翹曲的新誤差。再用本節條件回答：Fan-out封裝面積較大，就一定能提高整體良率並降低成本嗎？"
+    },
+    {
+      "id": "031-fanout-process",
+      "group": "fan-out",
+      "title": "Chip-first、RDL-first與載板轉移",
+      "summary": "流程順序會改變哪個結構先承受熱、機械和對準誤差。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "fan-out",
+        "fanout-process"
+      ],
+      "visual": "pk-24",
+      "visualTask": "「Chip-first、RDL-first與載板轉移」：每一步列出哪個材料提供支撐，哪一面是後續加工面。再用本節條件回答：流程圖只列模封、RDL、去載板，為何仍不足以判斷是否可行？"
+    },
+    {
+      "id": "032-fanout-constraints",
+      "group": "fan-out",
+      "title": "Die shift、翹曲與共同製程窗口",
+      "summary": "同時滿足對準、路由、填充和熱機械需求，才算找到可用的整合範圍。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "fan-out",
+        "fanout-constraints"
+      ],
+      "visual": "pk-24",
+      "visualTask": "「Die shift、翹曲與共同製程窗口」：每一步列出哪個材料提供支撐，哪一面是後續加工面。再用本節條件回答：校正後平均die shift為零，可否省略局部與尾端包覆檢查？"
+    },
+    {
+      "id": "033-interposer-bridge",
+      "group": "advanced",
+      "title": "2.5D介層、橋接與多晶粒互連",
+      "summary": "並排晶粒需要高密度連接時，路由可以放在整片介層、局部橋接或其他載體。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "advanced",
+        "interposer-bridge"
+      ],
+      "visual": "pk-25",
+      "visualTask": "「2.5D介層、橋接與多晶粒互連」：追蹤die-to-die和die-to-board兩條路，說明介層可有不同材料。再用本節條件回答：兩個平台都叫2.5D，能直接用同一組路由、熱與測試假設嗎？"
+    },
+    {
+      "id": "034-tsv-stacking",
+      "group": "advanced",
+      "title": "TSV、微凸塊與3D堆疊",
+      "summary": "垂直互連縮短某些距離，也把熱、應力和測試可達性放進更緊密的空間。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "advanced",
+        "tsv-stacking"
+      ],
+      "visual": "pk-26",
+      "visualTask": "「TSV、微凸塊與3D堆疊」：找出被遮住的接點與較遠的散熱面，設計可達的測試路徑。再用本節條件回答：TSV直流電阻很小，就可以省略堆疊的熱與測試評估嗎？"
+    },
+    {
+      "id": "035-hybrid-bonding",
+      "group": "advanced",
+      "title": "Hybrid bonding的介電與金屬界面",
+      "summary": "細間距接合需要材料、平坦、清潔和對準一起成立，不能只縮小焊球。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "advanced",
+        "hybrid-bonding"
+      ],
+      "visual": "pk-27",
+      "visualTask": "「Hybrid bonding的介電與金屬界面」：指出平坦度、污染、對準與接合界面的不同失效影響。再用本節條件回答：Hybrid bonding可以直接視為沒有underfill的微小焊料球接合嗎？"
+    },
+    {
+      "id": "036-hbm-integration",
+      "group": "advanced",
+      "title": "HBM、邏輯晶粒與系統整合",
+      "summary": "記憶體堆疊不是單一封裝零件問題，互連、電源、熱和測試會互相限制。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "advanced",
+        "hbm-integration"
+      ],
+      "visual": "pk-26",
+      "visualTask": "「HBM、邏輯晶粒與系統整合」：找出被遮住的接點與較遠的散熱面，設計可達的測試路徑。再用本節條件回答：ESD文件中的HBM和高帶寬記憶體HBM是同一件事嗎？"
+    },
+    {
+      "id": "037-ucie",
+      "group": "chiplets",
+      "title": "UCIe的層次與2026年版本現況",
+      "summary": "標準化可以促進互通，但不會取代封裝、電源和產品層級的驗證。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "chiplets",
+        "ucie"
+      ],
+      "visual": "pk-28",
+      "visualTask": "「UCIe的層次與2026年版本現況」：對每一層提出一項需要證據的相容性條件。再用本節條件回答：兩顆晶粒都標支援UCIe，就能不看選項直接互換嗎？"
+    },
+    {
+      "id": "038-link-test",
+      "group": "chiplets",
+      "title": "鏈路訓練、資料完整性與錯誤恢復",
+      "summary": "鏈路能啟動只是起點，還要確認流量、環境與故障情境。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "chiplets",
+        "link-test"
+      ],
+      "visual": "pk-29",
+      "visualTask": "「鏈路訓練、資料完整性與錯誤恢復」：列出鏈路能起來之後仍需驗證的流量、溫度與恢復情境。再用本節條件回答：十億位元零錯誤，能直接把BER寫成零並保證所有工作狀態嗎？"
+    },
+    {
+      "id": "039-dfx-access",
+      "group": "chiplets",
+      "title": "DFx、感測與封裝後的測試入口",
+      "summary": "越晚才發現內部不可達，修正代價通常越大。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "chiplets",
+        "dfx-access"
+      ],
+      "visual": "pk-30",
+      "visualTask": "「DFx、感測與封裝後的測試入口」：找出控制性和可觀察性的瓶頸，以及隔離故障晶粒的路徑。再用本節條件回答：晶粒內有BIST，就代表封裝後一定能執行並定位故障嗎？"
+    },
+    {
+      "id": "040-chiplet-economics",
+      "group": "chiplets",
+      "title": "Chiplet的好品成本與整合風險",
+      "summary": "拆成小晶粒可能改善某些製造條件，也增加接合、測試與供應鏈成本。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "chiplets",
+        "chiplet-economics"
+      ],
+      "visual": "pk-30",
+      "visualTask": "「Chiplet的好品成本與整合風險」：找出控制性和可觀察性的瓶頸，以及隔離故障晶粒的路徑。再用本節條件回答：Chiplet裸晶總面積較小，是否足以證明最終好品成本更低？"
+    },
+    {
+      "id": "041-parasitics",
+      "group": "electrical",
+      "title": "電阻、電感與封裝互連尺度",
+      "summary": "直流壓降和快速電流變化對封裝的要求不同。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "electrical",
+        "parasitics"
+      ],
+      "visual": "pk-32",
+      "visualTask": "「電阻、電感與封裝互連尺度」：區分直流壓降與快速電流變化造成的電壓擾動。再用本節條件回答：相同平均電流下，上升時間減半，理想電感擾動尺度如何變？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "042-return-path",
+      "group": "electrical",
+      "title": "回流路徑、參考平面與串擾",
+      "summary": "訊號去程與回流一起構成電磁系統，不能只追亮色的那條線。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "electrical",
+        "return-path"
+      ],
+      "visual": "pk-31",
+      "visualTask": "「回流路徑、參考平面與串擾」：比較連續平面和跨裂縫路由，圈出迴路面積。再用本節條件回答：差動訊號有兩條線，就能完全忽略參考與回流連續性嗎？"
+    },
+    {
+      "id": "043-pdn",
+      "group": "electrical",
+      "title": "電源完整性、去耦與阻抗目標",
+      "summary": "供電需要同時支援直流與多個時間尺度的電流需求。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "electrical",
+        "pdn"
+      ],
+      "visual": "pk-32",
+      "visualTask": "「電源完整性、去耦與阻抗目標」：區分直流壓降與快速電流變化造成的電壓擾動。再用本節條件回答：去耦電容量增加，就能保證整個頻帶阻抗下降嗎？"
+    },
+    {
+      "id": "044-electrical-verification",
+      "group": "electrical",
+      "title": "RLC近似、頻域與量測邊界",
+      "summary": "模型的正確性取決於你問的問題和使用的頻率範圍。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "electrical",
+        "electrical-verification"
+      ],
+      "visual": "pk-33",
+      "visualTask": "「RLC近似、頻域與量測邊界」：指出理想谷值不能當成實測PDN，還缺哪些電阻與耦合。再用本節條件回答：理想LC算出共振點阻抗為零，能否當作實際PDN一定沒有擾動？"
+    },
+    {
+      "id": "045-thermal-metrics",
+      "group": "thermal",
+      "title": "接面溫度、熱阻與熱特徵參數",
+      "summary": "同樣寫成每瓦幾度的數字，定義與可用條件仍可能不同。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "thermal",
+        "thermal-metrics"
+      ],
+      "visual": "pk-34",
+      "visualTask": "「接面溫度、熱阻與熱特徵參數」：列出熱阻定義與邊界，不能把所有熱阻直接串起來。再用本節條件回答：熱特徵參數與熱阻單位相同，可以把它們當獨立元件任意串聯嗎？"
+    },
+    {
+      "id": "046-tim-heatpaths",
+      "group": "thermal",
+      "title": "TIM、散熱介面與並聯熱路",
+      "summary": "改一層材料能改善多少，要看它在整體熱路中的位置和占比。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "thermal",
+        "tim-heatpaths"
+      ],
+      "visual": "pk-34",
+      "visualTask": "「TIM、散熱介面與並聯熱路」：列出熱阻定義與邊界，不能把所有熱阻直接串起來。再用本節條件回答：TIM導熱率加倍，接面到環境溫升是否必定減半？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "047-thermal-network",
+      "group": "thermal",
+      "title": "雙節點熱網路與能量守恆",
+      "summary": "把溫度當狀態、熱流當轉移、熱容當儲能，才能正確建立暫態模型。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "thermal",
+        "thermal-network"
+      ],
+      "visual": "pk-35",
+      "visualTask": "「雙節點熱網路與能量守恆」：在兩節點各寫能量守恆；說明熱容不能當熱阻。再用本節條件回答：升溫初期流到環境的熱少於輸入功率，是否必定違反守恆？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "048-thermal-validation",
+      "group": "thermal",
+      "title": "熱暫態、時間步長與模型驗證",
+      "summary": "數值穩定、能量守恆、網格收斂和物理代表性是不同檢查。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "thermal",
+        "thermal-validation"
+      ],
+      "visual": "pk-36",
+      "visualTask": "「熱暫態、時間步長與模型驗證」：先看接面初期，再看板端延遲；穩定不代表時間步長已足夠。再用本節條件回答：能量殘差很小，還需要縮小時間步長和比對實測嗎？"
+    },
+    {
+      "id": "049-cte-dnp",
+      "group": "mechanical",
+      "title": "熱膨脹差、DNP與接點變形尺度",
+      "summary": "自由膨脹差是一個有用的起點，真實受限結構還需要力學模型。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "mechanical",
+        "cte-dnp"
+      ],
+      "visual": "pk-37",
+      "visualTask": "「熱膨脹差、DNP與接點變形尺度」：分清位移、名目剪應變與真實局部塑性應變。再用本節條件回答：名目剪應變0.072，可直接寫成焊點每個位置塑性應變都是7.2%嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "050-warpage",
+      "group": "mechanical",
+      "title": "翹曲、共面度與溫度歷史",
+      "summary": "形狀不是只在室溫量一次就固定不變，組裝窗口要跟熱歷程一起檢查。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "mechanical",
+        "warpage"
+      ],
+      "visual": "pk-38",
+      "visualTask": "「翹曲、共面度與溫度歷史」：指出曲率、共面度和局部翹曲是不同量，補上溫度條件。再用本節條件回答：室溫翹曲小，就能保證回焊時所有端點共面且接合良好嗎？"
+    },
+    {
+      "id": "051-creep-fatigue",
+      "group": "mechanical",
+      "title": "蠕變、循環塑性與疲勞",
+      "summary": "同樣高低溫差，若停留與變化速度不同，局部損傷也可能不同。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "mechanical",
+        "creep-fatigue"
+      ],
+      "visual": "pk-39",
+      "visualTask": "「蠕變、循環塑性與疲勞」：為每個箭頭列出需要校準的參數，說明高低溫點相同仍可能不同。再用本節條件回答：兩份循環試驗高低溫相同，但停留時間不同，可以自動視為等效嗎？"
+    },
+    {
+      "id": "052-mechanical-validation",
+      "group": "mechanical",
+      "title": "有限元素、板級載荷與驗證邊界",
+      "summary": "更複雜的模型仍需要輸入、收斂和實測，不能因圖色彩豐富就當作證明。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "mechanical",
+        "mechanical-validation"
+      ],
+      "visual": "pk-39",
+      "visualTask": "「有限元素、板級載荷與驗證邊界」：為每個箭頭列出需要校準的參數，說明高低溫點相同仍可能不同。再用本節條件回答：有限元素網格加密後最大應力還在變，應直接選一個漂亮結果交付嗎？"
+    },
+    {
+      "id": "053-ate-cell",
+      "group": "ate",
+      "title": "ATE、Handler、Prober與介面硬體",
+      "summary": "測試結果來自整個cell，DUT以外的問題也能產生fail。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "ate",
+        "ate-cell"
+      ],
+      "visual": "pk-40",
+      "visualTask": "「ATE、Handler、Prober與介面硬體」：對同一fail提出DUT、接觸與儀器三種可區分假說。再用本節條件回答：同一程式只在某一site大量fail，是否應立即把所有DUT判成同一缺陷？"
+    },
+    {
+      "id": "054-dc-parametrics",
+      "group": "ate",
+      "title": "DC參數、Force／Sense與量測條件",
+      "summary": "電壓、電流、漏電與電阻必須附激勵、極性和等待條件。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "ate",
+        "dc-parametrics"
+      ],
+      "visual": "pk-41",
+      "visualTask": "「DC參數、Force／Sense與量測條件」：標出電流與電壓量測端，指出Kelvin何時仍受接觸問題限制。再用本節條件回答：Kelvin四線量測能否消除所有接觸、漏電與儀器誤差？"
+    },
+    {
+      "id": "055-timing-shmoo",
+      "group": "ate",
+      "title": "時序、取樣窗口與Shmoo",
+      "summary": "測試點不是只有電壓大小，還包含刺激何時改變、資料何時被觀察。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "ate",
+        "timing-shmoo"
+      ],
+      "visual": "pk-42",
+      "visualTask": "「時序、取樣窗口與Shmoo」：移動取樣點，說明功能相同為何在不同時序條件結果不同。再用本節條件回答：Shmoo在低電壓高頻區fail，就足以證明唯一原因是晶體管太慢嗎？"
+    },
+    {
+      "id": "056-measurement-integrity",
+      "group": "ate",
+      "title": "校準、重複性、再現性與不確定量",
+      "summary": "讀值接近不代表準確，散布小也可能只是穩定地偏了。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "ate",
+        "measurement-integrity"
+      ],
+      "visual": "pk-41",
+      "visualTask": "「校準、重複性、再現性與不確定量」：標出電流與電壓量測端，指出Kelvin何時仍受接觸問題限制。再用本節條件回答：同一裝置重測很一致，是否能單憑此證明測量準確？"
+    },
+    {
+      "id": "057-fault-models",
+      "group": "dft",
+      "title": "Stuck-at、轉換與橋接等故障模型",
+      "summary": "測試向量是針對模型設計的，模型外的缺陷不會自動被數字涵蓋。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "dft",
+        "fault-models"
+      ],
+      "visual": "pk-45",
+      "visualTask": "「Stuck-at、轉換與橋接等故障模型」：寫出分母定義，指出未建模缺陷為何不會出現在coverage數字內。再用本節條件回答：Stuck-at覆蓋率98%，是否表示所有實際缺陷只有2%會漏掉？"
+    },
+    {
+      "id": "058-scan-atpg",
+      "group": "dft",
+      "title": "Scan、ATPG與Shift／Capture",
+      "summary": "把內部狀態變得可達，讓故障能被有目的地激活與觀察。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "dft",
+        "scan-atpg"
+      ],
+      "visual": "pk-43",
+      "visualTask": "「Scan、ATPG與Shift／Capture」：分辨shift、capture與功能模式，指出測試模式的額外限制。再用本節條件回答：Scan shift時間估計很短，就能把它當整個ATE測試時間嗎？"
+    },
+    {
+      "id": "059-memory-test",
+      "group": "dft",
+      "title": "記憶體故障、March概念與BIST",
+      "summary": "讀寫測試需要位址、資料和順序，只有每格讀一次看不出所有故障。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "dft",
+        "memory-test"
+      ],
+      "visual": "pk-44",
+      "visualTask": "「記憶體故障、March概念與BIST」：對單元卡值、轉換和耦合故障各提出能觀察的操作。再用本節條件回答：記憶體讀值都被ECC修正成正確，就能說原始單元沒有錯誤嗎？"
+    },
+    {
+      "id": "060-coverage-diagnostics",
+      "group": "dft",
+      "title": "診斷、錯誤簽章與系統級測試",
+      "summary": "偵測到錯誤與定位到根因，是兩個不同的工程成果。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "dft",
+        "coverage-diagnostics"
+      ],
+      "visual": "pk-45",
+      "visualTask": "「診斷、錯誤簽章與系統級測試」：寫出分母定義，指出未建模缺陷為何不會出現在coverage數字內。再用本節條件回答：測試已能穩定偵測fail，是否就等於知道根因在哪一層？"
+    },
+    {
+      "id": "061-guardband",
+      "group": "quality",
+      "title": "Guard band與條件通過機率",
+      "summary": "縮小測試接受窗口可減少某些誤放，也可能增加良品誤殺。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "quality",
+        "guardband"
+      ],
+      "visual": "pk-46",
+      "visualTask": "「Guard band與條件通過機率」：選一個規格外與一個規格內真值，比較縮窗後的通過率。再用本節條件回答：Guard越大，是不是品質指標必定全面變好且沒有代價？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "062-test-errors",
+      "group": "quality",
+      "title": "誤放、誤殺、DPPM與分母",
+      "summary": "同一個不良通過數，除以不同母群，就代表不同問題。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "quality",
+        "test-errors"
+      ],
+      "visual": "pk-47",
+      "visualTask": "「誤放、誤殺、DPPM與分母」：區分不良品逃逸比例、出貨不良比例與良品誤殺比例。再用本節條件回答：兩顆不良漏過，除以全部不良和除以出貨數，得到的是同一指標嗎？"
+    },
+    {
+      "id": "063-yield-retest",
+      "group": "quality",
+      "title": "首次良率、最終良率與重測政策",
+      "summary": "重測會改變流程和數字，必須保留首次與最終兩個觀察。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "quality",
+        "yield-retest"
+      ],
+      "visual": "pk-48",
+      "visualTask": "「首次良率、最終良率與重測政策」：為每一站保留首次結果、重測政策與唯一裝置ID。再用本節條件回答：重測恢復讓最終良率上升，能否直接宣稱DUT製程品質提高？"
+    },
+    {
+      "id": "064-test-economics",
+      "group": "quality",
+      "title": "多站測試、Throughput與好品成本",
+      "summary": "平行測試增加產能的同時，也可能增加共用資源和站點差異。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "quality",
+        "test-economics"
+      ],
+      "visual": "pk-48",
+      "visualTask": "「多站測試、Throughput與好品成本」：為每一站保留首次結果、重測政策與唯一裝置ID。再用本節條件回答：site從一站增為四站，能保證UPH一定四倍嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "065-cracks-fatigue",
+      "group": "mechanisms",
+      "title": "裂紋、剝離與接點疲勞",
+      "summary": "先確認失效發生在哪裡，再討論哪種載荷能造成它。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "mechanisms",
+        "cracks-fatigue"
+      ],
+      "visual": "pk-49",
+      "visualTask": "「裂紋、剝離與接點疲勞」：先定位裂紋，再列出能區分熱循環、搬運與板彎的證據。再用本節條件回答：電性開路就代表焊球裂了嗎？"
+    },
+    {
+      "id": "066-electromigration",
+      "group": "mechanisms",
+      "title": "電遷移、電流擁擠與接點老化",
+      "summary": "局部電流和溫度會影響金屬演化，平均值不一定代表最危險位置。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "mechanisms",
+        "electromigration"
+      ],
+      "visual": "pk-50",
+      "visualTask": "「電遷移、電流擁擠與接點老化」：區分電子流、原子通量與傳統電流，列出溫度和電流密度條件。再用本節條件回答：電流密度倍增後壽命必定四分之一嗎？"
+    },
+    {
+      "id": "067-corrosion-moisture",
+      "group": "mechanisms",
+      "title": "濕氣、腐蝕、離子遷移與偏壓",
+      "summary": "水分不是唯一因素，材料、污染、電位和界面也會一起作用。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "mechanisms",
+        "corrosion-moisture"
+      ],
+      "visual": "pk-51",
+      "visualTask": "「濕氣、腐蝕、離子遷移與偏壓」：說明無偏壓與帶偏壓濕熱為何不能當作同一試驗。再用本節條件回答：濕熱fail乾燥後恢復，是否能判定原先只是量測錯誤？"
+    },
+    {
+      "id": "068-intermittent-power",
+      "group": "mechanisms",
+      "title": "間歇失效、功率循環與使用情境",
+      "summary": "最難分析的fail常隨溫度、時間與負載改變，保存條件比反覆重測更重要。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "mechanisms",
+        "intermittent-power"
+      ],
+      "visual": "pk-51",
+      "visualTask": "「間歇失效、功率循環與使用情境」：說明無偏壓與帶偏壓濕熱為何不能當作同一試驗。再用本節條件回答：環境溫度循環與裝置功率循環高低溫點相同，是否就是等效試驗？"
+    },
+    {
+      "id": "069-fa-workflow",
+      "group": "failure-analysis",
+      "title": "失效分析的順序與證據保全",
+      "summary": "先保存原始狀態，再讓每個檢查回答一個能縮小原因的問題。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "failure-analysis",
+        "fa-workflow"
+      ],
+      "visual": "pk-52",
+      "visualTask": "「失效分析的順序與證據保全」：在每一步決定下一步要區分哪個假說，並保存原始證據。再用本節條件回答：第一步就把封裝去封或重焊，為何可能讓後續分析更難？"
+    },
+    {
+      "id": "070-xray-sam",
+      "group": "failure-analysis",
+      "title": "X光、CT與SAM的互補資訊",
+      "summary": "影像的對比來源決定它能看到什麼，也決定哪些結論不能直接下。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "failure-analysis",
+        "xray-sam"
+      ],
+      "visual": "pk-53",
+      "visualTask": "「X光、CT與SAM的互補資訊」：對空洞、剝離與開路選互補方法，並列出盲點。再用本節條件回答：SAM某處反射增強，能立即宣告那裡就是造成電性fail的根因嗎？"
+    },
+    {
+      "id": "071-cross-section",
+      "group": "failure-analysis",
+      "title": "截面、SEM、FIB與元素分析",
+      "summary": "高解析影像也只有有限範圍，製樣方法本身可能改變樣本。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "failure-analysis",
+        "cross-section"
+      ],
+      "visual": "pk-54",
+      "visualTask": "「截面、SEM、FIB與元素分析」：比較不同截面位置，提出排除製樣裂紋或切面偏差的方法。再用本節條件回答：一片截面沒看到空洞，就能否定整個封裝有空洞嗎？"
+    },
+    {
+      "id": "072-root-cause",
+      "group": "failure-analysis",
+      "title": "從缺陷定位到根因與改善驗證",
+      "summary": "找到壞在哪裡，是根因分析的重要一步，但還不是終點。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "failure-analysis",
+        "root-cause"
+      ],
+      "visual": "pk-54",
+      "visualTask": "「從缺陷定位到根因與改善驗證」：比較不同截面位置，提出排除製樣裂紋或切面偏差的方法。再用本節條件回答：更換材料後短期沒fail，就足以證明材料是唯一根因嗎？"
+    },
+    {
+      "id": "073-qualification-plan",
+      "group": "qualification",
+      "title": "JEDEC、AEC與機制導向資格計畫",
+      "summary": "資格驗證需要對應產品與變更範圍，不能把標準名稱當作測試結果。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "qualification",
+        "qualification-plan"
+      ],
+      "visual": "pk-55",
+      "visualTask": "「JEDEC、AEC與機制導向資格計畫」：若同時改材料與尺寸，哪些代表性假設需要重新檢查。再用本節條件回答：課程列出JEDEC和AEC試驗名稱，就能當成產品符合規範的證明嗎？"
+    },
+    {
+      "id": "074-stress-tests",
+      "group": "qualification",
+      "title": "HTOL、溫度循環、THB與HAST",
+      "summary": "選試驗先問要刺激哪種機制，再看加速和讀出是否合理。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "qualification",
+        "stress-tests"
+      ],
+      "visual": "pk-56",
+      "visualTask": "「HTOL、溫度循環、THB與HAST」：對同一封裝選擇互補試驗，避免把更嚴苛當作更有代表性。再用本節條件回答：HAST比某種濕熱試驗快，就能自動代替所有實際高濕使用情境嗎？"
+    },
+    {
+      "id": "075-esd-latchup",
+      "group": "qualification",
+      "title": "ESD的HBM／CDM與Latch-up",
+      "summary": "短時間電性應力有特定模型，與長期壽命或板級防護不能混用。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "qualification",
+        "esd-latchup"
+      ],
+      "visual": "pk-57",
+      "visualTask": "「ESD的HBM／CDM與Latch-up」：先找電荷放在哪裡，再分辨放電和維持性寄生導通；不要與HBM記憶體混淆。再用本節條件回答：元件通過HBM ESD測試，能否同時代表CDM、系統級ESD和latch-up都通過？"
+    },
+    {
+      "id": "076-qualification-change",
+      "group": "qualification",
+      "title": "樣本代表性、PCN與持續可靠度監控",
+      "summary": "資格不是永遠不變的標籤，材料、站點和任務改變時要重新檢查假設。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "qualification",
+        "qualification-change"
+      ],
+      "visual": "pk-55",
+      "visualTask": "「樣本代表性、PCN與持續可靠度監控」：若同時改材料與尺寸，哪些代表性假設需要重新檢查。再用本節條件回答：同家族最大尺寸產品通過資格，就必定涵蓋所有較小產品的每種失效嗎？"
+    },
+    {
+      "id": "077-survival-hazard",
+      "group": "life-data",
+      "title": "存活、累積失效與危險率",
+      "summary": "某時刻的條件失效率，和到該時刻已失效的累積比例，不是同一個數字。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "life-data",
+        "survival-hazard"
+      ],
+      "visual": "pk-58",
+      "visualTask": "「存活、累積失效與危險率」：分清失效時間和觀察終點，說明設限不是零壽命也不是已知失效。再用本節條件回答：MTTF是十年，是否代表每顆至少可以用十年？"
+    },
+    {
+      "id": "078-censoring-km",
+      "group": "life-data",
+      "title": "右設限與Kaplan–Meier",
+      "summary": "沒壞掉的樣本提供有效資訊，不能刪掉，也不能把觀察終點當失效時間。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "life-data",
+        "censoring-km"
+      ],
+      "visual": "pk-59",
+      "visualTask": "「右設限與Kaplan–Meier」：逐次算出仍在風險中的人數，含同時間失效與設限的約定。再用本節條件回答：樣本到1000小時仍正常，應把壽命填1000小時並標失效嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "079-weibull",
+      "group": "life-data",
+      "title": "Weibull形狀、尺度與百分位壽命",
+      "summary": "特徵壽命、平均壽命與低百分位壽命各有不同定義。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "life-data",
+        "weibull"
+      ],
+      "visual": "pk-60",
+      "visualTask": "「Weibull形狀、尺度與百分位壽命」：分辨特徵壽命與平均壽命；形狀也不能直接證明物理機制。再用本節條件回答：Weibull的尺度1500小時，是否就是平均壽命或保證最低壽命？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "080-censored-mle",
+      "group": "life-data",
+      "title": "保留右設限的Weibull最大概似",
+      "summary": "未失效樣本以存活機率進入概似，會改變可支持的參數。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "life-data",
+        "censored-mle"
+      ],
+      "visual": "pk-60",
+      "visualTask": "「保留右設限的Weibull最大概似」：分辨特徵壽命與平均壽命；形狀也不能直接證明物理機制。再用本節條件回答：兩次擬合一個刪掉設限、一個保留設限，能直接用原始log-likelihood大小選較好者嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "081-arrhenius",
+      "group": "acceleration",
+      "title": "Arrhenius、活化能與溫度加速",
+      "summary": "加速因子是一個有機制與溫度範圍的條件模型，不是試驗越熱就能任意換算。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "acceleration",
+        "arrhenius"
+      ],
+      "visual": "pk-61",
+      "visualTask": "「Arrhenius、活化能與溫度加速」：確認溫度是K，說明換機制時同一加速因子為何不再適用。再用本節條件回答：將攝氏55和125直接代進倒數溫度式，可以得到正確AF嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "082-zero-fail",
+      "group": "acceleration",
+      "title": "零失效：固定期間機率與恆定率上限",
+      "summary": "零失效是一筆有效觀察，卻不等於失效機率或失效強度為零。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "acceleration",
+        "zero-fail"
+      ],
+      "visual": "pk-62",
+      "visualTask": "「零失效：固定期間機率與恆定率上限」：指出上限對應固定觀察期間，不能直接寫成每小時失效率。再用本節條件回答：77顆在1000小時零失效，能否把3.82%直接寫成每小時失效率？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "083-mission-damage",
+      "group": "acceleration",
+      "title": "任務剖面、循環等效與累積損傷",
+      "summary": "平均溫度和總循環數都可能遮住真正影響損傷的歷史。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "acceleration",
+        "mission-damage"
+      ],
+      "visual": "pk-63",
+      "visualTask": "「任務剖面、循環等效與累積損傷」：同樣平均溫度的兩份任務剖面，提出可能不同的損傷原因。再用本節條件回答：累積損傷模型算出0.4，能直接告訴使用者剩餘壽命60%嗎？"
+    },
+    {
+      "id": "084-test-planning",
+      "group": "acceleration",
+      "title": "樣本數、信賴水準與外推不確定量",
+      "summary": "試驗應在開始前定義想支持的結論，而不是看到零失效才挑一個說法。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "acceleration",
+        "test-planning"
+      ],
+      "visual": "pk-62",
+      "visualTask": "「樣本數、信賴水準與外推不確定量」：指出上限對應固定觀察期間，不能直接寫成每小時失效率。再用本節條件回答：299顆零失效這個樣本數，可以不附期間與條件就當作通用可靠度保證嗎？"
+    },
+    {
+      "id": "085-project-thermal",
+      "group": "project",
+      "title": "PackageBench：執行雙節點熱分析",
+      "summary": "先用可檢查的能量方程建立可信的計算，再討論模型能否代表真實封裝。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "project",
+        "project-thermal"
+      ],
+      "visual": "pk-64",
+      "visualTask": "「PackageBench：執行雙節點熱分析」：用CSV核對一個時間點，並比較時間步長縮小後的變化。再用本節條件回答：報告中的24K溫升是實際封裝量測值嗎？"
+    },
+    {
+      "id": "086-project-life",
+      "group": "project",
+      "title": "PackageBench：重算設限壽命與錯誤刪除",
+      "summary": "用同一份明列資料比較正確觀察模型和常見錯誤，而不假裝取得真實壽命試驗。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "project",
+        "project-life"
+      ],
+      "visual": "pk-65",
+      "visualTask": "「PackageBench：重算設限壽命與錯誤刪除」：比較特徵壽命，說明為何兩個不同資料集合的似然值不可直接比大小。再用本節條件回答：合成資料的擬合接近生成參數，是否等於已驗證真實封裝壽命模型？"
+    },
+    {
+      "id": "087-project-screen",
+      "group": "project",
+      "title": "PackageBench：Guard sweep、四格表與決策",
+      "summary": "以已知人工真值練習品質分母，再說明量產資料為何需要額外證據。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "project",
+        "project-screen"
+      ],
+      "visual": "pk-66",
+      "visualTask": "「PackageBench：Guard sweep、四格表與決策」：由61筆原始資料重算一列，指出樣本內零漏失不能代表未來零風險。再用本節條件回答：guard內縮12毫伏後合成樣本零漏失，可以直接採用並宣告量產零風險嗎？"
+    },
+    {
+      "id": "088-sources",
+      "group": "project",
+      "title": "來源、版本、成果與驗證邊界",
+      "summary": "保留可更新的原稿和證據，讓下一次學習或改版能知道哪些事已被確認。",
+      "tags": [
+        "半導體封裝",
+        "測試",
+        "可靠度",
+        "project",
+        "sources"
+      ],
+      "visual": "pk-64",
+      "visualTask": "「來源、版本、成果與驗證邊界」：用CSV核對一個時間點，並比較時間步長縮小後的變化。再用本節條件回答：本課的計算和圖解完成後，工作上仍需要補哪些證據？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "pk-01",
+      "title": "封裝同時處理連接、保護、散熱與支撐",
+      "file": "assets/figures/01.svg",
+      "alt": "晶粒、接點、基板、焊球與電路板分層，信號和熱從不同路徑離開。",
+      "caption": "示意flip-chip封裝；封裝名稱不能單獨決定熱、電與可靠度。",
+      "readingTask": "由晶粒找到板端；分開圈出電性連接、機械支撐與熱介面。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-02",
+      "title": "訊號去程與回流、熱路徑各有自己的回路",
+      "file": "assets/figures/02.svg",
+      "alt": "一組導體表示訊號去程與回流；熱箭頭從晶粒向上及向板兩路散出。",
+      "caption": "電流需閉合，熱流需明列邊界；兩者並非同一條線。",
+      "readingTask": "指出回流若被切斷會多出哪些寄生；熱箭頭不要當成電流。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-03",
+      "title": "測試、資格驗證與現場追蹤分屬不同證據",
+      "file": "assets/figures/03.svg",
+      "alt": "晶圓sort、封裝後測試、可靠度資格驗證與現場資料串成生命週期。",
+      "caption": "一次通過測試，不等於已證明整個使用壽命。",
+      "readingTask": "為每一站列出可觀察與仍看不到的缺陷。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-04",
+      "title": "Leadframe、基板與介層的不同互連層次",
+      "file": "assets/figures/04.svg",
+      "alt": "左側晶粒黏在die paddle，兩側引線接至分離引腳；右側以凸塊連到多層基板。",
+      "caption": "die paddle與兩側引腳分離，線端實際接到引腳；剖面非比例。",
+      "readingTask": "追蹤die pad到外部端子的材料與轉接次數，確認die paddle和兩側引腳沒有被錯畫成短路。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-05",
+      "title": "RDL把晶粒端點重新分配到較大間距",
+      "file": "assets/figures/05.svg",
+      "alt": "上方細間距接點經橫向金屬和介電層走到下方粗間距端點。",
+      "caption": "路由只示意互連功能；不同層需介電隔離，不能讓交叉金屬相短。",
+      "readingTask": "沿一個接點追蹤介電層、via與橫向金屬，區分RDL和TSV。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-06",
+      "title": "材料取捨要同時看CTE、模數、導熱與吸濕",
+      "file": "assets/figures/06.svg",
+      "alt": "四種材料特性圍繞介面問題，不把單一較高或較低當成絕對優勢。",
+      "caption": "實際數值依配方、方向、溫度與頻率；不能以材料名稱代替量測。",
+      "readingTask": "說明低CTE不代表低應力，並找出需要溫度條件的參數。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-07",
+      "title": "晶圓map是帶座標與測試條件的資料",
+      "file": "assets/figures/07.svg",
+      "alt": "晶圓格點以不同bin示意，保留中心、方向和位置。",
+      "caption": "人工示意圖非實際量測map；bin不是失效根因的唯一證明。",
+      "readingTask": "選一顆晶粒，記下座標、bin、測試版本與接觸資訊。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-08",
+      "title": "Probe接觸把機械、清潔與電性連在一起",
+      "file": "assets/figures/08.svg",
+      "alt": "探針接觸表面pad，另顯示接觸電阻串入量測路徑。",
+      "caption": "不提供實機超程設定；力量、scrub與pad損傷需在合格流程下驗證。",
+      "readingTask": "區分DUT本身開路和接觸不良，提出可逆的確認步驟。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-09",
+      "title": "Known Good Die仍受測試覆蓋與條件限制",
+      "file": "assets/figures/09.svg",
+      "alt": "裸晶通過測試後進入昂貴整合，但未觀察缺陷與後段新缺陷仍可能存在。",
+      "caption": "KGD是基於明列測試的工程判定，不是百分之百無缺陷證書。",
+      "readingTask": "列出KGD仍無法保證的接合與壽命風險。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-10",
+      "title": "薄化、切割與搬運新增不同的損傷面",
+      "file": "assets/figures/10.svg",
+      "alt": "薄晶粒底面及切割邊緣分別標出背磨損傷與邊緣崩裂位置。",
+      "caption": "減薄會改變剛性與熱路；無裂紋的外觀不能證明內部無損傷。",
+      "readingTask": "指出表面、邊緣與內部裂紋需要哪些互補檢查。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-11",
+      "title": "Die attach的空洞改變局部熱與應力路徑",
+      "file": "assets/figures/11.svg",
+      "alt": "晶粒下方黏著層含空洞，熱線避開空洞導致擴散與局部不均。",
+      "caption": "總空洞率是摘要；熱點下方、邊緣與連通形狀不能直接互換。",
+      "readingTask": "比較面積相同但位置不同的空洞，為何熱影響可能不同。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-12",
+      "title": "封裝追溯把晶圓、材料、站點與出貨串起來",
+      "file": "assets/figures/12.svg",
+      "alt": "批次ID連到晶粒座標、材料批號、設備版本與測試記錄。",
+      "caption": "聚合資料要保留原始單位ID與版本，避免不同批次被錯合。",
+      "readingTask": "從失效成品逆向找到同批與同條件樣本，保留分母。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-13",
+      "title": "Wire bond跨越晶粒邊緣到外部導體",
+      "file": "assets/figures/13.svg",
+      "alt": "晶粒頂端pad以弧形導線接至基板，迴路高度、跨度與回流可辨識。",
+      "caption": "引線形狀非尺寸圖；真實材料、回流路徑與模封流動需一併考量。",
+      "readingTask": "沿線圈找出第一接點、線身、頸部與第二接點。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-14",
+      "title": "Bond界面、頸部與pad可有不同失效位置",
+      "file": "assets/figures/14.svg",
+      "alt": "三種放大接點示意分別標示界面剝離、線頸裂紋及pad損傷。",
+      "caption": "破壞模式與材料分析能縮小原因；外觀或力量單值不足以定因。",
+      "readingTask": "說明同一拉力數值為何必須搭配破壞位置。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-15",
+      "title": "拉力／剪力是有方向與幾何條件的試驗",
+      "file": "assets/figures/15.svg",
+      "alt": "弧線中央向上拉與接點側向剪的受力方向並列。",
+      "caption": "此圖描述試驗意義，沒有提供設備設定或資格驗收門檻。",
+      "readingTask": "記錄工具位置、速度、線徑和破壞模式，不能只比平均值。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-16",
+      "title": "Flip-chip以面陣列接點連到基板",
+      "file": "assets/figures/16.svg",
+      "alt": "晶粒作用面向下，凸塊跨越間距接到基板，背面朝散熱側。",
+      "caption": "凸塊與晶粒pad間通常有功能層；作用面朝下不代表所有熱都向下。",
+      "readingTask": "指出作用面、背面、UBM與外部焊球是不同層次。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-17",
+      "title": "Underfill改變接點周圍的載荷分配",
+      "file": "assets/figures/17.svg",
+      "alt": "凸塊周圍填入聚合物，接點仍保持電性連通，填充物不取代焊點。",
+      "caption": "Underfill不是所有場合都適用；配方、填充、空洞及固化均需驗證。",
+      "readingTask": "比較有無填充的載荷路徑，指出吸濕、界面與重工取捨。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-18",
+      "title": "UBM、銅柱與焊料各有不同功能",
+      "file": "assets/figures/18.svg",
+      "alt": "由晶粒pad依序經功能薄層、銅柱與焊料到基板pad。",
+      "caption": "層厚未按比例；界面反應與金屬間化合物需依材料與熱歷史判讀。",
+      "readingTask": "圈出阻障、潤濕、承載與導電的角色，不能只看金屬名稱。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-19",
+      "title": "模封不只是把晶片包起來",
+      "file": "assets/figures/19.svg",
+      "alt": "模封料圍繞引線與晶粒，空洞、線偏移和介面剝離位置分別標示。",
+      "caption": "模封材料是熱機械系統的一部分；圖中的空洞不是量測影像。",
+      "readingTask": "找出模流可能影響的線圈、狹縫和界面。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-20",
+      "title": "吸濕、回焊與使用中濕熱是不同情境",
+      "file": "assets/figures/20.svg",
+      "alt": "存放吸濕後的快速加熱與長期帶偏壓濕熱並列，兩者驗證目標不同。",
+      "caption": "實際烘烤與回焊依供應商及現行規範，不由本課提供通用配方。",
+      "readingTask": "區分MSL處置、預處理與長期濕熱可靠度。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-21",
+      "title": "封裝級與板級焊點承受不同邊界",
+      "file": "assets/figures/21.svg",
+      "alt": "封裝下方焊球連續接觸基板與PCB，板彎另造成載荷。",
+      "caption": "板厚、焊墊、支撐與固定方式均會改變板級試驗。",
+      "readingTask": "圈出封裝內接點與板端焊點，說明測試結果不能直接互換。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-22",
+      "title": "Fan-in WLCSP的端點仍受晶粒面積限制",
+      "file": "assets/figures/22.svg",
+      "alt": "晶粒下方RDL與焊球都在晶粒外形範圍內，沒有向外擴張的模封區。",
+      "caption": "Fan-in／fan-out依重分配範圍辨識，不只看成品尺寸小不小。",
+      "readingTask": "以晶粒外形為界，比較I/O陣列與板端間距限制。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-23",
+      "title": "Fan-out用重組與RDL向晶粒外延伸連接",
+      "file": "assets/figures/23.svg",
+      "alt": "小晶粒嵌入較大的模封區，RDL路由延伸到晶粒外形以外的焊球。",
+      "caption": "重組順序依chip-first／RDL-first等方案不同；不能套單一流程。",
+      "readingTask": "找出額外空間的來源，列出die shift與翹曲的新誤差。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-24",
+      "title": "重組、RDL與去載板的順序要追蹤材料支撐",
+      "file": "assets/figures/24.svg",
+      "alt": "重組晶粒、建立介電與金屬路由、去除載板和分割依序呈現。",
+      "caption": "此為一種概念順序；不同fan-out平台可改變先後與材料。",
+      "readingTask": "每一步列出哪個材料提供支撐，哪一面是後續加工面。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-25",
+      "title": "2.5D介層把多晶粒互連，再連到封裝基板",
+      "file": "assets/figures/25.svg",
+      "alt": "兩顆晶粒位於同一介層上，介層垂直導通連到下方封裝基板。",
+      "caption": "介層、橋接與有機路由是不同方案；沒有宣稱特定廠商尺寸。",
+      "readingTask": "追蹤die-to-die和die-to-board兩條路，說明介層可有不同材料。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-26",
+      "title": "3D堆疊增加垂直互連，也增加熱與測試限制",
+      "file": "assets/figures/26.svg",
+      "alt": "兩層晶粒上下堆疊，垂直導通與層間接點連到基板。",
+      "caption": "概念示意不限定TSV位置或主動基底；層數不是性能的唯一決定因子。",
+      "readingTask": "找出被遮住的接點與較遠的散熱面，設計可達的測試路徑。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-27",
+      "title": "Hybrid bonding同時看介電與金屬接合",
+      "file": "assets/figures/27.svg",
+      "alt": "上下兩側介電層接合，嵌入的銅接點彼此接觸，不畫成焊料球。",
+      "caption": "Cu接點與介電層需分辨；材料與接合條件需依特定流程查證。",
+      "readingTask": "指出平坦度、污染、對準與接合界面的不同失效影響。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-28",
+      "title": "Chiplet不是只要端點對得上就能互換",
+      "file": "assets/figures/28.svg",
+      "alt": "機械、電氣、協定、韌體與測試條件共同形成互通性。",
+      "caption": "UCIe公開規格資訊與實際合規報告分開；公告不等於產品已驗證。",
+      "readingTask": "對每一層提出一項需要證據的相容性條件。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-29",
+      "title": "互通性測試要包含訓練、資料、錯誤與恢復",
+      "file": "assets/figures/29.svg",
+      "alt": "兩顆晶粒之間以正向資料、反向狀態與錯誤注入回路示意。",
+      "caption": "模型未執行實際UCIe PHY或合規測試；此圖是測試計畫。",
+      "readingTask": "列出鏈路能起來之後仍需驗證的流量、溫度與恢復情境。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-30",
+      "title": "DFx通道讓堆疊後的內部節點仍可被觀察",
+      "file": "assets/figures/30.svg",
+      "alt": "外部測試入口經選擇器到多顆晶粒的局部測試和感測器。",
+      "caption": "可達性需和封裝階段一起設計；封起來之後補接點通常太晚。",
+      "readingTask": "找出控制性和可觀察性的瓶頸，以及隔離故障晶粒的路徑。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-31",
+      "title": "電流回流繞路會改變迴路面積與寄生",
+      "file": "assets/figures/31.svg",
+      "alt": "上下兩條導體形成小回路；平面缺口使回流繞行形成較大回路。",
+      "caption": "圖示回流機制，沒有求解頻率相依電磁場或S參數。",
+      "readingTask": "比較連續平面和跨裂縫路由，圈出迴路面積。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-32",
+      "title": "電源路徑同時包含電阻、電感與去耦",
+      "file": "assets/figures/32.svg",
+      "alt": "電源經封裝路徑進入負載，去耦電容在負載附近提供局部瞬態電流。",
+      "caption": "去耦的迴路與頻率條件重要；電容值越大不保證所有頻率更好。",
+      "readingTask": "區分直流壓降與快速電流變化造成的電壓擾動。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-33",
+      "title": "簡化LC阻抗也會有共振尺度",
+      "file": "assets/figures/33.svg",
+      "alt": "理想串聯LC阻抗絕對值在自然頻率附近下降，但沒有寄生或阻尼預測。",
+      "caption": "曲線是理想元件尺度圖，沒有模擬封裝完整電源完整性。",
+      "readingTask": "指出理想谷值不能當成實測PDN，還缺哪些電阻與耦合。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-34",
+      "title": "散熱從接面到上方與板端分流",
+      "file": "assets/figures/34.svg",
+      "alt": "接面節點有兩個熱流分支，環境在相同溫度，板端是另一物理節點。",
+      "caption": "雙路熱網路為集總近似；表列熱指標不能任意當成此圖獨立熱阻。",
+      "readingTask": "列出熱阻定義與邊界，不能把所有熱阻直接串起來。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-35",
+      "title": "集總熱網路的溫度、熱流與儲能",
+      "file": "assets/figures/35.svg",
+      "alt": "接面與板各有熱容，透過熱阻耦合，環境為固定參考。",
+      "caption": "PackageBench真正解離散能量方程，但未做三維FEA或材料校準。",
+      "readingTask": "在兩節點各寫能量守恆；說明熱容不能當熱阻。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-36",
+      "title": "熱暫態不是一個固定溫升數字",
+      "file": "assets/figures/36.svg",
+      "alt": "接面和板端由相同初溫逐漸上升，兩條曲線時間尺度不同。",
+      "caption": "原創假設網路的實算曲線；不是熱像、量測或封裝產品規格。",
+      "readingTask": "先看接面初期，再看板端延遲；穩定不代表時間步長已足夠。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-37",
+      "title": "距離中性區越遠，膨脹差造成位移尺度越大",
+      "file": "assets/figures/37.svg",
+      "alt": "晶粒和基板中心對齊，外緣標出相對位移與接點高度。",
+      "caption": "自由膨脹差僅為幾何尺度；不能直接當作有限元素應力或疲勞壽命。",
+      "readingTask": "分清位移、名目剪應變與真實局部塑性應變。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-38",
+      "title": "翹曲來自多材料與不對稱堆疊的共同作用",
+      "file": "assets/figures/38.svg",
+      "alt": "同一封裝在兩種熱狀態下的彎曲輪廓不同，沒有固定朝向假設。",
+      "caption": "曲率為概念放大；未求解板殼彎曲、黏彈性或溫度相依材料。",
+      "readingTask": "指出曲率、共面度和局部翹曲是不同量，補上溫度條件。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-39",
+      "title": "循環疲勞取決於局部非彈性與任務歷史",
+      "file": "assets/figures/39.svg",
+      "alt": "溫度循環透過膨脹差、局部應變與裂紋演化連到失效。",
+      "caption": "Coffin–Manson等關係需在相應機制及範圍校準，不能拿通用係數預報產品壽命。",
+      "readingTask": "為每個箭頭列出需要校準的參數，說明高低溫點相同仍可能不同。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-40",
+      "title": "ATE是一整個測試cell，不只是測試程式",
+      "file": "assets/figures/40.svg",
+      "alt": "主機、儀器、介面板、接觸器、DUT與handler／prober分工。",
+      "caption": "本課以測試流程與離線資料教學，沒有連接實體測試機。",
+      "readingTask": "對同一fail提出DUT、接觸與儀器三種可區分假說。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-41",
+      "title": "Force／sense與量測極性需明確",
+      "file": "assets/figures/41.svg",
+      "alt": "兩線量測把引線壓降包含在內，四線概念分開供流與感測。",
+      "caption": "未畫完整回流與儀器保護；真實量測需考慮極性、compliance及安全範圍。",
+      "readingTask": "標出電流與電壓量測端，指出Kelvin何時仍受接觸問題限制。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-42",
+      "title": "時序視窗要同時定義刺激與取樣",
+      "file": "assets/figures/42.svg",
+      "alt": "時脈、資料轉換與取樣窗口對齊，邊界附近有setup／hold限制。",
+      "caption": "示意邊緣與取樣；沒有宣稱已跑高速ATE或實際眼圖。",
+      "readingTask": "移動取樣點，說明功能相同為何在不同時序條件結果不同。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-43",
+      "title": "Scan把內部狀態轉成可控制與可觀察的路徑",
+      "file": "assets/figures/43.svg",
+      "alt": "串列scan狀態進入組合邏輯後擷取，再由scan輸出觀察。",
+      "caption": "Scan coverage對應指定故障模型，不能代表所有物理缺陷或類比行為。",
+      "readingTask": "分辨shift、capture與功能模式，指出測試模式的額外限制。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-44",
+      "title": "記憶體測試要設計位址、資料與操作順序",
+      "file": "assets/figures/44.svg",
+      "alt": "四個相鄰記憶體單元表示不同狀態和耦合，測試操作需按順序執行。",
+      "caption": "March類流程需對照特定記憶體與故障模型，不能只全寫零再全讀零。",
+      "readingTask": "對單元卡值、轉換和耦合故障各提出能觀察的操作。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-45",
+      "title": "故障覆蓋率的分母由模型與排除規則決定",
+      "file": "assets/figures/45.svg",
+      "alt": "目標故障集合分成偵測、未偵測與不可測，物理缺陷位於另一層次。",
+      "caption": "模型coverage很高，仍不能直接推算未知的現場漏失率。",
+      "readingTask": "寫出分母定義，指出未建模缺陷為何不會出現在coverage數字內。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-46",
+      "title": "Guard band在誤放與誤殺之間取捨",
+      "file": "assets/figures/46.svg",
+      "alt": "不同測試窗口下的條件通過率隨真值變化，規格外仍可能通過。",
+      "caption": "只是假設常態量測誤差；不是已量測的GRR或產品出貨缺陷率。",
+      "readingTask": "選一個規格外與一個規格內真值，比較縮窗後的通過率。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-47",
+      "title": "同樣兩顆漏失，換分母會得到不同指標",
+      "file": "assets/figures/47.svg",
+      "alt": "真實合格／不合格與測試通過／失敗交叉成四格。",
+      "caption": "教學才有完整真值標籤；量產真值需靠稽核與後續證據推估。",
+      "readingTask": "區分不良品逃逸比例、出貨不良比例與良品誤殺比例。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-48",
+      "title": "良率、測試時間與好品成本要使用一致範圍",
+      "file": "assets/figures/48.svg",
+      "alt": "投入、測試、重測、報廢和出貨形成可追溯流程，不把重測當新投入。",
+      "caption": "提高最終pass數可能只是重測政策改變；需同時追蹤品質與時間。",
+      "readingTask": "為每一站保留首次結果、重測政策與唯一裝置ID。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-49",
+      "title": "裂紋位置決定先查哪一組載荷與界面",
+      "file": "assets/figures/49.svg",
+      "alt": "晶粒、黏著、基板與板端接點標出不同裂紋位置。",
+      "caption": "人工裂紋示意，非顯微照片；不能據此宣布唯一根因。",
+      "readingTask": "先定位裂紋，再列出能區分熱循環、搬運與板彎的證據。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-50",
+      "title": "電遷移與界面反應可改變接點導通",
+      "file": "assets/figures/50.svg",
+      "alt": "金屬線上原子遷移、空洞與堆積示意，電流方向另外標記。",
+      "caption": "空洞與堆積為機制示意；未校準Black模型或量測接點壽命。",
+      "readingTask": "區分電子流、原子通量與傳統電流，列出溫度和電流密度條件。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-51",
+      "title": "水分、離子、偏壓與界面共同影響腐蝕",
+      "file": "assets/figures/51.svg",
+      "alt": "兩導體間有含水界面與離子路徑，偏壓促進電化學過程。",
+      "caption": "腐蝕、離子遷移與介面剝離可能共同出現，需用材料與電性定位區分。",
+      "readingTask": "說明無偏壓與帶偏壓濕熱為何不能當作同一試驗。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-52",
+      "title": "失效分析先保留狀態，再逐步提高破壞性",
+      "file": "assets/figures/52.svg",
+      "alt": "症狀重現、非破壞定位、針對性破壞分析與對照驗證串起來。",
+      "caption": "定位到缺陷不等於證明成因；流程需避免先破壞再失去線索。",
+      "readingTask": "在每一步決定下一步要區分哪個假說，並保存原始證據。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-53",
+      "title": "X光、SAM與電性觀察的是不同物理訊號",
+      "file": "assets/figures/53.svg",
+      "alt": "X光偏重結構投影，SAM反映聲學界面，電性看連通或功能。",
+      "caption": "本課未執行實體影像設備；示意不能當作診斷樣本圖庫。",
+      "readingTask": "對空洞、剝離與開路選互補方法，並列出盲點。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-54",
+      "title": "截面位置與製樣可能改變看到的缺陷",
+      "file": "assets/figures/54.svg",
+      "alt": "截面線穿過局部接點，旁邊另有未穿過的空洞，標示採樣限制。",
+      "caption": "SEM／FIB／EDS需校準與對照；元素訊號和形貌各有資訊限制。",
+      "readingTask": "比較不同截面位置，提出排除製樣裂紋或切面偏差的方法。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-55",
+      "title": "資格驗證矩陣把機制、樣本與判據對在一起",
+      "file": "assets/figures/55.svg",
+      "alt": "每個應力試驗都連到目的機制、代表性樣本、讀出和失效判據。",
+      "caption": "JEDEC／AEC為方法與資格框架；本課未取得完整標準條文或執行資格驗證。",
+      "readingTask": "若同時改材料與尺寸，哪些代表性假設需要重新檢查。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-56",
+      "title": "不同應力試驗不可以互相任意替代",
+      "file": "assets/figures/56.svg",
+      "alt": "HTOL、溫度循環與濕熱並列，分別對應偏壓高溫、熱機械與水分相關風險。",
+      "caption": "條件、樣本數與讀出依合約及現行規範；沒有提供通用合格recipe。",
+      "readingTask": "對同一封裝選擇互補試驗，避免把更嚴苛當作更有代表性。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-57",
+      "title": "HBM、CDM與Latch-up是不同模型和機制",
+      "file": "assets/figures/57.svg",
+      "alt": "左側由外部放電網路流入DUT代表HBM，右側帶電DUT向地放電代表CDM，下方分列寄生導通的latch-up。",
+      "caption": "示意電荷與路徑；未提供放電配方，元件級、系統級和記憶體HBM皆需區分。",
+      "readingTask": "先找電荷放在哪裡，再分辨放電和維持性寄生導通；不要與HBM記憶體混淆。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-58",
+      "title": "未失效樣本提供的是至少活到觀察終點",
+      "file": "assets/figures/58.svg",
+      "alt": "四個樣本用實心點代表確切失效，用直線記號代表右設限。",
+      "caption": "本圖為人工觀察記錄；設限機制需檢查是否與未觀察壽命相關。",
+      "readingTask": "分清失效時間和觀察終點，說明設限不是零壽命也不是已知失效。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-59",
+      "title": "Kaplan–Meier只在失效時下降，設限改變之後風險集",
+      "file": "assets/figures/59.svg",
+      "alt": "階梯生存曲線與右設限標記並列，設限處不直接下降。",
+      "caption": "僅估到有支持的觀察範圍；非參數方法不表示可無條件外推。",
+      "readingTask": "逐次算出仍在風險中的人數，含同時間失效與設限的約定。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-60",
+      "title": "Weibull形狀與尺度控制不同的壽命特徵",
+      "file": "assets/figures/60.svg",
+      "alt": "相同尺度下三種形狀參數生存曲線不同，在尺度時間皆約存活三成七。",
+      "caption": "Weibull是分布假設；模型參數需附樣本、設限與不確定量。",
+      "readingTask": "分辨特徵壽命與平均壽命；形狀也不能直接證明物理機制。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-61",
+      "title": "Arrhenius加速因子對活化能假設敏感",
+      "file": "assets/figures/61.svg",
+      "alt": "固定使用溫度，以不同活化能比較應力溫度的加速因子。",
+      "caption": "曲線使用假設活化能，未由真實多溫度試驗估計或驗證。",
+      "readingTask": "確認溫度是K，說明換機制時同一加速因子為何不再適用。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-62",
+      "title": "零失效仍有隨樣本數變化的單側上限",
+      "file": "assets/figures/62.svg",
+      "alt": "固定信賴水準下，零失效的機率上限隨樣本數增加下降但不是零。",
+      "caption": "零失效不等於零風險；固定期間二項界限與恆定失效率界限不同。",
+      "readingTask": "指出上限對應固定觀察期間，不能直接寫成每小時失效率。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-63",
+      "title": "任務剖面要保留溫度、功率、時間與循環順序",
+      "file": "assets/figures/63.svg",
+      "alt": "不同功率狀態與高低溫循環連到相應機制，不把平均值當完整歷史。",
+      "caption": "線性累積損傷只是明列假設；順序、恢復及機制交互作用需另外確認。",
+      "readingTask": "同樣平均溫度的兩份任務剖面，提出可能不同的損傷原因。",
+      "source": "本課原創剖面、機制與解析圖。結構非按尺寸比例，未複製廠商圖片。"
+    },
+    {
+      "id": "pk-64",
+      "title": "PackageBench：真正求解的雙節點熱暫態",
+      "file": "assets/figures/64.svg",
+      "alt": "圖線來自實際執行的後向Euler節點方程，接面與板端溫升可重算。",
+      "caption": "假設參數、301筆時間記錄與離散能量守恆已驗證；非實測熱像。",
+      "readingTask": "用CSV核對一個時間點，並比較時間步長縮小後的變化。",
+      "source": "本課原創剖面、機制與解析圖。專題圖由隨附PackageBench實際分析合成資料。"
+    },
+    {
+      "id": "pk-65",
+      "title": "設限樣本被刪除，估計結果就換了問題",
+      "file": "assets/figures/65.svg",
+      "alt": "保留設限的MLE與錯誤刪除設限的擬合曲線不同，均由實際計算得出。",
+      "caption": "64個合成樣本：32失效、32右設限；不是實際封裝壽命或場域預測。",
+      "readingTask": "比較特徵壽命，說明為何兩個不同資料集合的似然值不可直接比大小。",
+      "source": "本課原創剖面、機制與解析圖。專題圖由隨附PackageBench實際分析合成資料。"
+    },
+    {
+      "id": "pk-66",
+      "title": "實際合成樣本的縮窗取捨與分母",
+      "file": "assets/figures/66.svg",
+      "alt": "guard增加時良品誤殺增加；不良品逃逸比例與出貨不良比例用不同分母。",
+      "caption": "圖由PackageBench實算；真值已知只為教學，未量測量產誤差分布。",
+      "readingTask": "由61筆原始資料重算一列，指出樣本內零漏失不能代表未來零風險。",
+      "source": "本課原創剖面、機制與解析圖。專題圖由隨附PackageBench實際分析合成資料。"
+    }
+  ]
+}

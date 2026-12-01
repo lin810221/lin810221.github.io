@@ -1,0 +1,180 @@
+{
+  "provenance": "Original deterministic synthetic teaching inputs; NOT measured package, ATE or reliability observations",
+  "python": "3.15.2",
+  "life_units": 64,
+  "life_failures": 32,
+  "life_censored": 32,
+  "right_censored_weibull_mle": {
+    "beta": 1.8775180980312767,
+    "eta": 1571.297705749271,
+    "failures": 32,
+    "censored": 32,
+    "score": 0.0,
+    "log_likelihood": -269.40817953809835
+  },
+  "incorrect_dropped_censor_fit": {
+    "beta": 2.153506139326635,
+    "eta": 944.8071690221119,
+    "failures": 32,
+    "censored": 0,
+    "score": 8.881784197001252e-16,
+    "log_likelihood": -236.90281520882127
+  },
+  "thermal_rows": 301,
+  "thermal_steady": {
+    "junction_rise_k": 24.000000000000004,
+    "board_rise_k": 20.000000000000004,
+    "top_heat_w": 3.0000000000000004,
+    "board_heat_w": 2.0000000000000004
+  },
+  "thermal_convergence": [
+    {
+      "step_s": 4,
+      "nodes": 151,
+      "max_junction_difference_to_half_second_k": 0.9313600744354016,
+      "max_discrete_balance_error_j": 1.7053025658242404e-12
+    },
+    {
+      "step_s": 2,
+      "nodes": 301,
+      "max_junction_difference_to_half_second_k": 0.4645407742611338,
+      "max_discrete_balance_error_j": 2.6716406864579767e-12
+    },
+    {
+      "step_s": 1,
+      "nodes": 601,
+      "max_junction_difference_to_half_second_k": 0.17196661705287042,
+      "max_discrete_balance_error_j": 2.0691004465334117e-11
+    }
+  ],
+  "thermal_reference_step_s": 0.5,
+  "screening_units": 61,
+  "guard_sweep": [
+    {
+      "guard_v": 0.0,
+      "good_pass": 38,
+      "bad_fail": 18,
+      "bad_pass": 2,
+      "good_fail": 3,
+      "shipped_defect_fraction": 0.05,
+      "bad_escape_fraction": 0.1,
+      "good_reject_fraction": 0.07317073170731707
+    },
+    {
+      "guard_v": 0.002,
+      "good_pass": 37,
+      "bad_fail": 18,
+      "bad_pass": 2,
+      "good_fail": 4,
+      "shipped_defect_fraction": 0.05128205128205128,
+      "bad_escape_fraction": 0.1,
+      "good_reject_fraction": 0.0975609756097561
+    },
+    {
+      "guard_v": 0.004,
+      "good_pass": 35,
+      "bad_fail": 18,
+      "bad_pass": 2,
+      "good_fail": 6,
+      "shipped_defect_fraction": 0.05405405405405406,
+      "bad_escape_fraction": 0.1,
+      "good_reject_fraction": 0.14634146341463414
+    },
+    {
+      "guard_v": 0.006,
+      "good_pass": 34,
+      "bad_fail": 19,
+      "bad_pass": 1,
+      "good_fail": 7,
+      "shipped_defect_fraction": 0.02857142857142857,
+      "bad_escape_fraction": 0.05,
+      "good_reject_fraction": 0.17073170731707318
+    },
+    {
+      "guard_v": 0.008,
+      "good_pass": 33,
+      "bad_fail": 19,
+      "bad_pass": 1,
+      "good_fail": 8,
+      "shipped_defect_fraction": 0.029411764705882353,
+      "bad_escape_fraction": 0.05,
+      "good_reject_fraction": 0.1951219512195122
+    },
+    {
+      "guard_v": 0.01,
+      "good_pass": 32,
+      "bad_fail": 19,
+      "bad_pass": 1,
+      "good_fail": 9,
+      "shipped_defect_fraction": 0.030303030303030304,
+      "bad_escape_fraction": 0.05,
+      "good_reject_fraction": 0.21951219512195122
+    },
+    {
+      "guard_v": 0.012,
+      "good_pass": 30,
+      "bad_fail": 20,
+      "bad_pass": 0,
+      "good_fail": 11,
+      "shipped_defect_fraction": 0.0,
+      "bad_escape_fraction": 0.0,
+      "good_reject_fraction": 0.2682926829268293
+    },
+    {
+      "guard_v": 0.014,
+      "good_pass": 30,
+      "bad_fail": 20,
+      "bad_pass": 0,
+      "good_fail": 11,
+      "shipped_defect_fraction": 0.0,
+      "bad_escape_fraction": 0.0,
+      "good_reject_fraction": 0.2682926829268293
+    },
+    {
+      "guard_v": 0.016,
+      "good_pass": 27,
+      "bad_fail": 20,
+      "bad_pass": 0,
+      "good_fail": 14,
+      "shipped_defect_fraction": 0.0,
+      "bad_escape_fraction": 0.0,
+      "good_reject_fraction": 0.34146341463414637
+    },
+    {
+      "guard_v": 0.018000000000000002,
+      "good_pass": 26,
+      "bad_fail": 20,
+      "bad_pass": 0,
+      "good_fail": 15,
+      "shipped_defect_fraction": 0.0,
+      "bad_escape_fraction": 0.0,
+      "good_reject_fraction": 0.36585365853658536
+    },
+    {
+      "guard_v": 0.02,
+      "good_pass": 24,
+      "bad_fail": 20,
+      "bad_pass": 0,
+      "good_fail": 17,
+      "shipped_defect_fraction": 0.0,
+      "bad_escape_fraction": 0.0,
+      "good_reject_fraction": 0.4146341463414634
+    }
+  ],
+  "source_hash_mode": "SHA256 of UTF-8 sources with CRLF normalized to LF",
+  "source_sha256": {
+    "package_core.py": "1eb01c55391a9924713177abc94c09dc37229ada727c6c109168c887d936c0ae",
+    "packagebench.py": "8179b2f3b61bcdc85a95bc9adb1af578a431ecf309c5d0a05b8d3563e9481267",
+    "run_models.py": "478a43b4359ce73a734ad7c4bdc336c6fb9c27905876aa762db694e68812a94e",
+    "test_examples.py": "7b4939dcdeda7bcc198f8b3b57c9542a38510eba9f955978a6911a0e16463339"
+  },
+  "limits": [
+    "no package fabrication",
+    "no physical ATE",
+    "no measured material parameters",
+    "no standards qualification",
+    "no validated field-lifetime extrapolation",
+    "thermal reference is a finer numerical grid, not an analytic solution",
+    "synthetic truth labels are available only for teaching screening error denominators"
+  ]
+}

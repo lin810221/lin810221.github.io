@@ -262,13 +262,14 @@
     {
       "id": "materials-to-manufacturing",
       "domain": "engineering",
-      "title": "從元件物理到製造整合",
-      "description": "先看材料與載子如何工作，再看結構如何形成與被驗收。",
+      "title": "從元件到製造與可靠度",
+      "description": "先理解元件，再追蹤晶圓製程與封裝整合，最後用測試和可靠度證據驗收。",
       "courses": [
         "semiconductors",
-        "ic-fabrication"
+        "ic-fabrication",
+        "packaging-reliability"
       ],
-      "note": "兩門課各有完整定義；製程課聚焦材料、步驟、量測和變異，不把模型計算當實際製造。"
+      "note": "三門課保留各自完整定義；由元件物理、晶圓製程走到封裝、測試與可靠度，不把模型計算當實體製造或資格驗證。"
     }
   ],
   "courses": {
@@ -1318,6 +1319,38 @@
           "20 個互動實驗・FabFlowBench分析專題"
         ],
         "action": "看懂剖面，串起製程與驗收",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "packaging-reliability": {
+      "domain": "engineering",
+      "group": "電子電路與半導體",
+      "level": "foundation",
+      "order": 50,
+      "title": "半導體封裝、測試與可靠度",
+      "prerequisite": "建議半導體元件與材料基礎；圖解回顧必要電路、熱學和統計，程式選讀",
+      "tags": [
+        "semiconductors",
+        "electronics",
+        "evaluation",
+        "data-analysis"
+      ],
+      "description": "從打線、覆晶、fan-out、2.5D與3D，到ATE、失效分析與設限壽命。用剖面、路徑和可核對的證據理解整合。",
+      "coverCaption": "CONNECT → TEST → TRUST",
+      "classicOrder": 34,
+      "classic": {
+        "name": "Packaging & Reliability",
+        "subtitle": "半導體封裝、測試與可靠度",
+        "eyebrow": "SEMICONDUCTOR PACKAGING, TEST & RELIABILITY",
+        "description": "晶粒如何接成系統，測試如何支持判斷。從材料與接點、訊號與熱路，走到ATE、資格驗證、失效分析與壽命資料。",
+        "extraMeta": [
+          "66 張圖解・88 個閱讀單元",
+          "22 個互動實驗・PackageBench整合專題"
+        ],
+        "action": "看懂結構，讀懂測試與可靠度證據",
         "artClasses": [
           "subject-art",
           "transformer-art"

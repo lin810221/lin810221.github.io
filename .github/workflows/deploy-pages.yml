@@ -58,6 +58,8 @@ jobs:
           node tools/test-semiconductor-reader.mjs
           python tools/fabrication_reference_vectors.py --output .qa/fabrication-reference-vectors.json
           node tools/test-fabrication-reader.mjs
+          python tools/package_reference_vectors.py --output .qa/package-reference-vectors.json
+          node tools/test-package-reader.mjs
           node tools/test-library.mjs
 
       - name: Verify math boundaries, encoding and all-course illustration coverage
@@ -98,6 +100,9 @@ jobs:
 
       - name: Verify fabrication source, process diagrams and synthetic evidence
         run: python -m unittest discover -s tools -p test_fabrication_materials.py -v
+
+      - name: Verify packaging diagrams, archives and synthetic analysis provenance
+        run: python -m unittest discover -s tools -p test_package_materials.py -v
 
       - name: Validate pages, links, and offline fonts
         run: python tools/validate.py
@@ -601,8 +606,25 @@ jobs:
       - name: Execute actual QR analysis on explicit synthetic DOE
         run: python ic-fabrication/examples/fabbench.py --output .qa/fabrication-report
 
+  packaging_reliability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up validated stable runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+      - name: Verify physical identities, conservation, censoring and error denominators
+        run: python -m unittest discover -s packaging-reliability/examples -p test_examples.py -v
+      - name: Execute thermal, censored life and guard analyses on explicit synthetic data
+        run: python packaging-reliability/examples/packagebench.py --output .qa/package-report
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

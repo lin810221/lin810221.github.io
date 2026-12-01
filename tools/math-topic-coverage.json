@@ -6398,6 +6398,281 @@
         ]
       },
       "policy": "氧化、傳輸、微影、選擇比、擴散、熱預算、平坦化、量測、能力、良率與DOE各在本節定義公式、符號、前提及算例；純流程圖解不湊公式。"
+    },
+    "packaging-reliability": {
+      "units": 88,
+      "formulaSections": {
+        "011-kgd": [
+          {
+            "heading": "為何需要先篩裸晶",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-die-attach": [
+          {
+            "heading": "材料、厚度與位置一起看",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-wire-bond": [
+          {
+            "heading": "一條線的直流尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-bumps-ubm": [
+          {
+            "heading": "電流密度是第一個尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-wlcsp": [
+          {
+            "heading": "由幾何估I/O尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-interposer-bridge": [
+          {
+            "heading": "路由密度和帶寬要有分母",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-tsv-stacking": [
+          {
+            "heading": "穿矽導通不是沒有代價的理想線",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-link-test": [
+          {
+            "heading": "端到端測試要超過連通",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-chiplet-economics": [
+          {
+            "heading": "成本比較要到可出貨模組",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-parasitics": [
+          {
+            "heading": "先寫出你正在估哪種現象",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-pdn": [
+          {
+            "heading": "由可容許擾動建立尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-electrical-verification": [
+          {
+            "heading": "理想元件先建立直覺",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-thermal-metrics": [
+          {
+            "heading": "先看測試邊界再用數字",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-tim-heatpaths": [
+          {
+            "heading": "單層與接觸都會造成溫差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "047-thermal-network": [
+          {
+            "heading": "在每個節點寫平衡",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-thermal-validation": [
+          {
+            "heading": "後向Euler的離散方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-cte-dnp": [
+          {
+            "heading": "距離會放大相對位移",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-creep-fatigue": [
+          {
+            "heading": "時間與溫度共同影響變形",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-dc-parametrics": [
+          {
+            "heading": "儀器量到的是整條路徑",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "055-timing-shmoo": [
+          {
+            "heading": "邊緣和取樣的相對位置",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-measurement-integrity": [
+          {
+            "heading": "把偏差和變異分開",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-fault-models": [
+          {
+            "heading": "Coverage要明列分母",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-scan-atpg": [
+          {
+            "heading": "Scan如何改變可測試性",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-guardband": [
+          {
+            "heading": "先定義真值、偏差和噪聲",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-test-errors": [
+          {
+            "heading": "四格表先於百分比",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "063-yield-retest": [
+          {
+            "heading": "唯一裝置和測試事件分開",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "064-test-economics": [
+          {
+            "heading": "理想產能先把時間邊界寫清楚",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-electromigration": [
+          {
+            "heading": "先分電性、熱與材料路徑",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "077-survival-hazard": [
+          {
+            "heading": "定義非修復裝置的壽命",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "078-censoring-km": [
+          {
+            "heading": "觀察時間和事件分開記錄",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "079-weibull": [
+          {
+            "heading": "兩參數Weibull的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "平均與低百分位",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "080-censored-mle": [
+          {
+            "heading": "概似對應實際觀察",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "081-arrhenius": [
+          {
+            "heading": "相同機制下的熱活化尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "082-zero-fail": [
+          {
+            "heading": "同期間獨立二項模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "恆定失效強度的另一個模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "083-mission-damage": [
+          {
+            "heading": "保留多個時間尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "084-test-planning": [
+          {
+            "heading": "用目標反推零失效樣本數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "085-project-thermal": [
+          {
+            "heading": "熱分析要檢查的結果",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "每一個定量主題在當節定義符號、範圍、條件和算例；設限、熱路、加速與測試錯誤分母不可互換。"
     }
   }
 }
