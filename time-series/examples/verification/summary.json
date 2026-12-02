@@ -1,0 +1,280 @@
+{
+  "provenance": "Original synthetic monthly DGP; not business observations, a real policy effect or trading evidence",
+  "python": "3.15.2",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.9.1",
+    "arch": "9.0.0"
+  },
+  "n": 240,
+  "period": 12,
+  "seed": 20261202,
+  "validation_train_sizes": [
+    120,
+    144,
+    168
+  ],
+  "test_train_sizes": [
+    192,
+    204,
+    216,
+    228
+  ],
+  "horizon": 12,
+  "models": [
+    "naive",
+    "seasonal",
+    "drift",
+    "ses",
+    "holt",
+    "holtwinters",
+    "arima",
+    "sarima",
+    "dynamic",
+    "ridge",
+    "forest"
+  ],
+  "selected_by_validation": "dynamic",
+  "selection_criterion": "mean of three validation fold RMSE values, not test ranking",
+  "validation_ranking": [
+    {
+      "method": "dynamic",
+      "validation_mean_fold_rmse": 1.2351323762402908
+    },
+    {
+      "method": "ridge",
+      "validation_mean_fold_rmse": 1.3352181703794246
+    },
+    {
+      "method": "sarima",
+      "validation_mean_fold_rmse": 1.7443530920817898
+    },
+    {
+      "method": "forest",
+      "validation_mean_fold_rmse": 3.0023144832887745
+    },
+    {
+      "method": "holtwinters",
+      "validation_mean_fold_rmse": 3.374272196093511
+    },
+    {
+      "method": "seasonal",
+      "validation_mean_fold_rmse": 3.9923622811126265
+    },
+    {
+      "method": "naive",
+      "validation_mean_fold_rmse": 7.277387979776525
+    },
+    {
+      "method": "drift",
+      "validation_mean_fold_rmse": 7.637979405441204
+    },
+    {
+      "method": "ses",
+      "validation_mean_fold_rmse": 8.229141487334786
+    },
+    {
+      "method": "holt",
+      "validation_mean_fold_rmse": 8.509381695717979
+    },
+    {
+      "method": "arima",
+      "validation_mean_fold_rmse": 14.063639933049899
+    }
+  ],
+  "stl_train_only_reconstruction_error": 3.552713678800501e-15,
+  "stationarity_seasonal_difference": {
+    "adf_statistic": -6.6034846706525485,
+    "adf_pvalue": 6.645396797979764e-09,
+    "kpss_statistic": 0.01896367459638885,
+    "kpss_pvalue": 0.1,
+    "warnings": [
+      {
+        "category": "FutureWarning",
+        "message": "adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning."
+      },
+      {
+        "category": "InterpolationWarning",
+        "message": "The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned."
+      },
+      {
+        "category": "FutureWarning",
+        "message": "kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning."
+      }
+    ],
+    "scope": "different nulls; neither test proves stationarity or determines every differencing order"
+  },
+  "multivariate": {
+    "var_lags": 1,
+    "var_stable": true,
+    "var_forecast": [
+      [
+        -0.25084902044308416,
+        -0.05670394271046084
+      ],
+      [
+        -0.1476636817677399,
+        0.013765270871786589
+      ],
+      [
+        -0.06860503887114043,
+        0.022845310621310067
+      ],
+      [
+        -0.02076886926419744,
+        0.02029494636729074
+      ],
+      [
+        0.005894056852547286,
+        0.017048887983882884
+      ]
+    ],
+    "reduced_form_irf": [
+      [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.5725000221869185,
+          0.2835995067871
+        ],
+        [
+          -0.05657182080146721,
+          0.21168708262925393
+        ]
+      ],
+      [
+        [
+          0.3117125349266779,
+          0.22239507615467038
+        ],
+        [
+          -0.044362892368481885,
+          0.028767680474740275
+        ]
+      ],
+      [
+        [
+          0.16587413876611304,
+          0.13547968602685545
+        ],
+        [
+          -0.027025196929922633,
+          -0.006491548041642346
+        ]
+      ],
+      [
+        [
+          0.08729861560368542,
+          0.07572112343335698
+        ],
+        [
+          -0.015104687149450645,
+          -0.009038509386833222
+        ]
+      ]
+    ],
+    "granger_pvalue_1_to_0": 1.2608298238811147e-06,
+    "vecm_rank": 1,
+    "vecm_forecast": [
+      [
+        -11.542882179010807,
+        -11.606676807582842
+      ],
+      [
+        -11.59603981331777,
+        -11.627967183769274
+      ],
+      [
+        -11.639994398299288,
+        -11.664453821592579
+      ],
+      [
+        -11.680710871179151,
+        -11.702668844861247
+      ],
+      [
+        -11.720101151105066,
+        -11.741664459596349
+      ]
+    ],
+    "beta": [
+      [
+        1.0
+      ],
+      [
+        -0.9948786047898451
+      ]
+    ],
+    "scope": "rank chosen from declared DGP; reduced-form predictive VAR and IRF are not structural causal identification"
+  },
+  "garch": {
+    "params": {
+      "omega": 0.1596173601153978,
+      "alpha[1]": 0.1578316773641717,
+      "beta[1]": 0.6895320160203252
+    },
+    "variance_forecast": [
+      0.835693688310541,
+      0.8677538503803304,
+      0.8949204677222926,
+      0.9179404729299411,
+      0.9374467895644245,
+      0.9539757340721478,
+      0.9679817615379596,
+      0.9798499607010346,
+      0.9899066417776805,
+      0.9984283081979772,
+      1.0056492589296706,
+      1.0117680304114258
+    ],
+    "residual_variance_forecast": [
+      0.835693688310541,
+      0.8677538503803304,
+      0.8949204677222926,
+      0.9179404729299411,
+      0.9374467895644245,
+      0.9539757340721478,
+      0.9679817615379596,
+      0.9798499607010346,
+      0.9899066417776805,
+      0.9984283081979772,
+      1.0056492589296706,
+      1.0117680304114258
+    ],
+    "convergence_flag": 0,
+    "scope": "synthetic zero-mean Gaussian GARCH; variance forecasts are not price levels or an unconditional return interval"
+  },
+  "warnings": [],
+  "source_sha256": {
+    "ts_core.py": "7cc3318875e8eefbd3dba74260578d69f6d8e34698cd7d6ceacda38accc4e3dc",
+    "scientific_models.py": "3d3705a6330834fd8ee0af426c377d2bd2afc61261bab27ce31a34f5b26642ae",
+    "forecastbench.py": "b5d6580c40ce970a3a2fba156421b0fd0259d06577c934354413c6aa70427f10",
+    "run_models.py": "edbecbf2b400bfa169a3765d20e4e976d9768ab54fa6326682e64a6a932c2751",
+    "test_core.py": "ba21d5f14dd65884a043b72b9ecfe4b2cbe8cb26410dc2e5e7c6b6781aa0857d",
+    "test_scientific.py": "9632ccf2cda74ccacd18dee4ad7910d36b21f04d7e22a10cd0c9202c2e797100",
+    "requirements.txt": "c8c7a083095fc0fd48261e467791bef4c5208eba84f843b75660c7d53277ffad",
+    "requirements-lock.txt": "a9100ddee1519b3ab47d0fbe404f1a9c64fc60a4b474f668fca27b4402bfe584"
+  },
+  "source_hash_mode": "SHA256 with source CRLF normalized to LF",
+  "limits": [
+    "fixed candidate hyperparameters; no broad search or real-business performance claim",
+    "model selection uses validation only; all candidates shown on final test for teaching",
+    "test origins update with newly observed data; never use later labels at an earlier origin",
+    "calendar predictors are truly known future harmonics; no observed future weather",
+    "state-space intervals are conditional 90 percent Gaussian intervals, not parameter/structural uncertainty coverage",
+    "full-training STL is descriptive and never a past-origin forecast feature",
+    "VAR and Granger are predictive, not identified structural effects",
+    "no neural or foundation model training/external service/GPU executed"
+  ]
+}

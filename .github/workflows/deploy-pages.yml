@@ -64,6 +64,8 @@ jobs:
           node tools/test-signals-reader.mjs
           python tools/causal_reference_vectors.py --output .qa/causal-reference-vectors.json
           node tools/test-causal-reader.mjs
+          python tools/time_series_reference_vectors.py --output .qa/time-series-reference-vectors.json
+          node tools/test-time-series-reader.mjs
           node tools/test-library.mjs
 
       - name: Verify signals formulas, source correspondence and portable audio/data bundles
@@ -71,6 +73,9 @@ jobs:
 
       - name: Verify causal definitions, diagrams, source provenance and portable data bundles
         run: python -m unittest discover -s tools -p test_causal_materials.py -v
+
+      - name: Verify time-series definitions, temporal provenance and portable forecast artifacts
+        run: python -m unittest discover -s tools -p test_time_series_materials.py -v
 
       - name: Verify math boundaries, encoding and all-course illustration coverage
         run: python -m unittest discover -s tools -p 'test_site_*.py' -v
@@ -670,8 +675,36 @@ jobs:
       - name: Independently execute synthetic CausalBench
         run: python causal-inference/examples/causalbench.py --output /tmp/causalbench-ci
 
+  time_series:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Set up latest stable time-series baseline
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+          cache: pip
+          cache-dependency-path: time-series/examples/requirements-lock.txt
+
+      - name: Install verified formal scientific dependencies
+        run: python -m pip install -r time-series/examples/requirements-lock.txt
+
+      - name: Test temporal boundaries, analytic models and actual stable forecasting libraries
+        run: python -m unittest discover -s time-series/examples -p 'test_*.py' -v
+
+      - name: Execute rolling-origin ForecastBench with validation-only selection
+        run: python time-series/examples/forecastbench.py --output /tmp/forecastbench-ci
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

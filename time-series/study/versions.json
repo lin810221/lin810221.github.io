@@ -1,0 +1,26 @@
+{
+  "checked": "2026-12-02",
+  "python": "3.15.2",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.9.1",
+    "arch": "9.0.0"
+  },
+  "formalReleaseSource": "https://pypi.org/",
+  "statsmodelsDevelopmentIsNotBaseline": true,
+  "coreTests": 64,
+  "scientificTests": 18,
+  "cliModels": 29,
+  "chapters": 24,
+  "units": 96,
+  "figures": 72,
+  "browserLabs": 24,
+  "glossaryTerms": 201,
+  "realBusinessDeployment": "not executed",
+  "deepFoundationTraining": "not executed",
+  "fullMinTACI": "not executed",
+  "browserVisual": "requires connected browser; DOM and SVG preview are separate"
+}

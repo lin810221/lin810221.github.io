@@ -109,7 +109,8 @@
     "simulation": "模擬與建模",
     "digital-logic": "數位邏輯",
     "semiconductors": "半導體",
-    "signals": "訊號與系統"
+    "signals": "訊號與系統",
+    "forecasting": "時間與預測"
   },
   "featuredTags": [
     "python",
@@ -295,6 +296,18 @@
         "evidence-health"
       ],
       "note": "各課保留獨立主線；因果課的識別方法可跨經濟、健康與技術應用。"
+    },
+    {
+      "id": "statistics-to-forecasting",
+      "domain": "math",
+      "title": "從統計到時間預測",
+      "description": "先理解誤差與不確定性，再學時間相依和滾動驗證，最後擴充模型函數族。",
+      "courses": [
+        "applied-statistics",
+        "time-series",
+        "machine-learning"
+      ],
+      "note": "時間序列保留獨立預測主線；因果推論和訊號與系統可作另一路跨課閱讀。"
     }
   ],
   "courses": {
@@ -1441,6 +1454,39 @@
           "24 個互動實驗・CausalBench合成專題"
         ],
         "action": "從相關走向可批判的因果判斷",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "time-series": {
+      "domain": "math",
+      "group": "統計與資料分析",
+      "level": "foundation",
+      "order": 30,
+      "title": "時間序列",
+      "prerequisite": "可先讀圖解；建議機率、統計與基本迴歸，必要觀念隨課回顧",
+      "tags": [
+        "forecasting",
+        "data-analysis",
+        "simulation",
+        "evaluation",
+        "python"
+      ],
+      "description": "從趨勢、季節、平穩與資訊集，到ARIMA、ETS、Kalman、VAR、GARCH與機器學習。用滾動回測、條件區間和轉折反例核對預測。",
+      "coverCaption": "HISTORY → FORECAST → VERIFY",
+      "classicOrder": 37,
+      "classic": {
+        "name": "Time Series",
+        "subtitle": "時間序列",
+        "eyebrow": "THE TIME SERIES FIELD GUIDE",
+        "description": "讀懂時間相依，分清已知歷史與未知未來。用圖解、可操作實驗與ForecastBench，建立可重算、可批判的預測流程。",
+        "extraMeta": [
+          "72 張原創圖解・96 個閱讀單元",
+          "24 個互動實驗・ForecastBench合成專題"
+        ],
+        "action": "從時間結構走向可靠的預測驗證",
         "artClasses": [
           "subject-art",
           "transformer-art"

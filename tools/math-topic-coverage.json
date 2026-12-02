@@ -8143,6 +8143,530 @@
         ]
       },
       "policy": "每個定量主題定義估計目標、符號、識別條件、估計式與算例。ATE、ATT、ATO、LATE和局部門檻效果不得混稱；識別、有限估計與不確定性各自說明。"
+    },
+    "time-series": {
+      "units": 96,
+      "formulaSections": {
+        "001-scope": [
+          {
+            "heading": "序列、原點與要預測的量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "002-information": [
+          {
+            "heading": "用發布時間定義資訊集",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "003-horizons": [
+          {
+            "heading": "不可省略的三個索引",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-calendar": [
+          {
+            "heading": "先合併分子與曝光",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-vintages": [
+          {
+            "heading": "事件時間與可用時間分開存",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-decomposition": [
+          {
+            "heading": "先定義成分與尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-transform": [
+          {
+            "heading": "何時考慮對數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-box-cox": [
+          {
+            "heading": "Box–Cox的定義與範圍",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-differencing": [
+          {
+            "heading": "用lag運算表示差分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-overdifferencing": [
+          {
+            "heading": "一個可精確核對的反例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-stationarity": [
+          {
+            "heading": "弱平穩的三個條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-white-noise": [
+          {
+            "heading": "白噪音的層級",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-unit-root-tests": [
+          {
+            "heading": "ADF檢查單位根虛無",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "KPSS從另一個方向檢查",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-acf": [
+          {
+            "heading": "本課的共同分母慣例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-pacf": [
+          {
+            "heading": "從線性投影定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-ljung-box": [
+          {
+            "heading": "Q統計量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-residuals": [
+          {
+            "heading": "三種常被混用的差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-mean-naive": [
+          {
+            "heading": "兩個最基本的預測",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-seasonal-naive": [
+          {
+            "heading": "不只複製最後一點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-drift": [
+          {
+            "heading": "首末端點決定平均變化",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-point-loss": [
+          {
+            "heading": "先固定誤差方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-scaled-errors": [
+          {
+            "heading": "用訓練季節差分作尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "MAPE：分母必須非零",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "sMAPE：先約定零分母與縮放",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "WAPE：聚合後仍有權重選擇",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-quantile-score": [
+          {
+            "heading": "分位數的目標與損失",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-interval-score": [
+          {
+            "heading": "中央區間的適當評分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-model-comparison": [
+          {
+            "heading": "比較相同目標的損失差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-trend-regression": [
+          {
+            "heading": "確定趨勢的模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-calendar-design": [
+          {
+            "heading": "季節設計矩陣",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-fourier-regression": [
+          {
+            "heading": "諧波設計",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-ar-errors": [
+          {
+            "heading": "先寫出誤差模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-ses": [
+          {
+            "heading": "固定水準的遞迴",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-holt": [
+          {
+            "heading": "阻尼趨勢的更新",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-seasonal-smoothing": [
+          {
+            "heading": "加法季節的基本表示",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-ets": [
+          {
+            "heading": "以AAN為例看創新形式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-ar": [
+          {
+            "heading": "平穩AR1的解析答案",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一般AR階數與常數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-ma": [
+          {
+            "heading": "MA1的正號慣例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一般MA階數與理論自共變異",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "047-arma": [
+          {
+            "heading": "把模型寫成兩個多項式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-likelihood": [
+          {
+            "heading": "常態創新的預測誤差表示",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "AIC與AICc的可比範圍",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "AICc的小樣本修正",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-arima": [
+          {
+            "heading": "差分與ARMA的結合",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-seasonal-arima": [
+          {
+            "heading": "完整季節表示",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-arima-intervals": [
+          {
+            "heading": "從創新反應得到變異",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-state-space": [
+          {
+            "heading": "線性Gaussian的基本定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-kalman": [
+          {
+            "heading": "一般線性更新",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-structural": [
+          {
+            "heading": "水準與趨勢的動態",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-var": [
+          {
+            "heading": "矩陣形式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-stability-irf": [
+          {
+            "heading": "穩定的矩陣條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-cointegration": [
+          {
+            "heading": "整合與降秩表示",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-spectrum": [
+          {
+            "heading": "自共變異與譜的關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-periodogram": [
+          {
+            "heading": "本課的DFT定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-arch": [
+          {
+            "heading": "變異取決於過去平方誤差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "無條件變異與存在條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-garch": [
+          {
+            "heading": "GARCH1,1的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-volatility-forecast": [
+          {
+            "heading": "解析多步變異",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-heavy-tails": [
+          {
+            "heading": "t分布的尺度必須核對",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "EGARCH的對數變異模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "GJR的指標變異模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-global-models": [
+          {
+            "heading": "Ridge示例：正則化與尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "Forest示例：葉平均與外推",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "075-conformal": [
+          {
+            "heading": "絕對殘差分數的基本構造",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "077-hierarchy": [
+          {
+            "heading": "用矩陣定義結構",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "079-reconciliation": [
+          {
+            "heading": "一般線性調和式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "080-probabilistic-hierarchy": [
+          {
+            "heading": "分位數的非線性",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "081-counts": [
+          {
+            "heading": "Poisson與條件平均",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "NB2的明列機率模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "082-intermittent": [
+          {
+            "heading": "以非零事件更新Croston",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "需求消失需要不同處理",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "083-irregular": [
+          {
+            "heading": "連續時間的相依依間隔改變",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "086-cusum": [
+          {
+            "heading": "雙側基本遞迴",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "088-causal-boundary": [
+          {
+            "heading": "事件回歸不是自動因果效果",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "093-forecastbench": [
+          {
+            "heading": "固定的240期生成模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "094-benchmark-selection": [
+          {
+            "heading": "鎖定的數學選擇規則",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "定量主題在各節提供公式、符號、條件與算例。原點資訊、步長、均值與分位、條件區間、層級與波動尺度分開；不以回測分數自動保證因果或未來校準。"
     }
   }
 }

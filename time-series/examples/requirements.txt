@@ -1,0 +1,7 @@
+# Latest formal releases checked against PyPI on 2026-12-02; Python 3.15.2.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+statsmodels==0.15.0
+scikit-learn==1.9.1
+arch==9.0.0

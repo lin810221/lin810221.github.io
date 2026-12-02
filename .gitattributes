@@ -20,3 +20,5 @@ packaging-reliability/examples/verification/* -text
 signals-systems/examples/verification/* -text
 
 causal-inference/examples/verification/* -text whitespace=cr-at-eol
+
+time-series/examples/verification/* -text whitespace=cr-at-eol

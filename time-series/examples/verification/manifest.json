@@ -1,0 +1,13 @@
+{
+  "by_horizon.csv": "90e4c254169c6e718ea0b78add11115ff7d5027e7a2c778448726b25a94f3510",
+  "decomposition.csv": "fa686229acce2176d6ca1df8d2edae3128bb99c1d795253b8cc4a107c1d3f532",
+  "fold_scores.csv": "b7a5796cc5c2bf12f8f3f4e174613affba885a6e62f73bda44cb7454ffa45525",
+  "kalman.csv": "83230236fbe06810e10f52e80815ab29071a0db9eb8d2a2b5cb7bf53e5b2b089",
+  "periodogram.csv": "b0edc9db6e761ed197fc489d9df5492d1a8b58d697d878d38e6e3c447efdb4b7",
+  "predictions.csv": "f650606cd09941cc4d1d22a3486291d6622d557944aff857c31aebcc6e0dfb0b",
+  "series.csv": "8c9058082ad53421a73ea17d95e7603c683834fdb0ae0e49c97aeda6852b9e59",
+  "summary.json": "b758dfe5c0b38cf72cb87800b0f2c706922cd8079ca2de0fbe5d81a7504ba2ce",
+  "validation_ranking.csv": "3a8147dbe770200dd365b8deee7ce3f5825fb496ab7d3ffafdb8d14a7d948b68",
+  "vintages.csv": "702e2c3319e9bb6df955ade73e3ae109cc219521236565065d26a028a685cd32",
+  "volatility.csv": "d72746bc9612dc67dca429b493ddfec87886f6463f2e20b4c0530737b8e45108"
+}

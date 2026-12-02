@@ -1,0 +1,2216 @@
+{
+  "slug": "time-series",
+  "title": "時間序列完整教學",
+  "shortTitle": "時間序列",
+  "updated": "2026-12-02",
+  "baseline": "時間相依、預測與可用資訊",
+  "footerLabel": "THE TIME SERIES FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    "reports",
+    ".runtime"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 85,
+  "searchHint": "搜尋 趨勢、季節、ACF、ARIMA、ETS、Kalman、GARCH、回測與洩漏…",
+  "groups": [
+    {
+      "id": "questions",
+      "number": "01",
+      "title": "預測問題與資訊集",
+      "description": "先定義序列、原點、目標、步長與用途。"
+    },
+    {
+      "id": "time-data",
+      "number": "02",
+      "title": "時間資料、日曆與發布版本",
+      "description": "索引、曝光、缺失、時區與當時可用性。"
+    },
+    {
+      "id": "exploration",
+      "number": "03",
+      "title": "圖形、趨勢、季節與分解",
+      "description": "先看時間結構，再做可批判的描述。"
+    },
+    {
+      "id": "transformation",
+      "number": "04",
+      "title": "轉換、差分與回轉",
+      "description": "尺度、單位根、過度差分與均值修正。"
+    },
+    {
+      "id": "probability",
+      "number": "05",
+      "title": "隨機過程與平穩性",
+      "description": "白噪音、相依、遍歷與長期變異。"
+    },
+    {
+      "id": "dependence",
+      "number": "06",
+      "title": "ACF、PACF與殘差診斷",
+      "description": "樣本慣例、檢定與模型留下的結構。"
+    },
+    {
+      "id": "baselines",
+      "number": "07",
+      "title": "基準預測與模型工作流程",
+      "description": "平均、最後值、季節與漂移。"
+    },
+    {
+      "id": "scores",
+      "number": "08",
+      "title": "點預測與概率評分",
+      "description": "MAE、RMSE、尺度化、分位與區間。"
+    },
+    {
+      "id": "backtesting",
+      "number": "09",
+      "title": "滾動回測與資料洩漏",
+      "description": "原點、步長、gap、巢狀選模與比較。"
+    },
+    {
+      "id": "regression",
+      "number": "10",
+      "title": "時間序列回歸與外生資訊",
+      "description": "趨勢、季節設計、Fourier與AR誤差。"
+    },
+    {
+      "id": "smoothing",
+      "number": "11",
+      "title": "指數平滑與ETS",
+      "description": "水準、趨勢、阻尼、季節與創新模型。"
+    },
+    {
+      "id": "arma",
+      "number": "12",
+      "title": "AR、MA與ARMA",
+      "description": "多項式、平穩、可逆、似然與預測。"
+    },
+    {
+      "id": "arima",
+      "number": "13",
+      "title": "ARIMA與季節模型",
+      "description": "差分、SARIMA、選階與條件區間。"
+    },
+    {
+      "id": "state-space",
+      "number": "14",
+      "title": "狀態空間與Kalman",
+      "description": "預測、更新、缺失、平滑與似然。"
+    },
+    {
+      "id": "multivariate",
+      "number": "15",
+      "title": "VAR、共整合與VECM",
+      "description": "交叉相依、穩定、IRF與誤差修正。"
+    },
+    {
+      "id": "spectrum",
+      "number": "16",
+      "title": "頻域與複雜季節",
+      "description": "功率、洩漏、取樣與動態諧波。"
+    },
+    {
+      "id": "volatility",
+      "number": "17",
+      "title": "ARCH、GARCH與條件波動",
+      "description": "變異遞迴、持續性、尾部與預測尺度。"
+    },
+    {
+      "id": "machine-learning",
+      "number": "18",
+      "title": "機器學習與多步預測",
+      "description": "可用lag、遞迴、直接、全域與基礎模型。"
+    },
+    {
+      "id": "uncertainty",
+      "number": "19",
+      "title": "校準、重抽與Conformal",
+      "description": "分布假設、區塊、校準秩與時序覆蓋。"
+    },
+    {
+      "id": "hierarchy",
+      "number": "20",
+      "title": "多序列、層級與調和",
+      "description": "加總結構、MinT、權重與概率一致性。"
+    },
+    {
+      "id": "special-data",
+      "number": "21",
+      "title": "計數、間歇與不規則資料",
+      "description": "曝光、零值、需求機制和日曆格。"
+    },
+    {
+      "id": "changes",
+      "number": "22",
+      "title": "異常、監測與結構轉折",
+      "description": "單點、位移、CUSUM、重估與因果界線。"
+    },
+    {
+      "id": "engineering",
+      "number": "23",
+      "title": "可重現預測工程",
+      "description": "資料版本、模型封存、回退、監測與溝通。"
+    },
+    {
+      "id": "project",
+      "number": "24",
+      "title": "ForecastBench整合專題",
+      "description": "固定原點實算11種方法，保留轉折與失敗。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-scope",
+      "group": "questions",
+      "title": "什麼是時間序列：先寫清楚預測任務",
+      "summary": "時間順序不只是多一欄日期；資料之間的相依會改變學習、驗證與不確定性。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "questions",
+        "scope"
+      ],
+      "visual": "timeseries-01",
+      "visualTask": "「什麼是時間序列：先寫清楚預測任務」：先指出原點，再指出目標時刻，避免用未來數值建立當時特徵。再回答：同一份逐時資料，預測明日總量與明日尖峰，是否只是換一個模型名稱？"
+    },
+    {
+      "id": "002-information",
+      "group": "questions",
+      "title": "資訊集與可用性：預測只能讀到當時知道的事",
+      "summary": "事件已發生，不代表資料已發布；事後最終數值也不代表早期可知。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "questions",
+        "information"
+      ],
+      "visual": "timeseries-04",
+      "visualTask": "「資訊集與可用性：預測只能讀到當時知道的事」：不要把最終修訂值回填到早期回測。再回答：原點2回測時，能把時刻4才公布的修訂值當成已觀察的歷史嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "003-horizons",
+      "group": "questions",
+      "title": "一步、多步、固定原點與滾動原點",
+      "summary": "預測值應同時標記從哪裡出發、要到哪裡，以及相隔多少時間。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "questions",
+        "horizons"
+      ],
+      "visual": "timeseries-02",
+      "visualTask": "「一步、多步、固定原點與滾動原點」：逐一配對原點、步長與目標，區分日曆時間和樣本列數。再回答：從原點47預測h12和從原點58預測h1，為何不能只因目標相同就當成同一次預測？"
+    },
+    {
+      "id": "004-prediction-causality",
+      "group": "questions",
+      "title": "預測、解釋、監測與因果效果",
+      "summary": "時間先後與高準確率都不足以自動識別介入效果。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "questions",
+        "prediction-causality"
+      ],
+      "visual": "timeseries-03",
+      "visualTask": "「預測、解釋、監測與因果效果」：指出每一種問題需要什麼基準與哪些額外條件。再回答：一個模型能準確預測需求，是否足以回答提高價格會造成多少需求變化？"
+    },
+    {
+      "id": "005-time-index",
+      "group": "time-data",
+      "title": "時間索引、頻率與序列識別",
+      "summary": "先讓每個值的時間範圍與單位明確，才能談lag和季節。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "time-data",
+        "time-index"
+      ],
+      "visual": "timeseries-06",
+      "visualTask": "「時間索引、頻率與序列識別」：核對時間格寬度、加總或平均、以及分母是否一致。再回答：把缺格刪掉後直接用前一列作lag1，可能改變什麼？"
+    },
+    {
+      "id": "006-calendar",
+      "group": "time-data",
+      "title": "日曆、曝光與時間彙總",
+      "summary": "總量、平均率與存量各有合適的彙總規則。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "time-data",
+        "calendar"
+      ],
+      "visual": "timeseries-06",
+      "visualTask": "「日曆、曝光與時間彙總」：核對時間格寬度、加總或平均、以及分母是否一致。再回答：若每天營業時數不同，先算每天每小時率再等權平均，何時會與整月率不同？"
+    },
+    {
+      "id": "007-missing",
+      "group": "time-data",
+      "title": "缺失、插補與單邊可用性",
+      "summary": "缺失處理既是計算問題，也是資訊與觀測機制的問題。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "time-data",
+        "missing"
+      ],
+      "visual": "timeseries-05",
+      "visualTask": "「缺失、插補與單邊可用性」：分清沒有觀測、真實零值和不在營運時段。再回答：雙向插補後的完整序列，可否不分原點就拿去訓練和驗證？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "008-vintages",
+      "group": "time-data",
+      "title": "發布延遲、修訂與as-of資料",
+      "summary": "回測要重建當時看到的版本，而不是現在最完整的歷史。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "time-data",
+        "vintages"
+      ],
+      "visual": "timeseries-04",
+      "visualTask": "「發布延遲、修訂與as-of資料」：不要把最終修訂值回填到早期回測。再回答：原點還沒有某事件的任何發布版本，程式應如何表示？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "009-time-plots",
+      "group": "exploration",
+      "title": "先畫時間圖：水準、趨勢、季節與異常",
+      "summary": "同一組平均與變異，可能對應完全不同的時間結構。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "exploration",
+        "time-plots"
+      ],
+      "visual": "timeseries-07",
+      "visualTask": "「先畫時間圖：水準、趨勢、季節與異常」：指出季節振幅、週期和趨勢斜率的不同角色。再回答：若把整段資料平滑後只剩一條漂亮曲線，可能失去哪類資訊？"
+    },
+    {
+      "id": "010-seasonality",
+      "group": "exploration",
+      "title": "季節圖、子序列圖與多種週期",
+      "summary": "季節相位要和資料頻率及日曆一致，不是把最高頻譜峰直接當成模型設定。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "exploration",
+        "seasonality"
+      ],
+      "visual": "timeseries-08",
+      "visualTask": "「季節圖、子序列圖與多種週期」：把時間先轉為相位，再比較不同循環的振幅與形狀。再回答：月資料的12期季節性，和每365天固定取樣所看到的週期，為何不能直接視為相同？"
+    },
+    {
+      "id": "011-decomposition",
+      "group": "exploration",
+      "title": "加法、乘法分解與季節調整",
+      "summary": "分解是一種帶條件的表示，不能把各成分當成直接觀察到的獨立真因。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "exploration",
+        "decomposition"
+      ],
+      "visual": "timeseries-09",
+      "visualTask": "「加法、乘法分解與季節調整」：指出趨勢使用完整訓練區段，不能當作更早原點已知特徵。再回答：分解後重建誤差接近零，是否證明找到真正唯一的趨勢與季節？"
+    },
+    {
+      "id": "012-stl",
+      "group": "exploration",
+      "title": "STL：局部平滑、robust選項與訓練邊界",
+      "summary": "STL能彈性描述季節與趨勢，卻不會自動處理所有日曆、缺失或即時預測問題。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "exploration",
+        "stl"
+      ],
+      "visual": "timeseries-09",
+      "visualTask": "「STL：局部平滑、robust選項與訓練邊界」：指出趨勢使用完整訓練區段，不能當作更早原點已知特徵。再回答：只在前192期做STL，是否表示其中第50期的平滑趨勢在原點50就可用？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "013-transform",
+      "group": "transformation",
+      "title": "對數轉換與回原尺度：平均不是中位數",
+      "summary": "改變尺度也改變損失、分布和點預測的意義。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "transformation",
+        "transform"
+      ],
+      "visual": "timeseries-10",
+      "visualTask": "「對數轉換與回原尺度：平均不是中位數」：指出誤差尺度與回轉後目標，避免把exp預測當成所有平均。再回答：對數預測位置為0、條件變異為2時，直接取指數得到1應稱什麼？"
+    },
+    {
+      "id": "014-box-cox",
+      "group": "transformation",
+      "title": "Box–Cox、標準化與可逆轉換",
+      "summary": "轉換參數也是模型的一部分，需要在訓練與驗證範圍內估計。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "transformation",
+        "box-cox"
+      ],
+      "visual": "timeseries-10",
+      "visualTask": "「Box–Cox、標準化與可逆轉換」：指出誤差尺度與回轉後目標，避免把exp預測當成所有平均。再回答：Box–Cox後的曲線振幅較固定，是否可直接宣稱序列平穩？"
+    },
+    {
+      "id": "015-differencing",
+      "group": "transformation",
+      "title": "一般差分、季節差分與反轉",
+      "summary": "差分改變序列的數學對象，必須保存回轉所需的歷史。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "transformation",
+        "differencing"
+      ],
+      "visual": "timeseries-11",
+      "visualTask": "「一般差分、季節差分與反轉」：分清水準、一次差分與未來差分，保留反轉所需端點。再回答：未來差分預測是6、7，最後水準14，回到水準是多少？兩期區間可否把標準差直接相加？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "016-overdifferencing",
+      "group": "transformation",
+      "title": "過度差分與單位根檢查的限制",
+      "summary": "讓曲線更鋸齒不代表更適合預測；差分本身也會製造相依。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "transformation",
+        "overdifferencing"
+      ],
+      "visual": "timeseries-12",
+      "visualTask": "「過度差分與單位根檢查的限制」：用相鄰差分的共享項，解釋一階理論相關負0.5。再回答：原本白噪音差分後lag1負相關，是否證明原序列有負向行為機制？"
+    },
+    {
+      "id": "017-process",
+      "group": "probability",
+      "title": "隨機過程、樣本路徑與條件預測",
+      "summary": "一條已畫出的曲線是一個實現；模型描述可能出現的路徑與其機率。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "probability",
+        "process"
+      ],
+      "visual": "timeseries-13",
+      "visualTask": "「隨機過程、樣本路徑與條件預測」：不要把數值會動誤解為一定不平穩。再回答：固定種子的模擬重跑得到完全相同數值，是否代表估計器沒有抽樣不確定性？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "018-stationarity",
+      "group": "probability",
+      "title": "嚴格平穩、弱平穩與遍歷",
+      "summary": "平穩描述分布隨時間平移的性質；遍歷才讓單一路徑的平均有適當的長期意義。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "probability",
+        "stationarity"
+      ],
+      "visual": "timeseries-14",
+      "visualTask": "「嚴格平穩、弱平穩與遍歷」：比較創新變異相同時，長步長不確定性的差異。再回答：一條路徑每期都等於同一個隨機抽到的常數，為何提醒我們平穩與遍歷不同？"
+    },
+    {
+      "id": "019-white-noise",
+      "group": "probability",
+      "title": "白噪音、獨立與平均數的長期變異",
+      "summary": "零自相關只排除某類線性相依，不會自動排除波動、尾部或非線性依賴。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "probability",
+        "white-noise"
+      ],
+      "visual": "timeseries-15",
+      "visualTask": "「白噪音、獨立與平均數的長期變異」：指出哪些條件是白噪音，哪些是更強的機率模型。再回答：殘差ACF沒有明顯尖峰，是否可以直接認定殘差iid常態？"
+    },
+    {
+      "id": "020-unit-root-tests",
+      "group": "probability",
+      "title": "ADF與KPSS：不同虛無、不同錯誤風險",
+      "summary": "檢定是證據的一部分，p值不會替你決定唯一正確的差分和確定項。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "probability",
+        "unit-root-tests"
+      ],
+      "visual": "timeseries-14",
+      "visualTask": "「ADF與KPSS：不同虛無、不同錯誤風險」：比較創新變異相同時，長步長不確定性的差異。再回答：ADF與KPSS的虛無是否相同？兩者不拒絕能否當作平穩的確證？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "021-acf",
+      "group": "dependence",
+      "title": "樣本ACF：公式、分母與有限樣本",
+      "summary": "先說清楚採樣本慣例，才能讓圖與軟體結果對得起來。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "dependence",
+        "acf"
+      ],
+      "visual": "timeseries-16",
+      "visualTask": "「樣本ACF：公式、分母與有限樣本」：指出樣本ACF只是估計，不是用單一尖峰證明模型階數。再回答：常數序列的ACF為何不是所有lag都等於零？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "022-pacf",
+      "group": "dependence",
+      "title": "PACF：控制中間lag後的線性關係",
+      "summary": "PACF用來區分某些低階結構，但不會替任意資料自動辨認唯一模型。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "dependence",
+        "pacf"
+      ],
+      "visual": "timeseries-17",
+      "visualTask": "「PACF：控制中間lag後的線性關係」：比較兩種圖何處截尾，並保留模型與有限樣本的差別。再回答：兩個套件的PACF數值略有差異，首先應檢查什麼？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "023-ljung-box",
+      "group": "dependence",
+      "title": "Ljung–Box與殘差相關的聯合檢查",
+      "summary": "聯合檢查多個lag，比逐一看尖峰更有系統，但參考分布仍有條件。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "dependence",
+        "ljung-box"
+      ],
+      "visual": "timeseries-18",
+      "visualTask": "「Ljung–Box與殘差相關的聯合檢查」：指出Ljung-Box不拒絕，為何不能證明模型完全正確。再回答：Ljung–Box不拒絕後，能否略過平方殘差、分布與分期誤差檢查？"
+    },
+    {
+      "id": "024-residuals",
+      "group": "dependence",
+      "title": "擬合殘差、一步創新與樣本外誤差",
+      "summary": "不同誤差使用不同資訊，不能全部混成同一張殘差圖。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "dependence",
+        "residuals"
+      ],
+      "visual": "timeseries-18",
+      "visualTask": "「擬合殘差、一步創新與樣本外誤差」：指出Ljung-Box不拒絕，為何不能證明模型完全正確。再回答：使用全段平滑狀態得到的樣本內小殘差，能否當作歷史即時預測精度？"
+    },
+    {
+      "id": "025-mean-naive",
+      "group": "baselines",
+      "title": "平均與最後值基準：不同機制的簡單答案",
+      "summary": "基準不是陪跑模型，而是檢查複雜方法是否真的增加可用價值。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "baselines",
+        "mean-naive"
+      ],
+      "visual": "timeseries-19",
+      "visualTask": "「平均與最後值基準：不同機制的簡單答案」：先問序列主結構，再選公平、可重現的比較基準。再回答：平均法和naive都預測水平線，為何仍需要分開報告？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "026-seasonal-naive",
+      "group": "baselines",
+      "title": "季節naive：把最後週期按相位帶到未來",
+      "summary": "對強而穩定的季節型態，這是一個難以忽略的比較標準。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "baselines",
+        "seasonal-naive"
+      ],
+      "visual": "timeseries-20",
+      "visualTask": "「季節naive：把最後週期按相位帶到未來」：讓每個未來目標對應上一個季節的相位。再回答：最後三個季節相位為3、4、5時，h4應預測哪一個值？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "027-drift",
+      "group": "baselines",
+      "title": "漂移基準與隨機漫步的外推",
+      "summary": "端點漂移和最小平方趨勢不是同一種估計。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "baselines",
+        "drift"
+      ],
+      "visual": "timeseries-21",
+      "visualTask": "「漂移基準與隨機漫步的外推」：比較同樣最後值但不同首值時，長期外推如何改變。再回答：訓練資料中間加入一次尖峰但首末值不變，端點漂移斜率是否必然改變？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "028-workflow",
+      "group": "baselines",
+      "title": "建立基準、鎖定規格與保留評估",
+      "summary": "一份可信預測結果需要完整流程，不能只剩一個最小誤差數字。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "baselines",
+        "workflow"
+      ],
+      "visual": "timeseries-19",
+      "visualTask": "「建立基準、鎖定規格與保留評估」：先問序列主結構，再選公平、可重現的比較基準。再回答：若模型只在部分原點成功擬合，直接刪除失敗原點再比較是否公平？"
+    },
+    {
+      "id": "029-point-loss",
+      "group": "scores",
+      "title": "MAE、RMSE與平均偏差",
+      "summary": "誤差指標對應決策目標；沒有一個分數在所有代價下都最佳。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "scores",
+        "point-loss"
+      ],
+      "visual": "timeseries-22",
+      "visualTask": "「MAE、RMSE與平均偏差」：指出平方誤差為何讓大偏離更有影響。再回答：平均偏差接近零，可否宣稱預測很準？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "030-scaled-errors",
+      "group": "scores",
+      "title": "MASE、RMSSE與百分比誤差的陷阱",
+      "summary": "跨序列比較需交代標準化分母，尤其不能偷用測試變動來定尺度。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "scores",
+        "scaled-errors"
+      ],
+      "visual": "timeseries-22",
+      "visualTask": "「MASE、RMSSE與百分比誤差的陷阱」：指出平方誤差為何讓大偏離更有影響。再回答：訓練序列在指定季節差分下全為零，MASE分母怎麼辦？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "031-quantile-score",
+      "group": "scores",
+      "title": "分位數預測與pinball loss",
+      "summary": "想控制短缺機率時，可能需要高分位，而非把均值任意加一個常數。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "scores",
+        "quantile-score"
+      ],
+      "visual": "timeseries-23",
+      "visualTask": "「分位數預測與pinball loss」：分清平均、條件中位數與高分位預測的決策目標。再回答：q0.8預測低估2與高估1，兩筆pinball平均是多少？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "032-interval-score",
+      "group": "scores",
+      "title": "區間分數、覆蓋率與銳利度",
+      "summary": "把區間做得無限寬可以提高覆蓋，卻不代表預測有用。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "scores",
+        "interval-score"
+      ],
+      "visual": "timeseries-24",
+      "visualTask": "「區間分數、覆蓋率與銳利度」：不要只報coverage而忽略極寬區間。再回答：只報100%覆蓋，卻不報區間寬度，會漏掉什麼？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "033-origin-splits",
+      "group": "backtesting",
+      "title": "擴增視窗、固定視窗與rolling-origin",
+      "summary": "每一折是一個過去時點可真正執行的預測程序。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "backtesting",
+        "origin-splits"
+      ],
+      "visual": "timeseries-25",
+      "visualTask": "「擴增視窗、固定視窗與rolling-origin」：指出expanding與sliding共同遵守的時間邊界。再回答：固定視窗是否天生比擴增視窗更能預測結構轉折？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "034-horizons-gaps",
+      "group": "backtesting",
+      "title": "步長、gap、發布延遲與標籤可用性",
+      "summary": "隔開幾列不是通用的防洩漏措施；必須先知道哪些資訊何時可得。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "backtesting",
+        "horizons-gaps"
+      ],
+      "visual": "timeseries-26",
+      "visualTask": "「步長、gap、發布延遲與標籤可用性」：先分步長再聚合；說明重疊預測誤差的相依性。再回答：原點100預測三步後，訓練特徵列99的標籤102可否使用？"
+    },
+    {
+      "id": "035-nested-selection",
+      "group": "backtesting",
+      "title": "巢狀驗證、調參與最終測試",
+      "summary": "模型選擇本身也會學到資料，必須放在評估邊界之內。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "backtesting",
+        "nested-selection"
+      ],
+      "visual": "timeseries-27",
+      "visualTask": "「巢狀驗證、調參與最終測試」：指出選模和報表每一步可讀哪一段。再回答：把測試期表現最好的模型再叫「驗證選出」，有何問題？"
+    },
+    {
+      "id": "036-model-comparison",
+      "group": "backtesting",
+      "title": "模型比較、誤差相依與Diebold–Mariano概念",
+      "summary": "分數差異不等於已證明一個模型普遍勝過另一個。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "backtesting",
+        "model-comparison"
+      ],
+      "visual": "timeseries-27",
+      "visualTask": "「模型比較、誤差相依與Diebold–Mariano概念」：指出選模和報表每一步可讀哪一段。再回答：兩方法四個原點的平均RMSE差0.1，能否直接宣稱統計與實務上都更好？"
+    },
+    {
+      "id": "037-trend-regression",
+      "group": "regression",
+      "title": "時間趨勢回歸與外推假設",
+      "summary": "時間本身可以作可預先知道的設計列，但不是解釋所有變動的原因。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "regression",
+        "trend-regression"
+      ],
+      "visual": "timeseries-28",
+      "visualTask": "「時間趨勢回歸與外推假設」：將已知未來、自行預測及事後才知道的欄位分開。再回答：已知合成真趨勢後，將真趨勢欄位放入所有模型是否仍是公平的實務預測比較？"
+    },
+    {
+      "id": "038-calendar-design",
+      "group": "regression",
+      "title": "季節虛擬變數、假日與未來外生資訊",
+      "summary": "回歸可處理日曆效應，但每一個未來設計值都需要可用性說明。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "regression",
+        "calendar-design"
+      ],
+      "visual": "timeseries-28",
+      "visualTask": "「季節虛擬變數、假日與未來外生資訊」：將已知未來、自行預測及事後才知道的欄位分開。再回答：有截距時再放全部月份虛擬變數，會造成什麼？"
+    },
+    {
+      "id": "039-fourier-regression",
+      "group": "regression",
+      "title": "Fourier季節回歸：頻率、相位與複雜度",
+      "summary": "平滑季節可以用少量諧波表示，與誤差的動態結構分開建模。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "regression",
+        "fourier-regression"
+      ],
+      "visual": "timeseries-29",
+      "visualTask": "「Fourier季節回歸：頻率、相位與複雜度」：指出頻率、振幅與相位如何組成季節回歸。再回答：增加大量諧波一定能改善未來預測嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "040-ar-errors",
+      "group": "regression",
+      "title": "回歸加AR誤差與直接加lagY",
+      "summary": "兩種表示有時可轉換，但參數限制、外生項與常數語意並不相同。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "regression",
+        "ar-errors"
+      ],
+      "visual": "timeseries-30",
+      "visualTask": "「回歸加AR誤差與直接加lagY」：不要把單純加lagY與AR誤差模型視為相同參數化。再回答：AR1常數c等於長期均值嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "041-ses",
+      "group": "smoothing",
+      "title": "簡單指數平滑：預測與水準更新",
+      "summary": "先產生預測，再讀入新觀察更新，才能保留正確時間順序。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "smoothing",
+        "ses"
+      ],
+      "visual": "timeseries-31",
+      "visualTask": "「簡單指數平滑：預測與水準更新」：分清看到本期結果前的fitted和看到後的level。再回答：alpha0.5時，看到14後水準從10變12；預測14那一期的值是10還是12？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "042-holt",
+      "group": "smoothing",
+      "title": "Holt趨勢與阻尼外推",
+      "summary": "水準、趨勢和長期阻尼有各自角色，不能只把平滑線拉長。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "smoothing",
+        "holt"
+      ],
+      "visual": "timeseries-32",
+      "visualTask": "「Holt趨勢與阻尼外推」：辨識水平更新、趨勢更新與外推阻尼各自功能。再回答：phi小於1為何使長期趨勢變平？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "043-seasonal-smoothing",
+      "group": "smoothing",
+      "title": "Holt–Winters的加法與乘法季節",
+      "summary": "季節狀態和水準共同更新，仍需足夠循環與適合的資料尺度。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "smoothing",
+        "seasonal-smoothing"
+      ],
+      "visual": "timeseries-33",
+      "visualTask": "「Holt–Winters的加法與乘法季節」：核對原點以前的資料與該原點12步預測。再回答：把加法季節模型直接改成乘法，遇到零值時可以無條件忽略嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "044-ets",
+      "group": "smoothing",
+      "title": "ETS的誤差、趨勢與季節分類",
+      "summary": "相似點預測可來自不同創新模型，因此區間與參數語意仍需完整定義。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "smoothing",
+        "ets"
+      ],
+      "visual": "timeseries-33",
+      "visualTask": "「ETS的誤差、趨勢與季節分類」：核對原點以前的資料與該原點12步預測。再回答：Holt的趨勢平滑係數與ETS創新形式beta，是否可無條件當成同一個數？"
+    },
+    {
+      "id": "045-ar",
+      "group": "arma",
+      "title": "AR模型：常數、均值、根與多步預測",
+      "summary": "自我迴歸用過去結果描述條件均值，平穩與估計仍需要限制。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "arma",
+        "ar"
+      ],
+      "visual": "timeseries-34",
+      "visualTask": "「AR模型：常數、均值、根與多步預測」：比較負係數的交替與正係數的單調衰減。再回答：AR1的點預測逐漸回到均值時，預測變異是否也一定回到零？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "046-ma",
+      "group": "arma",
+      "title": "MA模型：過去創新不是原資料的移動平均",
+      "summary": "同樣叫moving average，隨機模型與平滑運算有不同定義。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "arma",
+        "ma"
+      ],
+      "visual": "timeseries-35",
+      "visualTask": "「MA模型：過去創新不是原資料的移動平均」：比較theta0.5和負0.5，注意參數符號慣例。再回答：原資料三點移動平均，是否就是MA3隨機模型？"
+    },
+    {
+      "id": "047-arma",
+      "group": "arma",
+      "title": "ARMA多項式、最小表示與可識別性",
+      "summary": "AR與MA分別描述結果和創新的動態，還需避免重複或抵銷的參數表示。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "arma",
+        "arma"
+      ],
+      "visual": "timeseries-36",
+      "visualTask": "「ARMA多項式、最小表示與可識別性」：先寫多項式再求根，不把係數與根顛倒。再回答：AR2兩個係數各自小於1，是否已足以保證平穩？"
+    },
+    {
+      "id": "048-likelihood",
+      "group": "arma",
+      "title": "創新似然、估參、收斂與資訊準則",
+      "summary": "軟體回傳結果不代表找到可靠最適解，也不代表所有AIC能直接比較。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "arma",
+        "likelihood"
+      ],
+      "visual": "timeseries-36",
+      "visualTask": "「創新似然、估參、收斂與資訊準則」：先寫多項式再求根，不把係數與根顛倒。再回答：兩模型在不同轉換尺度或不同有效樣本上算出的AIC，可否無條件選較小者？"
+    },
+    {
+      "id": "049-arima",
+      "group": "arima",
+      "title": "ARIMA：對差分後序列建模",
+      "summary": "整合階數描述如何從水準走到可用的ARMA結構，回到水準預測時仍需保留累積誤差。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "arima",
+        "arima"
+      ],
+      "visual": "timeseries-37",
+      "visualTask": "「ARIMA：對差分後序列建模」：避免把水平的點預測誤讀成確定不變。再回答：ARIMA中的d與AR階數p，是否只是兩種相同的lag數？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "050-seasonal-arima",
+      "group": "arima",
+      "title": "乘法SARIMA與季節交互lag",
+      "summary": "季節與非季節多項式相乘，會產生交互lag，並非任意加入兩組獨立係數。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "arima",
+        "seasonal-arima"
+      ],
+      "visual": "timeseries-38",
+      "visualTask": "「乘法SARIMA與季節交互lag」：解釋為何差分階數與季節階數分開命名。再回答：乘法季節AR1加非季節AR1，為何會出現lag13？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "051-order-selection",
+      "group": "arima",
+      "title": "模型階數、資訊準則與滾動驗證",
+      "summary": "ACF、PACF和資訊準則協助產生候選，最終仍要核對任務與資訊邊界。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "arima",
+        "order-selection"
+      ],
+      "visual": "timeseries-39",
+      "visualTask": "「模型階數、資訊準則與滾動驗證」：兩方法使用的結構不同，必須報清未來外生資訊。再回答：套件自動挑出的最低AIC模型，可否直接宣稱最適合所有步長的實際決策？"
+    },
+    {
+      "id": "052-arima-intervals",
+      "group": "arima",
+      "title": "ARIMA預測區間與參數不確定性",
+      "summary": "點預測可以平坦，未來觀測的分布仍可能隨步長擴大。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "arima",
+        "arima-intervals"
+      ],
+      "visual": "timeseries-37",
+      "visualTask": "「ARIMA預測區間與參數不確定性」：避免把水平的點預測誤讀成確定不變。再回答：隨機漫步的點預測是最後值，為何h12區間通常比h1寬？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "053-state-space",
+      "group": "state-space",
+      "title": "狀態空間：觀測方程與轉移方程",
+      "summary": "把看不見的狀態、量測雜訊與動態更新分開，能統一許多預測模型。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "state-space",
+        "state-space"
+      ],
+      "visual": "timeseries-40",
+      "visualTask": "「狀態空間：觀測方程與轉移方程」：區分量測變異R、狀態創新Q與估計不確定性P。再回答：狀態空間模型中的狀態，是否一定等於某個已被識別的真實物理量？"
+    },
+    {
+      "id": "054-kalman",
+      "group": "state-space",
+      "title": "Kalman預測與更新：先驗、創新與增益",
+      "summary": "新觀測應更新多少，取決於狀態不確定與量測雜訊的相對大小。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "state-space",
+        "kalman"
+      ],
+      "visual": "timeseries-40",
+      "visualTask": "「Kalman預測與更新：先驗、創新與增益」：區分量測變異R、狀態創新Q與估計不確定性P。再回答：先驗變異1、量測變異1、先驗均值0，觀察2後的均值和變異是多少？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "055-missing-smoothing",
+      "group": "state-space",
+      "title": "缺觀測、過濾、平滑與即時資料",
+      "summary": "沒有新量測時仍需傳播狀態；事後平滑則會使用較晚資訊。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "state-space",
+        "missing-smoothing"
+      ],
+      "visual": "timeseries-41",
+      "visualTask": "「缺觀測、過濾、平滑與即時資料」：指出缺失格為何沒有創新，卻仍累積過程不確定性。再回答：缺觀測時把創新記為0，和記為未知有何差別？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "056-structural",
+      "group": "state-space",
+      "title": "局部線性趨勢、隨機季節與結構模型",
+      "summary": "讓水準和趨勢可隨時間變動，需要明列過程雜訊與初始化。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "state-space",
+        "structural"
+      ],
+      "visual": "timeseries-42",
+      "visualTask": "「局部線性趨勢、隨機季節與結構模型」：說明平滑後狀態為何不能直接當作當時的即時特徵。再回答：把趨勢過程雜訊設得很大，是否一定更能抓到真實趨勢？"
+    },
+    {
+      "id": "057-var",
+      "group": "multivariate",
+      "title": "VAR：多個序列的聯合lag模型",
+      "summary": "交叉lag可以增加預測資訊，但維度上升很快，需限制參數與檢查穩定。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "multivariate",
+        "var"
+      ],
+      "visual": "timeseries-43",
+      "visualTask": "「VAR：多個序列的聯合lag模型」：分清交叉預測資訊與結構因果方向。再回答：增加序列數量後，VAR參數為何可能迅速增加？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "058-stability-irf",
+      "group": "multivariate",
+      "title": "VAR穩定性、IRF與正交化",
+      "summary": "脈衝反應的座標和識別限制，決定它能被解讀到哪一層。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "multivariate",
+        "stability-irf"
+      ],
+      "visual": "timeseries-44",
+      "visualTask": "「VAR穩定性、IRF與正交化」：指出lag0身份矩陣，並區分非正交與Cholesky正交。再回答：Cholesky正交IRF是否不受變數排序影響？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "059-granger",
+      "group": "multivariate",
+      "title": "Granger預測關係與條件資訊",
+      "summary": "過去X是否增加Y的預測力，和改變X是否造成Y改變，是兩個問題。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "multivariate",
+        "granger"
+      ],
+      "visual": "timeseries-43",
+      "visualTask": "「Granger預測關係與條件資訊」：分清交叉預測資訊與結構因果方向。再回答：Granger檢定拒絕零限制，是否已證明操控X會造成Y變化？"
+    },
+    {
+      "id": "060-cointegration",
+      "group": "multivariate",
+      "title": "共整合與VECM：水準關係和短期動態",
+      "summary": "個別水準可以非平穩，但某些線性組合仍可能平穩。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "multivariate",
+        "cointegration"
+      ],
+      "visual": "timeseries-45",
+      "visualTask": "「共整合與VECM：水準關係和短期動態」：不要為了做VAR就不加條件把所有水準都視為平穩。再回答：兩個水準序列高度相關，是否就足以認定共整合？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "061-spectrum",
+      "group": "spectrum",
+      "title": "時域與頻域：頻率不是另一種因果機制",
+      "summary": "頻域把波動分配到不同頻率，有助理解季節與濾波，但仍需資料與模型條件。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "spectrum",
+        "spectrum"
+      ],
+      "visual": "timeseries-46",
+      "visualTask": "「時域與頻域：頻率不是另一種因果機制」：核對頻率以每樣本循環表示，再轉換成時間週期。再回答：同樣位於每樣本1除以12的頻譜峰，在月與週資料代表同樣日曆長度嗎？"
+    },
+    {
+      "id": "062-periodogram",
+      "group": "spectrum",
+      "title": "Periodogram：DFT、縮放與頻率解析度",
+      "summary": "公式與單側慣例明確，才能讓實算功率與軟體圖形一致。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "spectrum",
+        "periodogram"
+      ],
+      "visual": "timeseries-46",
+      "visualTask": "「Periodogram：DFT、縮放與頻率解析度」：核對頻率以每樣本循環表示，再轉換成時間週期。再回答：把原序列補零，是否等於取得更多時間資料並提高真實頻率識別能力？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "063-aliasing-leakage",
+      "group": "spectrum",
+      "title": "混疊、譜洩漏、去趨勢與窗",
+      "summary": "觀察方式和有限區段本身，會改變頻域圖的樣子。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "spectrum",
+        "aliasing-leakage"
+      ],
+      "visual": "timeseries-47",
+      "visualTask": "「混疊、譜洩漏、去趨勢與窗」：先問取樣間隔與Nyquist範圍，再解讀頻率。再回答：譜洩漏和回測資料洩漏，是否指同一件事？"
+    },
+    {
+      "id": "064-complex-seasons",
+      "group": "spectrum",
+      "title": "多季節、動態諧波與模型取捨",
+      "summary": "一個週期不夠時，仍應先明列日曆結構與可用未來設計，而非堆模型名稱。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "spectrum",
+        "complex-seasons"
+      ],
+      "visual": "timeseries-48",
+      "visualTask": "「多季節、動態諧波與模型取捨」：分別指出已知未來基底與需由觀測更新的誤差。再回答：只把模型換成支援多季節的套件，是否可略過時間格、曝光與日曆檢查？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "065-arch",
+      "group": "volatility",
+      "title": "ARCH：不相關的殘差仍可能有波動叢聚",
+      "summary": "條件變異是可隨歷史改變的狀態，與均值方程需要分開描述。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "volatility",
+        "arch"
+      ],
+      "visual": "timeseries-49",
+      "visualTask": "「ARCH：不相關的殘差仍可能有波動叢聚」：辨識輸出的h是在看到本期創新之前還是之後。再回答：原殘差幾乎不相關，平方卻成串偏大，是否和ARCH概念衝突？"
+    },
+    {
+      "id": "066-garch",
+      "group": "volatility",
+      "title": "GARCH：平方創新與前期變異的共同遞迴",
+      "summary": "持續性控制衝擊消退速度，也影響長期變異是否有限。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "volatility",
+        "garch"
+      ],
+      "visual": "timeseries-50",
+      "visualTask": "「GARCH：平方創新與前期變異的共同遞迴」：比較短期衝擊與長期無條件變異。再回答：GARCH中的beta很大，是否表示未來結果均值會持續上升？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "067-volatility-forecast",
+      "group": "volatility",
+      "title": "多步波動預測與結果變異",
+      "summary": "innovation variance和結果預測誤差變異，只有在某些均值模型下才相同。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "volatility",
+        "volatility-forecast"
+      ],
+      "visual": "timeseries-51",
+      "visualTask": "「多步波動預測與結果變異」：檢查參數範圍、創新尺度與收斂，再談預測。再回答：零均值GARCH的兩種變異輸出相同，是否表示任何AR-GARCH模型都相同？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "068-heavy-tails",
+      "group": "volatility",
+      "title": "厚尾、標準化t與非對稱波動",
+      "summary": "分布假設和變異動態都會影響尾部，不應只把常態分位換個名稱。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "volatility",
+        "heavy-tails"
+      ],
+      "visual": "timeseries-51",
+      "visualTask": "「厚尾、標準化t與非對稱波動」：檢查參數範圍、創新尺度與收斂，再談預測。再回答：模型使用變異1的標準化t，能否直接用未縮放的普通t分位乘條件標準差？"
+    },
+    {
+      "id": "069-lag-features",
+      "group": "machine-learning",
+      "title": "lag、尾隨統計與標籤的時間界線",
+      "summary": "把時間序列轉成監督式資料時，最容易錯在一格索引與未知未來。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "machine-learning",
+        "lag-features"
+      ],
+      "visual": "timeseries-52",
+      "visualTask": "「lag、尾隨統計與標籤的時間界線」：分清相對原點的lag與相對目標的lag。再回答：原點2預測目標4時，可否把時刻3當作最近lag輸入？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "070-multistep",
+      "group": "machine-learning",
+      "title": "遞迴、直接與多輸出策略",
+      "summary": "多步不是把一步分數複製多次，輸入與訓練標籤策略會改變誤差傳播。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "machine-learning",
+        "multistep"
+      ],
+      "visual": "timeseries-53",
+      "visualTask": "「遞迴、直接與多輸出策略」：指出哪條路會累積預測輸入誤差，哪條需多個模型。再回答：固定原點12步測試中，每一步都用真實前一步結果作lag，仍是同一個遞迴預測嗎？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "071-global-models",
+      "group": "machine-learning",
+      "title": "局部、全域模型與跨序列共享",
+      "summary": "資料多不代表資訊獨立，跨序列訓練也必須遵守共同時間邊界。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "machine-learning",
+        "global-models"
+      ],
+      "visual": "timeseries-54",
+      "visualTask": "「局部、全域模型與跨序列共享」：比較模型函數族、趨勢外推與lag遞迴；不預設必定哪個勝。再回答：用其他序列較晚的標籤訓練共享模型，是否因為不是同一條測試序列就必然安全？"
+    },
+    {
+      "id": "072-deep-foundation",
+      "group": "machine-learning",
+      "title": "深度模型與時間序列基礎模型",
+      "summary": "模型規模可以擴大表達能力，評估仍需回到資料、資訊集、步長和分布。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "machine-learning",
+        "deep-foundation"
+      ],
+      "visual": "timeseries-54",
+      "visualTask": "「深度模型與時間序列基礎模型」：比較模型函數族、趨勢外推與lag遞迴；不預設必定哪個勝。再回答：zero-shot模型沒有在本地測試集訓練，是否就能略過資訊與評估設計檢查？"
+    },
+    {
+      "id": "073-prediction-distributions",
+      "group": "uncertainty",
+      "title": "從點預測走向完整分布",
+      "summary": "均值、分位、區間和樣本路徑各有用途，不能只把一條線加上陰影。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "uncertainty",
+        "prediction-distributions"
+      ],
+      "visual": "timeseries-57",
+      "visualTask": "「從點預測走向完整分布」：把樣本少、模型假設和結構轉折放進解讀。再回答：每個月各有90%區間，是否保證未來12個月全部同時覆蓋的機率90%？"
+    },
+    {
+      "id": "074-block-bootstrap",
+      "group": "uncertainty",
+      "title": "時間相依下的bootstrap與模擬",
+      "summary": "重抽資料或殘差時，必須保留對任務重要的結構。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "uncertainty",
+        "block-bootstrap"
+      ],
+      "visual": "timeseries-56",
+      "visualTask": "「時間相依下的bootstrap與模擬」：指出區塊內維持順序，區塊邊界仍會切斷相依。再回答：對強自相關的原序列逐點隨機抽樣，為何可能錯估不確定性？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "075-conformal",
+      "group": "uncertainty",
+      "title": "Split conformal、校準秩與時序限制",
+      "summary": "正確的秩修正很重要，但一般時間序列不會自動具備交換性。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "uncertainty",
+        "conformal"
+      ],
+      "visual": "timeseries-55",
+      "visualTask": "「Split conformal、校準秩與時序限制」：說明小樣本高覆蓋可能需要無限界，而不是悄悄改成最大值。再回答：小樣本時修正秩大於校準分數數量，是否可直接取最大分數當成同樣有保證？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "076-calibration",
+      "group": "uncertainty",
+      "title": "分期校準、條件診斷與分布轉移",
+      "summary": "一個全期覆蓋平均，可能掩蓋最需要預測的時段完全失準。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "uncertainty",
+        "calibration"
+      ],
+      "visual": "timeseries-57",
+      "visualTask": "「分期校準、條件診斷與分布轉移」：把樣本少、模型假設和結構轉折放進解讀。再回答：全期90%覆蓋接近目標，是否可忽略轉折後連續漏覆蓋？"
+    },
+    {
+      "id": "077-hierarchy",
+      "group": "hierarchy",
+      "title": "層級、分組與加總矩陣",
+      "summary": "總量、地區和產品預測若不一致，會直接影響規劃與解讀。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "hierarchy",
+        "hierarchy"
+      ],
+      "visual": "timeseries-58",
+      "visualTask": "「層級、分組與加總矩陣」：核對總量100和子量60、50的差距。再回答：總量100與子量60、50不一致時，是否應立刻用調和演算法修？"
+    },
+    {
+      "id": "078-bottom-up",
+      "group": "hierarchy",
+      "title": "Bottom-up、top-down與偏差取捨",
+      "summary": "一致性是一項結構要求，不等於預測精度一定改善。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "hierarchy",
+        "bottom-up"
+      ],
+      "visual": "timeseries-58",
+      "visualTask": "「Bottom-up、top-down與偏差取捨」：核對總量100和子量60、50的差距。再回答：bottom-up保證各層加總一致，是否保證每一層RMSE都下降？"
+    },
+    {
+      "id": "079-reconciliation",
+      "group": "hierarchy",
+      "title": "加權投影、MinT與估計共變異",
+      "summary": "用誤差資訊分配不一致，需要明列W從哪裡來，以及估計是否可靠。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "hierarchy",
+        "reconciliation"
+      ],
+      "visual": "timeseries-59",
+      "visualTask": "「加權投影、MinT與估計共變異」：確認新總量等於新子量和，再解釋權重。再回答：把調和後的負子量直接裁成零，是否仍自動保持總量一致？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "080-probabilistic-hierarchy",
+      "group": "hierarchy",
+      "title": "概率調和與跨序列、跨步長相依",
+      "summary": "均值可線性加總，分位數通常不可以；區間需要更完整的聯合資訊。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "hierarchy",
+        "probabilistic-hierarchy"
+      ],
+      "visual": "timeseries-60",
+      "visualTask": "「概率調和與跨序列、跨步長相依」：區分樣本路徑加總和分位數逐欄相加。再回答：各子序列90%分位直接相加，可以稱總量90%分位嗎？"
+    },
+    {
+      "id": "081-counts",
+      "group": "special-data",
+      "title": "計數、曝光與過度離散",
+      "summary": "非負整數和觀察曝光，需要和連續常態水準模型分開思考。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "special-data",
+        "counts"
+      ],
+      "visual": "timeseries-61",
+      "visualTask": "「計數、曝光與過度離散」：辨識平均率、曝光與計數方差，避免對零值直接取對數。再回答：兩段觀察都是10件，但曝光分別1與5小時，是否代表相同事件強度？"
+    },
+    {
+      "id": "082-intermittent",
+      "group": "special-data",
+      "title": "間歇需求：Croston、SBA與TSB",
+      "summary": "大量零值可能代表等待機制，需分開處理需求大小與發生間隔。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "special-data",
+        "intermittent"
+      ],
+      "visual": "timeseries-62",
+      "visualTask": "「間歇需求：Croston、SBA與TSB」：指出零值期間哪些狀態更新，並比較SBA修正。再回答：Croston在長段零值時為何可能不下降？TSB如何不同？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "083-irregular",
+      "group": "special-data",
+      "title": "不規則觀測、時間格與連續時間模型",
+      "summary": "前一列不一定是前一小時；選擇時間座標會直接改變模型。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "special-data",
+        "irregular"
+      ],
+      "visual": "timeseries-63",
+      "visualTask": "「不規則觀測、時間格與連續時間模型」：指出UTC儲存、當地日曆彙總與曝光分母的差別。再回答：事件驅動資料相鄰兩列相隔10分鐘和3小時，能否無說明地使用同一個每列AR1？"
+    },
+    {
+      "id": "084-dst",
+      "group": "special-data",
+      "title": "時區、夏令時與23／25小時的一天",
+      "summary": "UTC適合唯一時點，當地日曆適合部分業務決策；兩者需要明確轉換。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "special-data",
+        "dst"
+      ],
+      "visual": "timeseries-63",
+      "visualTask": "「時區、夏令時與23／25小時的一天」：指出UTC儲存、當地日曆彙總與曝光分母的差別。再回答：把當地每天的總量除以固定24，可能在什麼情況產生尺度偏差？"
+    },
+    {
+      "id": "085-anomalies",
+      "group": "changes",
+      "title": "異常：相對哪個正常模型、哪種損失",
+      "summary": "異常是指定基準下的偏離，不會自動指出原因或正確處置。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "changes",
+        "anomalies"
+      ],
+      "visual": "timeseries-65",
+      "visualTask": "「異常：相對哪個正常模型、哪種損失」：先保留原始值與事件記錄，再決定清理、重估或另建模型。再回答：每週可預期的高峰反覆觸發異常警報，優先要檢查什麼？"
+    },
+    {
+      "id": "086-cusum",
+      "group": "changes",
+      "title": "CUSUM：持續小偏離的累積監測",
+      "summary": "門檻、參考值、尺度與重置政策都會改變誤警和偵測延遲。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "changes",
+        "cusum"
+      ],
+      "visual": "timeseries-64",
+      "visualTask": "「CUSUM：持續小偏離的累積監測」：指出allowance、threshold、初始化和警報規則。再回答：連續值2、k0.5、門檻5，採嚴格超過時第幾點報警？",
+      "example": "run_models.py"
+    },
+    {
+      "id": "087-change-points",
+      "group": "changes",
+      "title": "結構轉折、視窗與重新驗收",
+      "summary": "偵測到機制可能改變後，模型更新仍需有清楚、可追蹤的規則。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "changes",
+        "change-points"
+      ],
+      "visual": "timeseries-66",
+      "visualTask": "「結構轉折、視窗與重新驗收」：分開轉折首次出現、觀測後更新與長步長誤差。再回答：在完整測試資料上找到轉折216，能否把事件指標從早期原點就交給模型？"
+    },
+    {
+      "id": "088-causal-boundary",
+      "group": "changes",
+      "title": "中斷時間序列與反事實的因果界線",
+      "summary": "事件前後差異可以被模型描述，可信介入效果還需要額外設計。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "changes",
+        "causal-boundary"
+      ],
+      "visual": "timeseries-65",
+      "visualTask": "「中斷時間序列與反事實的因果界線」：先保留原始值與事件記錄，再決定清理、重估或另建模型。再回答：事件後觀察上升且分段迴歸係數顯著，是否已排除同期其他事件？"
+    },
+    {
+      "id": "089-data-contract",
+      "group": "engineering",
+      "title": "預測資料契約與可用欄位白名單",
+      "summary": "模型之前先保存時間、版本與語意，才能知道一個數字到底在預測什麼。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "engineering",
+        "data-contract"
+      ],
+      "visual": "timeseries-67",
+      "visualTask": "「預測資料契約與可用欄位白名單」：指出只有模型檔為何不足以重建回測。再回答：合成表中有真趨勢和轉折成分，為何訓練時仍應使用白名單？"
+    },
+    {
+      "id": "090-model-artifacts",
+      "group": "engineering",
+      "title": "模型封存、套件鎖版與重現",
+      "summary": "只保存一個模型檔，往往不足以重建當時預測。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "engineering",
+        "model-artifacts"
+      ],
+      "visual": "timeseries-68",
+      "visualTask": "「模型封存、套件鎖版與重現」：找出哪種重複是合法多原點，哪種是資料鍵衝突。再回答：同一組Ridge係數，為何漏掉標準化器或欄位順序仍可能預測錯誤？"
+    },
+    {
+      "id": "091-monitoring",
+      "group": "engineering",
+      "title": "部署監測、回退與延遲評分",
+      "summary": "結果尚未揭露時，不能拿它計算當下誤差；資料、模型和決策監測需分層。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "engineering",
+        "monitoring"
+      ],
+      "visual": "timeseries-69",
+      "visualTask": "「部署監測、回退與延遲評分」：指定誰能發動重估，以及重估需要重新通過哪些回測。再回答：正式模型在某原點失敗後回退到基準，評分時可否排除該原點？"
+    },
+    {
+      "id": "092-communication",
+      "group": "engineering",
+      "title": "如何報告預測與限制",
+      "summary": "一份好的報告應讓讀者知道數字的用途、資訊範圍，以及什麼會讓它失效。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "engineering",
+        "communication"
+      ],
+      "visual": "timeseries-69",
+      "visualTask": "「如何報告預測與限制」：指定誰能發動重估，以及重估需要重新通過哪些回測。再回答：只報「AI比基準準30%」，缺少哪些必要資訊？"
+    },
+    {
+      "id": "093-forecastbench",
+      "group": "project",
+      "title": "ForecastBench：已知生成機制與公平比較",
+      "summary": "用原創合成資料核對資訊、估計和預測，不把真值偷放進模型。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "project",
+        "forecastbench"
+      ],
+      "visual": "timeseries-70",
+      "visualTask": "「ForecastBench：已知生成機制與公平比較」：確認每個模型都在相同原點與12步長上比較。再回答：為何生成表保留真趨勢與轉折欄位，但模型不能直接使用？"
+    },
+    {
+      "id": "094-benchmark-selection",
+      "group": "project",
+      "title": "專題：驗證選模與鎖定後測試",
+      "summary": "先固定選擇準則，再看後續結果，避免把事後最佳誤稱事前決策。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "project",
+        "benchmark-selection"
+      ],
+      "visual": "timeseries-71",
+      "visualTask": "「專題：驗證選模與鎖定後測試」：指出排名和原始誤差；不要把同一組數字當成一般模型優劣。再回答：三折RMSE平均，和將三折所有平方誤差合併後開根號，是否必然相同？"
+    },
+    {
+      "id": "095-benchmark-audit",
+      "group": "project",
+      "title": "專題：轉折、覆蓋、步長與原始證據",
+      "summary": "保留失敗比只展示漂亮擬合，更能理解預測的實際界線。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "project",
+        "benchmark-audit"
+      ],
+      "visual": "timeseries-72",
+      "visualTask": "「專題：轉折、覆蓋、步長與原始證據」：比較h1到h12，並記住每點僅有四個原點誤差。再回答：原點215的區間完全漏覆蓋後，最誠實的報告是什麼？"
+    },
+    {
+      "id": "096-sources",
+      "group": "project",
+      "title": "版本、來源、實測與後續練習",
+      "summary": "經典定義、當日正式軟體與未執行方法分開記錄，讓課程可被更新與核對。",
+      "tags": [
+        "時間序列",
+        "預測",
+        "project",
+        "sources"
+      ],
+      "visual": "timeseries-70",
+      "visualTask": "「版本、來源、實測與後續練習」：確認每個模型都在相同原點與12步長上比較。再回答：課程引用當日正式版後，下一次更新可否只改版本號而不重跑？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "timeseries-01",
+      "title": "預測原點把資訊集與未知未來分開",
+      "file": "assets/figures/01.svg",
+      "alt": "時間線左側為原點以前可用資料，右側為尚未觀察的目標。",
+      "caption": "本圖是合成序列；右側數值只供事後評估，不能放入原點前的模型訓練。",
+      "readingTask": "先指出原點，再指出目標時刻，避免用未來數值建立當時特徵。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-02",
+      "title": "一步與多步需要明確的目標索引",
+      "file": "assets/figures/02.svg",
+      "alt": "固定原點47時，h1對48，h3對50，h12對59。",
+      "caption": "規則間隔資料才可直接用列號當步長；不規則觀察需另外定義。",
+      "readingTask": "逐一配對原點、步長與目標，區分日曆時間和樣本列數。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-03",
+      "title": "預測、異常監測與因果判斷有不同任務",
+      "file": "assets/figures/03.svg",
+      "alt": "三種任務比較預測未來、當下偏離與介入反事實。",
+      "caption": "可跨課閱讀因果推論；本課以預測與相依結構為主。",
+      "readingTask": "指出每一種問題需要什麼基準與哪些額外條件。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-04",
+      "title": "同一事件可能有不同發布與修訂時刻",
+      "file": "assets/figures/04.svg",
+      "alt": "事件0在時刻1初發布10，時刻4修訂12；原點2只能用10。",
+      "caption": "原創vintage表；as-of join需要事件鍵與發布時間兩者。",
+      "readingTask": "不要把最終修訂值回填到早期回測。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-05",
+      "title": "缺失不是零，也不等於序列中斷不存在",
+      "file": "assets/figures/05.svg",
+      "alt": "觀測1、2、缺失、缺失、5，保留時間位置。",
+      "caption": "模型是否能處理缺失與是否可忽略缺失機制，是不同問題。",
+      "readingTask": "分清沒有觀測、真實零值和不在營運時段。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-06",
+      "title": "彙總口徑決定總量、平均與曝光",
+      "file": "assets/figures/06.svg",
+      "alt": "相同四個時段的總量與平均不是相同單位。",
+      "caption": "不等曝光時，先合計分子分母再算率；不要對各格率直接等權平均。",
+      "readingTask": "核對時間格寬度、加總或平均、以及分母是否一致。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-07",
+      "title": "趨勢與季節性可同時存在",
+      "file": "assets/figures/07.svg",
+      "alt": "已知合成趨勢與週期12季節成分分開顯示。",
+      "caption": "生成成分只在合成世界可知；真資料分解依賴方法與邊界。",
+      "readingTask": "指出季節振幅、週期和趨勢斜率的不同角色。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-08",
+      "title": "相同月份的比較能看見季節樣式",
+      "file": "assets/figures/08.svg",
+      "alt": "週期12的合成季節曲線，兩年沿相同相位重疊。",
+      "caption": "真實季節型態可能隨時間改變；不是所有週期都是固定日曆季節。",
+      "readingTask": "把時間先轉為相位，再比較不同循環的振幅與形狀。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-09",
+      "title": "STL重建的是給定訓練區段的描述",
+      "file": "assets/figures/09.svg",
+      "alt": "實算前192期STL，三成分加總回原資料。",
+      "caption": "實算statsmodels STL；全段平滑描述不等於每個歷史時刻的單邊預測。",
+      "readingTask": "指出趨勢使用完整訓練區段，不能當作更早原點已知特徵。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-10",
+      "title": "對數回轉的中位數與平均通常不同",
+      "file": "assets/figures/10.svg",
+      "alt": "對數位置0固定，對數變異增加時平均大於中位數1。",
+      "caption": "解析lognormal例子，不代表任意模型都可用同一個偏差校正式。",
+      "readingTask": "指出誤差尺度與回轉後目標，避免把exp預測當成所有平均。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-11",
+      "title": "差分會改變資料與預測回轉所需歷史",
+      "file": "assets/figures/11.svg",
+      "alt": "原序列2、5、9、14，差分3、4、5；回轉從最後水準14開始。",
+      "caption": "差分減少可用長度，也改變模型的平均和不確定性語意。",
+      "readingTask": "分清水準、一次差分與未來差分，保留反轉所需端點。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-12",
+      "title": "過度差分可能製造負的短期相依",
+      "file": "assets/figures/12.svg",
+      "alt": "白噪音差分形成相鄰項共享同一誤差且符號相反。",
+      "caption": "解析MA例子：差分不是越多越平穩、越有利於預測。",
+      "readingTask": "用相鄰差分的共享項，解釋一階理論相關負0.5。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-13",
+      "title": "平穩AR1有波動，但均值與變異可固定",
+      "file": "assets/figures/13.svg",
+      "alt": "固定均值的AR1模擬，與確定趨勢對照。",
+      "caption": "平穩定義關於聯合或低階分布性質，不是曲線看起來水平的判斷。",
+      "readingTask": "不要把數值會動誤解為一定不平穩。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-14",
+      "title": "AR1與隨機漫步的預測變異有不同極限",
+      "file": "assets/figures/14.svg",
+      "alt": "AR1變異趨近有限值；隨機漫步變異隨步長線性增長。",
+      "caption": "只含創新誤差；估參與結構轉折可能增加真實預測不確定性。",
+      "readingTask": "比較創新變異相同時，長步長不確定性的差異。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-15",
+      "title": "白噪音與獨立常態不是同一個定義",
+      "file": "assets/figures/15.svg",
+      "alt": "均值零、固定變異與零自相關不保證任意高階獨立。",
+      "caption": "例如波動模型的原殘差可不相關，平方仍有相依。",
+      "readingTask": "指出哪些條件是白噪音，哪些是更強的機率模型。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-16",
+      "title": "ACF測量指定lag的線性關聯",
+      "file": "assets/figures/16.svg",
+      "alt": "理論AR1 phi0.7的自相關幾何衰減。",
+      "caption": "有限樣本、趨勢、季節與轉折都可能影響樣本圖。",
+      "readingTask": "指出樣本ACF只是估計，不是用單一尖峰證明模型階數。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-17",
+      "title": "PACF控制中間lag，和ACF回答不同問題",
+      "file": "assets/figures/17.svg",
+      "alt": "AR1的理論PACF只有lag1非零，MA1的ACF只有lag1非零。",
+      "caption": "MA符號依本課正號定義；軟體慣例需核對，不照圖名猜係數。",
+      "readingTask": "比較兩種圖何處截尾，並保留模型與有限樣本的差別。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-18",
+      "title": "殘差診斷檢查模型留下什麼結構",
+      "file": "assets/figures/18.svg",
+      "alt": "均值、相關、平方相關和時序穩定分開檢查。",
+      "caption": "殘差診斷不直接取代保留資料預測評估；也不是因果檢定。",
+      "readingTask": "指出Ljung-Box不拒絕，為何不能證明模型完全正確。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-19",
+      "title": "基準方法各自保留不同結構",
+      "file": "assets/figures/19.svg",
+      "alt": "最後值、整段平均和漂移在未來產生不同曲線。",
+      "caption": "簡單基準可能很強；複雜模型需在同一原點、步長與資訊下比較。",
+      "readingTask": "先問序列主結構，再選公平、可重現的比較基準。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-20",
+      "title": "季節naive重複最後一個完整週期",
+      "file": "assets/figures/20.svg",
+      "alt": "最後三點3、4、5依相位重複，不是只複製最後值。",
+      "caption": "季節週期需由領域與日曆定義；不可從全資料調出最有利的週期。",
+      "readingTask": "讓每個未來目標對應上一個季節的相位。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-21",
+      "title": "漂移不是任意加一條回歸趨勢",
+      "file": "assets/figures/21.svg",
+      "alt": "端點漂移由首末觀察之差除時間長度決定。",
+      "caption": "端點異常可能大幅影響漂移；其隨機漫步模型區間需另定義。",
+      "readingTask": "比較同樣最後值但不同首值時，長期外推如何改變。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-22",
+      "title": "MAE與RMSE對大誤差的敏感度不同",
+      "file": "assets/figures/22.svg",
+      "alt": "三個誤差0、0、9，MAE3而RMSE約5.196。",
+      "caption": "指標單位與原結果相同；比較不同序列尺度需合適標準化與權重。",
+      "readingTask": "指出平方誤差為何讓大偏離更有影響。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-23",
+      "title": "Pinball用不對稱代價評分分位數",
+      "file": "assets/figures/23.svg",
+      "alt": "分位q0.8時低估受較大權重，損失在零誤差處折線。",
+      "caption": "高分位不是額外偏保守的平均；應以相應分位數分數評估。",
+      "readingTask": "分清平均、條件中位數與高分位預測的決策目標。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-24",
+      "title": "區間評分同時處罰太寬與漏覆蓋",
+      "file": "assets/figures/24.svg",
+      "alt": "固定區間0至3，alpha0.2，真值超出後損失快速上升。",
+      "caption": "分數越低越好；覆蓋率、寬度及條件分群都應一起報告。",
+      "readingTask": "不要只報coverage而忽略極寬區間。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-25",
+      "title": "滾動原點保持訓練在驗證目標之前",
+      "file": "assets/figures/25.svg",
+      "alt": "每列有不同訓練截止，但都不能讀入該列預測目標。",
+      "caption": "時間索引採左閉右開；gap與發布延遲另由資訊可用性決定。",
+      "readingTask": "指出expanding與sliding共同遵守的時間邊界。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-26",
+      "title": "每個步長應有自己的保留誤差",
+      "file": "assets/figures/26.svg",
+      "alt": "同一原點的h1與h12共享未來路徑，不能當成獨立樣本。",
+      "caption": "特徵與模型重估範圍需重現實際部署，不隨機打散資料列。",
+      "readingTask": "先分步長再聚合；說明重疊預測誤差的相依性。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-27",
+      "title": "模型選擇用驗證期，測試期保留作最後稽核",
+      "file": "assets/figures/27.svg",
+      "alt": "資料先按時間劃分訓練、驗證與最終測試，再鎖定模型。",
+      "caption": "專題固定三個驗證原點；測試期只用於評估與分期診斷。",
+      "readingTask": "指出選模和報表每一步可讀哪一段。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-28",
+      "title": "回歸的未來設計列必須當時可取得",
+      "file": "assets/figures/28.svg",
+      "alt": "時間趨勢、季節sin/cos是已知日曆，未來實測氣溫則通常未知。",
+      "caption": "專題只使用可預先計算的時間與諧波，不偷用未來觀測。",
+      "readingTask": "將已知未來、自行預測及事後才知道的欄位分開。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-29",
+      "title": "Fourier項用少量參數表示平滑季節形狀",
+      "file": "assets/figures/29.svg",
+      "alt": "週期12的sin與cos形成不同相位的基底。",
+      "caption": "諧波階數只在訓練與驗證選；與AR誤差搭配時需分清兩層結構。",
+      "readingTask": "指出頻率、振幅與相位如何組成季節回歸。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-30",
+      "title": "回歸加AR誤差描述殘留時間相依",
+      "file": "assets/figures/30.svg",
+      "alt": "預測均值由已知設計列與當前誤差狀態合成。",
+      "caption": "預測回歸係數不是自動的介入效果；statsmodels不同類別的trend語意也需核對。",
+      "readingTask": "不要把單純加lagY與AR誤差模型視為相同參數化。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-31",
+      "title": "SES先預測，再用新值更新水準",
+      "file": "assets/figures/31.svg",
+      "alt": "alpha0.5時10、14、12的更新水準10、12、12。",
+      "caption": "參數可由訓練資料估計；本圖使用指定係數解釋更新機制。",
+      "readingTask": "分清看到本期結果前的fitted和看到後的level。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-32",
+      "title": "阻尼Holt讓長期趨勢逐步減弱",
+      "file": "assets/figures/32.svg",
+      "alt": "相同初始資料，phi1線性持續，phi0.8逐步平緩。",
+      "caption": "阻尼不是估計已知轉折；也不能無條件消除外推偏差。",
+      "readingTask": "辨識水平更新、趨勢更新與外推阻尼各自功能。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-33",
+      "title": "Holt-Winters實算加入趨勢與季節",
+      "file": "assets/figures/33.svg",
+      "alt": "專題使用訓練期估計加法趨勢和週期12季節成分。",
+      "caption": "這個入口回傳點預測；不把任意Holt-Winters擬合直接冒稱完整ETS分布。",
+      "readingTask": "核對原點以前的資料與該原點12步預測。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-34",
+      "title": "AR1係數同時決定均值回歸速度",
+      "file": "assets/figures/34.svg",
+      "alt": "最後值4、長期均值0，在不同phi下的條件均值。",
+      "caption": "平穩AR1要求絕對值小於1；常數項與長期均值需要換算。",
+      "readingTask": "比較負係數的交替與正係數的單調衰減。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-35",
+      "title": "MA1的ACF依本課正號定義計算",
+      "file": "assets/figures/35.svg",
+      "alt": "Y等於當期創新加theta乘前期創新；lag1為theta除以1加theta平方。",
+      "caption": "MA創新不是直接可觀察的原資料移動平均；兩者不能混用。",
+      "readingTask": "比較theta0.5和負0.5，注意參數符號慣例。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-36",
+      "title": "AR平穩與MA可逆都要檢查相應多項式根",
+      "file": "assets/figures/36.svg",
+      "alt": "AR1 phi0.7的根1.4286在單位圓外；phi1根位於邊界。",
+      "caption": "高階模型需檢查全部根；平穩和可逆分屬不同多項式。",
+      "readingTask": "先寫多項式再求根，不把係數與根顛倒。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-37",
+      "title": "隨機漫步水準預測平坦，區間仍會變寬",
+      "file": "assets/figures/37.svg",
+      "alt": "已知創新SD1，均值固定最後值，90%半寬隨平方根h增加。",
+      "caption": "常態創新和已知參數下的解析區間；不能直接外推到任意ARIMA。",
+      "readingTask": "避免把水平的點預測誤讀成確定不變。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-38",
+      "title": "季節差分與一般差分消去的結構不同",
+      "file": "assets/figures/38.svg",
+      "alt": "每12期重複的季節，在lag12差分中抵消；線性趨勢留下常數。",
+      "caption": "這是用於機制對照，兩條線的單位語意不同，不以高度判斷誤差。",
+      "readingTask": "解釋為何差分階數與季節階數分開命名。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-39",
+      "title": "SARIMA與動態回歸需以保留預測比較",
+      "file": "assets/figures/39.svg",
+      "alt": "同一原點與步長下，實算SARIMA和已知日曆的AR誤差回歸。",
+      "caption": "原始模型和條件90%區間都保存在下載CSV；未把測試成績拿來重新選模。",
+      "readingTask": "兩方法使用的結構不同，必須報清未來外生資訊。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-40",
+      "title": "Kalman增益平衡狀態不確定與量測雜訊",
+      "file": "assets/figures/40.svg",
+      "alt": "先驗變異1時，量測變異增加，對新觀測的權重下降。",
+      "caption": "增益的大小不是對資料品質的通用評分，取決於指定狀態模型。",
+      "readingTask": "區分量測變異R、狀態創新Q與估計不確定性P。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-41",
+      "title": "缺失時略過量測更新，但狀態仍向前傳播",
+      "file": "assets/figures/41.svg",
+      "alt": "實算局部水準模型在15和16缺失，過濾變異上升。",
+      "caption": "初始P0於第一格前經Q推進；只示範單變量Kalman，不是完整平滑器。",
+      "readingTask": "指出缺失格為何沒有創新，卻仍累積過程不確定性。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-42",
+      "title": "過濾與平滑使用的資訊截止不同",
+      "file": "assets/figures/42.svg",
+      "alt": "filter在t只使用至t；smoother可使用訓練區段之後資料。",
+      "caption": "本課核心實作單邊過濾；一般平滑與多維模型另由正式套件處理。",
+      "readingTask": "說明平滑後狀態為何不能直接當作當時的即時特徵。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-43",
+      "title": "VAR將自身與另一序列的lag一起考慮",
+      "file": "assets/figures/43.svg",
+      "alt": "合成二維模型的係數矩陣，第二序列可幫助預測第一。",
+      "caption": "降階VAR中還有同時創新協方差；Granger不等於介入效果。",
+      "readingTask": "分清交叉預測資訊與結構因果方向。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-44",
+      "title": "降階IRF是指定創新座標下的動態反應",
+      "file": "assets/figures/44.svg",
+      "alt": "二維合成VAR的第一個創新對各序列的估計反應。",
+      "caption": "未施加結構識別限制；正交衝擊還會依變數順序而改變。",
+      "readingTask": "指出lag0身份矩陣，並區分非正交與Cholesky正交。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-45",
+      "title": "共整合允許各水準不平穩而某組合平穩",
+      "file": "assets/figures/45.svg",
+      "alt": "宣告共同行走趨勢與平穩spread，兩水準共享長期關係。",
+      "caption": "專題VECM秩1由合成DGP指定；沒有冒稱已從真資料確認長期均衡。",
+      "readingTask": "不要為了做VAR就不加條件把所有水準都視為平穩。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-46",
+      "title": "週期12的正弦在頻率1除以12形成峰值",
+      "file": "assets/figures/46.svg",
+      "alt": "本課DFT periodogram對120點解析正弦的實算功率。",
+      "caption": "未作PSD平滑或峰值顯著性檢定；頻譜高峰也不保證未來季節固定。",
+      "readingTask": "核對頻率以每樣本循環表示，再轉換成時間週期。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-47",
+      "title": "不規則取樣與混疊需要先看時間尺度",
+      "file": "assets/figures/47.svg",
+      "alt": "每週取樣會讓不同高頻過程可能產生相同觀測點。",
+      "caption": "譜洩漏、窗函數與去趨勢亦會影響峰；可跨課閱讀訊號與系統。",
+      "readingTask": "先問取樣間隔與Nyquist範圍，再解讀頻率。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-48",
+      "title": "動態諧波回歸將季節基底和誤差動態分開",
+      "file": "assets/figures/48.svg",
+      "alt": "多季節可增加不同週期的諧波，但必須避免重複與秩問題。",
+      "caption": "未執行TBATS或Prophet；本課實算明列Fourier加AR1誤差模型。",
+      "readingTask": "分別指出已知未來基底與需由觀測更新的誤差。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-49",
+      "title": "GARCH讓大的殘差提高後續條件變異",
+      "file": "assets/figures/49.svg",
+      "alt": "指定GARCH在一次大殘差後的變異路徑。",
+      "caption": "原始殘差不相關不代表平方殘差沒有相依；這裡沒有估價或投資建議。",
+      "readingTask": "辨識輸出的h是在看到本期創新之前還是之後。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-50",
+      "title": "GARCH多步變異回到長期均衡",
+      "file": "assets/figures/50.svg",
+      "alt": "指定alpha加beta小於1，遠期變異回到omega除以1減持續性。",
+      "caption": "這是零均值創新模型；均值有動態時，結果預測變異需另外處理。",
+      "readingTask": "比較短期衝擊與長期無條件變異。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-51",
+      "title": "arch9實算保留參數與收斂狀態",
+      "file": "assets/figures/51.svg",
+      "alt": "原創1200點GARCH資料估計後的12步條件變異。",
+      "caption": "只在合成零均值常態GARCH示範；Student-t或EGARCH區間不能照搬。",
+      "readingTask": "檢查參數範圍、創新尺度與收斂，再談預測。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-52",
+      "title": "lag特徵的索引從可用原點向後取",
+      "file": "assets/figures/52.svg",
+      "alt": "原點2、h2預測目標4，lag1特徵是原點值2，不是目標前一格3。",
+      "caption": "核心lag_rows定義lag1為原點目前值；請勿和目標時刻的shift定義混用。",
+      "readingTask": "分清相對原點的lag與相對目標的lag。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-53",
+      "title": "遞迴與直接多步預測需公平對齊標籤",
+      "file": "assets/figures/53.svg",
+      "alt": "遞迴用自己的前一步預測，直接法每個h有自己的標籤。",
+      "caption": "本課Ridge和forest專題採遞迴；未假造直接法或深度模型已訓練。",
+      "readingTask": "指出哪條路會累積預測輸入誤差，哪條需多個模型。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-54",
+      "title": "樹模型常難外推超出訓練數值範圍",
+      "file": "assets/figures/54.svg",
+      "alt": "同一原點的Ridge與forest實算12步預測。",
+      "caption": "每個原點重新以過去資料訓練；數值結果不是所有資料上的模型排名。",
+      "readingTask": "比較模型函數族、趨勢外推與lag遞迴；不預設必定哪個勝。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-55",
+      "title": "Conformal校準的秩有樣本數修正",
+      "file": "assets/figures/55.svg",
+      "alt": "9個誤差分數、alpha0.2時，修正秩8，半寬取第8個分數。",
+      "caption": "一般時間序列不具自動exchangeability；需另驗時序假設和分期覆蓋。",
+      "readingTask": "說明小樣本高覆蓋可能需要無限界，而不是悄悄改成最大值。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-56",
+      "title": "區塊重抽保留短段內的相鄰關係",
+      "file": "assets/figures/56.svg",
+      "alt": "原序列0至11以長度3的循環區塊重抽。",
+      "caption": "區塊長度需要理論與驗證；一次重抽不是已校準的預測區間。",
+      "readingTask": "指出區塊內維持順序，區塊邊界仍會切斷相依。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-57",
+      "title": "條件區間的分期覆蓋可能受轉折破壞",
+      "file": "assets/figures/57.svg",
+      "alt": "專題dynamic條件90%區間在不同原點的實際覆蓋。",
+      "caption": "只有4折、每折12點；此覆蓋不是全體或條件覆蓋已獲保證。",
+      "readingTask": "把樣本少、模型假設和結構轉折放進解讀。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-58",
+      "title": "加總結構要求預測彼此一致",
+      "file": "assets/figures/58.svg",
+      "alt": "總量必須等於兩個子序列；獨立模型可產生不一致。",
+      "caption": "層級結構和分組交叉結構不同；共用的加總矩陣需明列。",
+      "readingTask": "核對總量100和子量60、50的差距。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-59",
+      "title": "指定對角W的投影把不一致分配到各層",
+      "file": "assets/figures/59.svg",
+      "alt": "基礎100、60、50，變異權重4、1、1，調和後106.667、58.333、48.333。",
+      "caption": "本課解析對角W示範；未宣稱已估完整MinT共變異矩陣。",
+      "readingTask": "確認新總量等於新子量和，再解釋權重。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-60",
+      "title": "分位數通常不能直接加總成總量分位數",
+      "file": "assets/figures/60.svg",
+      "alt": "子序列的個別分位數相加，通常不是總和的同分位數。",
+      "caption": "概率調和還需保留跨序列和跨步長相依；不可只校準每一列。",
+      "readingTask": "區分樣本路徑加總和分位數逐欄相加。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-61",
+      "title": "計數模型需看曝光、零值與過度離散",
+      "file": "assets/figures/61.svg",
+      "alt": "Poisson條件均值等於條件變異；NB2允許更大的變異。",
+      "caption": "解析計數尺度；本課未在專題擬合完整動態Poisson或負二項模型。",
+      "readingTask": "辨識平均率、曝光與計數方差，避免對零值直接取對數。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-62",
+      "title": "間歇需求要分開非零大小與等待間隔",
+      "file": "assets/figures/62.svg",
+      "alt": "零、零、4、零、零、零、6、零、3，Croston分別更新大小和間隔。",
+      "caption": "Croston不是完整概率模型；需求消失時TSB另更新每期發生率，需不同定義。",
+      "readingTask": "指出零值期間哪些狀態更新，並比較SBA修正。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-63",
+      "title": "日曆的一天不一定有24小時曝光",
+      "file": "assets/figures/63.svg",
+      "alt": "夏令時切換下，當地一天可能23或25小時。",
+      "caption": "本地日界不等於固定24小時；時區規則需跟資料版本一起保存。",
+      "readingTask": "指出UTC儲存、當地日曆彙總與曝光分母的差別。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-64",
+      "title": "CUSUM累積小而持續的同方向偏離",
+      "file": "assets/figures/64.svg",
+      "alt": "固定正常平均0，資料由0轉為2，單邊統計逐步跨門檻。",
+      "caption": "本圖沒有校準平均誤警間隔；監測警報不是機制或因果證明。",
+      "readingTask": "指出allowance、threshold、初始化和警報規則。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-65",
+      "title": "單次離群與永久水準轉折需要不同處理",
+      "file": "assets/figures/65.svg",
+      "alt": "同一基準下，單一尖峰與持續位移的殘差形狀不同。",
+      "caption": "不要把難預測的事件從測試資料刪除後，宣稱原系統的預測更可靠。",
+      "readingTask": "先保留原始值與事件記錄，再決定清理、重估或另建模型。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-66",
+      "title": "轉折後的誤差要按原點分期檢查",
+      "file": "assets/figures/66.svg",
+      "alt": "專題dynamic各測試折RMSE，216起有指定水準轉折。",
+      "caption": "原點215尚未看見216的轉折；原點227已看見部分轉折資料。",
+      "readingTask": "分開轉折首次出現、觀測後更新與長步長誤差。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-67",
+      "title": "可重現預測要同時保存資料與模型版本",
+      "file": "assets/figures/67.svg",
+      "alt": "事件時間、發布時間、訓練截止、模型版本和輸出步長共同構成紀錄。",
+      "caption": "本專題保存程式與原始輸出雜湊；不把雜湊當成模型有效性的證明。",
+      "readingTask": "指出只有模型檔為何不足以重建回測。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-68",
+      "title": "評估表應保留origin、target與horizon",
+      "file": "assets/figures/68.svg",
+      "alt": "同一目標可由不同原點預測，必須保持辨識鍵。",
+      "caption": "若另外有series_id與quantile，也需納入鍵及完整性檢查。",
+      "readingTask": "找出哪種重複是合法多原點，哪種是資料鍵衝突。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-69",
+      "title": "上線監測同時看資料、誤差和決策代價",
+      "file": "assets/figures/69.svg",
+      "alt": "輸入延遲、失敗率、分期誤差與區間校準分開記錄。",
+      "caption": "範例以本機檔案重算；沒有宣稱建置真實排程或線上服務。",
+      "readingTask": "指定誰能發動重估，以及重估需要重新通過哪些回測。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-70",
+      "title": "ForecastBench固定三個驗證與四個測試原點",
+      "file": "assets/figures/70.svg",
+      "alt": "240期合成資料使用120、144、168長度驗證；192、204、216、228作測試。",
+      "caption": "採擴增訓練歷史；最終測試評估包含每次新原點前已觀察的結果。",
+      "readingTask": "確認每個模型都在相同原點與12步長上比較。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-71",
+      "title": "驗證排名保留真正實算結果",
+      "file": "assets/figures/71.svg",
+      "alt": "11種方法的三折平均RMSE，只用驗證期排序。",
+      "caption": "排名只屬本合成DGP與固定候選設定，未搜尋所有參數或調整種子挑冠軍。",
+      "readingTask": "指出排名和原始誤差；不要把同一組數字當成一般模型優劣。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    },
+    {
+      "id": "timeseries-72",
+      "title": "按步長報告可看見平均成績掩蓋的差異",
+      "file": "assets/figures/72.svg",
+      "alt": "驗證所選方法與季節naive在四個測試原點的步長RMSE。",
+      "caption": "沒有以最終測試重選方法；每個原點／方法／步長的原始預測可下載。",
+      "readingTask": "比較h1到h12，並記住每點僅有四個原點誤差。",
+      "source": "本課原創時間圖、解析模型或ForecastBench合成實算；不是真實業務觀測或因果效果證據。"
+    }
+  ]
+}
