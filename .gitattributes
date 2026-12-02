@@ -22,3 +22,5 @@ signals-systems/examples/verification/* -text
 causal-inference/examples/verification/* -text whitespace=cr-at-eol
 
 time-series/examples/verification/* -text whitespace=cr-at-eol
+
+personal-finance/examples/verification/* -text whitespace=cr-at-eol

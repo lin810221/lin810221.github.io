@@ -1,0 +1,1774 @@
+{
+  "slug": "personal-finance",
+  "title": "個人理財與財務規劃完整教學",
+  "shortTitle": "個人理財與財務規劃",
+  "updated": "2026-12-02",
+  "baseline": "生活目標、現金流與風險",
+  "footerLabel": "THE PERSONAL FINANCE FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    "reports",
+    ".runtime"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "study/financial-plan.md",
+    "study/templates/balance-sheet.csv",
+    "study/templates/monthly-budget.csv",
+    "study/templates/goals.csv",
+    "study/templates/policy-review.csv",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 40,
+  "searchHint": "搜尋 預算、複利、房貸、保險、稅務、配置、退休與防詐…",
+  "groups": [
+    {
+      "id": "purpose",
+      "number": "01",
+      "title": "金錢、生活與規劃順序",
+      "description": "先說明想守住的生活，再安排資源。"
+    },
+    {
+      "id": "snapshot",
+      "number": "02",
+      "title": "資產負債與財務盤點",
+      "description": "把存量、流量、價值與可動用性分清楚。"
+    },
+    {
+      "id": "budget",
+      "number": "03",
+      "title": "預算、帳單與不規則收入",
+      "description": "讓月平均與實際付款日都能運作。"
+    },
+    {
+      "id": "time-value",
+      "number": "04",
+      "title": "複利、通膨與金錢時間價值",
+      "description": "每個利率都要對應期間、費用與購買力。"
+    },
+    {
+      "id": "banking",
+      "number": "05",
+      "title": "銀行、支付與存款保障",
+      "description": "辨識帳戶、金融商品與保障邊界。"
+    },
+    {
+      "id": "resilience",
+      "number": "06",
+      "title": "緊急預備金與收入中斷",
+      "description": "用自己的支出與情境決定緩衝。"
+    },
+    {
+      "id": "debt",
+      "number": "07",
+      "title": "信用、債務與還款規劃",
+      "description": "比較總成本，核對還款現金流。"
+    },
+    {
+      "id": "housing",
+      "number": "08",
+      "title": "住房與大型消費決策",
+      "description": "一起算頭期、持有、退出與生活彈性。"
+    },
+    {
+      "id": "insurance",
+      "number": "09",
+      "title": "保險與風險移轉",
+      "description": "由損失缺口讀到條款與理賠。"
+    },
+    {
+      "id": "tax",
+      "number": "10",
+      "title": "台灣稅務與制度年度",
+      "description": "所得年度、申報年度與適用身分分開。"
+    },
+    {
+      "id": "investing",
+      "number": "11",
+      "title": "投資工具、報酬與成本",
+      "description": "先懂持有什麼，再比較費用和風險。"
+    },
+    {
+      "id": "allocation",
+      "number": "12",
+      "title": "風險承受與資產配置",
+      "description": "期限、能力、意願與分散共同決定配置。"
+    },
+    {
+      "id": "execution",
+      "number": "13",
+      "title": "投入、再平衡與投資紀律",
+      "description": "把策略寫成可執行的規則。"
+    },
+    {
+      "id": "goals",
+      "number": "14",
+      "title": "教育、購屋與多目標取捨",
+      "description": "由支出日期反推需要的儲蓄。"
+    },
+    {
+      "id": "retirement",
+      "number": "15",
+      "title": "退休收入與提領規劃",
+      "description": "分清勞保、勞退、通膨與報酬順序。"
+    },
+    {
+      "id": "family",
+      "number": "16",
+      "title": "家庭、照護與資產交接",
+      "description": "把關係、責任與文件納入財務安排。"
+    },
+    {
+      "id": "behavior",
+      "number": "17",
+      "title": "行為財務與消費選擇",
+      "description": "替容易失誤的時刻預先設計規則。"
+    },
+    {
+      "id": "protection",
+      "number": "18",
+      "title": "防詐、顧問與消費權益",
+      "description": "從資訊查核走到申訴與證據保存。"
+    },
+    {
+      "id": "scenarios",
+      "number": "19",
+      "title": "情境壓力與定期檢視",
+      "description": "讓方案在不利條件下也能被檢查。"
+    },
+    {
+      "id": "plan",
+      "number": "20",
+      "title": "一份可執行的財務計畫",
+      "description": "用三個虛構家庭完成盤點、方案與追蹤。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-purpose",
+      "group": "purpose",
+      "title": "理財先問：你想讓金錢支持什麼",
+      "summary": "理財是把有限資源分配給生活目標，投資只是其中一項工具。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "purpose"
+      ],
+      "visual": "finance-01",
+      "visualTask": "先讀「財務規劃從生活目標走到可檢查行動」。用一個生活目標依序指出需要哪些資料與行動。把觀察用來回答：把「三年後有更多錢」改寫成一個可檢查的目標。"
+    },
+    {
+      "id": "002-tradeoffs",
+      "group": "purpose",
+      "title": "機會成本、限制與優先順序",
+      "summary": "同一筆資金無法同時支援所有目標，先看限制再比較方案。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "purpose"
+      ],
+      "visual": "finance-02",
+      "visualTask": "先讀「同一筆一萬元不能同時支付所有用途」。先指出必要底線，再選一個可調整目標。把觀察用來回答：現有一萬元，還債與出遊如何比較？"
+    },
+    {
+      "id": "003-life-stages",
+      "group": "purpose",
+      "title": "人生階段、收入與財務責任",
+      "summary": "相同年齡的人可能有完全不同的家戶責任和可承擔風險。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "purpose"
+      ],
+      "visual": "finance-03",
+      "visualTask": "先讀「規劃輸入是家庭責任，不只是年齡」。指出哪個差異會改變緩衝與配置能力。把觀察用來回答：為何同齡朋友的資產配置不能直接複製？"
+    },
+    {
+      "id": "004-planning-map",
+      "group": "purpose",
+      "title": "規劃地圖與本課使用方式",
+      "summary": "先完成一份能維護的財務盤點，再逐步加入制度、風險與情境。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "purpose"
+      ],
+      "visual": "finance-03",
+      "visualTask": "先讀「規劃輸入是家庭責任，不只是年齡」。指出哪個差異會改變緩衝與配置能力。把觀察用來回答：從課程畢業時應有哪些文件？"
+    },
+    {
+      "id": "005-balance-sheet",
+      "group": "snapshot",
+      "title": "資產、負債與淨值：同一天的快照",
+      "summary": "淨值描述財務存量，不等於可以隨時拿來付款的現金。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "snapshot"
+      ],
+      "visual": "finance-04",
+      "visualTask": "先讀「淨值與可用現金回答不同問題」。分開指出可付款的現金與總體淨值。把觀察用來回答：房屋一千萬、房貸七百萬，是否有三百萬現金？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "006-stocks-flows",
+      "group": "snapshot",
+      "title": "現金流、存量與內部轉帳",
+      "summary": "花費、儲蓄、還本金與資產價格變化，對不同表格的影響並不相同。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "snapshot"
+      ],
+      "visual": "finance-05",
+      "visualTask": "先讀「內部轉帳不會創造家庭新收入」。追蹤兩個帳戶的一出一入，分清家庭與單帳戶範圍。把觀察用來回答：轉五千元到自己的另一個帳戶，家庭收入是否增加？"
+    },
+    {
+      "id": "007-financial-ratios",
+      "group": "snapshot",
+      "title": "儲蓄率、負債負擔與流動性",
+      "summary": "比率先寫分母與用途，不把單一門檻當成所有人的及格線。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "snapshot"
+      ],
+      "visual": "finance-06",
+      "visualTask": "先讀「相同淨值可以有不同付款能力」。指出需要下月用錢時不能直接視為現金的部分。把觀察用來回答：收入為零而仍從舊存款投入基金，儲蓄率可寫成很高嗎？"
+    },
+    {
+      "id": "008-records",
+      "group": "snapshot",
+      "title": "財務資料、估值誤差與隱私",
+      "summary": "有來源、可對帳且不過度蒐集，比做一張精美卻不可信的總表更重要。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "snapshot"
+      ],
+      "visual": "finance-06",
+      "visualTask": "先讀「相同淨值可以有不同付款能力」。指出需要下月用錢時不能直接視為現金的部分。把觀察用來回答：信用卡繳款時又記一次餐費，會發生什麼事？"
+    },
+    {
+      "id": "009-budget-methods",
+      "group": "budget",
+      "title": "預算不是懲罰：替每筆資源安排用途",
+      "summary": "比例法、信封法與零基預算都是工具，能持續執行才有意義。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "budget"
+      ],
+      "visual": "finance-07",
+      "visualTask": "先讀「每月預算先把用途加總再看剩餘」。核對分配總額與未分配二千元。把觀察用來回答：零基預算把一萬元安排到緊急預備金，是否表示這一萬元要花掉？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "010-bill-calendar",
+      "group": "budget",
+      "title": "帳單日曆與現金流時間差",
+      "summary": "月總額有剩餘，也可能在發薪前出現付款缺口。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "budget"
+      ],
+      "visual": "finance-08",
+      "visualTask": "先讀「月底有剩餘，月初仍可能先缺現金」。找出首次負餘額與最低點，不只看月底。把觀察用來回答：本月淨收入一萬元，為何仍可能被扣款失敗？"
+    },
+    {
+      "id": "011-irregular-income",
+      "group": "budget",
+      "title": "不規則收入、獎金與接案預算",
+      "summary": "把可承諾的固定生活與尚未實現的收入分開安排。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "budget"
+      ],
+      "visual": "finance-09",
+      "visualTask": "先讀「年費準備要按剩餘可存次數」。指出第六次存入必須早於付款，否則次數需重算。把觀察用來回答：今年營收一百萬，可以全部作為家庭預算收入嗎？"
+    },
+    {
+      "id": "012-annual-expenses",
+      "group": "budget",
+      "title": "年度支出、沉澱基金與預算復盤",
+      "summary": "可預見的不規則費用，應在平常月份逐步準備。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "budget"
+      ],
+      "visual": "finance-09",
+      "visualTask": "先讀「年費準備要按剩餘可存次數」。指出第六次存入必須早於付款，否則次數需重算。把觀察用來回答：年費六萬，三個月後到期，已留一萬五，還能存三次，需每次存多少？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "013-compound",
+      "group": "time-value",
+      "title": "單利、複利與有效利率",
+      "summary": "先確定計息期間與複利方式，才知道利率數字代表什麼。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "time-value"
+      ],
+      "visual": "finance-10",
+      "visualTask": "先讀「複利與持續費用多年後逐步拉開」。比較本金、費前成長及費後差距。把觀察用來回答：月報酬1%可直接說年報酬12%嗎？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "014-present-value",
+      "group": "time-value",
+      "title": "現值、年金與付款時點",
+      "summary": "不同時間的金額要先放在同一日期比較。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "time-value"
+      ],
+      "visual": "finance-11",
+      "visualTask": "先讀「越晚才收到的同額現金，現值越低」。同時指出金額與收到日期，勿把折現率當保證報酬。把觀察用來回答：兩年年金的第一筆是今天支付，能否直接使用兩次期末付款公式？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "015-inflation",
+      "group": "time-value",
+      "title": "通膨、購買力與實質報酬",
+      "summary": "資產金額增加，購買力仍可能下降。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "time-value"
+      ],
+      "visual": "finance-12",
+      "visualTask": "先讀「本金、月投入與通膨要用一致期間」。說明名目增加為何不等於相同幅度購買力增加。把觀察用來回答：預期投資3%、通膨4%，財富是否一定在實質增加？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "016-saving-goal",
+      "group": "time-value",
+      "title": "定期儲蓄、目標金額與投入時點",
+      "summary": "由可負擔的投入與期限反推目標，不靠提高假設報酬製造可行性。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "time-value"
+      ],
+      "visual": "finance-12",
+      "visualTask": "先讀「本金、月投入與通膨要用一致期間」。說明名目增加為何不等於相同幅度購買力增加。把觀察用來回答：一年需十二萬，已有六萬，每月存三千、零報酬，年底缺多少？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "017-accounts",
+      "group": "banking",
+      "title": "帳戶與支付工具：每個工具負責什麼",
+      "summary": "先分清存款、付款管道與投資，再決定帳戶怎麼安排。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "banking"
+      ],
+      "visual": "finance-13",
+      "visualTask": "先讀「存款保障按人與同一要保機構歸戶」。先合併同機構帳戶，再分開額度內與超額。把觀察用來回答：手機錢包裡顯示的餘額，都能直接視為一般銀行存款嗎？"
+    },
+    {
+      "id": "018-deposit-insurance",
+      "group": "banking",
+      "title": "台灣存款保險：按人與機構歸戶",
+      "summary": "同一家要保機構開多個帳戶，不會自動增加一般存款保障上限。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "banking"
+      ],
+      "visual": "finance-14",
+      "visualTask": "先讀「只還少量款項時，本金下降得較慢」。分清支付金額與真正減少的本金。把觀察用來回答：同銀行兩個分行各存兩百萬，一般歸戶保障是否四百萬？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "019-credit-cards",
+      "group": "banking",
+      "title": "信用卡、最低應繳與分期",
+      "summary": "最低應繳是契約要求的一部分，不代表其餘金額不再產生成本。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "banking"
+      ],
+      "visual": "finance-15",
+      "visualTask": "先讀「外幣賺利息，換回本幣仍可能虧損」。找到本幣總報酬轉負的位置，辨識匯率方向。把觀察用來回答：月利息三百、付一千、沒有新增消費，本金下降多少？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "020-currency",
+      "group": "banking",
+      "title": "外幣、換匯與實際到手成本",
+      "summary": "較高外幣利率，仍可能被匯率與交易成本抵銷。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "banking"
+      ],
+      "visual": "finance-15",
+      "visualTask": "先讀「外幣賺利息，換回本幣仍可能虧損」。找到本幣總報酬轉負的位置，辨識匯率方向。把觀察用來回答：外幣存款賺4%，匯率換回本幣少8%，能否說仍賺4%？"
+    },
+    {
+      "id": "021-emergency-target",
+      "group": "resilience",
+      "title": "預備金：從必要缺口反推",
+      "summary": "預備金的大小要回答「什麼衝擊、需要撐多久」，而不是背一個月數。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "resilience"
+      ],
+      "visual": "finance-16",
+      "visualTask": "先讀「同一預備金能撐多久，取決於必要月缺口」。指出立即支出與後續月缺口，找出四點五個月。把觀察用來回答：必要支出三萬、可靠收入一萬，六個月加一次費用三萬，需多少？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "022-runway",
+      "group": "resilience",
+      "title": "現金可支撐時間與負餘額",
+      "summary": "可支撐幾個月是情境結果，不能用信用額度假裝現金充足。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "resilience"
+      ],
+      "visual": "finance-17",
+      "visualTask": "先讀「共同衝擊比只看正常收支更嚴格」。找出衝擊情境首次不足月份，保留壞結果。把觀察用來回答：現金一萬、立即支出兩萬，即使每月收入夠生活，是否沒有問題？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "023-income-shock",
+      "group": "resilience",
+      "title": "失業、病假與多重收入中斷",
+      "summary": "把收入減少和支出增加放在同一情境，才能看見共同風險。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "resilience"
+      ],
+      "visual": "finance-18",
+      "visualTask": "先讀「日常緩衝、已知專款與緊急金用途不同」。把房租扣款日、年繳保費、失業分到對應層次。把觀察用來回答：為何全年收入足夠，仍要逐月壓力測試？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "024-reserve-policy",
+      "group": "resilience",
+      "title": "預備金、專款與補回規則",
+      "summary": "一筆現金只能被分配一次，規則要在需要用錢以前寫好。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "resilience"
+      ],
+      "visual": "finance-18",
+      "visualTask": "先讀「日常緩衝、已知專款與緊急金用途不同」。把房租扣款日、年繳保費、失業分到對應層次。把觀察用來回答：銀行有二十萬，其中學費八萬、稅款三萬，最多還有多少可另列緩衝？"
+    },
+    {
+      "id": "025-borrowing-cost",
+      "group": "debt",
+      "title": "借款利率、費用與現金流成本",
+      "summary": "契約利率、法定揭露指標和自行計算的年化成本，必須標清口徑。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "debt"
+      ],
+      "visual": "finance-19",
+      "visualTask": "先讀「固定月付中利息逐漸減少，本金逐漸增加」。核對每期付款中本金與利息角色。把觀察用來回答：名義借十萬、先扣三千、年底還十一萬，單期一年成本是多少？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "026-amortization",
+      "group": "debt",
+      "title": "本息攤還、還本金與剩餘餘額",
+      "summary": "固定月付裡，本金與利息的比例會隨餘額改變。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "debt"
+      ],
+      "visual": "finance-20",
+      "visualTask": "先讀「額外還本金可減少剩餘餘額與後續利息」。比較兩條餘額路徑與清償時間。把觀察用來回答：付一萬元，其中利息兩千，債務餘額應下降多少？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "027-debt-priority",
+      "group": "debt",
+      "title": "債務雪崩、雪球與可執行的清償",
+      "summary": "同時守住必要付款，再安排額外本金的優先順序。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "debt"
+      ],
+      "visual": "finance-21",
+      "visualTask": "先讀「相同總付款，先扣費會提高實際借款成本」。以真正取得資金當分母，勿只看名義本金。把觀察用來回答：要公平比較兩種清償法，至少要控制哪些條件？"
+    },
+    {
+      "id": "028-refinancing",
+      "group": "debt",
+      "title": "轉貸、整合與保證責任",
+      "summary": "新的貸款可能改變成本、期限與風險，不會讓原本義務憑空消失。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "debt"
+      ],
+      "visual": "finance-21",
+      "visualTask": "先讀「相同總付款，先扣費會提高實際借款成本」。以真正取得資金當分母，勿只看名義本金。把觀察用來回答：月付從一萬降八千，但期限加倍，可以直接算每月省兩千嗎？"
+    },
+    {
+      "id": "029-home-affordability",
+      "group": "housing",
+      "title": "購屋能力：頭期、月付與持有緩衝",
+      "summary": "銀行願意貸款，和家庭能長期維持生活，是兩個不同問題。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "housing"
+      ],
+      "visual": "finance-22",
+      "visualTask": "先讀「利率升高時，同額餘額的月付增加」。比較年名目2%與4%的付款，連到家庭現金流。把觀察用來回答：頭期正好三百萬，有三百萬現金就代表可買嗎？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "030-floating-rates",
+      "group": "housing",
+      "title": "浮動利率、寬限期與收入壓力",
+      "summary": "把利率調整後和寬限結束後的付款放進同一張時間表。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "housing"
+      ],
+      "visual": "finance-23",
+      "visualTask": "先讀「租買比較的結論會隨房價情境改變」。找出房價假設改變時差額是否反轉。把觀察用來回答：利率調整時，應用原始本金還是當時餘額重算月付？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "031-rent-buy",
+      "group": "housing",
+      "title": "租屋與買房：用相同起點比較",
+      "summary": "租買比較必須一起算資金機會成本、期末資產與不同生活條件。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "housing"
+      ],
+      "visual": "finance-24",
+      "visualTask": "先讀「總持有成本避免把貸款本金算兩次」。將折舊與其他費用相加，說明為何不再加貸款本金。把觀察用來回答：租屋方案保留的頭期資金為何要計入比較？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "032-large-purchases",
+      "group": "housing",
+      "title": "汽車、耐久財與總持有成本",
+      "summary": "低月付可能把成本藏在期限、尾款與後續維護裡。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "housing"
+      ],
+      "visual": "finance-24",
+      "visualTask": "先讀「總持有成本避免把貸款本金算兩次」。將折舊與其他費用相加，說明為何不再加貸款本金。把觀察用來回答：已用買價減殘值計折舊，再加全部貸款本金會怎樣？"
+    },
+    {
+      "id": "033-risk-transfer",
+      "group": "insurance",
+      "title": "保險：先看損失與承受能力",
+      "summary": "保險的主要工作是移轉難以自行承擔的風險，不是把所有支出都變成理賠。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "insurance"
+      ],
+      "visual": "finance-25",
+      "visualTask": "先讀「平均損失小，不代表家庭承擔得起尾端損失」。分清機率加權平均與單次真正可能承受的金額。把觀察用來回答：事件機率1%、損失一百萬，平均損失一萬，為何不代表只需存一萬？"
+    },
+    {
+      "id": "034-life-insurance",
+      "group": "insurance",
+      "title": "壽險需求與家庭支持缺口",
+      "summary": "保額從未來支持需求出發，不直接用年薪倍數替所有家庭下結論。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "insurance"
+      ],
+      "visual": "finance-26",
+      "visualTask": "先讀「支持年數越長，壽險需求可能越高」。檢查支持、債務與資源是否重複計算。把觀察用來回答：已把房貸全額列入死亡後清償需求，生活費又含原房貸月付，問題在哪？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "035-medical-disability",
+      "group": "insurance",
+      "title": "醫療、失能與長期照護的不同缺口",
+      "summary": "醫療帳單、收入損失與照護需求，並不一定由同一種保障處理。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "insurance"
+      ],
+      "visual": "finance-27",
+      "visualTask": "先讀「理賠後自付額與先行墊款不是同一需求」。指出付款前需要八萬現金，而非只準備最後三萬。把觀察用來回答：最終自付三萬，為何仍可能需要先準備八萬？"
+    },
+    {
+      "id": "036-policy-review",
+      "group": "insurance",
+      "title": "保單整理、解約價值與銷售利益",
+      "summary": "先看契約和保障，再決定新增、調整或退出。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "insurance"
+      ],
+      "visual": "finance-27",
+      "visualTask": "先讀「理賠後自付額與先行墊款不是同一需求」。指出付款前需要八萬現金，而非只準備最後三萬。把觀察用來回答：保額一百萬，是否可在資產表直接填一百萬？"
+    },
+    {
+      "id": "037-tax-years",
+      "group": "tax",
+      "title": "台灣稅務：先確認身分與所得年度",
+      "summary": "查核日、所得年度、申報年度與公告日是四個不同時間點。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "tax"
+      ],
+      "visual": "finance-28",
+      "visualTask": "先讀「所得年度與申報年度要分開標記」。將公告日、所得年與申報年逐一配對。把觀察用來回答：2026-12公告116年度金額，通常對應哪年所得、哪年申報？"
+    },
+    {
+      "id": "038-progressive-tax",
+      "group": "tax",
+      "title": "累進稅率：只有落入該段的金額用該段率",
+      "summary": "進到較高級距，不表示所有所得都按最高那一率重新課稅。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "tax"
+      ],
+      "visual": "finance-29",
+      "visualTask": "先讀「累進稅是分段加總，不是全部乘最高率」。看斜率在界線變化，總稅額本身連續。把觀察用來回答：115年度淨所得一百萬，是否直接繳十二萬元？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "039-deductions",
+      "group": "tax",
+      "title": "免稅、扣除、抵減與基本生活費差額",
+      "summary": "名字相近的項目作用在不同階段，不能全部直接從稅額扣掉。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "tax"
+      ],
+      "visual": "finance-30",
+      "visualTask": "先讀「扣除與抵減作用在不同階段」。找出先減稅基與後減稅額的位置。把觀察用來回答：「扣除一萬元」和「稅額抵減一萬元」一定一樣嗎？"
+    },
+    {
+      "id": "040-tax-records",
+      "group": "tax",
+      "title": "預扣、投資所得與稅務準備",
+      "summary": "把預先繳的錢、真正稅額與到期現金分開管理。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "tax"
+      ],
+      "visual": "finance-30",
+      "visualTask": "先讀「扣除與抵減作用在不同階段」。找出先減稅基與後減稅額的位置。把觀察用來回答：券商已扣某項稅款，能否直接認定不用再查申報？"
+    },
+    {
+      "id": "041-asset-classes",
+      "group": "investing",
+      "title": "現金、債券、股票與基金持有什麼",
+      "summary": "金融工具的名稱只是入口，真正風險來自其資產、契約與結構。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "investing"
+      ],
+      "visual": "finance-31",
+      "visualTask": "先讀「配息高不代表總報酬高」。將價格、配息和未反映費用放進同一算式。把觀察用來回答：兩個ETF都集中同產業，持有兩個是否就足夠分散？"
+    },
+    {
+      "id": "042-total-return",
+      "group": "investing",
+      "title": "總報酬、配息與投入現金流",
+      "summary": "價格上漲、分配現金和新增投入，要分開才能看懂績效。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "investing"
+      ],
+      "visual": "finance-32",
+      "visualTask": "先讀「固定債券現金流在較高折現率下價值較低」。比較折現率5%時一百元與其他折現率價格。把觀察用來回答：一百元資產跌到九十元卻配十元，未扣費總報酬是多少？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "043-loss-risk",
+      "group": "investing",
+      "title": "波動、回撤與永久損失",
+      "summary": "風險不是單一標準差，也包括需要用錢時無法承受的損失。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "investing"
+      ],
+      "visual": "finance-33",
+      "visualTask": "先讀「跌20%需要漲25%才能回到原值」。解釋為何下跌與上漲相同百分比不會互相抵銷。把觀察用來回答：資產跌一半，再漲一半是否回本？"
+    },
+    {
+      "id": "044-fees",
+      "group": "investing",
+      "title": "費用、價差與稅後購買力",
+      "summary": "小的持續費用會反覆作用，但比較時不能重複扣已反映的成本。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "investing"
+      ],
+      "visual": "finance-33",
+      "visualTask": "先讀「跌20%需要漲25%才能回到原值」。解釋為何下跌與上漲相同百分比不會互相抵銷。把觀察用來回答：費前5%、期末按資產收1%費，一期淨報酬精確為多少？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "045-risk-profile",
+      "group": "allocation",
+      "title": "風險能力、意願與必要報酬",
+      "summary": "想冒險、能承受與為達目標需要的報酬，三者可能互相衝突。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "allocation"
+      ],
+      "visual": "finance-34",
+      "visualTask": "先讀「分散效果取決於相關，不只是持有兩種資產」。找到相關改變時同一權重的風險差異。把觀察用來回答：目標需要年報酬20%，是否代表應選高風險配置？"
+    },
+    {
+      "id": "046-diversification",
+      "group": "allocation",
+      "title": "分散投資與相關性",
+      "summary": "風險能否互相抵銷，要看資產如何一起變動。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "allocation"
+      ],
+      "visual": "finance-35",
+      "visualTask": "先讀「借款投資放大權益損失，也保留還款義務」。比較資產報酬與權益報酬，不漏算利息。把觀察用來回答：兩資產完全同向、波動相同，各買一半會把波動減半嗎？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "047-goal-buckets",
+      "group": "allocation",
+      "title": "依目標期限配置：分桶也要看全家風險",
+      "summary": "把近期必用資金與長期可波動資金分開，同時檢查總體曝險。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "allocation"
+      ],
+      "visual": "finance-36",
+      "visualTask": "先讀「用途分桶不改變資產原有風險」。先看用錢日與可延期性，再看工具特性。把觀察用來回答：同一筆五十萬元同時列為購屋頭期和退休本金，問題是什麼？"
+    },
+    {
+      "id": "048-leverage-products",
+      "group": "allocation",
+      "title": "槓桿、複雜商品與看不見的集中",
+      "summary": "槓桿會放大損失與付款壓力，不因期限長就自動安全。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "allocation"
+      ],
+      "visual": "finance-36",
+      "visualTask": "先讀「用途分桶不改變資產原有風險」。先看用錢日與可延期性，再看工具特性。把觀察用來回答：自有五十萬、借五十萬，資產跌20%、借款年成本5%，一年權益報酬約多少？"
+    },
+    {
+      "id": "049-regular-investing",
+      "group": "execution",
+      "title": "定期投入與一次投入：分清資金何時存在",
+      "summary": "把尚未賺到的未來薪資，和今天已經持有的資金分開比較。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "execution"
+      ],
+      "visual": "finance-37",
+      "visualTask": "先讀「新現金可能讓再平衡不必賣出」。核對交易合計等於新增二十萬，辨識賣出需求。把觀察用來回答：定期定額買進後平均成本下降，是否代表總資產一定獲利？"
+    },
+    {
+      "id": "050-rebalance",
+      "group": "execution",
+      "title": "再平衡：把風險拉回事先設定的範圍",
+      "summary": "再平衡是維護曝險的規則，不是預測哪個資產明天會漲。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "execution"
+      ],
+      "visual": "finance-38",
+      "visualTask": "先讀「定期投入降低平均價格也可能仍然虧損」。先加總買到單位，再乘期末價格比較投入。把觀察用來回答：部位六十萬和四十萬、目標各半，新投入二十萬如何分配？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "051-investment-policy",
+      "group": "execution",
+      "title": "寫一份簡單的投資政策",
+      "summary": "讓平靜時決定的規則，在市場波動時仍能被看見。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "execution"
+      ],
+      "visual": "finance-39",
+      "visualTask": "先讀「執行規則和預測猜測要分開」。把一條政策改寫成觸發條件和行動，而非保證報酬。把觀察用來回答：投資政策應在什麼情況更新？"
+    },
+    {
+      "id": "052-performance-review",
+      "group": "execution",
+      "title": "追蹤成果：存得更多、賺得更多還是換了口徑",
+      "summary": "把可控制的投入與不確定的市場結果分開評估。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "execution"
+      ],
+      "visual": "finance-39",
+      "visualTask": "先讀「執行規則和預測猜測要分開」。把一條政策改寫成觸發條件和行動，而非保證報酬。把觀察用來回答：資產從十萬變二十萬，期間另投入十萬，可直接說報酬100%嗎？"
+    },
+    {
+      "id": "053-goal-prices",
+      "group": "goals",
+      "title": "把未來生活費用轉成目標金額",
+      "summary": "今天的價格、未來的付款日期與價格變動要一起列。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "goals"
+      ],
+      "visual": "finance-40",
+      "visualTask": "先讀「未來費用的價格變動應和目標期限一起估」。指出不同通膨情境如何改變所需目標。把觀察用來回答：今日二十萬的費用，五年每年3%情境應估多少？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "054-goal-feasibility",
+      "group": "goals",
+      "title": "目標可行性與投入缺口",
+      "summary": "所需儲蓄超過現金流時，讓限制浮現，才能真正調整。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "goals"
+      ],
+      "visual": "finance-41",
+      "visualTask": "先讀「更長期限可減少零報酬下每期所需投入」。核對零報酬下二十四次需每次七千五。把觀察用來回答：兩年目標二十四萬、專款六萬、每月五千、零報酬，缺多少？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "055-multiple-goals",
+      "group": "goals",
+      "title": "多目標同時存在：先分配再承諾",
+      "summary": "每個目標單獨可行，不表示全部加起來也可行。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "goals"
+      ],
+      "visual": "finance-42",
+      "visualTask": "先讀「三個目標單獨可行，合計仍可能超過預算」。先承認五千缺口，再討論必要性與日期。把觀察用來回答：三個目標各需一萬元，現金流只剩兩萬元，最重要的檢查是什麼？"
+    },
+    {
+      "id": "056-education-career",
+      "group": "goals",
+      "title": "教育、轉職與人力資本",
+      "summary": "投資自己也有現金成本、時間與不確定結果。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "goals"
+      ],
+      "visual": "finance-42",
+      "visualTask": "先讀「三個目標單獨可行，合計仍可能超過預算」。先承認五千缺口，再討論必要性與日期。把觀察用來回答：進修需十萬且停工三個月，預算只列十萬夠嗎？"
+    },
+    {
+      "id": "057-retirement-systems",
+      "group": "retirement",
+      "title": "台灣退休：勞保、勞退與個人資產",
+      "summary": "制度名稱相近，資金來源、請領方式與適用條件卻不同。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "retirement"
+      ],
+      "visual": "finance-43",
+      "visualTask": "先讀「相同報酬順序不同，退休提領結果可能不同」。核對先領後投資順序，以及期末77.5與82的差別。把觀察用來回答：勞退新制一般60歲可請領，是否表示所有人勞保年金也同時可全額領？"
+    },
+    {
+      "id": "058-retirement-needs",
+      "group": "retirement",
+      "title": "退休需求、年金缺口與壽命",
+      "summary": "退休規劃不是找一個全體適用的財富數字。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "retirement"
+      ],
+      "visual": "finance-44",
+      "visualTask": "先讀「固定名目提領與按通膨調整代表不同生活」。分清今日購買力與未來實付金額。把觀察用來回答：年缺口二十四萬，三十年、實質零報酬，不含其他成本，需要多少？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "059-sequence-risk",
+      "group": "retirement",
+      "title": "退休的報酬順序風險",
+      "summary": "相同一組年度報酬，提領時順序不同可能得到不同結果。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "retirement"
+      ],
+      "visual": "finance-45",
+      "visualTask": "先讀「勞保老年給付與勞退專戶不是同一條時間線」。不要把新制勞退一般60歲條件套到所有退休收入。把觀察用來回答：相同兩個報酬，沒有提領時順序不影響乘積，退休時為何會影響？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "060-withdrawals",
+      "group": "retirement",
+      "title": "提領策略、通膨與長壽壓力",
+      "summary": "固定比例、固定金額與彈性提領，承擔的是不同風險。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "retirement"
+      ],
+      "visual": "finance-45",
+      "visualTask": "先讀「勞保老年給付與勞退專戶不是同一條時間線」。不要把新制勞退一般60歲條件套到所有退休收入。把觀察用來回答：按當期資產固定比例提款，是否保證每年生活費相同？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "061-household-money",
+      "group": "family",
+      "title": "家庭金錢溝通與共同預算",
+      "summary": "共同規劃需要資訊、責任與可討論的規則，而非只有一張總表。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "family"
+      ],
+      "visual": "finance-46",
+      "visualTask": "先讀「照護會同時增加支出與減少收入」。把兩種影響都放進家庭現金流。把觀察用來回答：家庭一人付錢、一人無酬照護，財務規劃只看薪資公平嗎？"
+    },
+    {
+      "id": "062-care-planning",
+      "group": "family",
+      "title": "照護、扶養與家庭支出情境",
+      "summary": "照護成本包含付出去的錢，也包含家人可能失去的收入與時間。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "family"
+      ],
+      "visual": "finance-47",
+      "visualTask": "先讀「家庭分工要包含無酬照護與備援」。指出主要管理者無法處理時誰能合法接手。把觀察用來回答：新增照護費一萬五，照顧者每月又少賺一萬，家庭缺口增加多少？"
+    },
+    {
+      "id": "063-estate-basics",
+      "group": "family",
+      "title": "遺產、債務與受益安排",
+      "summary": "資產交接需要法律關係與程序，不能只靠一張家人看得懂的清單。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "family"
+      ],
+      "visual": "finance-48",
+      "visualTask": "先讀「遺產清單、受益指定與正式法律文件用途不同」。說明知道密碼為何不等於有權處分。把觀察用來回答：「有限責任繼承」與「拋棄繼承」是否同一件事？"
+    },
+    {
+      "id": "064-documents",
+      "group": "family",
+      "title": "遺囑、授權與數位資產交接",
+      "summary": "讓重要文件可取得，同時尊重形式要件與資訊安全。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "family"
+      ],
+      "visual": "finance-48",
+      "visualTask": "先讀「遺產清單、受益指定與正式法律文件用途不同」。說明知道密碼為何不等於有權處分。把觀察用來回答：把密碼給家人是否等於已完成所有金融授權與繼承？"
+    },
+    {
+      "id": "065-present-bias",
+      "group": "behavior",
+      "title": "現在偏誤與拖延：讓好選擇更容易",
+      "summary": "問題常在行動的時點與摩擦，而不只是缺乏知識。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "behavior"
+      ],
+      "visual": "finance-49",
+      "visualTask": "先讀「相同年費，使用次數改變每次成本」。以實際而非理想次數估算成本。把觀察用來回答：自動儲蓄為何應安排在收入確定入帳之後？"
+    },
+    {
+      "id": "066-biases",
+      "group": "behavior",
+      "title": "損失趨避、沉沒成本與過度自信",
+      "summary": "把已發生的損失和接下來的選擇分開，才能比較真正可行的方案。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "behavior"
+      ],
+      "visual": "finance-50",
+      "visualTask": "先讀「新收入不必全部變成新的固定義務」。比較可調整分配與不可輕易取消的付款。把觀察用來回答：已繳很多保費，是否僅憑這點就應繼續或立即解約？"
+    },
+    {
+      "id": "067-framing",
+      "group": "behavior",
+      "title": "價格框架、折扣與每次使用成本",
+      "summary": "每月只要一點點，可能掩蓋全年承諾和實際使用程度。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "behavior"
+      ],
+      "visual": "finance-51",
+      "visualTask": "先讀「沉沒成本和現在仍可改變的結果不同」。指出真正影響今天選擇的未來差異。把觀察用來回答：月費一千，實際一年只用十二次，每次成本是多少？"
+    },
+    {
+      "id": "068-habits",
+      "group": "behavior",
+      "title": "習慣、加薪與可持續的生活",
+      "summary": "把新增收入的用途先說好，避免所有改善都變成新的固定義務。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "behavior"
+      ],
+      "visual": "finance-51",
+      "visualTask": "先讀「沉沒成本和現在仍可改變的結果不同」。指出真正影響今天選擇的未來差異。把觀察用來回答：加薪五千是否應立即新增五千固定分期？"
+    },
+    {
+      "id": "069-fraud",
+      "group": "protection",
+      "title": "假投資、冒名與出金陷阱",
+      "summary": "漂亮介面、名人照片與成功出金一次，都不能代替正式查核。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "protection"
+      ],
+      "visual": "finance-52",
+      "visualTask": "先讀「假投資可能在出金時再索取新款」。指出應停止追加並獨立查核的時點。把觀察用來回答：平台顯示獲利卻要求先匯解凍費才能出金，應怎麼處理？"
+    },
+    {
+      "id": "070-advisers",
+      "group": "protection",
+      "title": "選擇金融服務與顧問：報酬來源也要問",
+      "summary": "專業頭銜、機構許可、服務內容和利益衝突是不同問題。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "protection"
+      ],
+      "visual": "finance-53",
+      "visualTask": "先讀「申訴與評議的期限從不同事件開始」。分清三十日處理與後續六十日期限，不一律等待滿三十日。把觀察用來回答：顧問說「我的服務免費」，應追問什麼？"
+    },
+    {
+      "id": "071-consumer-rights",
+      "group": "protection",
+      "title": "金融消費爭議：證據、申訴與評議",
+      "summary": "把事實與請求整理清楚，並留意正式程序與期限。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "protection"
+      ],
+      "visual": "finance-54",
+      "visualTask": "先讀「顧問的名義費用之外仍可能有其他報酬」。問清誰付款、何時收及是否因推薦不同商品而改變。把觀察用來回答：已收到不接受的申訴結果，一定要等滿三十日才可申請評議嗎？"
+    },
+    {
+      "id": "072-digital-security",
+      "group": "protection",
+      "title": "帳戶安全、授權與個資最小化",
+      "summary": "便利的數位工具也要有權限邊界和失效時的備案。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "protection"
+      ],
+      "visual": "finance-54",
+      "visualTask": "先讀「顧問的名義費用之外仍可能有其他報酬」。問清誰付款、何時收及是否因推薦不同商品而改變。把觀察用來回答：記帳服務要求完整交易權限，是否只是正常便利功能？"
+    },
+    {
+      "id": "073-scenario-matrix",
+      "group": "scenarios",
+      "title": "情境壓力測試：收入、費用與資產共同變動",
+      "summary": "情境是有條件的假設，不是預測每個事件將以某個機率發生。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "scenarios"
+      ],
+      "visual": "finance-55",
+      "visualTask": "先讀「收入中斷與一次支出可以共同測試」。看最低值而非只看年底，辨識是否需額外資源。把觀察用來回答：某月試算現金為負兩萬，代表銀行已自動借你兩萬嗎？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "074-uncertainty",
+      "group": "scenarios",
+      "title": "敏感度、模擬與不能保證的成功率",
+      "summary": "越精細的模型，越需要清楚說明資料與假設。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "scenarios"
+      ],
+      "visual": "finance-56",
+      "visualTask": "先讀「敏感度顯示結論依賴哪些假設」。比較零報酬和較高報酬的所需投入，勿把假設改大當解決方案。把觀察用來回答：模擬顯示95%成功，可否解讀成真實未來保證有95%機會足夠？"
+    },
+    {
+      "id": "075-review",
+      "group": "scenarios",
+      "title": "每月、每季與每年的財務檢視",
+      "summary": "頻率依資訊變化安排，避免每天改策略卻忘了必要付款。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "scenarios"
+      ],
+      "visual": "finance-57",
+      "visualTask": "先讀「檢視頻率依資訊變化安排」。為一項待辦指定下一次檢查日期與完成條件。把觀察用來回答：課程標記2026-12查核，2028申報時是否可直接全部沿用？"
+    },
+    {
+      "id": "076-recovery",
+      "group": "scenarios",
+      "title": "計畫偏離時：修復而不是放棄",
+      "summary": "讓預算、資源與事件重新對上，比責怪過去更有幫助。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "scenarios"
+      ],
+      "visual": "finance-57",
+      "visualTask": "先讀「檢視頻率依資訊變化安排」。為一項待辦指定下一次檢查日期與完成條件。把觀察用來回答：試算不足時，直接把重要付款改成零有什麼問題？"
+    },
+    {
+      "id": "077-plan-snapshot",
+      "group": "plan",
+      "title": "整合案例：三個虛構家庭的起點",
+      "summary": "同一套表格可以服務不同生活，不需要得出相同的投資方案。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "plan"
+      ],
+      "visual": "finance-58",
+      "visualTask": "先讀「同樣三家戶，淨值與現金餘裕不同」。分開看淨值、現金與每月基準剩餘。把觀察用來回答：家庭案例有五百萬房屋權益，是否可直接拿來支付下月缺口？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "078-plan-cashflow",
+      "group": "plan",
+      "title": "整合案例：從收支到壓力方案",
+      "summary": "相同起點下比較基準、失去收入與必要費用衝擊。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "plan"
+      ],
+      "visual": "finance-59",
+      "visualTask": "先讀「案例保留首次不足月份，不隱藏失敗」。指出每種情境改了什麼，以及其他條件是否相同。把觀察用來回答：年底恢復正值，就代表一年都能付款嗎？",
+      "example": "run_calculators.py"
+    },
+    {
+      "id": "079-plan-audit",
+      "group": "plan",
+      "title": "整合案例：驗證、下載與你的行動清單",
+      "summary": "可重算的結果需要完整假設、來源與失敗紀錄。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "plan"
+      ],
+      "visual": "finance-60",
+      "visualTask": "先讀「從學習資料走到一份能維護的行動計畫」。為最重要的一項缺口寫責任人、日期與證據。把觀察用來回答：來源雜湊正確，就代表報酬假設一定合理嗎？"
+    },
+    {
+      "id": "080-sources",
+      "group": "plan",
+      "title": "來源、年度與學習路線",
+      "summary": "讀官方原文時，先找到適用地區、發布日與真正支援的結論。",
+      "tags": [
+        "理財",
+        "財務規劃",
+        "plan"
+      ],
+      "visual": "finance-60",
+      "visualTask": "先讀「從學習資料走到一份能維護的行動計畫」。為最重要的一項缺口寫責任人、日期與證據。把觀察用來回答：官方網頁最近更新日期，是否必然等於該規則新修法的生效日？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "finance-01",
+      "title": "財務規劃從生活目標走到可檢查行動",
+      "file": "assets/figures/01.svg",
+      "alt": "目標、資源、限制與行動形成回饋，而非由商品名稱開始。",
+      "caption": "原創規劃地圖；每個步驟都可回頭調整，不是固定商品購買順序。",
+      "readingTask": "用一個生活目標依序指出需要哪些資料與行動。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-02",
+      "title": "同一筆一萬元不能同時支付所有用途",
+      "file": "assets/figures/02.svg",
+      "alt": "三個可行用途對同一資金競爭，須依生活限制排序。",
+      "caption": "假設可用額僅一萬元；圖中三個需求不是同時已獲資助。",
+      "readingTask": "先指出必要底線，再選一個可調整目標。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-03",
+      "title": "規劃輸入是家庭責任，不只是年齡",
+      "file": "assets/figures/03.svg",
+      "alt": "同齡家庭的收入、扶養與用錢日期不同。",
+      "caption": "原創比較，不預先替任一案例指定商品或比例。",
+      "readingTask": "指出哪個差異會改變緩衝與配置能力。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-04",
+      "title": "淨值與可用現金回答不同問題",
+      "file": "assets/figures/04.svg",
+      "alt": "現金八萬、投資十二萬、負債十八萬，淨值二萬。",
+      "caption": "負債以負柱表示；投資可能有價格與變現限制。",
+      "readingTask": "分開指出可付款的現金與總體淨值。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-05",
+      "title": "內部轉帳不會創造家庭新收入",
+      "file": "assets/figures/05.svg",
+      "alt": "薪資戶轉五千至儲蓄戶，家庭合計不變。",
+      "caption": "未計其他流量；轉帳是移轉用途，不是新增收入。",
+      "readingTask": "追蹤兩個帳戶的一出一入，分清家庭與單帳戶範圍。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-06",
+      "title": "相同淨值可以有不同付款能力",
+      "file": "assets/figures/06.svg",
+      "alt": "同樣一百萬元，現金、投資與限制資產比例不同。",
+      "caption": "示意忽略負債與交易成本；資產總額相同不代表流動性相同。",
+      "readingTask": "指出需要下月用錢時不能直接視為現金的部分。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-07",
+      "title": "每月預算先把用途加總再看剩餘",
+      "file": "assets/figures/07.svg",
+      "alt": "月實收五萬分配必要三萬、彈性五千、還款八千、儲蓄五千。",
+      "caption": "各用途互不重複；儲蓄是目標分配，不是生活消費。",
+      "readingTask": "核對分配總額與未分配二千元。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-08",
+      "title": "月底有剩餘，月初仍可能先缺現金",
+      "file": "assets/figures/08.svg",
+      "alt": "期初八千，三日付一萬二，十日領四萬，月底再付二萬。",
+      "caption": "負值標記尚未籌資缺口，不代表已自動取得透支。",
+      "readingTask": "找出首次負餘額與最低點，不只看月底。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-09",
+      "title": "年費準備要按剩餘可存次數",
+      "file": "assets/figures/09.svg",
+      "alt": "半年後需三萬元，已有六千，每月末存四千。",
+      "caption": "零報酬假設；專款不能同時重算為完整緊急預備金。",
+      "readingTask": "指出第六次存入必須早於付款，否則次數需重算。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-10",
+      "title": "複利與持續費用多年後逐步拉開",
+      "file": "assets/figures/10.svg",
+      "alt": "十萬元、費前5%，比較無費用與每期末按資產收1%。",
+      "caption": "固定報酬解析情境，非市場預測；費用順序與真實商品可能不同。",
+      "readingTask": "比較本金、費前成長及費後差距。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-11",
+      "title": "越晚才收到的同額現金，現值越低",
+      "file": "assets/figures/11.svg",
+      "alt": "固定年折現率2%，未來十萬元折回今日。",
+      "caption": "解析折現；適用於本圖明示的固定比較基準。",
+      "readingTask": "同時指出金額與收到日期，勿把折現率當保證報酬。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-12",
+      "title": "本金、月投入與通膨要用一致期間",
+      "file": "assets/figures/12.svg",
+      "alt": "每年名目3%、通膨2%，比較十萬元的名目與今日幣值。",
+      "caption": "固定通膨與報酬情境；沒有新增投入或稅費。",
+      "readingTask": "說明名目增加為何不等於相同幅度購買力增加。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-13",
+      "title": "存款保障按人與同一要保機構歸戶",
+      "file": "assets/figures/13.svg",
+      "alt": "同機構兩帳戶三百二十萬，額度內三百萬、超額二十萬。",
+      "caption": "僅示意符合保障範圍的同一人一般存款；不是每帳戶各三百萬元。",
+      "readingTask": "先合併同機構帳戶，再分開額度內與超額。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-14",
+      "title": "只還少量款項時，本金下降得較慢",
+      "file": "assets/figures/14.svg",
+      "alt": "三萬元、假設月率1%，無新借款，比較每月還一千與三千。",
+      "caption": "簡化月計息模型，不是任何信用卡契約的日計息帳單。",
+      "readingTask": "分清支付金額與真正減少的本金。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-15",
+      "title": "外幣賺利息，換回本幣仍可能虧損",
+      "file": "assets/figures/15.svg",
+      "alt": "外幣報酬4%，本幣計價匯率變動由負15%到正15%。",
+      "caption": "未扣換匯價差、費用與稅；不等於外幣存款利率本身。",
+      "readingTask": "找到本幣總報酬轉負的位置，辨識匯率方向。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-16",
+      "title": "同一預備金能撐多久，取決於必要月缺口",
+      "file": "assets/figures/16.svg",
+      "alt": "現金十二萬先支付三萬一次費用，再按月消耗二萬元。",
+      "caption": "負值為未籌資缺口；固定可靠收入與支出是假設，不是無限保障。",
+      "readingTask": "指出立即支出與後續月缺口，找出四點五個月。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-17",
+      "title": "共同衝擊比只看正常收支更嚴格",
+      "file": "assets/figures/17.svg",
+      "alt": "起步家戶的基準與前三月失業加第四月十萬費用。",
+      "caption": "PlannerBench原創合成實算；必要支出年2%情境，不含自動授信或賣投資補款。",
+      "readingTask": "找出衝擊情境首次不足月份，保留壞結果。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-18",
+      "title": "日常緩衝、已知專款與緊急金用途不同",
+      "file": "assets/figures/18.svg",
+      "alt": "三類資金各自處理付款時點、可預見費用與不確定衝擊。",
+      "caption": "可以同帳戶分類；任何一元都不能同時被完整分配三次。",
+      "readingTask": "把房租扣款日、年繳保費、失業分到對應層次。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-19",
+      "title": "固定月付中利息逐漸減少，本金逐漸增加",
+      "file": "assets/figures/19.svg",
+      "alt": "十二萬元、年名目12%、每月末等額攤還十二期。",
+      "caption": "明示固定月率模型；真實契約取整及日計息須另核對。",
+      "readingTask": "核對每期付款中本金與利息角色。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-20",
+      "title": "額外還本金可減少剩餘餘額與後續利息",
+      "file": "assets/figures/20.svg",
+      "alt": "同起始十二萬元、年名目12%、三十六期，額外月還一千。",
+      "caption": "不含提前清償費；額外款項假設確實抵減本金。",
+      "readingTask": "比較兩條餘額路徑與清償時間。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-21",
+      "title": "相同總付款，先扣費會提高實際借款成本",
+      "file": "assets/figures/21.svg",
+      "alt": "一年後一次還十一萬，比較淨得十萬與九萬七。",
+      "caption": "此圖是一年單期現金流；不是月攤還也不冒稱法定總費用年百分率。",
+      "readingTask": "以真正取得資金當分母，勿只看名義本金。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-22",
+      "title": "利率升高時，同額餘額的月付增加",
+      "file": "assets/figures/22.svg",
+      "alt": "六百萬餘額、二十年剩餘期數，固定月率等額攤還。",
+      "caption": "無寬限與其他費用；變動利率依調整日餘額與契約另核對。",
+      "readingTask": "比較年名目2%與4%的付款，連到家庭現金流。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-23",
+      "title": "租買比較的結論會隨房價情境改變",
+      "file": "assets/figures/23.svg",
+      "alt": "相同初始資金與年度住房預算，五年後比較兩方淨財富。",
+      "caption": "簡化年攤還；費率是假設成本，不是台灣法定稅率，不含生活品質比較。",
+      "readingTask": "找出房價假設改變時差額是否反轉。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-24",
+      "title": "總持有成本避免把貸款本金算兩次",
+      "file": "assets/figures/24.svg",
+      "alt": "購入六十萬、殘值二十萬、運作三十萬、融資利息四萬。",
+      "caption": "示範單一一致成本口徑；實際保險、稅費與殘值需查證。",
+      "readingTask": "將折舊與其他費用相加，說明為何不再加貸款本金。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-25",
+      "title": "平均損失小，不代表家庭承擔得起尾端損失",
+      "file": "assets/figures/25.svg",
+      "alt": "99%無損失、1%損失一百萬，期望損失一萬元。",
+      "caption": "原創二情境例子；期望損失不是保險報價或足夠預備金。",
+      "readingTask": "分清機率加權平均與單次真正可能承受的金額。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-26",
+      "title": "支持年數越長，壽險需求可能越高",
+      "file": "assets/figures/26.svg",
+      "alt": "每年末三十萬、零折現、債務一百萬、可用資源五十萬。",
+      "caption": "不含正式核保或商品推薦；自住房不得無條件當立即可用資源。",
+      "readingTask": "檢查支持、債務與資源是否重複計算。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-27",
+      "title": "理賠後自付額與先行墊款不是同一需求",
+      "file": "assets/figures/27.svg",
+      "alt": "先付八萬，之後符合條件獲五萬給付，最終自付三萬。",
+      "caption": "假設給付已符合條款；未核定理賠不能直接視為即時現金。",
+      "readingTask": "指出付款前需要八萬現金，而非只準備最後三萬。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-28",
+      "title": "所得年度與申報年度要分開標記",
+      "file": "assets/figures/28.svg",
+      "alt": "115所得是2026，116所得是2027，通常次年申報。",
+      "caption": "2026-12-01新公告含115基本生活費與116相關金額；不自動覆蓋所有申報情形。",
+      "readingTask": "將公告日、所得年與申報年逐一配對。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-29",
+      "title": "累進稅是分段加總，不是全部乘最高率",
+      "file": "assets/figures/29.svg",
+      "alt": "115年度淨所得一般級距，未含其他抵減及基本稅額。",
+      "caption": "輸入是淨所得不是年薪；本課不計算個人資格、扣除與正式應補退稅。",
+      "readingTask": "看斜率在界線變化，總稅額本身連續。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-30",
+      "title": "扣除與抵減作用在不同階段",
+      "file": "assets/figures/30.svg",
+      "alt": "假設同一12%邊際段，一萬元扣除與一萬元稅額抵減不同。",
+      "caption": "基本生活費依差額機制處理，不是每人無條件再加扣同額。",
+      "readingTask": "找出先減稅基與後減稅額的位置。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-31",
+      "title": "配息高不代表總報酬高",
+      "file": "assets/figures/31.svg",
+      "alt": "起初一百，期末九十五、配十、另付費一，淨賺四。",
+      "caption": "沒有中途外部投入；已反映淨值的費用不能再重複扣。",
+      "readingTask": "將價格、配息和未反映費用放進同一算式。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-32",
+      "title": "固定債券現金流在較高折現率下價值較低",
+      "file": "assets/figures/32.svg",
+      "alt": "兩年每期息五元、到期本金一百元，假設如期履行。",
+      "caption": "不含違約、選擇權或完整期限結構；不是實際債券報價。",
+      "readingTask": "比較折現率5%時一百元與其他折現率價格。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-33",
+      "title": "跌20%需要漲25%才能回到原值",
+      "file": "assets/figures/33.svg",
+      "alt": "不同損失幅度對應不同回本漲幅，接近全損時快速增加。",
+      "caption": "只描述算術關係，不保證任何資產將回本。",
+      "readingTask": "解釋為何下跌與上漲相同百分比不會互相抵銷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-34",
+      "title": "分散效果取決於相關，不只是持有兩種資產",
+      "file": "assets/figures/34.svg",
+      "alt": "A波動20%、B波動10%，比較三種相關的組合波動。",
+      "caption": "給定模型參數，非未來估計保證；低波動不等於沒有其他風險。",
+      "readingTask": "找到相關改變時同一權重的風險差異。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-35",
+      "title": "借款投資放大權益損失，也保留還款義務",
+      "file": "assets/figures/35.svg",
+      "alt": "一百萬資產、一半借款、單期借款成本5%。",
+      "caption": "簡化期末付息，未含強制平倉、追加擔保、稅費與限制。",
+      "readingTask": "比較資產報酬與權益報酬，不漏算利息。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-36",
+      "title": "用途分桶不改變資產原有風險",
+      "file": "assets/figures/36.svg",
+      "alt": "近期必要付款、中期可調目標與長期資產各有不同日期限制。",
+      "caption": "不是全體適用的固定配置比例；全家仍須一起檢查集中曝險。",
+      "readingTask": "先看用錢日與可延期性，再看工具特性。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-37",
+      "title": "新現金可能讓再平衡不必賣出",
+      "file": "assets/figures/37.svg",
+      "alt": "現有六十萬與四十萬，新增二十萬後目標各六十萬。",
+      "caption": "未計費稅與交易單位；新增較少時未必能只靠買入達成精確目標。",
+      "readingTask": "核對交易合計等於新增二十萬，辨識賣出需求。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-38",
+      "title": "定期投入降低平均價格也可能仍然虧損",
+      "file": "assets/figures/38.svg",
+      "alt": "兩次各一千，價格十與五，期末價格六。",
+      "caption": "無費用與分配現金，允許零碎單位；不是歷史市場資料。",
+      "readingTask": "先加總買到單位，再乘期末價格比較投入。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-39",
+      "title": "執行規則和預測猜測要分開",
+      "file": "assets/figures/39.svg",
+      "alt": "投入、再平衡、事件檢視都有可檢查條件。",
+      "caption": "規則服務生活限制，不代表自動提高報酬或避免所有損失。",
+      "readingTask": "把一條政策改寫成觸發條件和行動，而非保證報酬。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-40",
+      "title": "未來費用的價格變動應和目標期限一起估",
+      "file": "assets/figures/40.svg",
+      "alt": "今日二十萬，依年0%、3%、5%情境估未來需求。",
+      "caption": "原創價格情境，不是官方預測；教育與照護可有不同價格變化。",
+      "readingTask": "指出不同通膨情境如何改變所需目標。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-41",
+      "title": "更長期限可減少零報酬下每期所需投入",
+      "file": "assets/figures/41.svg",
+      "alt": "目標二十四萬、已有專款六萬，剩餘投入需求十八萬。",
+      "caption": "最後一次存入須早於付款；延長日期本身也需確認目標可延後。",
+      "readingTask": "核對零報酬下二十四次需每次七千五。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-42",
+      "title": "三個目標單獨可行，合計仍可能超過預算",
+      "file": "assets/figures/42.svg",
+      "alt": "退休一萬、學費六千、旅遊四千，合計兩萬，可用僅一萬五。",
+      "caption": "所有目標共用同一個總資金限制，不能各自重複使用可用金額。",
+      "readingTask": "先承認五千缺口，再討論必要性與日期。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-43",
+      "title": "相同報酬順序不同，退休提領結果可能不同",
+      "file": "assets/figures/43.svg",
+      "alt": "起初一百，每年初領十，兩年報酬為負20%與正25%。",
+      "caption": "無流量時兩報酬乘積相同；有提領時作用本金不同。",
+      "readingTask": "核對先領後投資順序，以及期末77.5與82的差別。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-44",
+      "title": "固定名目提領與按通膨調整代表不同生活",
+      "file": "assets/figures/44.svg",
+      "alt": "第一年三十六萬，年2%情境下需求逐年增加。",
+      "caption": "固定情境而非保證費用；可靠給付是否調整物價另核對。",
+      "readingTask": "分清今日購買力與未來實付金額。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-45",
+      "title": "勞保老年給付與勞退專戶不是同一條時間線",
+      "file": "assets/figures/45.svg",
+      "alt": "兩制度分開查資格、年資與請領方式，另留退休過渡期。",
+      "caption": "查核2026-12-02，具體金額與資格以正式紀錄及核發為準。",
+      "readingTask": "不要把新制勞退一般60歲條件套到所有退休收入。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-46",
+      "title": "照護會同時增加支出與減少收入",
+      "file": "assets/figures/46.svg",
+      "alt": "新增外部服務費一萬五，照顧者每月減薪一萬。",
+      "caption": "假設數字，不是照護市場報價；公共支持和保單給付需另核對。",
+      "readingTask": "把兩種影響都放進家庭現金流。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-47",
+      "title": "家庭分工要包含無酬照護與備援",
+      "file": "assets/figures/47.svg",
+      "alt": "付款、資料、照護與決策各有責任人及替代。",
+      "caption": "示範協作表；不要求分享密碼或交出個人自主。",
+      "readingTask": "指出主要管理者無法處理時誰能合法接手。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-48",
+      "title": "遺產清單、受益指定與正式法律文件用途不同",
+      "file": "assets/figures/48.svg",
+      "alt": "清單幫助找到資源，契約和法律程序決定權利義務。",
+      "caption": "一般概念圖，不判斷個別遺囑效力、分配比例或案件結果。",
+      "readingTask": "說明知道密碼為何不等於有權處分。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-49",
+      "title": "相同年費，使用次數改變每次成本",
+      "file": "assets/figures/49.svg",
+      "alt": "年費一萬二，實際使用十二到一百二十次。",
+      "caption": "未使用時不除零，直接記已付費卻未使用；不把折扣視為新收入。",
+      "readingTask": "以實際而非理想次數估算成本。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-50",
+      "title": "新收入不必全部變成新的固定義務",
+      "file": "assets/figures/50.svg",
+      "alt": "增加實收五千，可以先處理缺口再安排生活與目標。",
+      "caption": "不給全體適用比例；先核對新增實領與通膨後餘裕。",
+      "readingTask": "比較可調整分配與不可輕易取消的付款。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-51",
+      "title": "沉沒成本和現在仍可改變的結果不同",
+      "file": "assets/figures/51.svg",
+      "alt": "已付不可收回、可取得解約價值及未來成本應分開。",
+      "caption": "不指示立即解約；保障連續性與新核保限制同樣重要。",
+      "readingTask": "指出真正影響今天選擇的未來差異。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-52",
+      "title": "假投資可能在出金時再索取新款",
+      "file": "assets/figures/52.svg",
+      "alt": "陌生招攬、獲利畫面和再付解凍費形成誘導鏈。",
+      "caption": "警訊流程示意，不代表所有案件順序相同；保留紀錄並從正式管道求助。",
+      "readingTask": "指出應停止追加並獨立查核的時點。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-53",
+      "title": "申訴與評議的期限從不同事件開始",
+      "file": "assets/figures/53.svg",
+      "alt": "先向金融服務業申訴，再按結果或期限屆滿依法申請。",
+      "caption": "查核2026-12-02；受理範圍、計日和個案程序須正式核對。",
+      "readingTask": "分清三十日處理與後續六十日期限，不一律等待滿三十日。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-54",
+      "title": "顧問的名義費用之外仍可能有其他報酬",
+      "file": "assets/figures/54.svg",
+      "alt": "按時、按資產或佣金會形成不同利益與服務範圍。",
+      "caption": "不宣稱任何單一收費方式自動沒有利益衝突或最適合所有人。",
+      "readingTask": "問清誰付款、何時收及是否因推薦不同商品而改變。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-55",
+      "title": "收入中斷與一次支出可以共同測試",
+      "file": "assets/figures/55.svg",
+      "alt": "三個虛構家戶在相同共同衝擊下，最低計畫現金不同。",
+      "caption": "PlannerBench實算，非代表性家庭；負值不是自動取得貸款。",
+      "readingTask": "看最低值而非只看年底，辨識是否需額外資源。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-56",
+      "title": "敏感度顯示結論依賴哪些假設",
+      "file": "assets/figures/56.svg",
+      "alt": "同樣目標十二萬、專款六萬、十二期，月率情境不同。",
+      "caption": "固定報酬不是機率預測；真實資產可能虧損或無法按時動用。",
+      "readingTask": "比較零報酬和較高報酬的所需投入，勿把假設改大當解決方案。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-57",
+      "title": "檢視頻率依資訊變化安排",
+      "file": "assets/figures/57.svg",
+      "alt": "每月對帳、每季檢視目標、每年及事件更新制度文件。",
+      "caption": "不需要每天因行情改策略；緊急事件無須等到例行日。",
+      "readingTask": "為一項待辦指定下一次檢查日期與完成條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-58",
+      "title": "同樣三家戶，淨值與現金餘裕不同",
+      "file": "assets/figures/58.svg",
+      "alt": "起步、家庭、近退休案例使用不同存量和月流量。",
+      "caption": "原創合成家庭；月付款僅用作現金情境，獨立貸款範例另有條件。",
+      "readingTask": "分開看淨值、現金與每月基準剩餘。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-59",
+      "title": "案例保留首次不足月份，不隱藏失敗",
+      "file": "assets/figures/59.svg",
+      "alt": "起步者的基準、收入中斷及共同衝擊逐月比較。",
+      "caption": "實算保留負餘額；不代入尚未確認保險給付或家庭支持。",
+      "readingTask": "指出每種情境改了什麼，以及其他條件是否相同。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    },
+    {
+      "id": "finance-60",
+      "title": "從學習資料走到一份能維護的行動計畫",
+      "file": "assets/figures/60.svg",
+      "alt": "先取資料，再比較方案，記錄決定並安排下一次檢視。",
+      "caption": "圖解與試算支援思考；不代替正式申報、核保、投資或法律個案判定。",
+      "readingTask": "為最重要的一項缺口寫責任人、日期與證據。",
+      "source": "本課原創圖解及明示假設下的教學計算；非商品報價、真實家戶或個別財務建議。"
+    }
+  ]
+}

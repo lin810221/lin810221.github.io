@@ -8667,6 +8667,314 @@
         ]
       },
       "policy": "定量主題在各節提供公式、符號、條件與算例。原點資訊、步長、均值與分位、條件區間、層級與波動尺度分開；不以回測分數自動保證因果或未來校準。"
+    },
+    "personal-finance": {
+      "units": 80,
+      "formulaSections": {
+        "005-balance-sheet": [
+          {
+            "heading": "淨值的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-stocks-flows": [
+          {
+            "heading": "現金對帳恆等式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-financial-ratios": [
+          {
+            "heading": "比率的公式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-budget-methods": [
+          {
+            "heading": "預算剩餘的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-bill-calendar": [
+          {
+            "heading": "找出最低現金點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-annual-expenses": [
+          {
+            "heading": "準備額的公式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-compound": [
+          {
+            "heading": "本金的未來值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "名目報價與有效利率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-present-value": [
+          {
+            "heading": "一筆與多筆現金流的現值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-inflation": [
+          {
+            "heading": "精確的實質換算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-saving-goal": [
+          {
+            "heading": "每期末投入的未來值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "反推所需投入",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-deposit-insurance": [
+          {
+            "heading": "教學用的歸戶算式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-credit-cards": [
+          {
+            "heading": "簡化餘額遞迴",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-currency": [
+          {
+            "heading": "本幣報酬的組合",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-emergency-target": [
+          {
+            "heading": "一個情境目標",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-runway": [
+          {
+            "heading": "簡化的支撐時間",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-borrowing-cost": [
+          {
+            "heading": "固定間隔的借款現金流",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-amortization": [
+          {
+            "heading": "等額付款公式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-refinancing": [
+          {
+            "heading": "簡單損益平衡",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-home-affordability": [
+          {
+            "heading": "價格和借款拆開",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-rent-buy": [
+          {
+            "heading": "期末淨財富的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-large-purchases": [
+          {
+            "heading": "不重複計算的總成本",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-risk-transfer": [
+          {
+            "heading": "期望損失不等於保費",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-life-insurance": [
+          {
+            "heading": "需求缺口的簡化估計",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-progressive-tax": [
+          {
+            "heading": "分段計算的公式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-asset-classes": [
+          {
+            "heading": "固定現金流債券的價格",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-total-return": [
+          {
+            "heading": "單期無中途投入的總報酬",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "多期複合的報酬",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-loss-risk": [
+          {
+            "heading": "回撤與回本的算式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-fees": [
+          {
+            "heading": "簡化的持續費用模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-diversification": [
+          {
+            "heading": "兩資產組合的標準差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-leverage-products": [
+          {
+            "heading": "簡化權益報酬",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-regular-investing": [
+          {
+            "heading": "單位數的計算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-rebalance": [
+          {
+            "heading": "目標交易的公式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-goal-prices": [
+          {
+            "heading": "由今日價格推未來價格",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-goal-feasibility": [
+          {
+            "heading": "目標達成率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "055-multiple-goals": [
+          {
+            "heading": "每期分配條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-retirement-systems": [
+          {
+            "heading": "專戶提繳的算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-retirement-needs": [
+          {
+            "heading": "固定實質缺口的現值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-sequence-risk": [
+          {
+            "heading": "本課先領後投資模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-withdrawals": [
+          {
+            "heading": "通膨調整的支出",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-framing": [
+          {
+            "heading": "每次使用成本",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "073-scenario-matrix": [
+          {
+            "heading": "現金缺口的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "每個定量主題各自定義公式、期間、符號、條件與算例。淨值、現金、名目／實質、淨所得級距、借貸現金流與條件情境分開；不把模型試算當成商品推薦或正式申報。"
     }
   }
 }

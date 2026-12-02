@@ -1,0 +1,104 @@
+{
+  "provenance": "Original synthetic households and deterministic teaching scenarios; no empirical population, bank quotation or personalized plan.",
+  "checked": "2026-12-02",
+  "python": "3.15.2",
+  "currency": "TWD unless explicitly dimensionless",
+  "households": 3,
+  "scenarios": 3,
+  "months": 12,
+  "necessary_expense_annual_growth": 0.02,
+  "lost_income_months": [
+    1,
+    2,
+    3
+  ],
+  "combined_shock_month": 4,
+  "combined_shock": 100000,
+  "cash_is_unfunded_plan_balance_not_automatic_credit": true,
+  "tax_scope": "Net income brackets only: income year 2026 / filing 2027; announced 2027 / filing 2028. No eligibility, deductions, credits or AMT calculation.",
+  "housing_scope": "Annual amortization, matched initial cash and annual housing budget; assumptions are not statutory taxes.",
+  "csv_rows": {
+    "households": 3,
+    "cashflow": 108,
+    "loan": 12,
+    "compound": 31,
+    "retirement": 40,
+    "tax": 16,
+    "allocation": 33,
+    "housing": 15,
+    "goals": 3,
+    "deposits": 2
+  },
+  "scenario_results": [
+    {
+      "household": "starter",
+      "scenario": "base",
+      "minimum_cash": 86000.0,
+      "final_cash": 148931.01238859494,
+      "first_unfunded_month": null
+    },
+    {
+      "household": "starter",
+      "scenario": "income_loss",
+      "minimum_cash": -46138.809205543614,
+      "final_cash": 4931.012388594929,
+      "first_unfunded_month": 2
+    },
+    {
+      "household": "starter",
+      "scenario": "combined",
+      "minimum_cash": -140277.7712895933,
+      "final_cash": -95068.98761140504,
+      "first_unfunded_month": 2
+    },
+    {
+      "household": "family",
+      "scenario": "base",
+      "minimum_cash": 315000.0,
+      "final_cash": 474519.6649796337,
+      "first_unfunded_month": null
+    },
+    {
+      "household": "family",
+      "scenario": "income_loss",
+      "minimum_cash": 44752.126418672124,
+      "final_cash": 174519.66497963376,
+      "first_unfunded_month": null
+    },
+    {
+      "household": "family",
+      "scenario": "combined",
+      "minimum_cash": -40496.02015998805,
+      "final_cash": 74519.66497963377,
+      "first_unfunded_month": 4
+    },
+    {
+      "household": "pre_retirement",
+      "scenario": "base",
+      "minimum_cash": 1225000.0,
+      "final_cash": 1495615.7319837068,
+      "first_unfunded_month": null
+    },
+    {
+      "household": "pre_retirement",
+      "scenario": "income_loss",
+      "minimum_cash": 1064801.7011349378,
+      "final_cash": 1285615.7319837068,
+      "first_unfunded_month": null
+    },
+    {
+      "household": "pre_retirement",
+      "scenario": "combined",
+      "minimum_cash": 989603.1838720096,
+      "final_cash": 1185615.7319837068,
+      "first_unfunded_month": null
+    }
+  ],
+  "source_sha256": {
+    "finance_core.py": "abd98311910a4e51f80765d2e4310babacd2eece777d2941ed528a0c4f319540",
+    "plannerbench.py": "ea2fe3bcf58515a33fdeaac4d4a05a0f506e6441f90952f6027ce45ecad9cad5",
+    "run_calculators.py": "95932111cdb2f9a3b0b837b9e3acc18447e1db1bd86e5cf71817b72e6bde192b",
+    "test_finance.py": "6510a11d34a957d5b1dccb22992f9ade9cfac32d9e14aeff63309e97e3adc923",
+    "requirements.txt": "c2629b050efdbc606b1a2d342f3b73e5d5be465c7ede5ccf554d68b8114a1d47"
+  }
+}

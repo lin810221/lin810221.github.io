@@ -1,0 +1,29 @@
+{
+  "checked": "2026-12-02",
+  "region": "Taiwan制度；外國官方來源只供通用概念",
+  "contentBaselineDate": "2026-12-02",
+  "python": "3.15.2",
+  "packages": "standard library only",
+  "coreReadingRequiresPython": false,
+  "tests": 52,
+  "cliEntryPoints": 18,
+  "figures": 60,
+  "labs": 20,
+  "units": 80,
+  "glossaryTerms": 124,
+  "actualAccountsTradingTaxFiling": "not executed",
+  "stochasticSimulation": "not executed; deterministic scenarios only",
+  "browserLayout": "not yet verified with an attached browser",
+  "rawOutputs": {
+    "households": 3,
+    "cashflow": 108,
+    "loan": 12,
+    "compound": 31,
+    "retirement": 40,
+    "tax": 16,
+    "allocation": 33,
+    "housing": 15,
+    "goals": 3,
+    "deposits": 2
+  }
+}

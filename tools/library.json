@@ -54,7 +54,8 @@
       "symbol": "↗",
       "description": "理解選擇、制度與政策，用模型檢查直覺。",
       "groups": [
-        "經濟與決策"
+        "經濟與決策",
+        "財務與生活規劃"
       ]
     }
   ],
@@ -110,7 +111,8 @@
     "digital-logic": "數位邏輯",
     "semiconductors": "半導體",
     "signals": "訊號與系統",
-    "forecasting": "時間與預測"
+    "forecasting": "時間與預測",
+    "personal-finance": "個人理財"
   },
   "featuredTags": [
     "python",
@@ -124,7 +126,8 @@
     "daily-health",
     "body",
     "evidence",
-    "research"
+    "research",
+    "personal-finance"
   ],
   "routes": [
     {
@@ -308,6 +311,17 @@
         "machine-learning"
       ],
       "note": "時間序列保留獨立預測主線；因果推論和訊號與系統可作另一路跨課閱讀。"
+    },
+    {
+      "id": "money-and-decisions",
+      "domain": "society",
+      "title": "整理生活，再理解經濟選擇",
+      "description": "先完成個人財務盤點與行動，再從經濟學理解機會成本、市場和制度。",
+      "courses": [
+        "personal-finance",
+        "economics"
+      ],
+      "note": "兩門可獨立學習；經濟學不代替個人盤點，理財試算不代替市場或政策分析。"
     }
   ],
   "courses": {
@@ -1487,6 +1501,36 @@
           "24 個互動實驗・ForecastBench合成專題"
         ],
         "action": "從時間結構走向可靠的預測驗證",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "personal-finance": {
+      "domain": "society",
+      "group": "財務與生活規劃",
+      "level": "intro",
+      "order": 10,
+      "title": "個人理財與財務規劃",
+      "prerequisite": "不需財經或程式背景；可先用虛構金額完成圖解與空白規劃表",
+      "tags": [
+        "personal-finance",
+        "risk"
+      ],
+      "description": "從現金流、預算、複利、債務與保險，到投資、退休、家庭責任和防詐。用圖解、透明試算與三個虛構家庭，完成能維護的財務計畫。",
+      "coverCaption": "GOALS → CASH FLOW → RESILIENCE",
+      "classicOrder": 38,
+      "classic": {
+        "name": "Personal Finance",
+        "subtitle": "個人理財與財務規劃",
+        "eyebrow": "THE PERSONAL FINANCE FIELD GUIDE",
+        "description": "把金錢放回生活。從盤點、付款與緩衝出發，理解保險、台灣稅務、配置與退休，用情境和空白表格寫出自己的下一步。",
+        "extraMeta": [
+          "60 張原創圖解・80 個閱讀單元",
+          "20 個互動實驗・核心閱讀不需程式"
+        ],
+        "action": "讓計畫經得起生活變化",
         "artClasses": [
           "subject-art",
           "transformer-art"
