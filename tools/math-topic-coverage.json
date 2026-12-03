@@ -9838,6 +9838,562 @@
         ]
       },
       "policy": "每個定量主題就地定義符號、時點、範圍、假設及算例；樣本統計不等於預測，成本與現金流須自籌且不得重複扣費。"
+    },
+    "corporate-finance": {
+      "units": 80,
+      "formulaSections": {
+        "003-value-scope": [
+          {
+            "heading": "企業與股權分開",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-time-value": [
+          {
+            "heading": "單筆資金的時間換算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-annuity": [
+          {
+            "heading": "期末等額年金",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "成長永續",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-nominal-real": [
+          {
+            "heading": "實質與名目配對",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-timing": [
+          {
+            "heading": "年末折現",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "期中近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-nopat": [
+          {
+            "heading": "從EBIT到稅後營運利益",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "簡化案例的稅政策",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-fcff": [
+          {
+            "heading": "FCFF的明示定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-fcfe": [
+          {
+            "heading": "從淨利起算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "與FCFF的一般現金橋接",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-npv": [
+          {
+            "heading": "淨現值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-irr-mirr": [
+          {
+            "heading": "IRR的方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "MIRR明示再投資與融資率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-ranking": [
+          {
+            "heading": "等值年金",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-rationing": [
+          {
+            "heading": "獲利指數的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-incremental": [
+          {
+            "heading": "排擠與協同",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-depreciation-tax": [
+          {
+            "heading": "簡化稅後營運現金",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "折舊稅盾",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-project-nwc": [
+          {
+            "heading": "非現金營運資金",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-disposal": [
+          {
+            "heading": "稅後處分價",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-breakeven": [
+          {
+            "heading": "會計損益兩平",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "營運槓桿",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-project-scenarios": [
+          {
+            "heading": "明示機率的期望",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-decision-tree": [
+          {
+            "heading": "兩階段投資例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-real-options": [
+          {
+            "heading": "放棄的門檻",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-riskfree-erp": [
+          {
+            "heading": "歷史與前瞻溢酬",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-cost-equity": [
+          {
+            "heading": "基礎CAPM",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "beta的來源",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-beta": [
+          {
+            "heading": "簡化Hamada關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-cost-debt": [
+          {
+            "heading": "稅後簡化成本",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-wacc": [
+          {
+            "heading": "兩類資本的簡式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-market-weights": [
+          {
+            "heading": "比例換算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-term-discount": [
+          {
+            "heading": "每期率的累積",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-equity-issue": [
+          {
+            "heading": "新股與淨收入",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "持股比例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-financing-cost": [
+          {
+            "heading": "先看淨現金",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "成本與折現率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-mm": [
+          {
+            "heading": "無稅基準",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "股權風險會跟著改變",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-tax-distress": [
+          {
+            "heading": "價值分解",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-apv": [
+          {
+            "heading": "分層估值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "永續固定債務的特例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-dividends": [
+          {
+            "heading": "理想市場中的除息",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-buybacks": [
+          {
+            "heading": "公平價格回購的基準",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-dilution-options": [
+          {
+            "heading": "簡化庫藏股法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-cash-cycle": [
+          {
+            "heading": "三種週轉天數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "現金循環",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-growth-funding": [
+          {
+            "heading": "簡化營運資金驅動",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "047-cash-budget": [
+          {
+            "heading": "先列未融資現金",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "最低現金下的需求",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-liquidity-covenants": [
+          {
+            "heading": "利息保障倍數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "DSCR先定義現金",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-forecast-drivers": [
+          {
+            "heading": "價格、數量與營收",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "利潤率不是憑空指定",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-ppe-roll": [
+          {
+            "heading": "淨資產滾動",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-reinvestment-growth": [
+          {
+            "heading": "資本報酬的口徑",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "成長與再投資",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-three-statements": [
+          {
+            "heading": "權益滾動",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "資產負債核對",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-explicit-dcf": [
+          {
+            "heading": "期末現金流",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-terminal-value": [
+          {
+            "heading": "下一年現金流",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "永續終值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "055-equity-bridge": [
+          {
+            "heading": "權利橋接",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "每股分母",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-fcfe-consistency": [
+          {
+            "heading": "股權現金的折現",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "現金流的對應",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-ev-multiples": [
+          {
+            "heading": "倍數與企業價值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-equity-multiples": [
+          {
+            "heading": "本益比",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "股價淨值比",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-economic-profit": [
+          {
+            "heading": "單期經濟利益",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "和DCF的關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-sotp": [
+          {
+            "heading": "分部加總",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "064-value-drivers": [
+          {
+            "heading": "報酬差與價值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-synergy": [
+          {
+            "heading": "協同價值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-acquisition-price": [
+          {
+            "heading": "買方增量價值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "最高價格",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-eps-accretion": [
+          {
+            "heading": "簡化合併EPS",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-lbo": [
+          {
+            "heading": "退出股權",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "單筆投入與退出報酬",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "069-sensitivity": [
+          {
+            "heading": "終值依賴",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "070-reverse-dcf": [
+          {
+            "heading": "終值利潤率反推",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-scenario-probability": [
+          {
+            "heading": "情境期望值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "074-case-forecast": [
+          {
+            "heading": "稅務規則",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "現金流恆等式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "每個定量主題定義符號、期間、幣別、權利、假設及算例；現金流與必要報酬配對，終值需再投資，資金與三表須核對。"
     }
   }
 }

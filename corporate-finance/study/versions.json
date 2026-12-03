@@ -1,0 +1,75 @@
+{
+  "checked": "2026-12-03",
+  "runtime": "Python 3.15.2",
+  "dependencies": "standard library only",
+  "content": "20 chapters, 80 units, 60 original SVG, 20 local labs",
+  "sources": [
+    {
+      "title": "OpenStax：Principles of Finance 2e",
+      "url": "https://openstax.org/books/principles-finance-2e/pages/1-1-what-is-finance",
+      "scope": "正式第二版基礎資料；課文、圖解及算例為本課原創，美國制度不移植台灣。"
+    },
+    {
+      "title": "MIT OCW：Capital Budgeting",
+      "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/capital-budgeting/",
+      "scope": "經典資本預算原理，不包裝成2026新理論。"
+    },
+    {
+      "title": "OpenStax：Capital Budgeting",
+      "url": "https://openstax.org/books/principles-finance-2e/pages/16-5-choosing-between-projects",
+      "scope": "NPV、互斥方案及預算限制；本課另給原創可重算例子。"
+    },
+    {
+      "title": "NYU Damodaran：Valuation Framework",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/background/valintro.htm",
+      "scope": "現金流、折現率及價值範圍配對；不照抄原案例。"
+    },
+    {
+      "title": "NYU Damodaran：Valuation",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/val.html",
+      "scope": "企業FCFF與股權FCFE不可混用必要報酬。"
+    },
+    {
+      "title": "NYU Damodaran：Growth Determinants",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/invfables/growthdeterminants.htm",
+      "scope": "成長連結再投資及前瞻報酬，歷史ROIC不自動等於新增資本報酬。"
+    },
+    {
+      "title": "NYU Damodaran：Terminal Value Questions",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/project/prques.htm",
+      "scope": "終值需連結穩態再投資；永續成長與退出倍數是不同假設。"
+    },
+    {
+      "title": "CFA Institute：Cost of Capital, Advanced Topics",
+      "url": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/cost-capital-advanced-topics",
+      "scope": "正式2026參考頁；本課非官方CFA教材，必要報酬仍依估值日及個體假設。"
+    },
+    {
+      "title": "IFRS：IFRS 13",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
+      "scope": "市場參與者的公允價值目的與投資人自有假設價值不同；不宣稱完成正式衡量。"
+    },
+    {
+      "title": "公開資訊觀測站",
+      "url": "https://mops.twse.com.tw/",
+      "scope": "取數保存期間、合併範圍、幣別單位、核准及更正版本。"
+    },
+    {
+      "title": "IFRS：IAS 7",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
+      "scope": "現金流分類與適用年度另核對，FCFF不是法定現金流量表科目。"
+    },
+    {
+      "title": "CFA Institute：Diligence and Reasonable Basis",
+      "url": "https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-v-a",
+      "scope": "分析程序、資料與合理基礎；可重算不代表市場或法律認證。"
+    },
+    {
+      "title": "Python：正式版本",
+      "url": "https://www.python.org/downloads/",
+      "scope": "2026-12-03查核穩定版3.15.2；選讀程式只使用標準函式庫。"
+    }
+  ],
+  "verified": "52 calculation tests; 18 CLI entrypoints; nine synthetic five-year forecasts",
+  "limits": "No real entities, market feed, binding finance, tax filing, general LBO or formal valuation certification."
+}

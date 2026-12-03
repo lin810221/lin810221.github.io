@@ -115,7 +115,8 @@
     "forecasting": "時間與預測",
     "personal-finance": "個人理財",
     "accounting": "會計與報表",
-    "investing": "投資與配置"
+    "investing": "投資與配置",
+    "corporate-finance": "公司理財"
   },
   "featuredTags": [
     "python",
@@ -132,7 +133,8 @@
     "research",
     "personal-finance",
     "accounting",
-    "investing"
+    "investing",
+    "corporate-finance"
   ],
   "routes": [
     {
@@ -348,6 +350,18 @@
       "courses": [
         "personal-finance",
         "accounting",
+        "investing"
+      ]
+    },
+    {
+      "id": "corporate-value",
+      "domain": "society",
+      "title": "從報表到企業與投資價值",
+      "description": "先讀懂數字，再理解企業投資與融資，最後回到持有人的資產配置。",
+      "note": "三門獨立完整課程；企業估值與持有人配置各有不同的決策對象。",
+      "courses": [
+        "accounting",
+        "corporate-finance",
         "investing"
       ]
     }
@@ -1622,6 +1636,38 @@
           "20 個互動實驗・核心閱讀不需程式"
         ],
         "action": "理解風險，建立可維護的配置",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "corporate-finance": {
+      "domain": "society",
+      "group": "企業財務與投資",
+      "level": "foundation",
+      "order": 15,
+      "title": "公司理財與企業估值",
+      "prerequisite": "建議具備基本財報概念；課內補齊現金流、折現與風險定義，核心閱讀不需程式",
+      "tags": [
+        "corporate-finance",
+        "risk",
+        "data-analysis",
+        "research"
+      ],
+      "description": "從資本預算、WACC、融資與分配，到三表預測、再投資、DCF、終值、倍數與併購。用九組虛構企業案例與估值備忘錄核對每個假設。",
+      "coverCaption": "CASH FLOW → CAPITAL → VALUE",
+      "classicOrder": 41,
+      "classic": {
+        "name": "Corporate Finance",
+        "subtitle": "公司理財與企業估值",
+        "eyebrow": "THE CORPORATE FINANCE FIELD GUIDE",
+        "description": "看見現金從哪裡來，理解價值為何成立。連起投資、融資、再投資及權利，以完整案例寫出可檢查的估值。",
+        "extraMeta": [
+          "60 張原創圖解・80 個閱讀單元",
+          "20 個互動實驗・核心閱讀不需程式"
+        ],
+        "action": "連起企業決策、現金流與價值",
         "artClasses": [
           "subject-art",
           "transformer-art"

@@ -1,0 +1,1763 @@
+{
+  "slug": "corporate-finance",
+  "title": "公司理財與企業估值完整教學",
+  "shortTitle": "公司理財與企業估值",
+  "updated": "2026-12-03",
+  "baseline": "決策、現金流與價值",
+  "footerLabel": "THE CORPORATE FINANCE FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    "reports",
+    ".runtime"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "study/valuation-memo.md",
+    "study/templates/assumptions.csv",
+    "study/templates/comparables.csv",
+    "study/templates/model-checks.csv",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 60,
+  "searchHint": "搜尋 NPV、WACC、FCFF、終值、ROIC、併購與每股價值…",
+  "groups": [
+    {
+      "id": "orientation",
+      "number": "01",
+      "title": "公司理財的決策地圖",
+      "description": "目的、治理、價值範圍與現金流。"
+    },
+    {
+      "id": "time-value",
+      "number": "02",
+      "title": "時間價值與折現口徑",
+      "description": "期間、現金流、名目實質與永續。"
+    },
+    {
+      "id": "cash-flow",
+      "number": "03",
+      "title": "從財報到自由現金流",
+      "description": "NOPAT、FCFF、FCFE與正常化。"
+    },
+    {
+      "id": "capital-budget",
+      "number": "04",
+      "title": "資本預算與投資排序",
+      "description": "NPV、IRR、等值年金與預算限制。"
+    },
+    {
+      "id": "incremental",
+      "number": "05",
+      "title": "增量現金流與專案底稿",
+      "description": "稅、折舊、營運資金與處分回收。"
+    },
+    {
+      "id": "project-risk",
+      "number": "06",
+      "title": "專案風險與彈性",
+      "description": "損益兩平、情境、決策樹及實質選擇權。"
+    },
+    {
+      "id": "capital-cost",
+      "number": "07",
+      "title": "股權與債務必要報酬",
+      "description": "CAPM、beta、溢酬及信用成本。"
+    },
+    {
+      "id": "wacc",
+      "number": "08",
+      "title": "WACC與折現率一致性",
+      "description": "市場權重、稅盾、專案風險及期間。"
+    },
+    {
+      "id": "financing",
+      "number": "09",
+      "title": "企業融資與工具",
+      "description": "股權、債務、稀釋與發行成本。"
+    },
+    {
+      "id": "structure",
+      "number": "10",
+      "title": "資本結構與財務困境",
+      "description": "MM、權衡、融資順位與APV。"
+    },
+    {
+      "id": "payout",
+      "number": "11",
+      "title": "分配與資本配置",
+      "description": "股利、回購、稀釋及機會成本。"
+    },
+    {
+      "id": "working-capital",
+      "number": "12",
+      "title": "營運資金與流動性",
+      "description": "週轉、成長需求、現金預算及融資缺口。"
+    },
+    {
+      "id": "forecast",
+      "number": "13",
+      "title": "營運預測與成長邏輯",
+      "description": "驅動因子、ROIC、再投資與三表連動。"
+    },
+    {
+      "id": "dcf",
+      "number": "14",
+      "title": "DCF與終值",
+      "description": "逐期折現、穩態、EV橋接與每股價值。"
+    },
+    {
+      "id": "multiples",
+      "number": "15",
+      "title": "相對估值與可比分析",
+      "description": "企業與股權倍數、調整、週期及交易。"
+    },
+    {
+      "id": "advanced",
+      "number": "16",
+      "title": "價值創造與特殊情境",
+      "description": "經濟利益、分部、虧損及模型選擇。"
+    },
+    {
+      "id": "transactions",
+      "number": "17",
+      "title": "併購、協同與收購融資",
+      "description": "價格、控制、增益稀釋與槓桿收購。"
+    },
+    {
+      "id": "uncertainty",
+      "number": "18",
+      "title": "敏感度、反向估值與情境",
+      "description": "參數、隱含預期、機率與失敗條件。"
+    },
+    {
+      "id": "case",
+      "number": "19",
+      "title": "ValuationBench完整案例",
+      "description": "三家虛構企業、九組五年三表與估值。"
+    },
+    {
+      "id": "synthesis",
+      "number": "20",
+      "title": "估值備忘錄與能力驗收",
+      "description": "建模檢查、證據、報告及跨課路線。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-purpose",
+      "group": "orientation",
+      "title": "企業如何創造與分配價值",
+      "summary": "公司理財連結投資、融資、營運資金與分配，不只是算股價。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "orientation"
+      ],
+      "visual": "corporate-01",
+      "visualTask": "讀「投資、融資與分配如何連動」：指出擴產如何同時影響設備、資金與分配。再回答本單元問題：營收成長就一定創造價值嗎？"
+    },
+    {
+      "id": "002-governance",
+      "group": "orientation",
+      "title": "治理、代理問題與決策責任",
+      "summary": "財務模型必須放在權利、契約與資訊環境中解讀。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "orientation"
+      ],
+      "visual": "corporate-02",
+      "visualTask": "讀「治理與權利：誰取得什麼」：指出僅用EPS獎酬可能漏掉的風險。再回答本單元問題：EPS獎酬指標改善，能否直接證明決策創造價值？"
+    },
+    {
+      "id": "003-value-scope",
+      "group": "orientation",
+      "title": "企業價值、股權價值與公允價值",
+      "summary": "先說明估的是誰的權利、哪一天、為什麼用途。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "orientation"
+      ],
+      "visual": "corporate-03",
+      "visualTask": "讀「從營運價值走到普通股」：從圖中重算普通股價值。再回答本單元問題：EV1000、現金100、債務200，無其他權利，股權多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "004-decision-map",
+      "group": "orientation",
+      "title": "從決策問題到模型選擇",
+      "summary": "先選正確問題，再選折現、倍數或其他工具。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "orientation"
+      ],
+      "visual": "corporate-03",
+      "visualTask": "讀「從營運價值走到普通股」：從圖中重算普通股價值。再回答本單元問題：專案NPV與整體企業估值為何不能直接套同一筆初始支出？"
+    },
+    {
+      "id": "005-time-value",
+      "group": "time-value",
+      "title": "複利、現值與機會成本",
+      "summary": "率與期間一致，才有可解釋的價值。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "time-value"
+      ],
+      "visual": "corporate-04",
+      "visualTask": "讀「同樣100，遠期與今日不同」：比較第0年及第20年的差異。再回答本單元問題：100今天投資、兩年後121、固定年10%，現值多少？"
+    },
+    {
+      "id": "006-annuity",
+      "group": "time-value",
+      "title": "年金、永續與成長收斂",
+      "summary": "可持續付款與有限期專案需要不同邊界。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "time-value"
+      ],
+      "visual": "corporate-05",
+      "visualTask": "讀「年金：每年末支付的現值」：說明合計為何少於30。再回答本單元問題：下一期6、必要8%、永續成長2%，價值？"
+    },
+    {
+      "id": "007-nominal-real",
+      "group": "time-value",
+      "title": "名目、實質、幣別與折現率",
+      "summary": "同一份估值要使用同一把尺。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "time-value"
+      ],
+      "visual": "corporate-06",
+      "visualTask": "讀「名目、實質及時點配對」：指出把實質現金配名目折現率的問題。再回答本單元問題：實質3%、通膨2%，一致名目率多少？"
+    },
+    {
+      "id": "008-timing",
+      "group": "time-value",
+      "title": "年度、期中慣例與估值日",
+      "summary": "小小的時點差異，可能影響大額長期價值。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "time-value"
+      ],
+      "visual": "corporate-06",
+      "visualTask": "讀「名目、實質及時點配對」：指出把實質現金配名目折現率的問題。再回答本單元問題：期中近似是否代表所有終值也自動提前半年？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "009-nopat",
+      "group": "cash-flow",
+      "title": "營業利益、稅與NOPAT",
+      "summary": "先分開營運成果與融資影響。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "cash-flow"
+      ],
+      "visual": "corporate-07",
+      "visualTask": "讀「NOPAT到FCFF的橋接」：核對折舊加回與再投資扣除。再回答本單元問題：虧損EBIT負100，能否直接把20%當當期退稅20？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "010-fcff",
+      "group": "cash-flow",
+      "title": "企業自由現金流與再投資",
+      "summary": "營運產生的利益，還需扣掉維持及成長資金。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "cash-flow"
+      ],
+      "visual": "corporate-08",
+      "visualTask": "讀「FCFF到FCFE：融資與實際稅盾」：將完整即時稅盾4改為2，重算股權現金。再回答本單元問題：EBIT100、稅20、折舊20、投資40、營運資金增加10，FCFF？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "011-fcfe",
+      "group": "cash-flow",
+      "title": "股權自由現金流與融資橋接",
+      "summary": "融資後可屬股東的現金流，和企業自由現金流不同。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "cash-flow"
+      ],
+      "visual": "corporate-09",
+      "visualTask": "讀「正常化需要對稱調整」：選一項說明只加回費用會漏掉什麼。再回答本單元問題：為何虧損時不能總用利息乘稅率當立即稅盾？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "012-normalization",
+      "group": "cash-flow",
+      "title": "正常化、非營運項目與租賃一致性",
+      "summary": "調整的目的應是反映經濟範圍，不是讓價值更高。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "cash-flow"
+      ],
+      "visual": "corporate-09",
+      "visualTask": "讀「正常化需要對稱調整」：選一項說明只加回費用會漏掉什麼。再回答本單元問題：把租金加回營運成果，卻完全不處理租賃義務，有什麼問題？"
+    },
+    {
+      "id": "013-npv",
+      "group": "capital-budget",
+      "title": "NPV與增量價值",
+      "summary": "用同風險機會成本折現，衡量專案淨增加什麼。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "capital-budget"
+      ],
+      "visual": "corporate-10",
+      "visualTask": "讀「NPV隨折現率變動」：找出10%的NPV及過零的IRR位置。再回答本單元問題：投100、兩年各收60、必要率10%，NPV約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "014-irr-mirr",
+      "group": "capital-budget",
+      "title": "IRR、MIRR與多重解",
+      "summary": "報酬率摘要不能取代價值、規模與完整現金流。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "capital-budget"
+      ],
+      "visual": "corporate-11",
+      "visualTask": "讀「IRR可能不是單一答案」：辨識曲線穿越零的兩個位置。再回答本單元問題：負100、230、負132可以只挑20%說IRR最好嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "015-ranking",
+      "group": "capital-budget",
+      "title": "互斥專案、期間與等值年金",
+      "summary": "比較前先確定是否能重複、何時替換及資金條件。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "capital-budget"
+      ],
+      "visual": "corporate-12",
+      "visualTask": "讀「有限預算下不能只按PI排序」：解釋為何選B與C的組合優於只選A。再回答本單元問題：EAA較高就能無條件選較短壽命方案嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "016-rationing",
+      "group": "capital-budget",
+      "title": "獲利指數與資本預算限制",
+      "summary": "資金不足時，單一比率排序不一定選到最佳組合。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "capital-budget"
+      ],
+      "visual": "corporate-12",
+      "visualTask": "讀「有限預算下不能只按PI排序」：解釋為何選B與C的組合優於只選A。再回答本單元問題：預算100，A投60增值36，B與C各投50增值29，應否只按PI先選A？"
+    },
+    {
+      "id": "017-incremental",
+      "group": "incremental",
+      "title": "增量現金流、沉沒與機會成本",
+      "summary": "問的是做與不做的差異，不是把所有帳面數字搬進專案。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "incremental"
+      ],
+      "visual": "corporate-13",
+      "visualTask": "讀「增量現金：有做減沒做」：說明沉沒成本為何不在圖中。再回答本單元問題：新產品30、舊產品排擠8、額外共用資源5，增量多少？"
+    },
+    {
+      "id": "018-depreciation-tax",
+      "group": "incremental",
+      "title": "折舊、稅盾與營運現金",
+      "summary": "非現金費用仍可能透過稅負影響現金。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "incremental"
+      ],
+      "visual": "corporate-14",
+      "visualTask": "讀「折舊稅盾：何時真的有用」：指出虧損情況不能套完整稅盾的原因。再回答本單元問題：上述營收100、現金成本60、折舊10、稅20%，OCF多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "019-project-nwc",
+      "group": "incremental",
+      "title": "專案營運資金、流轉與回收",
+      "summary": "收入尚未收現、存貨尚未售出，都需要資金。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "incremental"
+      ],
+      "visual": "corporate-15",
+      "visualTask": "讀「專案現金：投入與回收時點」：找出哪些末期回收需另有證據。再回答本單元問題：NWC從25升至35，FCFF中應增加還是扣10？"
+    },
+    {
+      "id": "020-disposal",
+      "group": "incremental",
+      "title": "專案終點、處分與殘值",
+      "summary": "有限壽命的回收和持續企業終值不能混用。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "incremental"
+      ],
+      "visual": "corporate-15",
+      "visualTask": "讀「專案現金：投入與回收時點」：找出哪些末期回收需另有證據。再回答本單元問題：售30、稅基20、率20%且可立即課稅，稅後所得？"
+    },
+    {
+      "id": "021-breakeven",
+      "group": "project-risk",
+      "title": "損益兩平與營運槓桿",
+      "summary": "固定成本讓銷售變動對利潤的影響放大。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "project-risk"
+      ],
+      "visual": "corporate-16",
+      "visualTask": "讀「損益兩平與固定成本」：找出收入與成本相交的位置。再回答本單元問題：固定100、價10、變動6，兩平量多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "022-project-scenarios",
+      "group": "project-risk",
+      "title": "專案情境、敏感度與價值兩平",
+      "summary": "先分清是哪一個假設改變結果。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "project-risk"
+      ],
+      "visual": "corporate-17",
+      "visualTask": "讀「情境不是保證結果」：說明期望10為何不是一定收到10。再回答本單元問題：兩情境NPV40與負20、各半，期望10是否保證資金安全？"
+    },
+    {
+      "id": "023-decision-tree",
+      "group": "project-risk",
+      "title": "決策樹、資訊與後續選擇",
+      "summary": "先區分機率事件與管理者可以決定的節點。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "project-risk"
+      ],
+      "visual": "corporate-18",
+      "visualTask": "讀「延後投資與放棄的節點」：比較有彈性與必須投入的規則。再回答本單元問題：為何不能在決策樹中每條分支都事後挑最好結果？"
+    },
+    {
+      "id": "024-real-options",
+      "group": "project-risk",
+      "title": "實質選擇權與投資彈性",
+      "summary": "彈性可能有價值，但必須真的有權利和能力。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "project-risk"
+      ],
+      "visual": "corporate-18",
+      "visualTask": "讀「延後投資與放棄的節點」：比較有彈性與必須投入的規則。再回答本單元問題：繼續40、退出淨回收55，節點應把兩者相加成95嗎？"
+    },
+    {
+      "id": "025-riskfree-erp",
+      "group": "capital-cost",
+      "title": "無風險率、風險溢酬與估值日",
+      "summary": "必要報酬的每一項都需要期間、貨幣及來源。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "capital-cost"
+      ],
+      "visual": "corporate-19",
+      "visualTask": "讀「CAPM：beta與必要報酬」：找出beta1.2的必要率。再回答本單元問題：市場預期7%、無風險2%，ERP如何表達？"
+    },
+    {
+      "id": "026-cost-equity",
+      "group": "capital-cost",
+      "title": "CAPM與股權必要報酬",
+      "summary": "股東要求的報酬不同於公司支付的票息。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "capital-cost"
+      ],
+      "visual": "corporate-20",
+      "visualTask": "讀「去槓桿與再槓桿」：解釋為何營運風險相同而股權beta上升。再回答本單元問題：2%無風險、ERP5%、beta1.2，股權率多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "027-beta",
+      "group": "capital-cost",
+      "title": "去槓桿、再槓桿與業務可比",
+      "summary": "先分離融資影響，再討論目標資本結構。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "capital-cost"
+      ],
+      "visual": "corporate-21",
+      "visualTask": "讀「票息、利差與邊際成本」：說明為何歷史票息不是當期WACC輸入的充分依據。再回答本單元問題：beta1.2、$D/E=0.5$、稅20%，再改$D/E=1$後約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "028-cost-debt",
+      "group": "capital-cost",
+      "title": "債務成本、信用利差與邊際融資",
+      "summary": "舊票息和今天新增借款必要成本可能差很多。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "capital-cost"
+      ],
+      "visual": "corporate-21",
+      "visualTask": "讀「票息、利差與邊際成本」：說明為何歷史票息不是當期WACC輸入的充分依據。再回答本單元問題：舊債票息3%，可以無條件當今天新增借款成本嗎？"
+    },
+    {
+      "id": "029-wacc",
+      "group": "wacc",
+      "title": "WACC的組成與市場權重",
+      "summary": "企業現金流的必要報酬，是資金來源風險與比例的假設。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "wacc"
+      ],
+      "visual": "corporate-22",
+      "visualTask": "讀「WACC權重算術，不是最適槓桿」：指出固定成本曲線不能證明債務越多越好。再回答本單元問題：10%股權、5%債務、40%債權重、稅20%，WACC多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "030-market-weights",
+      "group": "wacc",
+      "title": "帳面、市場、目標與估值循環",
+      "summary": "權重的來源不同，不能為方便而默默替換。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "wacc"
+      ],
+      "visual": "corporate-23",
+      "visualTask": "讀「市場價值權重與帳面不同」：用市場數字重算債務權重40%。再回答本單元問題：$D/E=0.5$，債務占總資本多少？"
+    },
+    {
+      "id": "031-project-hurdle",
+      "group": "wacc",
+      "title": "專案風險與折現門檻",
+      "summary": "同家公司，不同投資未必應用同一WACC。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "wacc"
+      ],
+      "visual": "corporate-24",
+      "visualTask": "讀「現金、風險與必要率配對」：選一個配對說明誤用會造成什麼偏差。再回答本單元問題：同一家公司新創專案與成熟業務，一定用相同折現率嗎？"
+    },
+    {
+      "id": "032-term-discount",
+      "group": "wacc",
+      "title": "逐期折現率與變動資本結構",
+      "summary": "當風險和融資變化，折現路徑也需要一致。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "wacc"
+      ],
+      "visual": "corporate-24",
+      "visualTask": "讀「現金、風險與必要率配對」：選一個配對說明誤用會造成什麼偏差。再回答本單元問題：兩期必要率10%、20%，第二期132現值多少？"
+    },
+    {
+      "id": "033-financing-map",
+      "group": "financing",
+      "title": "資金來源與融資工具的選擇",
+      "summary": "先看用途、期間、風險與權利，再選債務或股權。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "financing"
+      ],
+      "visual": "corporate-25",
+      "visualTask": "讀「融資工具與到期地圖」：為長期設備挑兩個工具並說明取捨。再回答本單元問題：留存盈餘很多，是否表示有相同金額現金可以分配？"
+    },
+    {
+      "id": "034-equity-issue",
+      "group": "financing",
+      "title": "增資、發行費用與持股稀釋",
+      "summary": "持股比例下降，不一定代表每股經濟價值下降。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "financing"
+      ],
+      "visual": "corporate-26",
+      "visualTask": "讀「增資後股數與淨資金」：解釋比例稀釋為何不等於相同幅度價值損失。再回答本單元問題：100股增資20股，原股東不認購的合計比率為何？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "035-debt-tools",
+      "group": "financing",
+      "title": "借款、公司債與混合工具",
+      "summary": "融資條款會改變付款順序與選擇權。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "financing"
+      ],
+      "visual": "corporate-27",
+      "visualTask": "讀「借款100，到手98，期末還105」：用到手98作分母計算有效單期融資率。再回答本單元問題：可轉債是否只需把票面利率放入WACC？"
+    },
+    {
+      "id": "036-financing-cost",
+      "group": "financing",
+      "title": "發行費用、淨到手資金與重複計價",
+      "summary": "把費用放在哪裡，必須保持一致。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "financing"
+      ],
+      "visual": "corporate-27",
+      "visualTask": "讀「借款100，到手98，期末還105」：用到手98作分母計算有效單期融資率。再回答本單元問題：借100、費用2，一年還105，到手與有效單期融資率為何？"
+    },
+    {
+      "id": "037-mm",
+      "group": "structure",
+      "title": "資本結構的MM基準",
+      "summary": "先理解理想條件，再理解現實偏離。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "structure"
+      ],
+      "visual": "corporate-28",
+      "visualTask": "讀「MM基準：債便宜但股權風險上升」：找出債股比等於1時股權必要率15%。再回答本單元問題：資產必要報酬10%、債務5%、市場$D/E=1$，無稅基準的股權必要率？"
+    },
+    {
+      "id": "038-tax-distress",
+      "group": "structure",
+      "title": "稅盾、困境成本與權衡",
+      "summary": "債務好處需與風險及限制一起估。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "structure"
+      ],
+      "visual": "corporate-29",
+      "visualTask": "讀「債務利益與代價」：提出一個不能只靠加債提升價值的理由。再回答本單元問題：900加40稅盾減25困境成本，簡化價值為何？"
+    },
+    {
+      "id": "039-pecking-order",
+      "group": "structure",
+      "title": "融資順位、資訊與財務彈性",
+      "summary": "融資選擇常受資訊、控制與資金可得性影響。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "structure"
+      ],
+      "visual": "corporate-30",
+      "visualTask": "讀「APV價值分解」：指出永久稅盾40的條件。再回答本單元問題：企業發股是否可以直接視為管理者認為高估的證明？"
+    },
+    {
+      "id": "040-apv",
+      "group": "structure",
+      "title": "調整現值法APV",
+      "summary": "先估營運，再另列融資造成的價值影響。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "structure"
+      ],
+      "visual": "corporate-30",
+      "visualTask": "讀「APV價值分解」：指出永久稅盾40的條件。再回答本單元問題：無槓桿價值900，永久債務200、稅20%、成本10，條件成立的APV？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "041-dividends",
+      "group": "payout",
+      "title": "股利、剩餘資金與分配政策",
+      "summary": "分配是資本配置決定，先核對可分配能力。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "payout"
+      ],
+      "visual": "corporate-31",
+      "visualTask": "讀「除息：總財富的理想基準」：說明領股利為何不是憑空多出一元。再回答本單元問題：理想除息模型中，價值10配1，總財富是否立即多1？"
+    },
+    {
+      "id": "042-buybacks",
+      "group": "payout",
+      "title": "股票回購、EPS與每股價值",
+      "summary": "股數變少和價值創造需要分開判讀。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "payout"
+      ],
+      "visual": "corporate-32",
+      "visualTask": "讀「公平價回購：同時減現金與股數」：找出只縮股數而不減現金的錯誤。再回答本單元問題：900價值、100股、每股9，拿90公平價回購後每股值？"
+    },
+    {
+      "id": "043-dilution-options",
+      "group": "payout",
+      "title": "員工股份報酬與潛在稀釋",
+      "summary": "非現金費用仍可能有經濟成本。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "payout"
+      ],
+      "visual": "corporate-33",
+      "visualTask": "讀「股份報酬與資本配置」：解釋只加回股份費用而忽略稀釋會怎樣。再回答本單元問題：20份價內選擇權、履約5、市價10，簡化增量股數？"
+    },
+    {
+      "id": "044-capital-allocation",
+      "group": "payout",
+      "title": "投資、還債、分配與保留現金",
+      "summary": "資本配置比較的是用途及風險，不是指標排名。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "payout"
+      ],
+      "visual": "corporate-33",
+      "visualTask": "讀「股份報酬與資本配置」：解釋只加回股份費用而忽略稀釋會怎樣。再回答本單元問題：預測已把現金投入擴產，是否還能將同額當成多餘資金配出？"
+    },
+    {
+      "id": "045-cash-cycle",
+      "group": "working-capital",
+      "title": "應收、存貨、應付與現金循環",
+      "summary": "週轉天數要先核對正確分母與期間。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "working-capital"
+      ],
+      "visual": "corporate-34",
+      "visualTask": "讀「現金循環：收款與付款的距離」：重算40天並指出三種分母不同。再回答本單元問題：DSO30、DIO50、DPO40，現金循環為何？"
+    },
+    {
+      "id": "046-growth-funding",
+      "group": "working-capital",
+      "title": "成長為何會吃掉現金",
+      "summary": "銷售增加可能先推高營運資金需求。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "working-capital"
+      ],
+      "visual": "corporate-35",
+      "visualTask": "讀「營收成長的營運資金需求」：營收從1000到1200，找出需求增加30。再回答本單元問題：營運資金比15%，營收由1000增至1200，要多準備多少？"
+    },
+    {
+      "id": "047-cash-budget",
+      "group": "working-capital",
+      "title": "現金預算與融資缺口",
+      "summary": "把可計算需求和已取得承諾分開。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "working-capital"
+      ],
+      "visual": "corporate-36",
+      "visualTask": "讀「最低現金與未驗證融資」：說明15為何只是需要而非已借到的金額。再回答本單元問題：未融資期末現金負5，目標最低10，需要補多少？"
+    },
+    {
+      "id": "048-liquidity-covenants",
+      "group": "working-capital",
+      "title": "流動性、償債與契約限制",
+      "summary": "比率要依契約定義，失效時顯示不適用。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "working-capital"
+      ],
+      "visual": "corporate-36",
+      "visualTask": "讀「最低現金與未驗證融資」：說明15為何只是需要而非已借到的金額。再回答本單元問題：可供償債現金90、本息75，所定義DSCR為何？"
+    },
+    {
+      "id": "049-forecast-drivers",
+      "group": "forecast",
+      "title": "用營運驅動因子建立預測",
+      "summary": "先理解生意，再選擇預測參數。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "forecast"
+      ],
+      "visual": "corporate-37",
+      "visualTask": "讀「價格、數量、利潤率的營運預測」：說明EBIT180為何不是自由現金180。再回答本單元問題：單價10、銷量120、EBIT率15%，收入與EBIT？"
+    },
+    {
+      "id": "050-ppe-roll",
+      "group": "forecast",
+      "title": "固定資產、折舊與資本支出",
+      "summary": "折舊加回後，仍要核對設備如何維持。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "forecast"
+      ],
+      "visual": "corporate-38",
+      "visualTask": "讀「PPE滾動：不能只加回折舊」：把設備變動對照現金流投資支出。再回答本單元問題：期初PPE400、資本支出80、折舊40，無其他變動的期末？"
+    },
+    {
+      "id": "051-reinvestment-growth",
+      "group": "forecast",
+      "title": "ROIC、再投資與成長",
+      "summary": "高成長需要資本及足夠的新投資報酬。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "forecast"
+      ],
+      "visual": "corporate-39",
+      "visualTask": "讀「成長、再投資與資本報酬」：比較同再投資40%下的6%與3.2%成長。再回答本單元問題：再投資率40%、前瞻新增ROIC15%，簡化可持續成長率？"
+    },
+    {
+      "id": "052-three-statements",
+      "group": "forecast",
+      "title": "三表連動與資金補足",
+      "summary": "報表平衡是必要檢查，並非可融資證明。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "forecast"
+      ],
+      "visual": "corporate-39",
+      "visualTask": "讀「成長、再投資與資本報酬」：比較同再投資40%下的6%與3.2%成長。再回答本單元問題：三表已平衡，是否表示企業一定借得到補足現金的款項？"
+    },
+    {
+      "id": "053-explicit-dcf",
+      "group": "dcf",
+      "title": "企業DCF：逐期現金與折現",
+      "summary": "先標估值日，再排未來年度。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "dcf"
+      ],
+      "visual": "corporate-40",
+      "visualTask": "讀「五年DCF：現金與終值的不同時點」：指出把終值提前半年的錯誤。再回答本單元問題：一年後FCFF110，WACC10%，沒有終值，EV多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "054-terminal-value",
+      "group": "dcf",
+      "title": "終值：成長、再投資與穩態",
+      "summary": "永續公式有明確的收斂和營運條件。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "dcf"
+      ],
+      "visual": "corporate-41",
+      "visualTask": "讀「終值依賴ROIC與再投資」：看成長增加時再投資也同步變動。再回答本單元問題：下一年FCFF98.88、WACC9%、成長3%，期末終值？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "055-equity-bridge",
+      "group": "dcf",
+      "title": "企業價值橋接到普通股每股值",
+      "summary": "同一估值日逐項處理現金、負債和其他請求權。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "dcf"
+      ],
+      "visual": "corporate-42",
+      "visualTask": "讀「EV與普通股現金流的範圍」：說明FCFE配Ke要另核對融資政策。再回答本單元問題：EV1000加現金100和資產20，減300、50、10，100股，每股？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "056-fcfe-consistency",
+      "group": "dcf",
+      "title": "FCFE與FCFF：等價需要相容假設",
+      "summary": "現金流對象不同，不能只換一個折現率。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "dcf"
+      ],
+      "visual": "corporate-42",
+      "visualTask": "讀「EV與普通股現金流的範圍」：說明FCFE配Ke要另核對融資政策。再回答本單元問題：FCFF100、利息20、即時可用稅20%、淨借款10，FCFE？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "057-comparables",
+      "group": "multiples",
+      "title": "可比公司：先比較生意與會計",
+      "summary": "同產業標籤不保證風險與成長可比。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "multiples"
+      ],
+      "visual": "corporate-43",
+      "visualTask": "讀「可比分析：先統一四種口徑」：為何同產業標籤不能取代可比分析？再回答本單元問題：同產業兩家公司，為何仍可能不能直接比較PE？"
+    },
+    {
+      "id": "058-ev-multiples",
+      "group": "multiples",
+      "title": "EV倍數：營運指標要配營運價值",
+      "summary": "EBITDA不是自由現金流。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "multiples"
+      ],
+      "visual": "corporate-44",
+      "visualTask": "讀「企業價值對EBITDA倍數倍數與橋接」：每個EV減淨債200後，普通股值各多少？再回答本單元問題：EBITDA100、企業價值對EBITDA倍數8倍，是否表示普通股值800？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "059-equity-multiples",
+      "group": "multiples",
+      "title": "PE、PB與股權指標",
+      "summary": "盈餘、帳面權益及估值日股數要同口徑。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "multiples"
+      ],
+      "visual": "corporate-45",
+      "visualTask": "讀「循環盈餘使PE看起來相反」：指出低PE不能自動代表便宜的原因。再回答本單元問題：股價30、EPS2、每股淨值15，PE及PB為何？"
+    },
+    {
+      "id": "060-transaction-multiples",
+      "group": "multiples",
+      "title": "交易倍數、週期與一致性",
+      "summary": "收購價格含有不同條件與控制安排。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "multiples"
+      ],
+      "visual": "corporate-45",
+      "visualTask": "讀「循環盈餘使PE看起來相反」：指出低PE不能自動代表便宜的原因。再回答本單元問題：交易倍數比上市同行高，能否全部解釋成控制溢價？"
+    },
+    {
+      "id": "061-economic-profit",
+      "group": "advanced",
+      "title": "經濟利益：報酬超過資金成本多少",
+      "summary": "會計利潤先扣除資本機會成本。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "advanced"
+      ],
+      "visual": "corporate-46",
+      "visualTask": "讀「ROIC超過成本才有經濟利益」：找出ROIC7%與12%的結果。再回答本單元問題：NOPAT120、期初投入1000、成本9%，經濟利益？"
+    },
+    {
+      "id": "062-sotp",
+      "group": "advanced",
+      "title": "分部加總、控股與非營運資產",
+      "summary": "同一家企業可能需要多種估值方法。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "advanced"
+      ],
+      "visual": "corporate-47",
+      "visualTask": "讀「分部加總不能重扣總部成本」：指出總部成本已在分部中時應如何改圖。再回答本單元問題：兩分部600、400，未分攤總部成本現值50，營運合計？"
+    },
+    {
+      "id": "063-special-models",
+      "group": "advanced",
+      "title": "虧損、新創與金融機構",
+      "summary": "特殊企業需要改架構，不能只換倍數。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "advanced"
+      ],
+      "visual": "corporate-48",
+      "visualTask": "讀「特殊企業先選合適模型」：選一種企業寫出缺少的資料。再回答本單元問題：銀行是否能直接套製造業FCFF與淨負債模板？"
+    },
+    {
+      "id": "064-value-drivers",
+      "group": "advanced",
+      "title": "價值驅動、競爭與模型重整",
+      "summary": "把估值改變追溯到真正的經濟假設。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "advanced"
+      ],
+      "visual": "corporate-48",
+      "visualTask": "讀「特殊企業先選合適模型」：選一種企業寫出缺少的資料。再回答本單元問題：投入1000、ROIC7%、成本9%，單期經濟利益？"
+    },
+    {
+      "id": "065-synergy",
+      "group": "transactions",
+      "title": "併購協同、整合成本與價值",
+      "summary": "價格與合併後價值要分開估。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "transactions"
+      ],
+      "visual": "corporate-49",
+      "visualTask": "讀「協同不等於買方能保留的利益」：分辨協同60與收購溢價的差別。再回答本單元問題：1600減900減600再減40，淨協同為何？"
+    },
+    {
+      "id": "066-acquisition-price",
+      "group": "transactions",
+      "title": "收購價格、控制與買方NPV",
+      "summary": "付得起與值得付，是不同問題。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "transactions"
+      ],
+      "visual": "corporate-50",
+      "visualTask": "讀「價格提高會消耗買方NPV」：找出650的損益分界，說明它不是必須成交價。再回答本單元問題：目標600、淨協同60、其他費10，不使買方NPV負的簡化最高價？"
+    },
+    {
+      "id": "067-eps-accretion",
+      "group": "transactions",
+      "title": "EPS增益稀釋與換股",
+      "summary": "會計每股數字不能代替交易NPV。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "transactions"
+      ],
+      "visual": "corporate-51",
+      "visualTask": "讀「EPS增益與槓桿收購各看什麼」：指出這些簡例不能被稱為完整收購融資驗證。再回答本單元問題：100淨利100股，加20淨利並新發10股，簡化合併EPS？"
+    },
+    {
+      "id": "068-lbo",
+      "group": "transactions",
+      "title": "槓桿收購的股權回收",
+      "summary": "去槓桿、退出價格與營運現金共同影響回報。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "transactions"
+      ],
+      "visual": "corporate-51",
+      "visualTask": "讀「EPS增益與槓桿收購各看什麼」：指出這些簡例不能被稱為完整收購融資驗證。再回答本單元問題：股權投400，五年後單筆收700，無其他現金的年化報酬約多少？"
+    },
+    {
+      "id": "069-sensitivity",
+      "group": "uncertainty",
+      "title": "敏感度：讓依賴一目了然",
+      "summary": "改參數時同時維持經濟一致性。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "uncertainty"
+      ],
+      "visual": "corporate-52",
+      "visualTask": "讀「終值敏感度：成本及成長」：比較同列及同行，說明其他參數固定的限制。再回答本單元問題：終值現值800、EV1000，占比80%代表什麼？"
+    },
+    {
+      "id": "070-reverse-dcf",
+      "group": "uncertainty",
+      "title": "反向估值：價格隱含什麼假設",
+      "summary": "把問題從猜價格改成檢查可達條件。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "uncertainty"
+      ],
+      "visual": "corporate-53",
+      "visualTask": "讀「終值反推：需要多少利潤率」：看2000要求約18.20%率，列支持與反證。再回答本單元問題：反推器的目標2000是今天股價嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "071-scenario-probability",
+      "group": "uncertainty",
+      "title": "情境、機率與估值分布",
+      "summary": "權重是有依據的假設，不是裝飾。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "uncertainty"
+      ],
+      "visual": "corporate-54",
+      "visualTask": "讀「情境加權與失效條件」：說明為何三情境不能無理由等權當市場預期。再回答本單元問題：600、1000、1400，權重20%、50%、30%，期望值？"
+    },
+    {
+      "id": "072-model-failure",
+      "group": "uncertainty",
+      "title": "模型失敗時如何呈現",
+      "summary": "不適用的數字應讓讀者看得出來。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "uncertainty"
+      ],
+      "visual": "corporate-54",
+      "visualTask": "讀「情境加權與失效條件」：說明為何三情境不能無理由等權當市場預期。再回答本單元問題：WACC等於成長率，應顯示無限大價值嗎？"
+    },
+    {
+      "id": "073-case-data",
+      "group": "case",
+      "title": "ValuationBench：三家公司與期初資料",
+      "summary": "虛構資料讓每個步驟都能完整公開與離線重算。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "case"
+      ],
+      "visual": "corporate-55",
+      "visualTask": "讀「三家企業：同營收，不同資本」：指出只比較營收會漏掉哪些資金需求。再回答本單元問題：三家公司、三情境、各五年，共幾列年度預測？"
+    },
+    {
+      "id": "074-case-forecast",
+      "group": "case",
+      "title": "案例預測：稅、利息與新增借款",
+      "summary": "逐年驗證現金和資產負債，不把缺口藏起來。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "case"
+      ],
+      "visual": "corporate-56",
+      "visualTask": "讀「五年FCFF路徑：投資與現金」：解釋擴張型負現金與新增借款的關係。再回答本單元問題：EBIT10、利息20、稅20%，案例立即可用稅盾多少？"
+    },
+    {
+      "id": "075-case-valuation",
+      "group": "case",
+      "title": "案例估值：DCF、終值與EP交叉核對",
+      "summary": "用兩種分解檢查同一組現金假設。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "case"
+      ],
+      "visual": "corporate-57",
+      "visualTask": "讀「三種核對，各有界線」：把算術通過與融資可行性分別列出。再回答本單元問題：DCF與EP一致，是否等於兩份獨立市場證據？"
+    },
+    {
+      "id": "076-case-reproduce",
+      "group": "case",
+      "title": "案例重現：從輸出回到假設",
+      "summary": "記錄執行環境、來源與結果，讓驗算可以追溯。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "case"
+      ],
+      "visual": "corporate-57",
+      "visualTask": "讀「三種核對，各有界線」：把算術通過與融資可行性分別列出。再回答本單元問題：完整解壓後，為何重算指定新的輸出資料夾？"
+    },
+    {
+      "id": "077-model-checks",
+      "group": "synthesis",
+      "title": "模型品質：算術、口徑與經濟邏輯",
+      "summary": "檢查分三層，任何一層都不能省。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "synthesis"
+      ],
+      "visual": "corporate-58",
+      "visualTask": "讀「模型品質的三層檢查」：舉出報表平衡仍可能錯誤的一個例子。再回答本單元問題：模型平衡且沒有程式錯誤，還需查哪些層面？"
+    },
+    {
+      "id": "078-valuation-memo",
+      "group": "synthesis",
+      "title": "把估值寫成可審閱備忘錄",
+      "summary": "結論必須附範圍、假設與反證。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "synthesis"
+      ],
+      "visual": "corporate-59",
+      "visualTask": "讀「估值備忘錄從問題到待辦」：為一個假設寫下來源和可能推翻它的證據。再回答本單元問題：自己的內在價值DCF是否自動等於正式公允價值衡量？"
+    },
+    {
+      "id": "079-report-practice",
+      "group": "synthesis",
+      "title": "公開資料取數與企業研究練習",
+      "summary": "從原始揭露走到可追溯模型。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "synthesis"
+      ],
+      "visual": "corporate-60",
+      "visualTask": "讀「從會計走到企業與持有人」：指出三門已完成課程的分工。再回答本單元問題：公開財報取數至少應記錄哪些定位資料？"
+    },
+    {
+      "id": "080-sources",
+      "group": "synthesis",
+      "title": "完整來源、版本與下一步",
+      "summary": "保留原始來源，分清課程、實作與未來學習。",
+      "tags": [
+        "公司理財",
+        "企業估值",
+        "synthesis"
+      ],
+      "visual": "corporate-60",
+      "visualTask": "讀「從會計走到企業與持有人」：指出三門已完成課程的分工。再回答本單元問題：下一步學信用分析，是否表示本網站已有一門完成的信用課？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "corporate-01",
+      "title": "投資、融資與分配如何連動",
+      "file": "assets/figures/01.svg",
+      "alt": "投資、融資與分配如何連動。四類決策互相關聯；現金增加不一定來自營運價值創造。",
+      "caption": "四類決策互相關聯；現金增加不一定來自營運價值創造。",
+      "readingTask": "指出擴產如何同時影響設備、資金與分配。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-02",
+      "title": "治理與權利：誰取得什麼",
+      "file": "assets/figures/02.svg",
+      "alt": "治理與權利：誰取得什麼。指標改善不是完整證據，權利與責任需按正式文件核對。",
+      "caption": "指標改善不是完整證據，權利與責任需按正式文件核對。",
+      "readingTask": "指出僅用EPS獎酬可能漏掉的風險。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-03",
+      "title": "從營運價值走到普通股",
+      "file": "assets/figures/03.svg",
+      "alt": "從營運價值走到普通股。同估值日假設：1000加100減300減50等於750；先統一範圍。",
+      "caption": "同估值日假設：1000加100減300減50等於750；先統一範圍。",
+      "readingTask": "從圖中重算普通股價值。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-04",
+      "title": "同樣100，遠期與今日不同",
+      "file": "assets/figures/04.svg",
+      "alt": "同樣100，遠期與今日不同。固定年率5%、無其他流量；現值與終值代表不同時點。",
+      "caption": "固定年率5%、無其他流量；現值與終值代表不同時點。",
+      "readingTask": "比較第0年及第20年的差異。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-05",
+      "title": "年金：每年末支付的現值",
+      "file": "assets/figures/05.svg",
+      "alt": "年金：每年末支付的現值。每年末10、折現10%，三年現值約24.87；不是期初年金。",
+      "caption": "每年末10、折現10%，三年現值約24.87；不是期初年金。",
+      "readingTask": "說明合計為何少於30。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-06",
+      "title": "名目、實質及時點配對",
+      "file": "assets/figures/06.svg",
+      "alt": "名目、實質及時點配對。精確轉換用1.10除1.02減1；通膨及期間假設要相容。",
+      "caption": "精確轉換用1.10除1.02減1；通膨及期間假設要相容。",
+      "readingTask": "指出把實質現金配名目折現率的問題。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-07",
+      "title": "NOPAT到FCFF的橋接",
+      "file": "assets/figures/07.svg",
+      "alt": "NOPAT到FCFF的橋接。原創假設：120加40減70減20等於70；FCFF尚未扣利息。",
+      "caption": "原創假設：120加40減70減20等於70；FCFF尚未扣利息。",
+      "readingTask": "核對折舊加回與再投資扣除。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-08",
+      "title": "FCFF到FCFE：融資與實際稅盾",
+      "file": "assets/figures/08.svg",
+      "alt": "FCFF到FCFE：融資與實際稅盾。圖中稅盾4是條件假設；虧損時不能自動取利息的20%。",
+      "caption": "圖中稅盾4是條件假設；虧損時不能自動取利息的20%。",
+      "readingTask": "將完整即時稅盾4改為2，重算股權現金。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-09",
+      "title": "正常化需要對稱調整",
+      "file": "assets/figures/09.svg",
+      "alt": "正常化需要對稱調整。調整要有證據，且不可只美化不利項目或重扣同一現金。",
+      "caption": "調整要有證據，且不可只美化不利項目或重扣同一現金。",
+      "readingTask": "選一項說明只加回費用會漏掉什麼。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-10",
+      "title": "NPV隨折現率變動",
+      "file": "assets/figures/10.svg",
+      "alt": "NPV隨折現率變動。期初投入100、兩年末各收60；10%下NPV約4.1322。",
+      "caption": "期初投入100、兩年末各收60；10%下NPV約4.1322。",
+      "readingTask": "找出10%的NPV及過零的IRR位置。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-11",
+      "title": "IRR可能不是單一答案",
+      "file": "assets/figures/11.svg",
+      "alt": "IRR可能不是單一答案。符號變動兩次，可有10%與20%兩個IRR；本課單根工具拒絕此類輸入。",
+      "caption": "符號變動兩次，可有10%與20%兩個IRR；本課單根工具拒絕此類輸入。",
+      "readingTask": "辨識曲線穿越零的兩個位置。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-12",
+      "title": "有限預算下不能只按PI排序",
+      "file": "assets/figures/12.svg",
+      "alt": "有限預算下不能只按PI排序。互斥、預算及不可分割條件影響組合；PI排序不保證總NPV最大。",
+      "caption": "互斥、預算及不可分割條件影響組合；PI排序不保證總NPV最大。",
+      "readingTask": "解釋為何選B與C的組合優於只選A。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-13",
+      "title": "增量現金：有做減沒做",
+      "file": "assets/figures/13.svg",
+      "alt": "增量現金：有做減沒做。原創當期差額：30減8減5等於17，非把所有會計分攤都算增量。",
+      "caption": "原創當期差額：30減8減5等於17，非把所有會計分攤都算增量。",
+      "readingTask": "說明沉沒成本為何不在圖中。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-14",
+      "title": "折舊稅盾：何時真的有用",
+      "file": "assets/figures/14.svg",
+      "alt": "折舊稅盾：何時真的有用。稅率20%是教學假設；實際扣除及損失抵用按當期制度核對。",
+      "caption": "稅率20%是教學假設；實際扣除及損失抵用按當期制度核對。",
+      "readingTask": "指出虧損情況不能套完整稅盾的原因。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-15",
+      "title": "專案現金：投入與回收時點",
+      "file": "assets/figures/15.svg",
+      "alt": "專案現金：投入與回收時點。處分價30、帳面20、稅20%，假設即時可課扣；NWC全額回收不是必然。",
+      "caption": "處分價30、帳面20、稅20%，假設即時可課扣；NWC全額回收不是必然。",
+      "readingTask": "找出哪些末期回收需另有證據。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-16",
+      "title": "損益兩平與固定成本",
+      "file": "assets/figures/16.svg",
+      "alt": "損益兩平與固定成本。單價10、單位變動6、固定100，會計損益兩平25；未含資金時間價值。",
+      "caption": "單價10、單位變動6、固定100，會計損益兩平25；未含資金時間價值。",
+      "readingTask": "找出收入與成本相交的位置。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-17",
+      "title": "情境不是保證結果",
+      "file": "assets/figures/17.svg",
+      "alt": "情境不是保證結果。兩情境機率各50%；機率是原創假設，不是實證預測。",
+      "caption": "兩情境機率各50%；機率是原創假設，不是實證預測。",
+      "readingTask": "說明期望10為何不是一定收到10。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-18",
+      "title": "延後投資與放棄的節點",
+      "file": "assets/figures/18.svg",
+      "alt": "延後投資與放棄的節點。節點淨值50先乘50%再按10%折現，扣今日10；不是完整選擇權定價。",
+      "caption": "節點淨值50先乘50%再按10%折現，扣今日10；不是完整選擇權定價。",
+      "readingTask": "比較有彈性與必須投入的規則。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-19",
+      "title": "CAPM：beta與必要報酬",
+      "file": "assets/figures/19.svg",
+      "alt": "CAPM：beta與必要報酬。同期間及同幣別假設：必要率8%；不是股東一定實現的報酬。",
+      "caption": "同期間及同幣別假設：必要率8%；不是股東一定實現的報酬。",
+      "readingTask": "找出beta1.2的必要率。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-20",
+      "title": "去槓桿與再槓桿",
+      "file": "assets/figures/20.svg",
+      "alt": "去槓桿與再槓桿。Hamada簡化假設債務beta為0、稅盾等條件；不是所有信用狀態均成立。",
+      "caption": "Hamada簡化假設債務beta為0、稅盾等條件；不是所有信用狀態均成立。",
+      "readingTask": "解釋為何營運風險相同而股權beta上升。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-21",
+      "title": "票息、利差與邊際成本",
+      "file": "assets/figures/21.svg",
+      "alt": "票息、利差與邊際成本。成本估計核對估值日、期間、幣別、信用及費用。",
+      "caption": "成本估計核對估值日、期間、幣別、信用及費用。",
+      "readingTask": "說明為何歷史票息不是當期WACC輸入的充分依據。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-22",
+      "title": "WACC權重算術，不是最適槓桿",
+      "file": "assets/figures/22.svg",
+      "alt": "WACC權重算術，不是最適槓桿。股債成本在圖中刻意固定；真實槓桿會改變風險、成本與稅盾可用性。",
+      "caption": "股債成本在圖中刻意固定；真實槓桿會改變風險、成本與稅盾可用性。",
+      "readingTask": "指出固定成本曲線不能證明債務越多越好。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-23",
+      "title": "市場價值權重與帳面不同",
+      "file": "assets/figures/23.svg",
+      "alt": "市場價值權重與帳面不同。以帳面200替代市場600會把權重改成66.67%；兩種口徑不可混用。",
+      "caption": "以帳面200替代市場600會把權重改成66.67%；兩種口徑不可混用。",
+      "readingTask": "用市場數字重算債務權重40%。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-24",
+      "title": "現金、風險與必要率配對",
+      "file": "assets/figures/24.svg",
+      "alt": "現金、風險與必要率配對。變動利率及槓桿需更完整路徑；同一公司不代表所有專案風險一樣。",
+      "caption": "變動利率及槓桿需更完整路徑；同一公司不代表所有專案風險一樣。",
+      "readingTask": "選一個配對說明誤用會造成什麼偏差。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-25",
+      "title": "融資工具與到期地圖",
+      "file": "assets/figures/25.svg",
+      "alt": "融資工具與到期地圖。工具名稱不能代替契約閱讀；可借額度和已承諾額度分開。",
+      "caption": "工具名稱不能代替契約閱讀；可借額度和已承諾額度分開。",
+      "readingTask": "為長期設備挑兩個工具並說明取捨。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-26",
+      "title": "增資後股數與淨資金",
+      "file": "assets/figures/26.svg",
+      "alt": "增資後股數與淨資金。公平價格、投資NPV和費用影響經濟結果；權利比例只是其中一面。",
+      "caption": "公平價格、投資NPV和費用影響經濟結果；權利比例只是其中一面。",
+      "readingTask": "解釋比例稀釋為何不等於相同幅度價值損失。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-27",
+      "title": "借款100，到手98，期末還105",
+      "file": "assets/figures/27.svg",
+      "alt": "借款100，到手98，期末還105。有效率約7.1429%，並非票面5%；費用不能在多處重複扣除。",
+      "caption": "有效率約7.1429%，並非票面5%；費用不能在多處重複扣除。",
+      "readingTask": "用到手98作分母計算有效單期融資率。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-28",
+      "title": "MM基準：債便宜但股權風險上升",
+      "file": "assets/figures/28.svg",
+      "alt": "MM基準：債便宜但股權風險上升。無稅與理想市場基準；固定債務成本僅用於所示範圍的簡例。",
+      "caption": "無稅與理想市場基準；固定債務成本僅用於所示範圍的簡例。",
+      "readingTask": "找出債股比等於1時股權必要率15%。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-29",
+      "title": "債務利益與代價",
+      "file": "assets/figures/29.svg",
+      "alt": "債務利益與代價。不同理論解釋不同摩擦；融資選擇本身不證明管理者動機。",
+      "caption": "不同理論解釋不同摩擦；融資選擇本身不證明管理者動機。",
+      "readingTask": "提出一個不能只靠加債提升價值的理由。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-30",
+      "title": "APV價值分解",
+      "file": "assets/figures/30.svg",
+      "alt": "APV價值分解。永久固定債務200、稅20%等特例；不可套到任意攤還或虧損企業。",
+      "caption": "永久固定債務200、稅20%等特例；不可套到任意攤還或虧損企業。",
+      "readingTask": "指出永久稅盾40的條件。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-31",
+      "title": "除息：總財富的理想基準",
+      "file": "assets/figures/31.svg",
+      "alt": "除息：總財富的理想基準。無稅與摩擦、其他條件不變的對照；實際價格還反映新資訊。",
+      "caption": "無稅與摩擦、其他條件不變的對照；實際價格還反映新資訊。",
+      "readingTask": "說明領股利為何不是憑空多出一元。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-32",
+      "title": "公平價回購：同時減現金與股數",
+      "file": "assets/figures/32.svg",
+      "alt": "公平價回購：同時減現金與股數。按每股9回購10股，無費及其他影響；不自動產生價值。",
+      "caption": "按每股9回購10股，無費及其他影響；不自動產生價值。",
+      "readingTask": "找出只縮股數而不減現金的錯誤。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-33",
+      "title": "股份報酬與資本配置",
+      "file": "assets/figures/33.svg",
+      "alt": "股份報酬與資本配置。選擇權及權利需適當模型；EPS增加不能代替NPV。",
+      "caption": "選擇權及權利需適當模型；EPS增加不能代替NPV。",
+      "readingTask": "解釋只加回股份費用而忽略稀釋會怎樣。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-34",
+      "title": "現金循環：收款與付款的距離",
+      "file": "assets/figures/34.svg",
+      "alt": "現金循環：收款與付款的距離。DSO用賒銷、DIO用銷貨成本、DPO用賒購；代理資料須明示。",
+      "caption": "DSO用賒銷、DIO用銷貨成本、DPO用賒購；代理資料須明示。",
+      "readingTask": "重算40天並指出三種分母不同。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-35",
+      "title": "營收成長的營運資金需求",
+      "file": "assets/figures/35.svg",
+      "alt": "營收成長的營運資金需求。固定比例是假設；真實週轉、組合及條款可能變動。",
+      "caption": "固定比例是假設；真實週轉、組合及條款可能變動。",
+      "readingTask": "營收從1000到1200，找出需求增加30。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-36",
+      "title": "最低現金與未驗證融資",
+      "file": "assets/figures/36.svg",
+      "alt": "最低現金與未驗證融資。目標最低10；年末補款無法驗證年內流動性、信用額度及契約。",
+      "caption": "目標最低10；年末補款無法驗證年內流動性、信用額度及契約。",
+      "readingTask": "說明15為何只是需要而非已借到的金額。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-37",
+      "title": "價格、數量、利潤率的營運預測",
+      "file": "assets/figures/37.svg",
+      "alt": "價格、數量、利潤率的營運預測。固定驅動用於教學，仍需設備、營運資金、稅與時點。",
+      "caption": "固定驅動用於教學，仍需設備、營運資金、稅與時點。",
+      "readingTask": "說明EBIT180為何不是自由現金180。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-38",
+      "title": "PPE滾動：不能只加回折舊",
+      "file": "assets/figures/38.svg",
+      "alt": "PPE滾動：不能只加回折舊。簡化無處分、減損、租賃及匯兌；真實差異需另列。",
+      "caption": "簡化無處分、減損、租賃及匯兌；真實差異需另列。",
+      "readingTask": "把設備變動對照現金流投資支出。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-39",
+      "title": "成長、再投資與資本報酬",
+      "file": "assets/figures/39.svg",
+      "alt": "成長、再投資與資本報酬。歷史ROIC不自動等於新增ROIC；三表平衡不證明融資可得。",
+      "caption": "歷史ROIC不自動等於新增ROIC；三表平衡不證明融資可得。",
+      "readingTask": "比較同再投資40%下的6%與3.2%成長。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-40",
+      "title": "五年DCF：現金與終值的不同時點",
+      "file": "assets/figures/40.svg",
+      "alt": "五年DCF：現金與終值的不同時點。年中近似只改明確期現金，終值時點須另有定義。",
+      "caption": "年中近似只改明確期現金，終值時點須另有定義。",
+      "readingTask": "指出把終值提前半年的錯誤。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-41",
+      "title": "終值依賴ROIC與再投資",
+      "file": "assets/figures/41.svg",
+      "alt": "終值依賴ROIC與再投資。營收1000、穩態率15%、稅20%、WACC9%、ROIC15%；非市場參數。",
+      "caption": "營收1000、穩態率15%、稅20%、WACC9%、ROIC15%；非市場參數。",
+      "readingTask": "看成長增加時再投資也同步變動。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-42",
+      "title": "EV與普通股現金流的範圍",
+      "file": "assets/figures/42.svg",
+      "alt": "EV與普通股現金流的範圍。負橋接保留請求權缺口，不把負數當普通股有限責任市場報價。",
+      "caption": "負橋接保留請求權缺口，不把負數當普通股有限責任市場報價。",
+      "readingTask": "說明FCFE配Ke要另核對融資政策。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-43",
+      "title": "可比分析：先統一四種口徑",
+      "file": "assets/figures/43.svg",
+      "alt": "可比分析：先統一四種口徑。成長、風險、利潤與資本強度也需比較；中位數不會修復不可比。",
+      "caption": "成長、風險、利潤與資本強度也需比較；中位數不會修復不可比。",
+      "readingTask": "為何同產業標籤不能取代可比分析？",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-44",
+      "title": "企業價值對EBITDA倍數倍數與橋接",
+      "file": "assets/figures/44.svg",
+      "alt": "企業價值對EBITDA倍數倍數與橋接。同假設EBITDA100；EBITDA尚未扣維持投資、稅及營運資金。",
+      "caption": "同假設EBITDA100；EBITDA尚未扣維持投資、稅及營運資金。",
+      "readingTask": "每個EV減淨債200後，普通股值各多少？",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-45",
+      "title": "循環盈餘使PE看起來相反",
+      "file": "assets/figures/45.svg",
+      "alt": "循環盈餘使PE看起來相反。固定價格僅為對照；實際價格也可能預期景氣變化。",
+      "caption": "固定價格僅為對照；實際價格也可能預期景氣變化。",
+      "readingTask": "指出低PE不能自動代表便宜的原因。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-46",
+      "title": "ROIC超過成本才有經濟利益",
+      "file": "assets/figures/46.svg",
+      "alt": "ROIC超過成本才有經濟利益。期初資本口徑：分別負20與正30；EP不是當期自由現金流。",
+      "caption": "期初資本口徑：分別負20與正30；EP不是當期自由現金流。",
+      "readingTask": "找出ROIC7%與12%的結果。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-47",
+      "title": "分部加總不能重扣總部成本",
+      "file": "assets/figures/47.svg",
+      "alt": "分部加總不能重扣總部成本。分部價值須先統一權利；合併投資帳面數不可再次加回。",
+      "caption": "分部價值須先統一權利；合併投資帳面數不可再次加回。",
+      "readingTask": "指出總部成本已在分部中時應如何改圖。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-48",
+      "title": "特殊企業先選合適模型",
+      "file": "assets/figures/48.svg",
+      "alt": "特殊企業先選合適模型。本課未實作金融機構、權利瀑布或完整重整估值器。",
+      "caption": "本課未實作金融機構、權利瀑布或完整重整估值器。",
+      "readingTask": "選一種企業寫出缺少的資料。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-49",
+      "title": "協同不等於買方能保留的利益",
+      "file": "assets/figures/49.svg",
+      "alt": "協同不等於買方能保留的利益。所有值同估值日及範圍；若整合成本已含在合併值不可重扣。",
+      "caption": "所有值同估值日及範圍；若整合成本已含在合併值不可重扣。",
+      "readingTask": "分辨協同60與收購溢價的差別。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-50",
+      "title": "價格提高會消耗買方NPV",
+      "file": "assets/figures/50.svg",
+      "alt": "價格提高會消耗買方NPV。協同及費用為現值假設；銀行願借不能證明價格有利。",
+      "caption": "協同及費用為現值假設；銀行願借不能證明價格有利。",
+      "readingTask": "找出650的損益分界，說明它不是必須成交價。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-51",
+      "title": "EPS增益與槓桿收購各看什麼",
+      "file": "assets/figures/51.svg",
+      "alt": "EPS增益與槓桿收購各看什麼。股權報酬需完整現金時點；高槓桿也放大損失和違約風險。",
+      "caption": "股權報酬需完整現金時點；高槓桿也放大損失和違約風險。",
+      "readingTask": "指出這些簡例不能被稱為完整收購融資驗證。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-52",
+      "title": "終值敏感度：成本及成長",
+      "file": "assets/figures/52.svg",
+      "alt": "終值敏感度：成本及成長。穩態率15%、稅20%、ROIC15%；成長同步增加再投資，並非信賴區間。",
+      "caption": "穩態率15%、稅20%、ROIC15%；成長同步增加再投資，並非信賴區間。",
+      "readingTask": "比較同列及同行，說明其他參數固定的限制。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-53",
+      "title": "終值反推：需要多少利潤率",
+      "file": "assets/figures/53.svg",
+      "alt": "終值反推：需要多少利潤率。只反推期末終值模型，不能將今天股價直接放入橫軸。",
+      "caption": "只反推期末終值模型，不能將今天股價直接放入橫軸。",
+      "readingTask": "看2000要求約18.20%率，列支持與反證。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-54",
+      "title": "情境加權與失效條件",
+      "file": "assets/figures/54.svg",
+      "alt": "情境加權與失效條件。條件不成立時明示不適用；不使用零或空白掩蓋。",
+      "caption": "條件不成立時明示不適用；不使用零或空白掩蓋。",
+      "readingTask": "說明為何三情境不能無理由等權當市場預期。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-55",
+      "title": "三家企業：同營收，不同資本",
+      "file": "assets/figures/55.svg",
+      "alt": "三家企業：同營收，不同資本。三家期初營收皆1000；原創虛構企業，不是觀測樣本。",
+      "caption": "三家期初營收皆1000；原創虛構企業，不是觀測樣本。",
+      "readingTask": "指出只比較營收會漏掉哪些資金需求。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-56",
+      "title": "五年FCFF路徑：投資與現金",
+      "file": "assets/figures/56.svg",
+      "alt": "五年FCFF路徑：投資與現金。數據直接取自已驗算同版模型；負FCFF保留，不表示融資已取得。",
+      "caption": "數據直接取自已驗算同版模型；負FCFF保留，不表示融資已取得。",
+      "readingTask": "解釋擴張型負現金與新增借款的關係。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-57",
+      "title": "三種核對，各有界線",
+      "file": "assets/figures/57.svg",
+      "alt": "三種核對，各有界線。離線輸出可重現不等於審計、正式公允價值或信用認證。",
+      "caption": "離線輸出可重現不等於審計、正式公允價值或信用認證。",
+      "readingTask": "把算術通過與融資可行性分別列出。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-58",
+      "title": "模型品質的三層檢查",
+      "file": "assets/figures/58.svg",
+      "alt": "模型品質的三層檢查。三層都需查；自動測試不能取代缺少的契約或未來證據。",
+      "caption": "三層都需查；自動測試不能取代缺少的契約或未來證據。",
+      "readingTask": "舉出報表平衡仍可能錯誤的一個例子。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-59",
+      "title": "估值備忘錄從問題到待辦",
+      "file": "assets/figures/59.svg",
+      "alt": "估值備忘錄從問題到待辦。自有假設內在價值不自動等於正式公允價值衡量。",
+      "caption": "自有假設內在價值不自動等於正式公允價值衡量。",
+      "readingTask": "為一個假設寫下來源和可能推翻它的證據。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    },
+    {
+      "id": "corporate-60",
+      "title": "從會計走到企業與持有人",
+      "file": "assets/figures/60.svg",
+      "alt": "從會計走到企業與持有人。核心課程完整獨立；信用、銀行或完整併購建模屬未來可規劃方向。",
+      "caption": "核心課程完整獨立；信用、銀行或完整併購建模屬未來可規劃方向。",
+      "readingTask": "指出三門已完成課程的分工。",
+      "source": "本課原創圖解與假設算例；非真實企業或市場報價，不代替正式估值。"
+    }
+  ]
+}
