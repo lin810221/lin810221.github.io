@@ -1,0 +1,109 @@
+entry,period,memo,account,debit,credit,cash_class
+p1-capital,1,Owner cash contribution,Cash,1000000.0,0.0,F
+p1-capital,1,Owner cash contribution,Capital,0.0,1000000.0,F
+p1-loan,1,Borrow cash,Cash,400000.0,0.0,F
+p1-loan,1,Borrow cash,Loan,0.0,400000.0,F
+p1-equipment,1,Acquire equipment,PPE,240000.0,0.0,I
+p1-equipment,1,Acquire equipment,Cash,0.0,240000.0,I
+p1-prepaid,1,Prepay two equal periods rent,Prepaid,120000.0,0.0,O
+p1-prepaid,1,Prepay two equal periods rent,Cash,0.0,120000.0,O
+p1-purchase,1,Purchase inventory on credit,Inventory,300000.0,0.0,
+p1-purchase,1,Purchase inventory on credit,AP,0.0,300000.0,
+p1-sale,1,Goods transferred on credit,AR,600000.0,0.0,
+p1-sale,1,Goods transferred on credit,Sales,0.0,600000.0,
+p1-cost,1,Recognize cost of goods sold,COGS,240000.0,0.0,
+p1-cost,1,Recognize cost of goods sold,Inventory,0.0,240000.0,
+p1-collect,1,Collect customers,Cash,450000.0,0.0,O
+p1-collect,1,Collect customers,AR,0.0,450000.0,O
+p1-suppliers,1,Pay suppliers,AP,200000.0,0.0,O
+p1-suppliers,1,Pay suppliers,Cash,0.0,200000.0,O
+p1-service,1,Cash services performed,Cash,100000.0,0.0,O
+p1-service,1,Cash services performed,ServiceRevenue,0.0,100000.0,O
+p1-advance,1,Receive advance before service,Cash,60000.0,0.0,O
+p1-advance,1,Receive advance before service,ContractLiability,0.0,60000.0,O
+p1-wages,1,Pay current wages,WageExpense,120000.0,0.0,O
+p1-wages,1,Pay current wages,Cash,0.0,120000.0,O
+p1-dividend,1,Pay declared dividend,Dividends,40000.0,0.0,F
+p1-dividend,1,Pay declared dividend,Cash,0.0,40000.0,F
+p1-interest-paid,1,Pay part of current interest,InterestExpense,15000.0,0.0,O
+p1-interest-paid,1,Pay part of current interest,Cash,0.0,15000.0,O
+p1-interest-accrue,1,Accrue remaining interest,InterestExpense,5000.0,0.0,
+p1-interest-accrue,1,Accrue remaining interest,InterestPay,0.0,5000.0,
+p1-rent-adjust,1,Consume first equal rent period,RentExpense,60000.0,0.0,
+p1-rent-adjust,1,Consume first equal rent period,Prepaid,0.0,60000.0,
+p1-depreciation,1,Straight line equipment depreciation,DepExpense,48000.0,0.0,
+p1-depreciation,1,Straight line equipment depreciation,AccumDep,0.0,48000.0,
+p1-advance-earned,1,Perform part of prepaid service,ContractLiability,20000.0,0.0,
+p1-advance-earned,1,Perform part of prepaid service,ServiceRevenue,0.0,20000.0,
+p1-wages-accrue,1,Accrue unpaid wages,WageExpense,10000.0,0.0,
+p1-wages-accrue,1,Accrue unpaid wages,WagesPay,0.0,10000.0,
+p1-allowance,1,Illustrative loss allowance at 2 percent,BadDebtExpense,3000.0,0.0,
+p1-allowance,1,Illustrative loss allowance at 2 percent,Allowance,0.0,3000.0,
+p1-tax,1,"Illustrative current tax, not real filing",TaxExpense,43800.0,0.0,
+p1-tax,1,"Illustrative current tax, not real filing",TaxPay,0.0,43800.0,
+p1-tax-paid,1,Pay tax cash,TaxPay,30000.0,0.0,O
+p1-tax-paid,1,Pay tax cash,Cash,0.0,30000.0,O
+close-1,1,Close temporary accounts to retained earnings,Dividends,0.0,40000.0,
+close-1,1,Close temporary accounts to retained earnings,Sales,600000.0,0.0,
+close-1,1,Close temporary accounts to retained earnings,ServiceRevenue,120000.0,0.0,
+close-1,1,Close temporary accounts to retained earnings,COGS,0.0,240000.0,
+close-1,1,Close temporary accounts to retained earnings,WageExpense,0.0,130000.0,
+close-1,1,Close temporary accounts to retained earnings,RentExpense,0.0,60000.0,
+close-1,1,Close temporary accounts to retained earnings,DepExpense,0.0,48000.0,
+close-1,1,Close temporary accounts to retained earnings,BadDebtExpense,0.0,3000.0,
+close-1,1,Close temporary accounts to retained earnings,InterestExpense,0.0,20000.0,
+close-1,1,Close temporary accounts to retained earnings,TaxExpense,0.0,43800.0,
+close-1,1,Close temporary accounts to retained earnings,Retained,0.0,135200.0,
+p2-purchase,2,Purchase inventory on credit,Inventory,420000.0,0.0,
+p2-purchase,2,Purchase inventory on credit,AP,0.0,420000.0,
+p2-sale,2,Goods transferred on credit,AR,840000.0,0.0,
+p2-sale,2,Goods transferred on credit,Sales,0.0,840000.0,
+p2-cost,2,Recognize goods cost,COGS,360000.0,0.0,
+p2-cost,2,Recognize goods cost,Inventory,0.0,360000.0,
+p2-collect,2,Collect customers,Cash,700000.0,0.0,O
+p2-collect,2,Collect customers,AR,0.0,700000.0,O
+p2-writeoff,2,Write off an existing receivable,Allowance,4000.0,0.0,
+p2-writeoff,2,Write off an existing receivable,AR,0.0,4000.0,
+p2-suppliers,2,Pay suppliers,AP,380000.0,0.0,O
+p2-suppliers,2,Pay suppliers,Cash,0.0,380000.0,O
+p2-service,2,Cash services performed,Cash,140000.0,0.0,O
+p2-service,2,Cash services performed,ServiceRevenue,0.0,140000.0,O
+p2-advance,2,Receive more service advance,Cash,80000.0,0.0,O
+p2-advance,2,Receive more service advance,ContractLiability,0.0,80000.0,O
+p2-advance-earned,2,Perform service obligations,ContractLiability,40000.0,0.0,
+p2-advance-earned,2,Perform service obligations,ServiceRevenue,0.0,40000.0,
+p2-wages,2,Pay prior accrual and current wages,WagesPay,10000.0,0.0,O
+p2-wages,2,Pay prior accrual and current wages,WageExpense,150000.0,0.0,O
+p2-wages,2,Pay prior accrual and current wages,Cash,0.0,160000.0,O
+p2-wages-accrue,2,Accrue current unpaid wages,WageExpense,15000.0,0.0,
+p2-wages-accrue,2,Accrue current unpaid wages,WagesPay,0.0,15000.0,
+p2-interest,2,Pay prior accrued and current interest,InterestPay,5000.0,0.0,O
+p2-interest,2,Pay prior accrued and current interest,InterestExpense,20000.0,0.0,O
+p2-interest,2,Pay prior accrued and current interest,Cash,0.0,25000.0,O
+p2-rent,2,Consume remaining prepaid rent,RentExpense,60000.0,0.0,
+p2-rent,2,Consume remaining prepaid rent,Prepaid,0.0,60000.0,
+p2-equipment,2,Acquire additional equipment at period start,PPE,120000.0,0.0,I
+p2-equipment,2,Acquire additional equipment at period start,Cash,0.0,120000.0,I
+p2-depreciation,2,Depreciate old and new equipment,DepExpense,72000.0,0.0,
+p2-depreciation,2,Depreciate old and new equipment,AccumDep,0.0,72000.0,
+p2-allowance,2,Adjust to target allowance at 3 percent,BadDebtExpense,9580.0,0.0,
+p2-allowance,2,Adjust to target allowance at 3 percent,Allowance,0.0,9580.0,
+p2-tax,2,Illustrative current tax,TaxExpense,66684.0,0.0,
+p2-tax,2,Illustrative current tax,TaxPay,0.0,66684.0,
+p2-tax-paid,2,Pay tax cash,TaxPay,50000.0,0.0,O
+p2-tax-paid,2,Pay tax cash,Cash,0.0,50000.0,O
+p2-dividend,2,Pay declared dividend,Dividends,60000.0,0.0,F
+p2-dividend,2,Pay declared dividend,Cash,0.0,60000.0,F
+p2-principal,2,Repay principal at period end,Loan,100000.0,0.0,F
+p2-principal,2,Repay principal at period end,Cash,0.0,100000.0,F
+close-2,2,Close temporary accounts to retained earnings,Dividends,0.0,60000.0,
+close-2,2,Close temporary accounts to retained earnings,Sales,840000.0,0.0,
+close-2,2,Close temporary accounts to retained earnings,ServiceRevenue,180000.0,0.0,
+close-2,2,Close temporary accounts to retained earnings,COGS,0.0,360000.0,
+close-2,2,Close temporary accounts to retained earnings,WageExpense,0.0,165000.0,
+close-2,2,Close temporary accounts to retained earnings,RentExpense,0.0,60000.0,
+close-2,2,Close temporary accounts to retained earnings,DepExpense,0.0,72000.0,
+close-2,2,Close temporary accounts to retained earnings,BadDebtExpense,0.0,9580.0,
+close-2,2,Close temporary accounts to retained earnings,InterestExpense,0.0,20000.0,
+close-2,2,Close temporary accounts to retained earnings,TaxExpense,0.0,66684.0,
+close-2,2,Close temporary accounts to retained earnings,Retained,0.0,206736.0,

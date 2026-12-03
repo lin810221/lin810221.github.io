@@ -68,6 +68,8 @@ jobs:
           node tools/test-time-series-reader.mjs
           python tools/finance_reference_vectors.py --output .qa/finance-reference-vectors.json
           node tools/test-finance-reader.mjs
+          python tools/accounting_reference_vectors.py --output .qa/accounting-reference-vectors.json
+          node tools/test-accounting-reader.mjs
           node tools/test-library.mjs
 
       - name: Verify signals formulas, source correspondence and portable audio/data bundles
@@ -81,6 +83,9 @@ jobs:
 
       - name: Verify personal-finance definitions, financial provenance and portable planning materials
         run: python -m unittest discover -s tools -p test_finance_materials.py -v
+
+      - name: Verify accounting definitions, provenance and portable materials
+        run: python -m unittest discover -s tools -p test_accounting_materials.py -v
 
       - name: Verify math boundaries, encoding and all-course illustration coverage
         run: python -m unittest discover -s tools -p 'test_site_*.py' -v
@@ -725,8 +730,25 @@ jobs:
       - name: Independently execute hypothetical household planning scenarios
         run: python personal-finance/examples/plannerbench.py --output /tmp/plannerbench-ci
 
+  accounting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up verified stable accounting runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+      - name: Verify journals, closing, models and two-period cash reconciliation
+        run: python -m unittest discover -s accounting/examples -p test_accounting.py -v
+      - name: Independently execute synthetic LedgerLab
+        run: python accounting/examples/ledgerlab.py --output /tmp/ledgerlab-ci
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance, accounting]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

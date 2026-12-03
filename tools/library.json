@@ -55,7 +55,8 @@
       "description": "理解選擇、制度與政策，用模型檢查直覺。",
       "groups": [
         "經濟與決策",
-        "財務與生活規劃"
+        "財務與生活規劃",
+        "企業財務與投資"
       ]
     }
   ],
@@ -112,7 +113,8 @@
     "semiconductors": "半導體",
     "signals": "訊號與系統",
     "forecasting": "時間與預測",
-    "personal-finance": "個人理財"
+    "personal-finance": "個人理財",
+    "accounting": "會計與報表"
   },
   "featuredTags": [
     "python",
@@ -127,7 +129,8 @@
     "body",
     "evidence",
     "research",
-    "personal-finance"
+    "personal-finance",
+    "accounting"
   ],
   "routes": [
     {
@@ -322,6 +325,17 @@
         "economics"
       ],
       "note": "兩門可獨立學習；經濟學不代替個人盤點，理財試算不代替市場或政策分析。"
+    },
+    {
+      "id": "financial-statements",
+      "domain": "society",
+      "title": "從個人盤點到企業報表",
+      "description": "先認識自己的現金與責任，再以會計理解企業的資源、績效與融資。",
+      "note": "兩課皆可從零開始；企業權責與合併不直接套用家庭記帳。",
+      "courses": [
+        "personal-finance",
+        "accounting"
+      ]
     }
   ],
   "courses": {
@@ -1531,6 +1545,37 @@
           "20 個互動實驗・核心閱讀不需程式"
         ],
         "action": "讓計畫經得起生活變化",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "accounting": {
+      "domain": "society",
+      "group": "企業財務與投資",
+      "level": "intro",
+      "order": 10,
+      "title": "會計學與財務報表分析",
+      "prerequisite": "不需會計或程式背景；從借貸、權責與三表開始，逐步完成分析底稿",
+      "tags": [
+        "accounting",
+        "risk",
+        "data-analysis"
+      ],
+      "description": "從交易、借貸、調整與結帳，到三表、資產負債、合併、比率與盈餘品質。用圖解和兩期完整帳簿，練習有證據的企業判讀。",
+      "coverCaption": "TRANSACTIONS → STATEMENTS → EVIDENCE",
+      "classicOrder": 39,
+      "classic": {
+        "name": "Accounting",
+        "subtitle": "會計學與財務報表分析",
+        "eyebrow": "THE ACCOUNTING FIELD GUIDE",
+        "description": "看懂數字如何形成，也看懂數字沒說的事。從零建立三表關係，再追到附註、現金、合併與獲利品質，完成一份可重算的分析。",
+        "extraMeta": [
+          "60 張原創圖解・80 個閱讀單元",
+          "20 個互動實驗・核心閱讀不需程式"
+        ],
+        "action": "從交易走到有依據的判斷",
         "artClasses": [
           "subject-art",
           "transformer-art"

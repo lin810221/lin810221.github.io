@@ -1,0 +1,1770 @@
+{
+  "slug": "accounting",
+  "title": "會計學與財務報表分析完整教學",
+  "shortTitle": "會計學與財務報表分析",
+  "updated": "2026-12-03",
+  "baseline": "分錄、三表與證據",
+  "footerLabel": "THE ACCOUNTING FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    "reports",
+    ".runtime"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "study/analysis-report.md",
+    "study/templates/journal.csv",
+    "study/templates/ratio-dictionary.csv",
+    "study/templates/evidence.csv",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 45,
+  "searchHint": "搜尋 借貸、權責、存貨、折舊、現金流、杜邦與盈餘品質…",
+  "groups": [
+    {
+      "id": "orientation",
+      "number": "01",
+      "title": "財務報導與學習地圖",
+      "description": "誰使用報表、企業邊界及準則年度。"
+    },
+    {
+      "id": "recording",
+      "number": "02",
+      "title": "會計等式、借貸與帳簿",
+      "description": "用同一套紀錄重建交易的雙重影響。"
+    },
+    {
+      "id": "cycle",
+      "number": "03",
+      "title": "權責、調整與結帳",
+      "description": "將收付款與期間損益分開。"
+    },
+    {
+      "id": "position",
+      "number": "04",
+      "title": "資產負債表與權益",
+      "description": "看懂資源、義務、分類及估計。"
+    },
+    {
+      "id": "performance",
+      "number": "05",
+      "title": "損益、綜合損益與三表連結",
+      "description": "收入費用、權益變動和現金互相核對。"
+    },
+    {
+      "id": "cashflow",
+      "number": "06",
+      "title": "現金流量表",
+      "description": "直接、間接、分類與非現金交易。"
+    },
+    {
+      "id": "revenue",
+      "number": "07",
+      "title": "收入與履約義務",
+      "description": "合約、分攤、進度、變動價款和品質。"
+    },
+    {
+      "id": "receivables",
+      "number": "08",
+      "title": "現金、應收與信用損失",
+      "description": "從對帳、備抵到沖銷與內控。"
+    },
+    {
+      "id": "inventory",
+      "number": "09",
+      "title": "存貨、成本與跌價",
+      "description": "成本流轉、盤點、製造及淨變現價值。"
+    },
+    {
+      "id": "long-lived",
+      "number": "10",
+      "title": "長期資產、折舊與減損",
+      "description": "資本化、耗用、估計及回收性。"
+    },
+    {
+      "id": "obligations",
+      "number": "11",
+      "title": "借款、租賃、負債準備與稅",
+      "description": "現值、履約責任和帳稅差異。"
+    },
+    {
+      "id": "equity",
+      "number": "12",
+      "title": "股本、股利、每股盈餘與OCI",
+      "description": "權益交易與績效分開。"
+    },
+    {
+      "id": "groups",
+      "number": "13",
+      "title": "合併報表與投資",
+      "description": "控制、非控制權益、沖銷及權益法。"
+    },
+    {
+      "id": "disclosure",
+      "number": "14",
+      "title": "附註、估計與查核報告",
+      "description": "政策、錯誤、關係人、期後與繼續經營。"
+    },
+    {
+      "id": "analysis",
+      "number": "15",
+      "title": "比較、共同比與基本比率",
+      "description": "先統一期間、分母、範圍和行業。"
+    },
+    {
+      "id": "drivers",
+      "number": "16",
+      "title": "週轉、現金循環與杜邦分析",
+      "description": "把營運、融資及獲利來源拆開。"
+    },
+    {
+      "id": "quality",
+      "number": "17",
+      "title": "盈餘品質與警訊",
+      "description": "現金差異、一次項目和證據界線。"
+    },
+    {
+      "id": "research",
+      "number": "18",
+      "title": "公開財報與分析工作流程",
+      "description": "從官方報告取數，保留定義和來源。"
+    },
+    {
+      "id": "case",
+      "number": "19",
+      "title": "LedgerLab完整帳務案例",
+      "description": "兩期分錄、調整、結帳與三表重算。"
+    },
+    {
+      "id": "synthesis",
+      "number": "20",
+      "title": "判讀報告與能力驗收",
+      "description": "比較情境、修正錯誤並寫出可檢查結論。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-purpose",
+      "group": "orientation",
+      "title": "會計在回答什麼問題",
+      "summary": "會計用一致的紀錄與判斷，說明資源、義務、績效與現金如何改變。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "orientation"
+      ],
+      "visual": "accounting-01",
+      "visualTask": "先讀「誰問什麼財務問題」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：創辦人投入現金十萬元，為何不是本期賺十萬元？"
+    },
+    {
+      "id": "002-statements",
+      "group": "orientation",
+      "title": "三大報表之外，還有權益變動與附註",
+      "summary": "報表互相補充，任何單一數字都不能代表企業全貌。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "orientation"
+      ],
+      "visual": "accounting-02",
+      "visualTask": "先讀「三表之間的連線」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：年底現金增加，就能證明營業獲利增加嗎？"
+    },
+    {
+      "id": "003-entity-quality",
+      "group": "orientation",
+      "title": "企業個體、權責與資訊品質",
+      "summary": "先確定要描述哪個經濟範圍，再討論數字是否有用。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "orientation"
+      ],
+      "visual": "accounting-03",
+      "visualTask": "先讀「架構與適用年度分開」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：同名的「營業利益」跨年度一定可直接比較嗎？"
+    },
+    {
+      "id": "004-standards",
+      "group": "orientation",
+      "title": "準則地圖與IFRS 18接軌時程",
+      "summary": "國際發布、生效、當地認可與企業實際採用，需要分別記錄。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "orientation"
+      ],
+      "visual": "accounting-03",
+      "visualTask": "先讀「架構與適用年度分開」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：IFRS 18國際2027生效，能否推論台灣公司2026財報都應改用新表？"
+    },
+    {
+      "id": "005-equation",
+      "group": "recording",
+      "title": "會計等式與交易的雙重影響",
+      "summary": "每筆交易都要能說明資源與其請求權如何一起改變。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "recording"
+      ],
+      "visual": "accounting-04",
+      "visualTask": "先讀「借款不是收入」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：現金買設備三萬，是否立即使淨利少三萬？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "006-debits-credits",
+      "group": "recording",
+      "title": "借方與貸方：方向，不是好壞",
+      "summary": "借貸是帳簿位置與增減規則，不能直接翻譯成借錢或賺錢。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "recording"
+      ],
+      "visual": "accounting-05",
+      "visualTask": "先讀「借貸方向由科目決定」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：收到借款十萬，借貸各記哪個科目？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "007-journal-ledger",
+      "group": "recording",
+      "title": "憑證、日記簿與分類帳",
+      "summary": "原始證據說明交易，分錄安排科目，分類帳保留各帳戶累積。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "recording"
+      ],
+      "visual": "accounting-06",
+      "visualTask": "先讀「日記簿到T帳再到試算」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：同一張發票重記兩次，借貸檢查能一定抓到嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "008-trial-balance",
+      "group": "recording",
+      "title": "試算表能證明什麼，不能證明什麼",
+      "summary": "借貸總額相等只驗證部分算術，尚未完成財務報表。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "recording"
+      ],
+      "visual": "accounting-06",
+      "visualTask": "先讀「日記簿到T帳再到試算」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：平衡試算表能否證明沒有漏記整筆交易？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "009-accrual",
+      "group": "cycle",
+      "title": "權責發生與現金基礎",
+      "summary": "收入與費用的期間，不以收付款日期單獨決定。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "cycle"
+      ],
+      "visual": "accounting-07",
+      "visualTask": "先讀「權責與收付是兩條軸」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：預收下期服務五千，本期現金增加，收入一定增加五千嗎？"
+    },
+    {
+      "id": "010-adjustments",
+      "group": "cycle",
+      "title": "應計、預付與預收的調整",
+      "summary": "調整分錄通常修正期間歸屬，不等於又付或又收一次現金。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "cycle"
+      ],
+      "visual": "accounting-08",
+      "visualTask": "先讀「預付租金跨兩期分攤」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：兩年預付租金十二萬，第一年均勻使用後，調整會再減現金六萬嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "011-cutoff",
+      "group": "cycle",
+      "title": "截止、估計與應計品質",
+      "summary": "把交易放在正確期間，需要交貨、驗收、服務與合約證據。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "cycle"
+      ],
+      "visual": "accounting-09",
+      "visualTask": "先讀「截止與結帳檢查表」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：十二月開票、一月才完成控制移轉，可以只憑開票日認十二月收入嗎？"
+    },
+    {
+      "id": "012-closing",
+      "group": "cycle",
+      "title": "調整後試算、結帳與下一期",
+      "summary": "收入和費用屬期間績效，資產負債和權益餘額則延續。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "cycle"
+      ],
+      "visual": "accounting-09",
+      "visualTask": "先讀「截止與結帳檢查表」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：結帳把淨利轉入保留盈餘，現金會同額增加嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "013-current-assets",
+      "group": "position",
+      "title": "流動資產、現金與限制",
+      "summary": "分類呈現可用時間，但不保證所有流動資產都能足額立即變現。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "position"
+      ],
+      "visual": "accounting-10",
+      "visualTask": "先讀「流動資產的品質不同」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：可即時交易的股票基金，是否一定屬約當現金？"
+    },
+    {
+      "id": "014-current-liabilities",
+      "group": "position",
+      "title": "流動負債、到期與契約條件",
+      "summary": "負債分類和實際付款風險，需要一起看報導日的權利與條款。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "position"
+      ],
+      "visual": "accounting-11",
+      "visualTask": "先讀「負債分類的時間判斷」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：報導日後才取得再融資承諾，能否一律把原本流動借款改列非流動？"
+    },
+    {
+      "id": "015-equity-position",
+      "group": "position",
+      "title": "權益、淨資產與帳面價值",
+      "summary": "權益是扣除負債後的剩餘請求權，不是現金保證或股票市值。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "position"
+      ],
+      "visual": "accounting-12",
+      "visualTask": "先讀「資源與融資來源相等」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：每股淨值和EPS的股數一定相同嗎？"
+    },
+    {
+      "id": "016-measurement",
+      "group": "position",
+      "title": "歷史成本、公允價值與抵減科目",
+      "summary": "同一張報表可能混用不同衡量基礎，必須查政策與估計。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "position"
+      ],
+      "visual": "accounting-12",
+      "visualTask": "先讀「資源與融資來源相等」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：累計折舊四萬八，是否代表銀行另存四萬八準備買設備？"
+    },
+    {
+      "id": "017-income-statement",
+      "group": "performance",
+      "title": "收入、成本、費用與淨利",
+      "summary": "損益表是期間認列結果，不是收付款明細或未來報酬保證。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "performance"
+      ],
+      "visual": "accounting-13",
+      "visualTask": "先讀「從收入走到淨利」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：淨利增加若來自出售資產的一次收益，能否直接當明年營業成長？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "018-expense-presentation",
+      "group": "performance",
+      "title": "按性質、按功能與毛利比較",
+      "summary": "相同總費用，表達方式不同可能改變你看到的中間小計。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "performance"
+      ],
+      "visual": "accounting-14",
+      "visualTask": "先讀「費用按性質或功能表達」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：兩家公司毛利率不同，第一個應查什麼？"
+    },
+    {
+      "id": "019-oci",
+      "group": "performance",
+      "title": "淨利、其他綜合損益與權益變動",
+      "summary": "沒有進當期淨利的變動，也可能影響股東權益。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "performance"
+      ],
+      "visual": "accounting-15",
+      "visualTask": "先讀「淨利與股利改變保留盈餘」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：權益增加十萬，可以直接認定本期淨利十萬嗎？"
+    },
+    {
+      "id": "020-three-links",
+      "group": "performance",
+      "title": "三表如何互相勾稽",
+      "summary": "損益進權益、營運資產負債解釋現金差異，期末現金回到資產負債表。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "performance"
+      ],
+      "visual": "accounting-15",
+      "visualTask": "先讀「淨利與股利改變保留盈餘」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：借款二十萬元會同時讓三表發生什麼？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "021-cash-direct",
+      "group": "cashflow",
+      "title": "營業現金流量：直接法",
+      "summary": "從主要收款和付款類別，看營運真正取得多少現金。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "cashflow"
+      ],
+      "visual": "accounting-16",
+      "visualTask": "先讀「直接法的營業收付」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：收到客戶預付款六萬，為何可能在營業現金中出現，但收入尚未六萬？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "022-cash-indirect",
+      "group": "cashflow",
+      "title": "間接法：由淨利重建營業現金",
+      "summary": "調節不是把所有非現金科目一律加回，而是避免重複計算。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "cashflow"
+      ],
+      "visual": "accounting-17",
+      "visualTask": "先讀「間接法不是另一次現金交易」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：已用淨應收差額，再加回全部信用損失會有何風險？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "023-cash-classification",
+      "group": "cashflow",
+      "title": "投資、籌資與非現金交易",
+      "summary": "現金流分類看交易性質，不只看會計科目或付款對象。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "cashflow"
+      ],
+      "visual": "accounting-18",
+      "visualTask": "先讀「第二期三類現金流」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：簽租約認列資產和負債各十萬、尚未付款，應列十萬投資流出嗎？"
+    },
+    {
+      "id": "024-cash-interpretation",
+      "group": "cashflow",
+      "title": "自由現金流與資金缺口",
+      "summary": "先定義計算口徑，再看資金是否足以支援營運和承諾。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "cashflow"
+      ],
+      "visual": "accounting-18",
+      "visualTask": "先讀「第二期三類現金流」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：自由現金流十八萬，是否表示能無條件分配十八萬股利？"
+    },
+    {
+      "id": "025-revenue-steps",
+      "group": "revenue",
+      "title": "收入認列的五個思考步驟",
+      "summary": "先辨識合約和承諾，再決定金額與何時認列。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "revenue"
+      ],
+      "visual": "accounting-19",
+      "visualTask": "先讀「收入認列五步驟」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：設備和未來維護一次收款，是否能當日全部認收入？"
+    },
+    {
+      "id": "026-allocation-progress",
+      "group": "revenue",
+      "title": "交易價格分攤與履約進度",
+      "summary": "會算比例之前，先確認分攤對象與進度方法適用。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "revenue"
+      ],
+      "visual": "accounting-20",
+      "visualTask": "先讀「相對單獨售價分攤」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：累積應認收入一萬二、前期已認八千，本期應認多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "027-variable-principal",
+      "group": "revenue",
+      "title": "變動對價、退貨與主理人代理人",
+      "summary": "同樣客戶支付總額，企業真正收入可能因責任與控制而不同。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "revenue"
+      ],
+      "visual": "accounting-21",
+      "visualTask": "先讀「收入、應收與合約負債」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：平台代收一千、報酬一百，能否只看收款認一千收入？"
+    },
+    {
+      "id": "028-revenue-balances",
+      "group": "revenue",
+      "title": "應收、合約資產與合約負債",
+      "summary": "履約、請款權與收款是三個不同狀態。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "revenue"
+      ],
+      "visual": "accounting-21",
+      "visualTask": "先讀「收入、應收與合約負債」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：期初合約負債四萬、收八萬、轉收入四萬，期末是多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "029-cash-controls",
+      "group": "receivables",
+      "title": "銀行調節、保管與內部控制",
+      "summary": "帳簿和銀行的差異要逐項解釋，不能拿未達帳當萬用補數。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "receivables"
+      ],
+      "visual": "accounting-22",
+      "visualTask": "先讀「銀行調節與內控」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：銀行與帳簿差五千，可否直接補一筆在途存款五千？"
+    },
+    {
+      "id": "030-credit-loss",
+      "group": "receivables",
+      "title": "預期信用損失與備抵調整",
+      "summary": "備抵是報導日的估計餘額，費用則是需要作的變動。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "receivables"
+      ],
+      "visual": "accounting-23",
+      "visualTask": "先讀「總應收減備抵得到淨額」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：目標備抵三千、調整前貸餘一千，本次費用是否三千？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "031-writeoff",
+      "group": "receivables",
+      "title": "沖銷、收回與備抵滾動",
+      "summary": "沖銷已被涵蓋的應收，不一定在當期再產生同額費用。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "receivables"
+      ],
+      "visual": "accounting-24",
+      "visualTask": "先讀「沖銷不再認一次同筆損失」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：備抵從三千貸餘沖銷四千後，目標八千五百八十，需補多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "032-receivable-quality",
+      "group": "receivables",
+      "title": "帳齡、集中與收款風險",
+      "summary": "應收成長可以有多種原因，判斷要把資料與證據接起來。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "receivables"
+      ],
+      "visual": "accounting-24",
+      "visualTask": "先讀「沖銷不再認一次同筆損失」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：備抵下降而逾期應收上升，可否只因淨額改善就放心？"
+    },
+    {
+      "id": "033-inventory-flow",
+      "group": "inventory",
+      "title": "存貨從購入到成本：永續與定期盤存",
+      "summary": "存貨是尚待出售或耗用的資源，售出後才依適用方法轉成本。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "inventory"
+      ],
+      "visual": "accounting-25",
+      "visualTask": "先讀「存貨成本流轉」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：期初六萬、進貨四十二萬、期末十二萬，無其他變動，成本多少？"
+    },
+    {
+      "id": "034-inventory-methods",
+      "group": "inventory",
+      "title": "FIFO與加權平均：成本公式不是物流規則",
+      "summary": "相同購入和售出量，不同成本分配會改變期末存貨與本期毛利。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "inventory"
+      ],
+      "visual": "accounting-26",
+      "visualTask": "先讀「FIFO與加權平均成本」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：FIFO與平均法哪個一定讓利潤更高？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "035-nrv",
+      "group": "inventory",
+      "title": "存貨跌價與淨變現價值",
+      "summary": "估計售價不是最後可實現價值，尚需扣完成與出售成本。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "inventory"
+      ],
+      "visual": "accounting-27",
+      "visualTask": "先讀「淨變現價值與存貨跌價」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：成本一百、售價一百一十、仍需二十元完成與出售，是否無跌價？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "036-manufacturing",
+      "group": "inventory",
+      "title": "製造成本、產能與盤點差異",
+      "summary": "製造業存貨包含不同階段，成本分配需反映合理產能和耗用。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "inventory"
+      ],
+      "visual": "accounting-27",
+      "visualTask": "先讀「淨變現價值與存貨跌價」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：生產量很低時，能否為了不認費用，把全部閒置製造成本灌進存貨？"
+    },
+    {
+      "id": "037-capitalization",
+      "group": "long-lived",
+      "title": "資本化、維修與設備取得成本",
+      "summary": "付出現金不一定立即是費用，但也不是所有支出都能變成資產。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "long-lived"
+      ],
+      "visual": "accounting-28",
+      "visualTask": "先讀「資本化與費用化的判斷」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：所有設備相關支出都能資本化嗎？"
+    },
+    {
+      "id": "038-depreciation",
+      "group": "long-lived",
+      "title": "折舊方法、殘值與估計變更",
+      "summary": "折舊分配可折舊金額，不是估計每年市場價格下跌多少。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "long-lived"
+      ],
+      "visual": "accounting-29",
+      "visualTask": "先讀「直線折舊的帳面軌跡」。指出折舊費用與現金購置時間為何不同。把觀察用來回答：成本二十四萬、零殘值、五年直線，每年多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "039-impairment",
+      "group": "long-lived",
+      "title": "長期資產減損與可回收金額",
+      "summary": "帳面成本分配之後，仍須評估資產是否能回收。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "long-lived"
+      ],
+      "visual": "accounting-30",
+      "visualTask": "先讀「可回收金額取兩者較高」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：帳面十萬、處分淨額七萬、使用價值八萬，減損是多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "040-intangibles",
+      "group": "long-lived",
+      "title": "無形資產、研究與發展",
+      "summary": "有長期效益的支出，不一定符合資產認列條件。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "long-lived"
+      ],
+      "visual": "accounting-30",
+      "visualTask": "先讀「可回收金額取兩者較高」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：研究專案後來成功，能否自動把以前所有研究費用轉成資產？"
+    },
+    {
+      "id": "041-debt-interest",
+      "group": "obligations",
+      "title": "借款、債券與有效利息",
+      "summary": "票面付息、利息費用與負債帳面金額可能不同。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "obligations"
+      ],
+      "visual": "accounting-31",
+      "visualTask": "先讀「借款有效利息與攤銷」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：票息五千但有效利息五千七，費用一定只五千嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "042-leases",
+      "group": "obligations",
+      "title": "租賃：使用權資產與租賃負債",
+      "summary": "承租人取得使用權與付款義務，不能只靠每期租金理解全部影響。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "obligations"
+      ],
+      "visual": "accounting-32",
+      "visualTask": "先讀「租賃付款折現的效果」。固定付款時，說明折現率提高為何現值下降。把觀察用來回答：三年每年末一萬、年率5%的租賃負債簡化現值約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "043-provisions",
+      "group": "obligations",
+      "title": "負債準備、或有事項與保固",
+      "summary": "未來可能支出，不等於可以任意先認列一筆負債。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "obligations"
+      ],
+      "visual": "accounting-33",
+      "visualTask": "先讀「準備、或有與帳稅差異」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：公司預計明年營運虧損，能否直接以此提列負債準備？"
+    },
+    {
+      "id": "044-income-tax",
+      "group": "obligations",
+      "title": "所得稅費用、當期稅與遞延稅",
+      "summary": "帳面獲利、課稅所得、稅費和實付稅款是不同數字。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "obligations"
+      ],
+      "visual": "accounting-33",
+      "visualTask": "先讀「準備、或有與帳稅差異」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：遞延稅負四千，是否代表今天銀行一定流出四千？"
+    },
+    {
+      "id": "045-capital-dividends",
+      "group": "equity",
+      "title": "增資、股利與保留盈餘",
+      "summary": "業主交易與期間績效不同，不能把資本變動混成收入費用。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "equity"
+      ],
+      "visual": "accounting-34",
+      "visualTask": "先讀「股本、保留盈餘與股利」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：公司淨利十萬、付股利三萬，可否把股利再扣一次算淨利七萬？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "046-eps",
+      "group": "equity",
+      "title": "每股盈餘與加權平均股數",
+      "summary": "先對應歸屬普通股的盈餘，再用期間加權而非隨手拿期末股數。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "equity"
+      ],
+      "visual": "accounting-35",
+      "visualTask": "先讀「加權平均股數而非期末股數」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：前半年十萬股、後半年二十萬股，盈餘三十萬，基本EPS多少？"
+    },
+    {
+      "id": "047-treasury",
+      "group": "equity",
+      "title": "庫藏股、股數與每股指標",
+      "summary": "回購會改變權益與股數，並不自動創造本業獲利。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "equity"
+      ],
+      "visual": "accounting-36",
+      "visualTask": "先讀「庫藏股與權益橋接」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：回購後EPS上升，能否直接說本業獲利增加？"
+    },
+    {
+      "id": "048-equity-bridges",
+      "group": "equity",
+      "title": "權益變動表與歸屬：把變化來源拆清楚",
+      "summary": "同樣的期末權益，可以由完全不同的投入、損益和分配組成。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "equity"
+      ],
+      "visual": "accounting-36",
+      "visualTask": "先讀「庫藏股與權益橋接」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：兩家公司權益各增二十萬，能否說獲利相同？"
+    },
+    {
+      "id": "049-control",
+      "group": "groups",
+      "title": "控制與合併範圍",
+      "summary": "先決定誰屬於這個經濟個體，再談報表加總。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "groups"
+      ],
+      "visual": "accounting-37",
+      "visualTask": "先讀「控制與重大影響」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：持股80%且控制子公司，合併營收納入幾成？"
+    },
+    {
+      "id": "050-acquisition",
+      "group": "groups",
+      "title": "收購、商譽與非控制權益",
+      "summary": "區分買到的可辨認淨資產、商譽與其他持有人權益。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "groups"
+      ],
+      "visual": "accounting-38",
+      "visualTask": "先讀「收購價款到商譽」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：對價880、淨資產1000、比例衡量NCI200，商譽多少？"
+    },
+    {
+      "id": "051-elimination",
+      "group": "groups",
+      "title": "內部交易與未實現利益沖銷",
+      "summary": "集團不能靠賣給自己創造對外收入。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "groups"
+      ],
+      "visual": "accounting-39",
+      "visualTask": "先讀「內部庫存利益應消除」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：內部售150、成本100、四成未售，未實現利益與存貨為何？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "052-associate",
+      "group": "groups",
+      "title": "關聯企業與權益法",
+      "summary": "重大影響與控制，需要不同的報表處理。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "groups"
+      ],
+      "visual": "accounting-39",
+      "visualTask": "先讀「內部庫存利益應消除」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：期初300、持股30%、淨利100、股利40，投資期末多少？"
+    },
+    {
+      "id": "053-policies",
+      "group": "disclosure",
+      "title": "會計政策、估計變動與錯誤",
+      "summary": "先分類變動性質，再決定是否重編比較數。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "disclosure"
+      ],
+      "visual": "accounting-40",
+      "visualTask": "先讀「政策、估計、錯誤」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：合理新資訊改變剩餘年限，是否一定追溯改舊年折舊？"
+    },
+    {
+      "id": "054-notes",
+      "group": "disclosure",
+      "title": "附註、關係人與揭露地圖",
+      "summary": "數字的定義、風險與限制，常藏在附註。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "disclosure"
+      ],
+      "visual": "accounting-41",
+      "visualTask": "先讀「從主表追到證據」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：應收增加又有關係人交易，是否可直接說作假帳？"
+    },
+    {
+      "id": "055-events",
+      "group": "disclosure",
+      "title": "期後事項與繼續經營",
+      "summary": "報導日與報告核准日之間，資訊如何改變判斷。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "disclosure"
+      ],
+      "visual": "accounting-42",
+      "visualTask": "先讀「期後與查核的界線」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：期後全新火災一定改期末資產嗎？"
+    },
+    {
+      "id": "056-audit",
+      "group": "disclosure",
+      "title": "查核意見與關鍵查核事項",
+      "summary": "知道查核提供什麼程度的確信，也知道它不能保證什麼。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "disclosure"
+      ],
+      "visual": "accounting-42",
+      "visualTask": "先讀「期後與查核的界線」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：無保留意見是否保證未來償債能力？"
+    },
+    {
+      "id": "057-growth",
+      "group": "analysis",
+      "title": "橫向分析與成長率",
+      "summary": "先確認同一範圍與期間，再解讀增減。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "analysis"
+      ],
+      "visual": "accounting-43",
+      "visualTask": "先讀「成長率保留基期」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：上年虧損100、本年獲利50，要如何報變化？"
+    },
+    {
+      "id": "058-common-size",
+      "group": "analysis",
+      "title": "共同比分析與結構",
+      "summary": "用同一基準看組成，同時保留規模。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "analysis"
+      ],
+      "visual": "accounting-44",
+      "visualTask": "先讀「同時看金額與共同比」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：現金占比下降，能否認定現金絕對金額下降？"
+    },
+    {
+      "id": "059-profitability",
+      "group": "analysis",
+      "title": "毛利、營業利益、ROA與ROE",
+      "summary": "每個獲利率都有自己的分子、分母及解釋範圍。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "analysis"
+      ],
+      "visual": "accounting-45",
+      "visualTask": "先讀「獲利與流動性的分母」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：負淨利除以負權益為正，可說高ROE嗎？"
+    },
+    {
+      "id": "060-liquidity",
+      "group": "analysis",
+      "title": "流動比率、速動比率與營運資金",
+      "summary": "短期償債分析要看資產品質與到期時間。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "analysis"
+      ],
+      "visual": "accounting-45",
+      "visualTask": "先讀「獲利與流動性的分母」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：流動比率2是否保證下週付得出款？"
+    },
+    {
+      "id": "061-cash-cycle",
+      "group": "drivers",
+      "title": "應收、存貨、應付週轉與現金循環",
+      "summary": "將營運資金轉成時間，確認每個分母配對。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "drivers"
+      ],
+      "visual": "accounting-46",
+      "visualTask": "先讀「營運現金循環的天數」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：為何應付天數最好用賒購，而非直接用銷貨成本？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "062-leverage",
+      "group": "drivers",
+      "title": "負債結構、淨負債與利息保障",
+      "summary": "融資風險不只看負債總額。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "drivers"
+      ],
+      "visual": "accounting-47",
+      "visualTask": "先讀「融資風險的多個面向」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：淨負債為負，是否表示所有債務風險消失？"
+    },
+    {
+      "id": "063-dupont",
+      "group": "drivers",
+      "title": "杜邦分析與報酬來源",
+      "summary": "把淨利率、資產效率及權益乘數拆開。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "drivers"
+      ],
+      "visual": "accounting-48",
+      "visualTask": "先讀「杜邦三因子拆解」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：淨利率10%、週轉0.5、乘數2，ROE與主要注意事項？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "064-comparability",
+      "group": "drivers",
+      "title": "季節、平均數與同業可比性",
+      "summary": "公平比較比多算幾個比率更重要。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "drivers"
+      ],
+      "visual": "accounting-48",
+      "visualTask": "先讀「杜邦三因子拆解」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：為何零售平台與自營零售毛利率可能無法直接比較？"
+    },
+    {
+      "id": "065-accrual-quality",
+      "group": "quality",
+      "title": "盈餘、營業現金與應計差異",
+      "summary": "獲利品質要追查差異來源，不把應計全當壞事。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "quality"
+      ],
+      "visual": "accounting-49",
+      "visualTask": "先讀「盈餘與營業現金的差距」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：應計比率4%能直接解讀成4%舞弊機率嗎？"
+    },
+    {
+      "id": "066-adjusted-profit",
+      "group": "quality",
+      "title": "一次項目、調整後獲利與管理績效衡量",
+      "summary": "任何調整都需要對帳、理由與一致性。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "quality"
+      ],
+      "visual": "accounting-50",
+      "visualTask": "先讀「調整後獲利須有橋接」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：報導120、處分利益50、加回重組20，忽略稅後調整值？"
+    },
+    {
+      "id": "067-red-flags",
+      "group": "quality",
+      "title": "財報警訊與證據界線",
+      "summary": "警訊是查詢方向，不是未審先判。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "quality"
+      ],
+      "visual": "accounting-51",
+      "visualTask": "先讀「警訊到可推翻的假說」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：借貸完全平衡，能排除虛構營收嗎？"
+    },
+    {
+      "id": "068-sensitivity",
+      "group": "quality",
+      "title": "估計敏感度與合理區間",
+      "summary": "改變假設時，分開會計影響與真實經濟風險。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "quality"
+      ],
+      "visual": "accounting-51",
+      "visualTask": "先讀「警訊到可推翻的假說」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：提高備抵30是否本期現金立即少30？"
+    },
+    {
+      "id": "069-mops",
+      "group": "research",
+      "title": "從公開資訊觀測站取得財報",
+      "summary": "以正式報告為主，保留版本與取數路徑。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "research"
+      ],
+      "visual": "accounting-52",
+      "visualTask": "先讀「官方報告取數流程」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：下載財報後至少保留哪些metadata？"
+    },
+    {
+      "id": "070-extract",
+      "group": "research",
+      "title": "單位、季度、累計與更正版本",
+      "summary": "取數錯誤通常比公式錯誤更難發現。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "research"
+      ],
+      "visual": "accounting-53",
+      "visualTask": "先讀「累計流量轉單季」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：九月現金900減六月現金550，能稱第三季現金嗎？"
+    },
+    {
+      "id": "071-data-dictionary",
+      "group": "research",
+      "title": "比率字典、XBRL與可追溯底稿",
+      "summary": "讓另一位讀者能從原始報告重算你的結論。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "research"
+      ],
+      "visual": "accounting-54",
+      "visualTask": "先讀「可追溯資料底稿」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：XBRL標籤相同，是否可忽略context？"
+    },
+    {
+      "id": "072-research-report",
+      "group": "research",
+      "title": "由數字寫成企業分析",
+      "summary": "報告要有問題、證據、替代解釋與限制。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "research"
+      ],
+      "visual": "accounting-54",
+      "visualTask": "先讀「可追溯資料底稿」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：資料不足以區分應收增加原因時，怎麼寫結論？"
+    },
+    {
+      "id": "073-case-opening",
+      "group": "case",
+      "title": "LedgerLab開帳與交易",
+      "summary": "用完整兩期案例，把等式變成可驗算帳簿。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "case"
+      ],
+      "visual": "accounting-55",
+      "visualTask": "先讀「LedgerLab第一期資金來源」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：賒銷60萬元並收回45萬元，本期該交易收入多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "074-case-period-one",
+      "group": "case",
+      "title": "第一期調整、報表與結帳",
+      "summary": "從未調整帳簿走到175200元淨利。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "case"
+      ],
+      "visual": "accounting-56",
+      "visualTask": "先讀「第一期三表驗算」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：第一期淨利175200、股利40000、期初保留盈餘0，期末多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "075-case-period-two",
+      "group": "case",
+      "title": "第二期沖銷、估計與結帳",
+      "summary": "同一套帳簿延續，不能把上期餘額忘掉。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "case"
+      ],
+      "visual": "accounting-57",
+      "visualTask": "先讀「第二期結帳與資金」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：備抵沖銷後借餘1000，目標貸餘8580，費用多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "076-case-reconcile",
+      "group": "case",
+      "title": "兩期現金流與三表勾稽",
+      "summary": "直接法和間接法必須得到同一營業現金。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "case"
+      ],
+      "visual": "accounting-57",
+      "visualTask": "先讀「第二期結帳與資金」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：用淨應收橋接後又加回全部信用損失，會怎樣？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "077-scenario",
+      "group": "synthesis",
+      "title": "收款變慢的兩期情境",
+      "summary": "區分現金減少、信用估計與收入時點。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "synthesis"
+      ],
+      "visual": "accounting-58",
+      "visualTask": "先讀「慢收情境的累積現金差額」。讀出各項金額及方向，說明差異如何影響報表。把觀察用來回答：慢收情境為何淨利也可能變動？"
+    },
+    {
+      "id": "078-repair",
+      "group": "synthesis",
+      "title": "找出平衡但錯誤的帳",
+      "summary": "形式檢查與經濟實質必須一起驗證。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "synthesis"
+      ],
+      "visual": "accounting-59",
+      "visualTask": "先讀「平衡但錯誤的分錄」。逐列比較條件、數字與分類，指出哪些不能互換。把觀察用來回答：把還本金記利息，即使借貸平衡還缺什麼驗證？"
+    },
+    {
+      "id": "079-capstone",
+      "group": "synthesis",
+      "title": "完成一份可重算的分析報告",
+      "summary": "用同一套資料證明你理解交易、報表與限制。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "synthesis"
+      ],
+      "visual": "accounting-60",
+      "visualTask": "先讀「一份可檢查的結業報告」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：結業報告最重要的四份成果？"
+    },
+    {
+      "id": "080-sources",
+      "group": "synthesis",
+      "title": "來源、版本、學習路線與邊界",
+      "summary": "把基礎原理、當期制度、未來生效與選讀工具分開。",
+      "tags": [
+        "會計",
+        "財務報表",
+        "synthesis"
+      ],
+      "visual": "accounting-60",
+      "visualTask": "先讀「一份可檢查的結業報告」。沿箭頭說明每一步要判斷什麼，並指出適用條件。把觀察用來回答：為何不能說2027起所有台灣公司都已採IFRS18？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "accounting-01",
+      "title": "誰問什麼財務問題",
+      "file": "assets/figures/01.svg",
+      "alt": "表格：誰問什麼財務問題。股東、績效與風險、損益／權益；貸款人、還款與條件、現金／負債；管理者、資源與營運、三表／附註",
+      "caption": "不同使用目的需要交叉閱讀；沒有一張報表能單獨回答所有問題。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-02",
+      "title": "三表之間的連線",
+      "file": "assets/figures/02.svg",
+      "alt": "流程：三表之間的連線。期間損益：淨利不是收款；權益變動：另列出資與分配；期末狀況：現金另用流量解釋",
+      "caption": "箭頭表示勾稽路徑，非現金移動；OCI及非控制權益等另查附註。",
+      "readingTask": "沿箭頭說明每一步要判斷什麼，並指出適用條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-03",
+      "title": "架構與適用年度分開",
+      "file": "assets/figures/03.svg",
+      "alt": "表格：架構與適用年度分開。IFRS18、國際2027起、已發布未必當期；台灣接軌、117年／2028、核對企業適用；非公開發行、當期本地規範、不自動套公開業",
+      "caption": "查核2026-12-03；公告、生效、認可與企業實際採用是不同事件。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-04",
+      "title": "借款不是收入",
+      "file": "assets/figures/04.svg",
+      "alt": "長條比較：借款不是收入。資產增加為100；負債增加為100；權益增加為0",
+      "caption": "借現金100並形成借款100，沒有當期收入；金額為獨立教學例。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-05",
+      "title": "借貸方向由科目決定",
+      "file": "assets/figures/05.svg",
+      "alt": "表格：借貸方向由科目決定。資產／費用、借方、貸方；負債／收入、貸方、借方；權益一般項、貸方、借方",
+      "caption": "借貸是記錄方向，並非日常語言的借錢與貸款；備抵等抵銷科目另看正常餘額。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-06",
+      "title": "日記簿到T帳再到試算",
+      "file": "assets/figures/06.svg",
+      "alt": "表格：日記簿到T帳再到試算。出資100、現金100、股本100；賒購60、存貨60、應付60；付供應商20、應付20、現金20",
+      "caption": "左借右貸，每筆平衡；三筆後現金80、存貨60、應付40、股本100。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-07",
+      "title": "權責與收付是兩條軸",
+      "file": "assets/figures/07.svg",
+      "alt": "流程：權責與收付是兩條軸。收到預款：現金與負債增加；完成履約：負債轉收入；下期追蹤：不能再認同筆收入",
+      "caption": "收款與收入時點不同；須先判斷履約及合約條件。",
+      "readingTask": "沿箭頭說明每一步要判斷什麼，並指出適用條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-08",
+      "title": "預付租金跨兩期分攤",
+      "file": "assets/figures/08.svg",
+      "alt": "長條比較：預付租金跨兩期分攤。先付款為120000；第一期費用為60000；剩餘資產為60000",
+      "caption": "假設兩期受益相同且無其他條件，先付12萬元不等於第一期全數費用。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-09",
+      "title": "截止與結帳檢查表",
+      "file": "assets/figures/09.svg",
+      "alt": "表格：截止與結帳檢查表。期末出貨、控制移轉日、提前收入；薪資未付、已提供勞務、漏列費用負債；結帳、暫時轉永久、不清掉實帳戶",
+      "caption": "平衡不保證期間正確；保留交易日期、履約及單據證據。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-10",
+      "title": "流動資產的品質不同",
+      "file": "assets/figures/10.svg",
+      "alt": "表格：流動資產的品質不同。現金、未必全部、受限與主體；應收、等待回款、帳齡與備抵；存貨、先出售、庫齡與跌價",
+      "caption": "流動分類不是即時變現保證；營業週期及準則條件另判斷。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-11",
+      "title": "負債分類的時間判斷",
+      "file": "assets/figures/11.svg",
+      "alt": "流程：負債分類的時間判斷。報導日權利：不能只看管理意圖；到期與條款：檢視遞延清償權利；流動性分析：加上付款與授信",
+      "caption": "分類與實際償付能力相關但不相同；須讀當期條文與契約。",
+      "readingTask": "沿箭頭說明每一步要判斷什麼，並指出適用條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-12",
+      "title": "資源與融資來源相等",
+      "file": "assets/figures/12.svg",
+      "alt": "長條比較：資源與融資來源相等。資產為1000；負債為600；權益為400",
+      "caption": "資產1000由負債600與權益400支持；權益不是可立即領走的現金。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-13",
+      "title": "從收入走到淨利",
+      "file": "assets/figures/13.svg",
+      "alt": "長條比較：從收入走到淨利。營收為1000；成本為-600；其餘費用為-300；淨利為100",
+      "caption": "費用負號只表示扣減；本例無OCI、稅細分或非控制權益。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-14",
+      "title": "費用按性質或功能表達",
+      "file": "assets/figures/14.svg",
+      "alt": "表格：費用按性質或功能表達。工廠薪資、員工成本、銷貨成本；辦公室薪資、員工成本、管理費用；銷售人員薪資、員工成本、銷售費用",
+      "caption": "兩種呈現不能重複加總；IFRS18年度適用與揭露另確認。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-15",
+      "title": "淨利與股利改變保留盈餘",
+      "file": "assets/figures/15.svg",
+      "alt": "長條比較：淨利與股利改變保留盈餘。期初為0；淨利為175200；股利為-40000；期末為135200",
+      "caption": "LedgerLab第一期；股利是分配，不是損益費用；此例沒有OCI。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-16",
+      "title": "直接法的營業收付",
+      "file": "assets/figures/16.svg",
+      "alt": "長條比較：直接法的營業收付。客戶收款為610000；其他營業淨付為-485000；營業淨流入為125000",
+      "caption": "LedgerLab第一期：收應收、服務及預收共610000，營業付款485000。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-17",
+      "title": "間接法不是另一次現金交易",
+      "file": "assets/figures/17.svg",
+      "alt": "長條比較：間接法不是另一次現金交易。淨利為175200；折舊為48000；淨營運項調整為-98200；CFO為125000",
+      "caption": "LedgerLab第一期採淨應收橋接；不要再次加回相同信用損失。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-18",
+      "title": "第二期三類現金流",
+      "file": "assets/figures/18.svg",
+      "alt": "長條比較：第二期三類現金流。營業為305000；投資為-120000；融資為-160000；淨增加為25000",
+      "caption": "LedgerLab第二期，付息營業、股利融資；非完整IFRS18轉換模型。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-19",
+      "title": "收入認列五步驟",
+      "file": "assets/figures/19.svg",
+      "alt": "流程：收入認列五步驟。合約與義務：先確認條件；價格與分攤：相對單獨售價；履約認列：控制移轉才認列",
+      "caption": "五步驟濃縮為三段：不能以發票或收現單獨代替履約判斷。",
+      "readingTask": "沿箭頭說明每一步要判斷什麼，並指出適用條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-20",
+      "title": "相對單獨售價分攤",
+      "file": "assets/figures/20.svg",
+      "alt": "長條比較：相對單獨售價分攤。義務A為666.6667；義務B為333.3333；總交易價為1000",
+      "caption": "單獨售價800及400，交易價1000；純數學分攤，不代表已完成履約。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-21",
+      "title": "收入、應收與合約負債",
+      "file": "assets/figures/21.svg",
+      "alt": "表格：收入、應收與合約負債。先收未履約、合約負債、尚未收入；已履約無條件收款、應收款、收入；退貨或變動對價、另按條件估計、不機械全認",
+      "caption": "合約資產與應收的條件不同；本表只列常見簡化情境。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-22",
+      "title": "銀行調節與內控",
+      "file": "assets/figures/22.svg",
+      "alt": "流程：銀行調節與內控。銀行紀錄：查在途與未兌現；公司帳簿：查漏帳與錯帳；調節差異：依事實更正",
+      "caption": "不是每個差額都要入帳；分工、核准與獨立覆核降低風險。",
+      "readingTask": "沿箭頭說明每一步要判斷什麼，並指出適用條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-23",
+      "title": "總應收減備抵得到淨額",
+      "file": "assets/figures/23.svg",
+      "alt": "長條比較：總應收減備抵得到淨額。總應收為150000；備抵為-3000；淨應收為147000",
+      "caption": "LedgerLab第一期固定2%僅教學，不是完整前瞻ECL或產業正常率。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-24",
+      "title": "沖銷不再認一次同筆損失",
+      "file": "assets/figures/24.svg",
+      "alt": "表格：沖銷不再認一次同筆損失。沖銷前、3000、已反映估計；沖銷4000後、借餘1000、沖銷本身不變；補到貸餘8580、費用9580、再反映新估計",
+      "caption": "第二期以期末總應收286000乘3%決定目標；借餘須一併補足。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-25",
+      "title": "存貨成本流轉",
+      "file": "assets/figures/25.svg",
+      "alt": "流程：存貨成本流轉。期初與進貨：取得成本；可供銷售：核對數量；銷貨與期末：依成本公式分配",
+      "caption": "成本流轉不必等於實際出貨順序；盤點、截止與所有權仍需確認。",
+      "readingTask": "沿箭頭說明每一步要判斷什麼，並指出適用條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-26",
+      "title": "FIFO與加權平均成本",
+      "file": "assets/figures/26.svg",
+      "alt": "長條比較：FIFO與加權平均成本。FIFO銷貨為1280；平均銷貨為1440；FIFO期末為1120；平均期末為960",
+      "caption": "先買100件單價10，再買100件單價14，全部可用後賣120件；不含期中移動平均。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-27",
+      "title": "淨變現價值與存貨跌價",
+      "file": "assets/figures/27.svg",
+      "alt": "長條比較：淨變現價值與存貨跌價。成本為100；估計售價為95；完成及銷售成本為-10；NRV為85",
+      "caption": "成本100、售價95、後續成本10，NRV85，存貨取低85、跌價15；分項及迴轉另判斷。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-28",
+      "title": "資本化與費用化的判斷",
+      "file": "assets/figures/28.svg",
+      "alt": "表格：資本化與費用化的判斷。可用前必要安裝、符合條件可入成本、可用日起折舊；日常修繕、通常當期費用、不任意資本化；重大組件替換、核對認列與除列、組件分開耗用",
+      "caption": "不是金額大就資本化；須核對資產認列及成本範圍。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-29",
+      "title": "直線折舊的帳面軌跡",
+      "file": "assets/figures/29.svg",
+      "alt": "成本240000、零殘值、五年直線折舊，年末帳面逐年減至零。",
+      "caption": "年折舊48000；假設期初已可供使用、無減損及估計變動，折舊不是現金再流出。",
+      "readingTask": "指出折舊費用與現金購置時間為何不同。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-30",
+      "title": "可回收金額取兩者較高",
+      "file": "assets/figures/30.svg",
+      "alt": "長條比較：可回收金額取兩者較高。帳面為120；處分成本後公允價值為80；使用價值為90；可回收為90",
+      "caption": "可回收為90、減損30；此模型不是存貨或金融工具的適用衡量。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-31",
+      "title": "借款有效利息與攤銷",
+      "file": "assets/figures/31.svg",
+      "alt": "長條比較：借款有效利息與攤銷。期初帳面為950；有效利息為95；付息為-80；期末帳面為965",
+      "caption": "期初950、有效率10%、現金票息80，期末965；簡化單期模型未含全部條款。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-32",
+      "title": "租賃付款折現的效果",
+      "file": "assets/figures/32.svg",
+      "alt": "期末每期付款100，三期，折現率由0%升到15%，負債現值下降。",
+      "caption": "僅固定期末付款現值；使用權資產可能另有預付、誘因及其他調整，不必等於負債。",
+      "readingTask": "固定付款時，說明折現率提高為何現值下降。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-33",
+      "title": "準備、或有與帳稅差異",
+      "file": "assets/figures/33.svg",
+      "alt": "表格：準備、或有與帳稅差異。負債準備、現時義務與流出、未來預計虧損；或有負債、可能義務／條件、自動入帳負債；暫時性差異、帳面與課稅基礎、所有永久性差異",
+      "caption": "準備須符合條件；遞延稅另看例外及可回收性，20%案例不代表正式申報。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-34",
+      "title": "股本、保留盈餘與股利",
+      "file": "assets/figures/34.svg",
+      "alt": "表格：股本、保留盈餘與股利。現金增資、股本等增加、否；期間淨利、保留盈餘增加、本期損益結果；分派股利、保留盈餘減少、否",
+      "caption": "現金股利認列與支付時點分開；宣告、核准及法律程序須核對。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-35",
+      "title": "加權平均股數而非期末股數",
+      "file": "assets/figures/35.svg",
+      "alt": "長條比較：加權平均股數而非期末股數。期初股數為100；年中增股為100；加權平均為150；期末股數為200",
+      "caption": "假設正好半年增股100：平均150，若歸屬普通股淨利300則EPS2；不含股票股利追溯等事項。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-36",
+      "title": "庫藏股與權益橋接",
+      "file": "assets/figures/36.svg",
+      "alt": "表格：庫藏股與權益橋接。買回自身股份、減少權益、不認自家股票資產；再發行差額、依權益規定處理、不是一般營業收入；OCI與淨利、分類列示、不任意互相替代",
+      "caption": "每股與權益分析須先固定歸屬口徑；特殊工具按合約及準則判斷。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-37",
+      "title": "控制與重大影響",
+      "file": "assets/figures/37.svg",
+      "alt": "流程：控制與重大影響。控制：一般全額合併；重大影響：一般權益法；其他投資：核對金融工具分類",
+      "caption": "這是路線圖，非只依持股比例的機械分類；例外與合約權利另查。",
+      "readingTask": "沿箭頭說明每一步要判斷什麼，並指出適用條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-38",
+      "title": "收購價款到商譽",
+      "file": "assets/figures/38.svg",
+      "alt": "長條比較：收購價款到商譽。對價為880；比例衡量NCI為200；淨資產為-1000；商譽為80",
+      "caption": "持股80%、可辨認淨資產1000、無先前持股；忽略稅等複雜事項。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-39",
+      "title": "內部庫存利益應消除",
+      "file": "assets/figures/39.svg",
+      "alt": "長條比較：內部庫存利益應消除。內部期末存貨為60；未實現毛利為-20；集團原成本為40",
+      "caption": "集團成本100、轉售150、四成未外售；關聯企業權益法不機械套全額沖銷。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-40",
+      "title": "政策、估計、錯誤",
+      "file": "assets/figures/40.svg",
+      "alt": "表格：政策、估計、錯誤。政策變動、過渡／一般追溯、準則與依據；估計變動、通常推延、是否新資訊；重大前期錯誤、通常追溯重編、當時可用資訊",
+      "caption": "一般原則有條件與例外，不能單憑管理階層命名決定分類。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-41",
+      "title": "從主表追到證據",
+      "file": "assets/figures/41.svg",
+      "alt": "流程：從主表追到證據。主表變化：應收成長；附註條件：帳齡與關係人；可核對證據：回款與信用條件",
+      "caption": "箭頭表示調查次序，不表示已證實因果或舞弊。",
+      "readingTask": "沿箭頭說明每一步要判斷什麼，並指出適用條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-42",
+      "title": "期後與查核的界線",
+      "file": "assets/figures/42.svg",
+      "alt": "表格：期後與查核的界線。期後客戶破產、報導日既存證據？、不全自動調整；期後新火災、重大時揭露、不全回填舊期；無保留意見、整體重大方面、不保證股價或不倒閉",
+      "caption": "事件分類與報告意見各自判斷；完整報告和核准日不可省略。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-43",
+      "title": "成長率保留基期",
+      "file": "assets/figures/43.svg",
+      "alt": "長條比較：成長率保留基期。基期營收為800；本期營收為1000；絕對增加為200",
+      "caption": "正基期800，成長25%；零或負基期另報金額與轉折，不套通常成長率。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-44",
+      "title": "同時看金額與共同比",
+      "file": "assets/figures/44.svg",
+      "alt": "長條比較：同時看金額與共同比。營收為1000；成本為600；毛利為400；淨利為100",
+      "caption": "以營收為基準：成本60%、毛利40%、淨利10%；本例非產業標準。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-45",
+      "title": "獲利與流動性的分母",
+      "file": "assets/figures/45.svg",
+      "alt": "表格：獲利與流動性的分母。ROA、同期間淨利、正平均資產；ROE、同歸屬淨利、正平均權益；流動比率、期末流動資產、正期末流動負債",
+      "caption": "流量配期間平均存量；負或零分母不直接列優秀排名。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-46",
+      "title": "營運現金循環的天數",
+      "file": "assets/figures/46.svg",
+      "alt": "長條比較：營運現金循環的天數。應收天數為36.5；存貨天數為73；應付天數為-36.5；CCC為73",
+      "caption": "應收100／賒銷1000、存貨120／成本600、應付90／賒購900，365天年制。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-47",
+      "title": "融資風險的多個面向",
+      "file": "assets/figures/47.svg",
+      "alt": "表格：融資風險的多個面向。金額、有息債務與現金、受限與主體；時間、到期階梯與授信、再融資條件；價格、固定浮動及幣別、契約與壓力情境",
+      "caption": "淨負債不會自動消除幣別、期限及可動用性錯配。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-48",
+      "title": "杜邦三因子拆解",
+      "file": "assets/figures/48.svg",
+      "alt": "流程：杜邦三因子拆解。淨利率10%：淨利／營收；週轉0.5：營收／平均資產；乘數2：平均資產／權益",
+      "caption": "三者乘積ROE10%；需正分母且歸屬與平均方式一致，不是因果估計。",
+      "readingTask": "沿箭頭說明每一步要判斷什麼，並指出適用條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-49",
+      "title": "盈餘與營業現金的差距",
+      "file": "assets/figures/49.svg",
+      "alt": "長條比較：盈餘與營業現金的差距。淨利為100；CFO為60；應計差額為40",
+      "caption": "平均資產1000，定義下應計比率4%；不是舞弊機率，也不是全部差額都不合理。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-50",
+      "title": "調整後獲利須有橋接",
+      "file": "assets/figures/50.svg",
+      "alt": "長條比較：調整後獲利須有橋接。報導利益為120；移除處分收益為-50；加回重組費為20；調整值為90",
+      "caption": "獨立教學例，忽略稅與歸屬；一次項目須一致處理，不能只剔除壞消息。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-51",
+      "title": "警訊到可推翻的假說",
+      "file": "assets/figures/51.svg",
+      "alt": "表格：警訊到可推翻的假說。應收增加、旺季或信用放寬、帳齡與回款；存貨增加、備貨或滯銷、庫齡與訂單；估計轉樂觀、新證據或偏誤、當時依據",
+      "caption": "警訊是調查方向，不是已成立的舞弊結論；估計敏感度另列。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-52",
+      "title": "官方報告取數流程",
+      "file": "assets/figures/52.svg",
+      "alt": "流程：官方報告取數流程。選對報告：公司期間與範圍；保存原檔：來源版本與核准日；建立字典：單位公式與頁碼",
+      "caption": "平台可導航，分析仍回到完整報告及附註；不實作全市場自動抓取。",
+      "readingTask": "沿箭頭說明每一步要判斷什麼，並指出適用條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-53",
+      "title": "累計流量轉單季",
+      "file": "assets/figures/53.svg",
+      "alt": "長條比較：累計流量轉單季。九月累計為900；六月累計為550；第三季為350",
+      "caption": "第三季營收350；時點存量、EPS及比率不可直接同法相減。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-54",
+      "title": "可追溯資料底稿",
+      "file": "assets/figures/54.svg",
+      "alt": "表格：可追溯資料底稿。原始層、報告／標籤context、追溯版本；標準化層、單位範圍與符號、一致比較；分析層、公式與假設、他人重算",
+      "caption": "XBRL還須核對unit、期間與維度；自動算對不代表取數對。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-55",
+      "title": "LedgerLab第一期資金來源",
+      "file": "assets/figures/55.svg",
+      "alt": "長條比較：LedgerLab第一期資金來源。出資為1000000；借款為400000；設備為-240000；預付租金為-120000",
+      "caption": "第一期部分交易；非完整現金表，設備付款與折舊分開。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-56",
+      "title": "第一期三表驗算",
+      "file": "assets/figures/56.svg",
+      "alt": "長條比較：第一期三表驗算。資產為1704000；負債為568800；權益為1135200",
+      "caption": "LedgerLab第一期淨利175200、股利40000，結帳後保留盈餘135200。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-57",
+      "title": "第二期結帳與資金",
+      "file": "assets/figures/57.svg",
+      "alt": "長條比較：第二期結帳與資金。淨利為266736；股利為-60000；CFO為305000；現金增加為25000",
+      "caption": "LedgerLab第二期，淨利、分配、營業現金和總現金變化為不同概念。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-58",
+      "title": "慢收情境的累積現金差額",
+      "file": "assets/figures/58.svg",
+      "alt": "長條比較：慢收情境的累積現金差額。第一期少收為-100000；第二期再少收為-150000；累積差額為-250000",
+      "caption": "固定其他付款及融資；期末備抵率機制使淨利也改變，非實際預測。",
+      "readingTask": "讀出各項金額及方向，說明差異如何影響報表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-59",
+      "title": "平衡但錯誤的分錄",
+      "file": "assets/figures/59.svg",
+      "alt": "表格：平衡但錯誤的分錄。預收全收入、尚未履約留負債、修正不產生現金；還本金列利息、拆本金與費用、原付款不重算；股利列費用、分配減權益、不冒充營業成本",
+      "caption": "此為人工錯誤診斷練習；程式不宣稱可自動發現所有經濟實質錯誤。",
+      "readingTask": "逐列比較條件、數字與分類，指出哪些不能互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    },
+    {
+      "id": "accounting-60",
+      "title": "一份可檢查的結業報告",
+      "file": "assets/figures/60.svg",
+      "alt": "流程：一份可檢查的結業報告。交易與三表：核對平衡與現金；比率與來源：保留定義和版本；解釋與限制：列替代機制及待查",
+      "caption": "完整主線不等於全產業申報系統；核心學習不用程式。",
+      "readingTask": "沿箭頭說明每一步要判斷什麼，並指出適用條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實企業財報、正式申報或查核結論。"
+    }
+  ]
+}

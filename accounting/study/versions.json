@@ -1,0 +1,161 @@
+{
+  "checked": "2026-12-03",
+  "internationalIFRS18": 2027,
+  "taiwanTransition": 2028,
+  "pythonOptional": "3.15.2",
+  "sources": [
+    {
+      "title": "SEC：Beginners Guide to Financial Statements",
+      "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+      "scope": "通用閱讀概念；美國法規與申報格式不移植台灣。"
+    },
+    {
+      "title": "OpenStax：Principles of Accounting, Financial Accounting",
+      "url": "https://openstax.org/details/books/principles-financial-accounting",
+      "scope": "原作者開放教材的基礎觀念；本課文字、分錄與圖解均為原創，非照搬美國制度。"
+    },
+    {
+      "title": "IFRS：Conceptual Framework",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/conceptual-framework/",
+      "scope": "辨識目的、要素及有用資訊；觀念架構不凌駕個別準則。"
+    },
+    {
+      "title": "IFRS：IAS 1",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-1-presentation-of-financial-statements/",
+      "scope": "現行與未來修正分開；先核對報導期間及當地認可。"
+    },
+    {
+      "title": "IFRS：IFRS 18",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/",
+      "scope": "國際年度期間2027-01-01起生效，可提前適用；不等於各地同日強制。"
+    },
+    {
+      "title": "TWSE：IFRS 18接軌與科目修正",
+      "url": "https://twse-regulation.twse.com.tw/tw/int/DAT01.aspx?FLCODE=FE399083",
+      "scope": "2026-08-14函示我國117年接軌；此函附件對象是證券期貨業，非所有公司共用科目表。"
+    },
+    {
+      "title": "TWSE：一般業IFRS法規資訊",
+      "url": "https://www.twse.com.tw/rwd/IFRS/law",
+      "scope": "含117.1.1適用一般業科目資訊；查當期編製準則與認可版本。"
+    },
+    {
+      "title": "經濟部：商業會計適用順序",
+      "url": "https://serv.gcis.nat.gov.tw/crm/faqAction.do?id=510&method=faqDetl",
+      "scope": "台灣非公開發行與公開發行適用依據不同，不混同企業會計準則與IFRS for SMEs。"
+    },
+    {
+      "title": "IFRS：IAS 7",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
+      "scope": "注意IFRS 18造成的未來起算點及利息股利分類修正，不回填現行案例。"
+    },
+    {
+      "title": "IFRS：IFRS 15",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/",
+      "scope": "收入依控制及履約義務判斷，不以收現或發票單一事件替代。"
+    },
+    {
+      "title": "IFRS：IFRS 9",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/",
+      "scope": "本課只介紹攤銷後成本及ECL基本機制，不涵蓋全部分類與避險。"
+    },
+    {
+      "title": "IFRS：IAS 2",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/",
+      "scope": "成本與淨變現價值及成本公式，與實體出貨順序分開。"
+    },
+    {
+      "title": "IFRS：IAS 16",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/",
+      "scope": "成本、折舊及組成項目，並非稅法年限表。"
+    },
+    {
+      "title": "IFRS：IAS 36",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/",
+      "scope": "可回收金額及現金產生單位；存貨和金融工具另用適用準則。"
+    },
+    {
+      "title": "IFRS：IAS 38",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/",
+      "scope": "研究、發展與可辨認性，各自核對認列條件。"
+    },
+    {
+      "title": "IFRS：IFRS 16",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/",
+      "scope": "承租人簡化模型另列免除、變動款及其他未實作條件。"
+    },
+    {
+      "title": "IFRS：IAS 37",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/",
+      "scope": "現時義務、流出與可靠估計，不能任意平滑盈餘。"
+    },
+    {
+      "title": "IFRS：IAS 12",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/",
+      "scope": "本課稅率為教學假設，不是企業實際報稅計算。"
+    },
+    {
+      "title": "IFRS：IAS 33",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-33-earnings-per-share/",
+      "scope": "分子歸屬與加權股數，反稀釋不得錯算。"
+    },
+    {
+      "title": "IFRS：IFRS 10",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/",
+      "scope": "控制而非單以持股過半；合併不是持股比例乘營收。"
+    },
+    {
+      "title": "IFRS：IAS 28",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-28-investments-in-associates-and-joint-ventures/",
+      "scope": "重大影響與控制不同，權益法須調整相關事項。"
+    },
+    {
+      "title": "IFRS：IAS 8",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-8-basis-of-preparation-of-financial-statements/",
+      "scope": "政策、估計與錯誤適用方式不同，名稱及條文隨IFRS18銜接需核對。"
+    },
+    {
+      "title": "IFRS：IAS 24",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-24-related-party-disclosures/",
+      "scope": "關係、交易、餘額和承諾，揭露不等於交易一定不當。"
+    },
+    {
+      "title": "IFRS：IAS 10",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-10-events-after-the-reporting-period/",
+      "scope": "報導日既存情況與日後新事件分開。"
+    },
+    {
+      "title": "公開資訊觀測站",
+      "url": "https://mops.twse.com.tw/",
+      "scope": "來源、單位、期間、合併範圍及更正版本須保存。"
+    },
+    {
+      "title": "TWSE：財務比較E點通",
+      "url": "https://mopsfin.twse.com.tw/",
+      "scope": "依平台公式核對口徑；本課比率不宣稱和所有平台定義相同。"
+    },
+    {
+      "title": "Python3.15.2正式發布",
+      "url": "https://www.python.org/downloads/release/python-3152/",
+      "scope": "選讀標準函式庫計算環境，核心閱讀不需程式。"
+    },
+    {
+      "title": "IFRS：IFRS 3",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-3-business-combinations/",
+      "scope": "取得可辨認淨資產、商譽及非控制權益；先確認構成業務。"
+    },
+    {
+      "title": "IAASB：ISA 700 revised",
+      "url": "https://www.iaasb.org/publications/international-standard-auditing-isa-700-revised-forming-opinion-and-reporting-financial-statements",
+      "scope": "一般查核報告閱讀原則；本地適用仍核對當期審計準則。"
+    }
+  ],
+  "boundaries": [
+    "Synthetic two-period ledger",
+    "Illustrative 20% current tax, not statutory filing",
+    "Fixed receivable loss rates, not complete ECL",
+    "Interest operating, dividends financing; no complete IFRS18 conversion",
+    "No automatic marketwide XBRL extraction",
+    "Core reading requires no code"
+  ]
+}

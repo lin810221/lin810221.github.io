@@ -8975,6 +8975,377 @@
         ]
       },
       "policy": "每個定量主題各自定義公式、期間、符號、條件與算例。淨值、現金、名目／實質、淨所得級距、借貸現金流與條件情境分開；不把模型試算當成商品推薦或正式申報。"
+    },
+    "accounting": {
+      "units": 80,
+      "formulaSections": {
+        "005-equation": [
+          {
+            "heading": "等式的內容",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "收入費用連到權益",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-debits-credits": [
+          {
+            "heading": "每筆分錄的限制",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-trial-balance": [
+          {
+            "heading": "平衡核對",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-adjustments": [
+          {
+            "heading": "預付項目的耗用",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-closing": [
+          {
+            "heading": "保留盈餘的簡化滾動",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-equity-position": [
+          {
+            "heading": "每股帳面價值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-measurement": [
+          {
+            "heading": "抵減科目的角色",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-income-statement": [
+          {
+            "heading": "簡化損益結構",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-oci": [
+          {
+            "heading": "綜合損益的橋接",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-three-links": [
+          {
+            "heading": "現金的滾動",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-cash-indirect": [
+          {
+            "heading": "本例的橋接公式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-cash-interpretation": [
+          {
+            "heading": "常見但非唯一的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-allocation-progress": [
+          {
+            "heading": "相對單獨售價",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "隨時間履約的進度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-revenue-balances": [
+          {
+            "heading": "簡化負債滾動",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-cash-controls": [
+          {
+            "heading": "簡式調節",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-credit-loss": [
+          {
+            "heading": "本課單組示例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-writeoff": [
+          {
+            "heading": "期末重新估計",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-inventory-flow": [
+          {
+            "heading": "簡化成本恆等式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-inventory-methods": [
+          {
+            "heading": "先進先出",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "期間加權平均",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "035-nrv": [
+          {
+            "heading": "成本和可回收的比較",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-depreciation": [
+          {
+            "heading": "直線法",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "其他耗用模式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-impairment": [
+          {
+            "heading": "可回收金額",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-debt-interest": [
+          {
+            "heading": "簡化攤銷後成本",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-leases": [
+          {
+            "heading": "期末付款現值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-provisions": [
+          {
+            "heading": "一個大量保固示例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-income-tax": [
+          {
+            "heading": "暫時性差異",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "核對有效稅率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-capital-dividends": [
+          {
+            "heading": "滾動算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-eps": [
+          {
+            "heading": "基本EPS",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "稀釋要同時調分子分母",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-equity-bridges": [
+          {
+            "heading": "由各組成部分滾動",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-acquisition": [
+          {
+            "heading": "簡化商譽計算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-elimination": [
+          {
+            "heading": "庫存還留在集團內",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-associate": [
+          {
+            "heading": "投資帳面金額如何移動",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-policies": [
+          {
+            "heading": "一個折舊例子",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-growth": [
+          {
+            "heading": "金額差異與相對差異",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "多年趨勢不只連兩點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-common-size": [
+          {
+            "heading": "損益表的共同分母",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-profitability": [
+          {
+            "heading": "利潤率看營收留下多少",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "報酬率配平均存量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-liquidity": [
+          {
+            "heading": "比率與金額一起看",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-cash-cycle": [
+          {
+            "heading": "三個天數的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-leverage": [
+          {
+            "heading": "負債比與權益槓桿",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "淨負債須明確定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "利息保障倍數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "063-dupont": [
+          {
+            "heading": "三因子恆等式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-accrual-quality": [
+          {
+            "heading": "一種應計比率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-adjusted-profit": [
+          {
+            "heading": "一個可核對橋接",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-sensitivity": [
+          {
+            "heading": "備抵率的簡化影響",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "070-extract": [
+          {
+            "heading": "累計轉單季只用流量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "076-case-reconcile": [
+          {
+            "heading": "間接法使用淨應收",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "定量主題逐節定義符號、期間、範圍、假設與算例。借貸相等不代表交易真實；淨應收的間接現金流不得重複加回信用損失，流量與平均存量、母公司與合併範圍分開。"
     }
   }
 }
