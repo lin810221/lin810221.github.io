@@ -114,7 +114,8 @@
     "signals": "訊號與系統",
     "forecasting": "時間與預測",
     "personal-finance": "個人理財",
-    "accounting": "會計與報表"
+    "accounting": "會計與報表",
+    "investing": "投資與配置"
   },
   "featuredTags": [
     "python",
@@ -130,7 +131,8 @@
     "evidence",
     "research",
     "personal-finance",
-    "accounting"
+    "accounting",
+    "investing"
   ],
   "routes": [
     {
@@ -335,6 +337,18 @@
       "courses": [
         "personal-finance",
         "accounting"
+      ]
+    },
+    {
+      "id": "finance-foundations",
+      "domain": "society",
+      "title": "從生活財務到投資政策",
+      "description": "盤點資源與責任，讀懂企業報表，再建立資產配置、成本與維護規則。",
+      "note": "三課各自完整；投資課補齊必要報酬與統計，不以商品推薦作結論。",
+      "courses": [
+        "personal-finance",
+        "accounting",
+        "investing"
       ]
     }
   ],
@@ -1576,6 +1590,38 @@
           "20 個互動實驗・核心閱讀不需程式"
         ],
         "action": "從交易走到有依據的判斷",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "investing": {
+      "domain": "society",
+      "group": "企業財務與投資",
+      "level": "foundation",
+      "order": 20,
+      "title": "投資學與資產配置",
+      "prerequisite": "建議具備基本財務與統計概念；本課補齊必要定義，核心閱讀不需程式",
+      "tags": [
+        "investing",
+        "risk",
+        "data-analysis",
+        "research"
+      ],
+      "description": "從報酬、風險、股票債券與基金，到共變異、效率前緣、CAPM、匯率、成本、再平衡與績效。用合成帳簿與政策書建立能維護的配置。",
+      "coverCaption": "ASSETS → RISK → POLICY",
+      "classicOrder": 40,
+      "classic": {
+        "name": "Investing",
+        "subtitle": "投資學與資產配置",
+        "eyebrow": "THE INVESTING FIELD GUIDE",
+        "description": "知道持有什麼，也知道為何持有。讀懂工具與共同風險，把配置、流量、成本和治理寫成一份可檢查的政策。",
+        "extraMeta": [
+          "60 張原創圖解・80 個閱讀單元",
+          "20 個互動實驗・核心閱讀不需程式"
+        ],
+        "action": "理解風險，建立可維護的配置",
         "artClasses": [
           "subject-art",
           "transformer-art"

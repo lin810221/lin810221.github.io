@@ -1,0 +1,1766 @@
+{
+  "slug": "investing",
+  "title": "投資學與資產配置完整教學",
+  "shortTitle": "投資學與資產配置",
+  "updated": "2026-12-03",
+  "baseline": "資產、風險與配置",
+  "footerLabel": "THE INVESTING FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    "reports",
+    ".runtime"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "study/investment-policy.md",
+    "study/templates/holdings.csv",
+    "study/templates/product-review.csv",
+    "study/templates/rebalance-log.csv",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 60,
+  "searchHint": "搜尋 報酬、債券、ETF、共變異、CAPM、再平衡與績效…",
+  "groups": [
+    {
+      "id": "orientation",
+      "number": "01",
+      "title": "投資目的、限制與政策",
+      "description": "從支出責任、期限與承受能力設定問題。"
+    },
+    {
+      "id": "time-value",
+      "number": "02",
+      "title": "時間價值與購買力",
+      "description": "複利、現值、實質報酬與合理假設。"
+    },
+    {
+      "id": "returns",
+      "number": "03",
+      "title": "報酬的正確計算",
+      "description": "總報酬、幾何平均、現金流與績效口徑。"
+    },
+    {
+      "id": "risk",
+      "number": "04",
+      "title": "風險、回撤與尾端",
+      "description": "變異、共變異、下行、VaR與ES的定義。"
+    },
+    {
+      "id": "markets",
+      "number": "05",
+      "title": "市場、委託與交易",
+      "description": "價格形成、流動性、槓桿與交易限制。"
+    },
+    {
+      "id": "bonds",
+      "number": "06",
+      "title": "現金、債券與利率",
+      "description": "現值、殖利率、存續期間與信用風險。"
+    },
+    {
+      "id": "equities",
+      "number": "07",
+      "title": "股票與估值",
+      "description": "現金流、股利、倍數與預期差。"
+    },
+    {
+      "id": "funds",
+      "number": "08",
+      "title": "基金、ETF與指數",
+      "description": "淨值、折溢價、追蹤、費用與每日重設。"
+    },
+    {
+      "id": "assets",
+      "number": "09",
+      "title": "資產類別與經濟曝險",
+      "description": "全球市場、實質資產與替代投資。"
+    },
+    {
+      "id": "portfolio",
+      "number": "10",
+      "title": "組合風險與分散",
+      "description": "權重、共變異矩陣及相關性壓力。"
+    },
+    {
+      "id": "optimization",
+      "number": "11",
+      "title": "效率前緣與配置模型",
+      "description": "最小變異、限制、無風險資產與估計誤差。"
+    },
+    {
+      "id": "pricing",
+      "number": "12",
+      "title": "CAPM、因子與效率市場",
+      "description": "系統風險、風險溢酬、alpha與證據。"
+    },
+    {
+      "id": "strategic",
+      "number": "13",
+      "title": "策略配置與負債導向",
+      "description": "把家庭、人力資本與目標納入組合。"
+    },
+    {
+      "id": "robust",
+      "number": "14",
+      "title": "穩健配置與動態調整",
+      "description": "風險預算、敏感度、戰術與行為。"
+    },
+    {
+      "id": "global",
+      "number": "15",
+      "title": "全球配置與匯率",
+      "description": "本位幣、貨幣曝險、避險與集中風險。"
+    },
+    {
+      "id": "implementation",
+      "number": "16",
+      "title": "落地、成本與制度",
+      "description": "商品查核、成本、稅務欄位與執行紀錄。"
+    },
+    {
+      "id": "rebalance",
+      "number": "17",
+      "title": "再平衡與現金流",
+      "description": "日曆、門檻、自籌成本及規則優先序。"
+    },
+    {
+      "id": "evaluation",
+      "number": "18",
+      "title": "績效、基準與歸因",
+      "description": "Sharpe、追蹤誤差、主動風險與來源分解。"
+    },
+    {
+      "id": "research",
+      "number": "19",
+      "title": "研究設計與PortfolioBench",
+      "description": "資料時點、樣本外、合成路徑與可重算結果。"
+    },
+    {
+      "id": "synthesis",
+      "number": "20",
+      "title": "投資政策書與驗收",
+      "description": "壓力情境、治理、研究報告與跨課路線。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-purpose",
+      "group": "orientation",
+      "title": "投資在解決什麼問題",
+      "summary": "投資是把資源放到未來的不確定結果，而非只尋找下一個熱門代號。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "orientation"
+      ],
+      "visual": "investment-01",
+      "visualTask": "讀「從生活責任到投資政策」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：持有三檔相同指數ETF，是否必然有三倍分散？"
+    },
+    {
+      "id": "002-objectives",
+      "group": "orientation",
+      "title": "目標、期限與必要報酬",
+      "summary": "先估資金缺口，再判斷報酬假設是否合理。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "orientation"
+      ],
+      "visual": "investment-02",
+      "visualTask": "讀「相同目標，不同期限的必要率」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：兩年100變121所需10%，是否能推論有足夠市場機會？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "003-capacity",
+      "group": "orientation",
+      "title": "承受意願、承受能力與承受需要",
+      "summary": "問卷分數不足以決定資產比例。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "orientation"
+      ],
+      "visual": "investment-03",
+      "visualTask": "讀「政策書先分清三個問題」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：意願高、但三年後必付大額學費，能直接全配高波動資產嗎？"
+    },
+    {
+      "id": "004-ips",
+      "group": "orientation",
+      "title": "投資政策書的骨架",
+      "summary": "先寫規則與決策責任，再觀察市場價格。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "orientation"
+      ],
+      "visual": "investment-03",
+      "visualTask": "讀「政策書先分清三個問題」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：每半年檢視是否等於每半年一定交易？"
+    },
+    {
+      "id": "005-compound",
+      "group": "time-value",
+      "title": "複利、累積因子與時間尺度",
+      "summary": "同一個報酬率只有在期間一致時才能連乘。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "time-value"
+      ],
+      "visual": "investment-04",
+      "visualTask": "讀「平滑複利是教學假設」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：有效年率12%可以直接當每月1%嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "006-discount",
+      "group": "time-value",
+      "title": "現值、折現率與現金流時間",
+      "summary": "價值取決於付款額、時點與適當折現假設。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "time-value"
+      ],
+      "visual": "investment-05",
+      "visualTask": "讀「同一未來100，折現率越高現值越低」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：同一正未來付款，折現率上升，現值方向如何？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "007-real-return",
+      "group": "time-value",
+      "title": "名目、實質與購買力",
+      "summary": "報酬與通膨必須使用同一期間。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "time-value"
+      ],
+      "visual": "investment-06",
+      "visualTask": "讀「名目與購買力不是同一量」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：名目6%、通膨3%的精確實質報酬？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "008-expectations",
+      "group": "time-value",
+      "title": "預期、情境與實際觀測",
+      "summary": "不同性質的數字，不應排在一欄冒充同一種證據。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "time-value"
+      ],
+      "visual": "investment-06",
+      "visualTask": "讀「名目與購買力不是同一量」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：兩情境平均5%是否表示實際會得到5%？"
+    },
+    {
+      "id": "009-holding-return",
+      "group": "returns",
+      "title": "持有期總報酬與配息",
+      "summary": "價格、分配與額外成本一起看，避免把配息當免費收益。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "returns"
+      ],
+      "visual": "investment-07",
+      "visualTask": "讀「配息與額外費用一起計總報酬」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：100買、期末95、分配10、額外費1，總報酬多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "010-averages",
+      "group": "returns",
+      "title": "算術平均、幾何平均與年化",
+      "summary": "一個描述單期平均，一個描述連乘成長。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "returns"
+      ],
+      "visual": "investment-08",
+      "visualTask": "讀「算術平均零，連乘仍損失」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：正10%再負10%為何沒有回到原本金？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "011-log-returns",
+      "group": "returns",
+      "title": "對數報酬與可加性",
+      "summary": "時間可相加，不表示跨資產可以直接用權重加總。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "returns"
+      ],
+      "visual": "investment-09",
+      "visualTask": "讀「時間、橫斷面與流量分開」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：資產對數報酬能直接按期初權重相加成組合簡單報酬嗎？"
+    },
+    {
+      "id": "012-cashflow-performance",
+      "group": "returns",
+      "title": "時間加權與金額加權報酬",
+      "summary": "投資組合管理與投資人資金經驗，是不同問題。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "returns"
+      ],
+      "visual": "investment-09",
+      "visualTask": "讀「時間、橫斷面與流量分開」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：期初100、另投入50、期末165，期初流量假設下報酬？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "013-variance",
+      "group": "risk",
+      "title": "樣本變異數、標準差與年化",
+      "summary": "波動衡量變動程度，不包含所有投資風險。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "risk"
+      ],
+      "visual": "investment-10",
+      "visualTask": "讀「樣本風險先看頻率」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：兩個月0%及10%的樣本標準差約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "014-covariance",
+      "group": "risk",
+      "title": "共變異數與相關係數",
+      "summary": "分散效果取決於共同變動，不只看個別波動。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "risk"
+      ],
+      "visual": "investment-11",
+      "visualTask": "讀「共同變動如何改變組合波動」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：零波動資產的相關係數可直接設為零嗎？"
+    },
+    {
+      "id": "015-drawdown",
+      "group": "risk",
+      "title": "回撤、復原與下行風險",
+      "summary": "帳面距離歷史高點有多遠，與單期波動是不同量。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "risk"
+      ],
+      "visual": "investment-12",
+      "visualTask": "讀「風險量數各問不同問題」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：跌20%之後為何要漲25%才回原值？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "016-tail-risk",
+      "group": "risk",
+      "title": "VaR、Expected Shortfall與尾端定義",
+      "summary": "分位門檻與超過門檻後的平均損失，不能混為最大可能損失。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "risk"
+      ],
+      "visual": "investment-12",
+      "visualTask": "讀「風險量數各問不同問題」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：上述四期樣本的75%VaR與ES？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "017-market-structure",
+      "group": "markets",
+      "title": "初級市場、次級市場與價格形成",
+      "summary": "公司籌資與投資人彼此交易，不是同一個現金流向。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "markets"
+      ],
+      "visual": "investment-13",
+      "visualTask": "讀「資金在初級與次級市場流向不同」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：次級市場股價上漲，能否說公司收到同額現金？"
+    },
+    {
+      "id": "018-orders",
+      "group": "markets",
+      "title": "市價、限價與觸發單",
+      "summary": "價格控制與成交確定性，往往需要取捨。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "markets"
+      ],
+      "visual": "investment-14",
+      "visualTask": "讀「委託控制的取捨」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：限價單相對市價單的主要取捨？"
+    },
+    {
+      "id": "019-liquidity",
+      "group": "markets",
+      "title": "價差、深度與實作落差",
+      "summary": "紙上報酬需要經過可成交成本才能成為投資人結果。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "markets"
+      ],
+      "visual": "investment-15",
+      "visualTask": "讀「價格、深度與槓桿要分開」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：買99、賣101的相對價差多少？"
+    },
+    {
+      "id": "020-leverage",
+      "group": "markets",
+      "title": "槓桿、融資與放空",
+      "summary": "放大曝險會同時放大損失與資金需求。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "markets"
+      ],
+      "visual": "investment-15",
+      "visualTask": "讀「價格、深度與槓桿要分開」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：二倍資產槓桿、資產跌10%、借款2%，簡化權益報酬？"
+    },
+    {
+      "id": "021-bond-price",
+      "group": "bonds",
+      "title": "債券現金流與價格",
+      "summary": "票面利率、殖利率與持有報酬要分開。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "bonds"
+      ],
+      "visual": "investment-16",
+      "visualTask": "讀「固定票息債：殖利率與價格」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：票息4%的債券買在高於面額，是否仍保證賺4%？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "022-duration",
+      "group": "bonds",
+      "title": "存續期間與凸性",
+      "summary": "用局部敏感度解釋利率變動，並記得近似的範圍。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "bonds"
+      ],
+      "visual": "investment-17",
+      "visualTask": "讀「duration是局部近似」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：殖利率上升1個百分點，修正存續期間4.76的一階變化約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "023-credit-curve",
+      "group": "bonds",
+      "title": "信用、利差與殖利率曲線",
+      "summary": "較高殖利率通常伴隨需要解釋的風險與條件。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "bonds"
+      ],
+      "visual": "investment-18",
+      "visualTask": "讀「債券風險與配對」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：違約2%、損失60%、曝險1000的簡化預期損失？"
+    },
+    {
+      "id": "024-bond-portfolio",
+      "group": "bonds",
+      "title": "債券組合、到期階梯與負債配對",
+      "summary": "持有債券的理由，應能連到資金用途。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "bonds"
+      ],
+      "visual": "investment-18",
+      "visualTask": "讀「債券風險與配對」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：現值乘duration相等，是否保證所有付款日期都有足額現金？"
+    },
+    {
+      "id": "025-equity-claims",
+      "group": "equities",
+      "title": "股票、股東權利與現金來源",
+      "summary": "成為剩餘權益持有人，不等於取得固定利息。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "equities"
+      ],
+      "visual": "investment-19",
+      "visualTask": "讀「從企業到普通股持有人」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：公司淨利是否等於股東每年能領出的現金？"
+    },
+    {
+      "id": "026-dividend-value",
+      "group": "equities",
+      "title": "股利折現與成長模型",
+      "summary": "成長假設越接近必要報酬，估值越敏感。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "equities"
+      ],
+      "visual": "investment-20",
+      "visualTask": "讀「Gordon估值對成長假設敏感」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：下一期股利3、必要8%、永續成長2%，模型價值多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "027-dcf",
+      "group": "equities",
+      "title": "自由現金流、折現與終值",
+      "summary": "現金流歸屬必須和折現率及價值範圍配對。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "equities"
+      ],
+      "visual": "investment-21",
+      "visualTask": "讀「估值範圍與倍數」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：為何不能任意混用股東現金流與企業折現率？"
+    },
+    {
+      "id": "028-multiples",
+      "group": "equities",
+      "title": "相對估值、預期差與價值陷阱",
+      "summary": "低倍數是問題的起點，不是自動便宜的證明。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "equities"
+      ],
+      "visual": "investment-21",
+      "visualTask": "讀「估值範圍與倍數」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：PE較低就一定更划算嗎？"
+    },
+    {
+      "id": "029-fund-structure",
+      "group": "funds",
+      "title": "共同基金、ETF與投資容器",
+      "summary": "容器會改變交易方式，不會消除底層資產風險。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "funds"
+      ],
+      "visual": "investment-22",
+      "visualTask": "讀「基金容器與底層曝險」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：淨資產1000、100單位，NAV多少？"
+    },
+    {
+      "id": "030-premium",
+      "group": "funds",
+      "title": "ETF市價、折溢價與套利限制",
+      "summary": "市場價格偏離淨值，可能是你實際承擔的成本。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "funds"
+      ],
+      "visual": "investment-23",
+      "visualTask": "讀「ETF溢價消退的分母差異」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：溢價5%買入後回淨值，底層不變，投資損失約多少？"
+    },
+    {
+      "id": "031-tracking-fees",
+      "group": "funds",
+      "title": "指數規則、追蹤差異與內扣費用",
+      "summary": "被動是規則形式，不表示沒有選擇與成本。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "funds"
+      ],
+      "visual": "investment-24",
+      "visualTask": "讀「同總起點，每日重設不同路徑」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：每月固定落後指數0.1%，TE是否一定很高？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "032-daily-reset",
+      "group": "funds",
+      "title": "槓桿反向、每日重設與路徑",
+      "summary": "每日兩倍不等於兩期、兩年或一生報酬的兩倍。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "funds"
+      ],
+      "visual": "investment-24",
+      "visualTask": "讀「同總起點，每日重設不同路徑」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：指數兩期回原點，每日兩倍工具也必定回原點嗎？"
+    },
+    {
+      "id": "033-asset-map",
+      "group": "assets",
+      "title": "資產類別與經濟風險地圖",
+      "summary": "先辨識經濟權利與風險來源，再決定分類名稱。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "assets"
+      ],
+      "visual": "investment-25",
+      "visualTask": "讀「經濟曝險不等於容器名稱」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：高收益債是否只含利率風險、不含景氣風險？"
+    },
+    {
+      "id": "034-global-equity",
+      "group": "assets",
+      "title": "全球股票、地區與產業曝險",
+      "summary": "掛牌地、營收地與投資人的本位幣不是同一件事。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "assets"
+      ],
+      "visual": "investment-26",
+      "visualTask": "讀「全球股票的多層地圖」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：全球市值指數權重是否等於各國GDP占比？"
+    },
+    {
+      "id": "035-real-assets",
+      "group": "assets",
+      "title": "REIT、商品與黃金",
+      "summary": "不同的持有方式會改變現金流、成本與風險。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "assets"
+      ],
+      "visual": "investment-27",
+      "visualTask": "讀「實質與替代資產的工具差異」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：商品現貨、期貨基金與商品公司股票能當同一報酬序列嗎？"
+    },
+    {
+      "id": "036-alternatives",
+      "group": "assets",
+      "title": "私募、非流動性與數位資產",
+      "summary": "低帳面波動不等於低經濟風險。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "assets"
+      ],
+      "visual": "investment-27",
+      "visualTask": "讀「實質與替代資產的工具差異」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：不常估價的私募資產，低標準差是否就表示容易低風險變現？"
+    },
+    {
+      "id": "037-portfolio-weights",
+      "group": "portfolio",
+      "title": "權重、組合報酬與漂移",
+      "summary": "先固定期初持有，才能正確解釋期間報酬。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "portfolio"
+      ],
+      "visual": "investment-28",
+      "visualTask": "讀「報酬後權重會漂移」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：60%漲10%、40%跌5%，組合報酬和前者期末占比？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "038-portfolio-variance",
+      "group": "portfolio",
+      "title": "共變異矩陣與組合波動",
+      "summary": "組合風險取決於交叉項，不是標準差的普通加權。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "portfolio"
+      ],
+      "visual": "investment-29",
+      "visualTask": "讀「權重與組合波動的關係」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：等權20%和10%波動、零相關，組合波動約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "039-diversification",
+      "group": "portfolio",
+      "title": "分散效果、集中度與有效持有數",
+      "summary": "增加名稱，未必增加真正獨立的風險來源。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "portfolio"
+      ],
+      "visual": "investment-30",
+      "visualTask": "讀「同樣四個資產，相關上升分散變弱」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：有效持有數為2，能否說有兩個獨立風險來源？"
+    },
+    {
+      "id": "040-correlation-stress",
+      "group": "portfolio",
+      "title": "相關性壓力與分散失效情境",
+      "summary": "不要讓全樣本平均掩蓋你最需要分散的時候。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "portfolio"
+      ],
+      "visual": "investment-30",
+      "visualTask": "讀「同樣四個資產，相關上升分散變弱」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：四等權同波動20%、相關從0升到0.8，波動方向？"
+    },
+    {
+      "id": "041-minimum-variance",
+      "group": "optimization",
+      "title": "最小變異權重與限制",
+      "summary": "極小化指定風險模型，不等於最大化所有人的生活利益。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "optimization"
+      ],
+      "visual": "investment-31",
+      "visualTask": "讀「最小變異不是全股票最低風險」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：波動20%、10%、零相關，長倉最小變異A權重？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "042-frontier",
+      "group": "optimization",
+      "title": "可行集合、效率前緣與格點",
+      "summary": "圖上漂亮邊界只對指定參數與限制成立。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "optimization"
+      ],
+      "visual": "investment-32",
+      "visualTask": "讀「兩資產可行曲線與1%權重格點」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：兩資產預期7%和3%、只准長倉，能達8%模型目標嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "043-risk-free",
+      "group": "optimization",
+      "title": "無風險資產、資本配置線與槓桿假設",
+      "summary": "理論中的無風險，必須先說明期間與本位幣。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "optimization"
+      ],
+      "visual": "investment-33",
+      "visualTask": "讀「限制、無風險與估計誤差」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：半配預期8%波動20%的組合、半配無風險2%，模型結果？"
+    },
+    {
+      "id": "044-estimation",
+      "group": "optimization",
+      "title": "估計誤差、限制與收縮",
+      "summary": "最優化可能把輸入小誤差放大成極端權重。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "optimization"
+      ],
+      "visual": "investment-33",
+      "visualTask": "讀「限制、無風險與估計誤差」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：收縮後結果比較平滑，能否直接宣稱預測更準？"
+    },
+    {
+      "id": "045-capm",
+      "group": "pricing",
+      "title": "CAPM與系統風險定價",
+      "summary": "模型把預期超額報酬連到市場共變動，而非總波動全部。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "pricing"
+      ],
+      "visual": "investment-34",
+      "visualTask": "讀「CAPM是條件定價關係」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：無風險2%、市場預期7%、beta1.2，CAPM多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "046-beta-alpha",
+      "group": "pricing",
+      "title": "beta迴歸、alpha與殘差",
+      "summary": "解釋樣本共變動，不等於識別能力或因果。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "pricing"
+      ],
+      "visual": "investment-35",
+      "visualTask": "讀「迴歸的三個部分」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：一個月高於CAPM1%，能說已證實持續選股能力嗎？"
+    },
+    {
+      "id": "047-factors",
+      "group": "pricing",
+      "title": "多因子、風險溢酬與因子擁擠",
+      "summary": "因子名稱不是免費報酬來源的保證。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "pricing"
+      ],
+      "visual": "investment-36",
+      "visualTask": "讀「因子與效率的證據門檻」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：研究長空因子報酬能直接當長倉因子ETF未來報酬嗎？"
+    },
+    {
+      "id": "048-efficiency",
+      "group": "pricing",
+      "title": "效率市場、主動管理與證據",
+      "summary": "市場不完美，也不代表每個人都能穩定取得淨優勢。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "pricing"
+      ],
+      "visual": "investment-36",
+      "visualTask": "讀「因子與效率的證據門檻」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：承認市場可能錯價，是否就能推論主動策略必然淨勝？"
+    },
+    {
+      "id": "049-strategic-allocation",
+      "group": "strategic",
+      "title": "策略配置、基準與政策比例",
+      "summary": "先定義長期任務，再選可以維持的曝險。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "strategic"
+      ],
+      "visual": "investment-37",
+      "visualTask": "讀「策略配置先連到責任」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：多資產策略為何不宜只用全股票指數判定好壞？"
+    },
+    {
+      "id": "050-human-capital",
+      "group": "strategic",
+      "title": "人力資本、房產與全家庭資產",
+      "summary": "券商帳戶只是整體經濟曝險的一部分。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "strategic"
+      ],
+      "visual": "investment-38",
+      "visualTask": "讀「家庭總曝險比帳戶更廣」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：人力資本現值能直接當作明天可支付的現金嗎？"
+    },
+    {
+      "id": "051-liabilities",
+      "group": "strategic",
+      "title": "負債導向、資金覆蓋與目標分層",
+      "summary": "配置應能對應何時需要支付多少。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "strategic"
+      ],
+      "visual": "investment-39",
+      "visualTask": "讀「有提款後，相同報酬順序不同結果」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：同一筆90資產能各自完整支應兩個100的目標嗎？"
+    },
+    {
+      "id": "052-lifecycle",
+      "group": "strategic",
+      "title": "生命週期、提款與報酬順序",
+      "summary": "相同平均報酬，不一定有相同生活結果。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "strategic"
+      ],
+      "visual": "investment-39",
+      "visualTask": "讀「有提款後，相同報酬順序不同結果」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：相同兩期報酬但有提款，是否交換順序仍同終值？"
+    },
+    {
+      "id": "053-risk-budget",
+      "group": "robust",
+      "title": "風險貢獻、風險預算與風險平價",
+      "summary": "資金比例相等不代表風險貢獻相等。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "robust"
+      ],
+      "visual": "investment-40",
+      "visualTask": "讀「等資金不等風險貢獻」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：逆波動權重是否一般都等於精確多資產風險平價？"
+    },
+    {
+      "id": "054-robustness",
+      "group": "robust",
+      "title": "穩健性、敏感度與簡單基準",
+      "summary": "讓結論經得起合理假設變動，比找最高小數點重要。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "robust"
+      ],
+      "visual": "investment-41",
+      "visualTask": "讀「穩健配置與方法邊界」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：只在一組參數勝出的配置，能否直接稱穩健？"
+    },
+    {
+      "id": "055-tactical",
+      "group": "robust",
+      "title": "戰術配置、訊號與偏離預算",
+      "summary": "對市場狀態的判斷，需要比故事更多的證據。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "robust"
+      ],
+      "visual": "investment-42",
+      "visualTask": "讀「戰術與行為都要先寫規則」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：月末知道的訊號可以拿來讓月初成交嗎？"
+    },
+    {
+      "id": "056-behavior",
+      "group": "robust",
+      "title": "投資行為、決策紀錄與防錯",
+      "summary": "好規則要能在壓力下被理解與遵守。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "robust"
+      ],
+      "visual": "investment-42",
+      "visualTask": "讀「戰術與行為都要先寫規則」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：某次交易賺錢，是否證明原決策程序正確？"
+    },
+    {
+      "id": "057-currency-return",
+      "group": "global",
+      "title": "本位幣報酬與匯率交叉項",
+      "summary": "交易用哪種貨幣，不等於底層經濟曝險。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "global"
+      ],
+      "visual": "investment-43",
+      "visualTask": "讀「本位幣報酬含交叉項」：讀出座標、方向與變化，說明這是條件模型而非未來預測。再回答本單元問題：外幣資產10%、外幣貶5%，本位報酬？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "058-hedging",
+      "group": "global",
+      "title": "貨幣避險、遠期與剩餘曝險",
+      "summary": "避險改變風險，不是移除所有成本及不確定性。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "global"
+      ],
+      "visual": "investment-44",
+      "visualTask": "讀「固定期初名目避險仍有剩餘曝險」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：固定避期初名目，是否所有期末資產與收益都完全無匯率影響？"
+    },
+    {
+      "id": "059-country-concentration",
+      "group": "global",
+      "title": "國家、制度與集中風險",
+      "summary": "地理分散需要看實質來源與資金可回流性。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "global"
+      ],
+      "visual": "investment-45",
+      "visualTask": "讀「股債共同下跌的明示情境」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：多國掛牌工具是否必然經濟曝險分散？"
+    },
+    {
+      "id": "060-inflation-global",
+      "group": "global",
+      "title": "通膨、利率與跨資產情境",
+      "summary": "風險來源同時變動時，單一平均相關可能失效。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "global"
+      ],
+      "visual": "investment-45",
+      "visualTask": "讀「股債共同下跌的明示情境」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：60%跌18%、30%跌12%、10%不變，無費流量報酬？"
+    },
+    {
+      "id": "061-product-review",
+      "group": "implementation",
+      "title": "從資產比例到產品查核",
+      "summary": "不要用排行榜代替了解實際持有的工具。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "implementation"
+      ],
+      "visual": "investment-46",
+      "visualTask": "讀「產品查核先看正式文件」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：選產品第一步應先找去年漲最多的嗎？"
+    },
+    {
+      "id": "062-costs",
+      "group": "implementation",
+      "title": "顯性、隱性與累積成本",
+      "summary": "成本是可檢查的投入，不應在績效中消失或重複。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "implementation"
+      ],
+      "visual": "investment-47",
+      "visualTask": "讀「同費前假設，費用累積不同」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：賣100買100、每側0.1%，簡化費用多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "063-tax-location",
+      "group": "implementation",
+      "title": "稅務、帳戶與資產位置",
+      "summary": "稅後結果需依身分、工具與適用年度查核。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "implementation"
+      ],
+      "visual": "investment-48",
+      "visualTask": "讀「稅務與執行不可省略的欄位」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：基金報酬已扣某項稅，再作投資人結果時能無提示再扣一次嗎？"
+    },
+    {
+      "id": "064-execution-plan",
+      "group": "implementation",
+      "title": "執行計畫、保管與操作韌性",
+      "summary": "策略合理之外，還要能正確、安全且可追溯地維護。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "implementation"
+      ],
+      "visual": "investment-48",
+      "visualTask": "讀「稅務與執行不可省略的欄位」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：模型買入金額合理，就代表實際可以立刻執行嗎？"
+    },
+    {
+      "id": "065-calendar",
+      "group": "rebalance",
+      "title": "日曆再平衡與決策時點",
+      "summary": "定期規則要明確到何時觀察、何時交易。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "rebalance"
+      ],
+      "visual": "investment-49",
+      "visualTask": "讀「每期的可重算時序」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：第6期月初再平衡，能使用第6期完整報酬作決策嗎？"
+    },
+    {
+      "id": "066-threshold",
+      "group": "rebalance",
+      "title": "偏離門檻與觸發規則",
+      "summary": "百分點、相對百分比與觀察頻率要寫清楚。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "rebalance"
+      ],
+      "visual": "investment-50",
+      "visualTask": "讀「絕對與相對偏離不是同一數字」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：目標60%、目前63%，是偏離3%還是5%？"
+    },
+    {
+      "id": "067-flow-rebalance",
+      "group": "rebalance",
+      "title": "利用新增資金與提款維護配置",
+      "summary": "現金流可以減少部分交易，但未必精確回到所有目標。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "rebalance"
+      ],
+      "visual": "investment-51",
+      "visualTask": "讀「自籌成本先扣再達目標」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：700與300、新增200、目標60比40，無成本交易多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "068-self-financing",
+      "group": "rebalance",
+      "title": "費用自籌與資金守恆",
+      "summary": "交易後的目標權重，必須扣掉真的付出的成本。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "rebalance"
+      ],
+      "visual": "investment-51",
+      "visualTask": "讀「自籌成本先扣再達目標」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：為何不能用交易前總額直接買足所有目標，再從不存在的現金扣費？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "069-benchmark",
+      "group": "evaluation",
+      "title": "績效基準、主動報酬與公平比較",
+      "summary": "先定問題與基準，再看結果。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "evaluation"
+      ],
+      "visual": "investment-52",
+      "visualTask": "讀「單期組合與基準差異」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：組合7.6%、基準5%，單期主動報酬怎麼表達？"
+    },
+    {
+      "id": "070-risk-adjusted",
+      "group": "evaluation",
+      "title": "Sharpe、追蹤誤差與資訊比率",
+      "summary": "分母與年化條件，決定比率能否解釋。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "evaluation"
+      ],
+      "visual": "investment-53",
+      "visualTask": "讀「績效比率的分母」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：追蹤誤差零時，資訊比率可以直接叫無限好嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "071-attribution",
+      "group": "evaluation",
+      "title": "績效歸因：配置、選擇與交互作用",
+      "summary": "算術分解能重算差異，但不是因果證明。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "evaluation"
+      ],
+      "visual": "investment-54",
+      "visualTask": "讀「單期歸因：三項合計主動差」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：例子的三類效果合計是多少？"
+    },
+    {
+      "id": "072-downside-report",
+      "group": "evaluation",
+      "title": "下檔偏差、Sortino與完整績效報告",
+      "summary": "選擇風險量數時，必須說明目標及分母。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "evaluation"
+      ],
+      "visual": "investment-54",
+      "visualTask": "讀「單期歸因：三項合計主動差」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：本式Sortino的下檔平方和是除全部期數，還是只除下跌期數？"
+    },
+    {
+      "id": "073-data-contract",
+      "group": "research",
+      "title": "價格、總報酬與資料契約",
+      "summary": "研究品質往往在算第一個比率之前已決定。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "research"
+      ],
+      "visual": "investment-55",
+      "visualTask": "讀「研究資料要保存可知時間」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：今天仍上市的公司清單可以直接拿來回測十年前選股嗎？"
+    },
+    {
+      "id": "074-research-design",
+      "group": "research",
+      "title": "樣本外、過度配適與公平驗證",
+      "summary": "把研究自由度寫清楚，避免把偶然優勝包裝成規律。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "research"
+      ],
+      "visual": "investment-56",
+      "visualTask": "讀「PortfolioBench的實際範圍」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：用同一資料試很多門檻，挑最好一個，再稱樣本外證據合理嗎？"
+    },
+    {
+      "id": "075-bench-design",
+      "group": "research",
+      "title": "PortfolioBench：三規則、四路徑與時點",
+      "summary": "用完整投資帳簿練習可重算的研究。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "research"
+      ],
+      "visual": "investment-57",
+      "visualTask": "讀「同一baseline，不同規則的封存終值」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：PortfolioBench的月初決策能使用當月報酬嗎？"
+    },
+    {
+      "id": "076-bench-results",
+      "group": "research",
+      "title": "讀取封存結果與查核資金",
+      "summary": "先核對帳，再解釋差異，最後承認不能外推的部分。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "research"
+      ],
+      "visual": "investment-57",
+      "visualTask": "讀「同一baseline，不同規則的封存終值」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：交易檔864列，是否表示真的做864次下單？"
+    },
+    {
+      "id": "077-stress",
+      "group": "synthesis",
+      "title": "提款耗盡、最低流動性與未滿足需求",
+      "summary": "模型應坦白呈現資金不足，而非把生活費憑空付掉。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "synthesis"
+      ],
+      "visual": "investment-58",
+      "visualTask": "讀「提款超出資產時，缺口不能消失」：讀出金額與方向，對照本節公式，指出結果依賴哪些條件。再回答本單元問題：100資產、提款200、費1%，可付多少且缺口？"
+    },
+    {
+      "id": "078-policy-capstone",
+      "group": "synthesis",
+      "title": "完成自己的投資政策書",
+      "summary": "把學過的模型轉成能維護的決策文件。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "synthesis"
+      ],
+      "visual": "investment-59",
+      "visualTask": "讀「可維護政策書的三層」：沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。再回答本單元問題：政策書比商品清單多了哪些必要內容？"
+    },
+    {
+      "id": "079-research-report",
+      "group": "synthesis",
+      "title": "寫出有證據的配置研究報告",
+      "summary": "讓讀者知道哪些是觀測、假設、實算與未知。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "synthesis"
+      ],
+      "visual": "investment-60",
+      "visualTask": "讀「交付報告要區分證據層次」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：輸出雜湊相同，是否表示策略假設也已被市場證實？"
+    },
+    {
+      "id": "080-sources",
+      "group": "synthesis",
+      "title": "來源、版本、模型邊界與跨課閱讀",
+      "summary": "查核當日資料，保留經典理論與最新制度的差別。",
+      "tags": [
+        "投資",
+        "資產配置",
+        "synthesis"
+      ],
+      "visual": "investment-60",
+      "visualTask": "讀「交付報告要區分證據層次」：逐列辨識假設、定義與限制，說明哪些數字不能直接互換。再回答本單元問題：本課合成PortfolioBench是否等同已完成真實市場樣本外驗證？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "investment-01",
+      "title": "從生活責任到投資政策",
+      "file": "assets/figures/01.svg",
+      "alt": "流程：從生活責任到投資政策。目標與限制：期限／本位幣／流量；資產曝險：看底層而非名稱；維護與驗證：事先規則與基準",
+      "caption": "箭頭表示規劃次序；配置不保證達標，商品不是政策全部。",
+      "readingTask": "沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-02",
+      "title": "相同目標，不同期限的必要率",
+      "file": "assets/figures/02.svg",
+      "alt": "相同目標，不同期限的必要率。橫軸年數，縱軸所需年率／%；數值由圖說的明示假設計算。",
+      "caption": "無中途流量、成本稅；算出的門檻不是市場提供的報酬。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-03",
+      "title": "政策書先分清三個問題",
+      "file": "assets/figures/03.svg",
+      "alt": "表格：政策書先分清三個問題。承受意願、行為與情緒、實際付款能力；承受能力、收入與責任、想追求的收益；報酬需要、目標與投入、市場保證",
+      "caption": "先用虛構情境填寫，避免把高需要直接變成高槓桿。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-04",
+      "title": "平滑複利是教學假設",
+      "file": "assets/figures/04.svg",
+      "alt": "平滑複利是教學假設。橫軸年數，縱軸元；數值由圖說的明示假設計算。",
+      "caption": "本金100、無流量與成本；線條平滑不代表真實投資沒有波動。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-05",
+      "title": "同一未來100，折現率越高現值越低",
+      "file": "assets/figures/05.svg",
+      "alt": "同一未來100，折現率越高現值越低。橫軸每年折現率（小數），縱軸現值／元；數值由圖說的明示假設計算。",
+      "caption": "十年後期末付款、固定同幣別折現率；不能任選率迎合估值。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-06",
+      "title": "名目與購買力不是同一量",
+      "file": "assets/figures/06.svg",
+      "alt": "長條圖：名目與購買力不是同一量。名目報酬為6；通膨為3；精確實質為2.9126213592232997",
+      "caption": "名目6%、通膨3%、同期間；實質約2.9126%，相減只是近似。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-07",
+      "title": "配息與額外費用一起計總報酬",
+      "file": "assets/figures/07.svg",
+      "alt": "長條圖：配息與額外費用一起計總報酬。期初為100；期末為95；分配為10；額外費為-1",
+      "caption": "無外部流量，期末加分配減額外費後，總報酬4%；含息資料不再加一次。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-08",
+      "title": "算術平均零，連乘仍損失",
+      "file": "assets/figures/08.svg",
+      "alt": "算術平均零，連乘仍損失。橫軸期數，縱軸元；數值由圖說的明示假設計算。",
+      "caption": "兩期正10%、負10%；幾何平均約負0.5013%，無流量與費用。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-09",
+      "title": "時間、橫斷面與流量分開",
+      "file": "assets/figures/09.svg",
+      "alt": "表格：時間、橫斷面與流量分開。對數報酬、沿時間加總、跨資產當簡單報酬加權；TWR、切分外部流量、把新投入當獲利；MWR、按時點解現金流、多換號隨便挑根",
+      "caption": "對數需報酬高於負100%；TWR與MWR回答不同問題。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-10",
+      "title": "樣本風險先看頻率",
+      "file": "assets/figures/10.svg",
+      "alt": "長條圖：樣本風險先看頻率。月標準差為7.0710678118654755；IID近似年化為24.49489742783178",
+      "caption": "只有兩個月0%、10%的示範；年化條件不保證成立，也不是風險預測。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-11",
+      "title": "共同變動如何改變組合波動",
+      "file": "assets/figures/11.svg",
+      "alt": "共同變動如何改變組合波動。橫軸相關係數，縱軸組合波動／%；數值由圖說的明示假設計算。",
+      "caption": "固定個別波動與等權，相關是情境；同資料估計須保留時間配對。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-12",
+      "title": "風險量數各問不同問題",
+      "file": "assets/figures/12.svg",
+      "alt": "表格：風險量數各問不同問題。回撤、110降88：負20%、相對歷史高點；75%歷史VaR、損失2%、指定排序門檻；75%歷史ES、損失10%、最壞四分之一平均",
+      "caption": "VaR及ES用10%、負10%、5%、負2%四期樣本；不是未來最大損失。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-13",
+      "title": "資金在初級與次級市場流向不同",
+      "file": "assets/figures/13.svg",
+      "alt": "流程：資金在初級與次級市場流向不同。新證券發行：看發行安排；既有持有交易：通常買方付賣方；企業現金核對：股價不等於入帳金額",
+      "caption": "流程供辨識；初級市場亦需看具體發行條件與對手。",
+      "readingTask": "沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-14",
+      "title": "委託控制的取捨",
+      "file": "assets/figures/14.svg",
+      "alt": "表格：委託控制的取捨。市價、依可得條件成交、價格偏離報價；限價、可接受價格、未成交／部分成交；觸發單、先達條件、跳空／轉單條件差異",
+      "caption": "概念不等於所有市場或券商都提供相同功能；須查當期制度。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-15",
+      "title": "價格、深度與槓桿要分開",
+      "file": "assets/figures/15.svg",
+      "alt": "長條圖：價格、深度與槓桿要分開。資產報酬為-10；二倍資產槓桿權益為-22",
+      "caption": "第二項假設借款率2%、期間固定且無追繳；不是損失上限。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-16",
+      "title": "固定票息債：殖利率與價格",
+      "file": "assets/figures/16.svg",
+      "alt": "固定票息債：殖利率與價格。橫軸年殖利率（小數），縱軸價格／元；數值由圖說的明示假設計算。",
+      "caption": "面額1000、每年末付息、無違約贖回；非完整市場報價慣例。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-17",
+      "title": "duration是局部近似",
+      "file": "assets/figures/17.svg",
+      "alt": "duration是局部近似。橫軸殖利率變動（小數），縱軸價格／元；數值由圖說的明示假設計算。",
+      "caption": "基準殖利率5%，固定現金流；越大變動越應檢查凸性與其他風險。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-18",
+      "title": "債券風險與配對",
+      "file": "assets/figures/18.svg",
+      "alt": "表格：債券風險與配對。信用、違約與回收、評等不等於零損失；曲線、期限與利差、單一duration涵蓋全部；負債配對、現值乘敏感度、每筆付款都已足額",
+      "caption": "分開信用、利率、貨幣與流動性；到期階梯仍有再投資與契約風險。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-19",
+      "title": "從企業到普通股持有人",
+      "file": "assets/figures/19.svg",
+      "alt": "流程：從企業到普通股持有人。營運現金：不等於淨利；再投資與融資：先看權利與責任；股東分配：股利／回購／持有價值",
+      "caption": "箭頭表示閱讀層次，不是所有淨利都可立即分配。",
+      "readingTask": "沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-20",
+      "title": "Gordon估值對成長假設敏感",
+      "file": "assets/figures/20.svg",
+      "alt": "Gordon估值對成長假設敏感。橫軸永續成長（小數），縱軸模型價格／元；數值由圖說的明示假設計算。",
+      "caption": "必要率8%，成長必低於8%；不是任一企業都適用的價格保證。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-21",
+      "title": "估值範圍與倍數",
+      "file": "assets/figures/21.svg",
+      "alt": "表格：估值範圍與倍數。企業DCF、FCFF與資金成本、股東流量混企業率；PE、普通股價格與EPS、負或偶發盈餘機械排名；EV倍數、企業權利與口徑、EBITDA當現金",
+      "caption": "終值和比較公司都需有假設依據；低倍數不是必然低估。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-22",
+      "title": "基金容器與底層曝險",
+      "file": "assets/figures/22.svg",
+      "alt": "流程：基金容器與底層曝險。產品文件：目標與費用；底層持有：指數／衍生品／集中；實際權利：保管及申贖條件",
+      "caption": "ETF不必然被動；基金名稱不取代底層與制度查核。",
+      "readingTask": "沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-23",
+      "title": "ETF溢價消退的分母差異",
+      "file": "assets/figures/23.svg",
+      "alt": "長條圖：ETF溢價消退的分母差異。相對NAV溢價為5；買方回NAV報酬為-4.761904761904767",
+      "caption": "NAV10、市價10.5；底層不變，回10對買方約負4.7619%。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-24",
+      "title": "同總起點，每日重設不同路徑",
+      "file": "assets/figures/24.svg",
+      "alt": "同總起點，每日重設不同路徑。橫軸期數，縱軸指數值；數值由圖說的明示假設計算。",
+      "caption": "指數先10%再負9.0909%；兩倍忽略費用，期末約98.1818，不是長期報酬直接乘二。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-25",
+      "title": "經濟曝險不等於容器名稱",
+      "file": "assets/figures/25.svg",
+      "alt": "表格：經濟曝險不等於容器名稱。股票、企業剩餘權益、估值與市場；債券、契約付款、信用與利率；基金、底層與章程、追蹤與交易",
+      "caption": "同一工具可能同時帶多種風險；分類是分析字典，不是獨立天然盒子。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-26",
+      "title": "全球股票的多層地圖",
+      "file": "assets/figures/26.svg",
+      "alt": "表格：全球股票的多層地圖。註冊與掛牌、公司法及交易地、不等於營收地；營收與供應鏈、多國多幣別、仍可能同產業；指數權重、市場估值與規則、不等於GDP",
+      "caption": "全球分散仍可能集中公司、產業與貨幣，須穿透持有。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-27",
+      "title": "實質與替代資產的工具差異",
+      "file": "assets/figures/27.svg",
+      "alt": "表格：實質與替代資產的工具差異。REIT、租金或融資曝險、槓桿／流動性；商品期貨、合約與轉倉、不等同現貨；私募與數位、權利與保管、估價／退出／對手",
+      "caption": "平滑估值不代表可低風險變現；掛牌或註冊不代表保證價值。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-28",
+      "title": "報酬後權重會漂移",
+      "file": "assets/figures/28.svg",
+      "alt": "長條圖：報酬後權重會漂移。A期初權重為60；A期末權重為63.46153846153846",
+      "caption": "A漲10%、B跌5%，期初60比40、無交易流量，組合4%，A期末約63.4615%。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-29",
+      "title": "權重與組合波動的關係",
+      "file": "assets/figures/29.svg",
+      "alt": "權重與組合波動的關係。橫軸A權重，縱軸波動／%；數值由圖說的明示假設計算。",
+      "caption": "個別波動20%、10%，參數為情境，先加變異再開根號。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-30",
+      "title": "同樣四個資產，相關上升分散變弱",
+      "file": "assets/figures/30.svg",
+      "alt": "同樣四個資產，相關上升分散變弱。橫軸共同相關，縱軸組合波動／%；數值由圖說的明示假設計算。",
+      "caption": "等相關矩陣必須正半定，四資產相關不可低於負三分之一。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-31",
+      "title": "最小變異不是全股票最低風險",
+      "file": "assets/figures/31.svg",
+      "alt": "最小變異不是全股票最低風險。橫軸A權重，縱軸波動／%；數值由圖說的明示假設計算。",
+      "caption": "A20%、B10%、零相關，最小權重A20%；模型不包含全部支付風險。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-32",
+      "title": "兩資產可行曲線與1%權重格點",
+      "file": "assets/figures/32.svg",
+      "alt": "兩資產可行曲線與1%權重格點。橫軸波動／%，縱軸預期報酬／%；數值由圖說的明示假設計算。",
+      "caption": "預期A7%、B3%；此圖是可行曲線，並非每一點都有效率，也非一般連續求解器。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-33",
+      "title": "限制、無風險與估計誤差",
+      "file": "assets/figures/33.svg",
+      "alt": "表格：限制、無風險與估計誤差。長倉目標、7%與3%不能達8%、不可行狀態；無風險混合、期間與本位幣、借貸率可能不同；估計收縮、一致正半定矩陣、不是預測已證實",
+      "caption": "模型最優與樣本外可靠分開；不為了達標而任意提高假設。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-34",
+      "title": "CAPM是條件定價關係",
+      "file": "assets/figures/34.svg",
+      "alt": "CAPM是條件定價關係。橫軸beta，縱軸預期必要報酬／%；數值由圖說的明示假設計算。",
+      "caption": "beta1.2對應8%；不是下一期保證，也不包含所有風險。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-35",
+      "title": "迴歸的三個部分",
+      "file": "assets/figures/35.svg",
+      "alt": "表格：迴歸的三個部分。beta、與代理市場共變動、因果效應；alpha、模型截距、持續選股能力；殘差、模型未解釋、全部無共同風險",
+      "caption": "估計窗口、基準、貨幣及不確定性都要保留。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-36",
+      "title": "因子與效率的證據門檻",
+      "file": "assets/figures/36.svg",
+      "alt": "流程：因子與效率的證據門檻。明確定義：形成時點與曝險；費後可交易：容量／借券／週轉；樣本外反證：揭露搜尋與失效",
+      "caption": "因子或主動管理名稱不保證淨優勢；歷史優勝不等於未來承諾。",
+      "readingTask": "沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-37",
+      "title": "策略配置先連到責任",
+      "file": "assets/figures/37.svg",
+      "alt": "流程：策略配置先連到責任。期限與貨幣：何時不能失敗；基準及區間：每部位的任務；檢視事件：目標變更不同於漲跌",
+      "caption": "常見比例只是起點，不是每個人的固定答案。",
+      "readingTask": "沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-38",
+      "title": "家庭總曝險比帳戶更廣",
+      "file": "assets/figures/38.svg",
+      "alt": "表格：家庭總曝險比帳戶更廣。人力資本、收入與景氣關聯、立即可用現金；自住房、服務／借款／出售、全額流動資產；金融資產、目標與責任分配、同錢重複支援",
+      "caption": "人力資本是有假設的現值，家庭風險需看相關而非只有券商帳戶。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-39",
+      "title": "有提款後，相同報酬順序不同結果",
+      "file": "assets/figures/39.svg",
+      "alt": "長條圖：有提款後，相同報酬順序不同結果。先跌後漲為77.5；先漲後跌為82",
+      "caption": "本金100、兩期初各取10，報酬負20%與正25%；無費，終值不同。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-40",
+      "title": "等資金不等風險貢獻",
+      "file": "assets/figures/40.svg",
+      "alt": "長條圖：等資金不等風險貢獻。高波動資產為8.94427191；低波動資產為2.23606798",
+      "caption": "各半、波動20%與10%、零相關；總波動11.1803%，此為波動貢獻而非資金占比。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-41",
+      "title": "穩健配置與方法邊界",
+      "file": "assets/figures/41.svg",
+      "alt": "表格：穩健配置與方法邊界。敏感度、參數與成本變動、未來表現；簡單基準、同資金同資訊、某期勝出必持續；複雜模型、假設與維護需求、概念即已實作",
+      "caption": "完整高維風險平價、Black-Litterman與穩健求解器未實作。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-42",
+      "title": "戰術與行為都要先寫規則",
+      "file": "assets/figures/42.svg",
+      "alt": "流程：戰術與行為都要先寫規則。訊號可知日：不用修訂值偷看；可執行交易：偏離上限與成本；結果與過程分評：運氣不等於能力",
+      "caption": "PortfolioBench沒有預測訊號；本圖是研究與防錯流程，非擇時建議。",
+      "readingTask": "沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-43",
+      "title": "本位幣報酬含交叉項",
+      "file": "assets/figures/43.svg",
+      "alt": "本位幣報酬含交叉項。橫軸外幣相對本位幣變動，縱軸本位報酬／%；數值由圖說的明示假設計算。",
+      "caption": "外幣貶5%時本位報酬4.5%；掛牌幣別不能代替底層曝險。",
+      "readingTask": "讀出座標、方向與變化，說明這是條件模型而非未來預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-44",
+      "title": "固定期初名目避險仍有剩餘曝險",
+      "file": "assets/figures/44.svg",
+      "alt": "長條圖：固定期初名目避險仍有剩餘曝險。未避險報酬為6.333333333333346；固定名目避險為10.666666666666668",
+      "caption": "期初即期30、遠期30.3、期末29、資產漲10%；無費與對手損失，非動態避險。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-45",
+      "title": "股債共同下跌的明示情境",
+      "file": "assets/figures/45.svg",
+      "alt": "長條圖：股債共同下跌的明示情境。股票貢獻為-10.8；債券貢獻為-3.6；現金貢獻為0；組合為-14.4",
+      "caption": "權重60／30／10，報酬負18%／負12%／0；無費無流量，非危機預測。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-46",
+      "title": "產品查核先看正式文件",
+      "file": "assets/figures/46.svg",
+      "alt": "表格：產品查核先看正式文件。曝險、底層／基準／幣別、名稱等於風險；成本、內扣與投資人費用、重複扣或漏扣；權利、保管／退出／限制、掛牌等於保證",
+      "caption": "空白產品查核表供讀者填寫；本課不推薦個別商品。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-47",
+      "title": "同費前假設，費用累積不同",
+      "file": "assets/figures/47.svg",
+      "alt": "長條圖：同費前假設，費用累積不同。費0%為265329.77051444224；費0.5%為240020.0911362238；費1%為217015.0600548437",
+      "caption": "本金10萬、費前5%、每年末資產費、20年；情境不是市場報酬預測。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-48",
+      "title": "稅務與執行不可省略的欄位",
+      "file": "assets/figures/48.svg",
+      "alt": "表格：稅務與執行不可省略的欄位。稅、身分／工具／年度、沒有法定稅額引擎；交割、現金可用與單位、沒有實際下單；紀錄、決策／成交／異常、不保存私人帳戶",
+      "caption": "假設比例費不是券商報價；已反映的內扣不可再扣一次。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-49",
+      "title": "每期的可重算時序",
+      "file": "assets/figures/49.svg",
+      "alt": "流程：每期的可重算時序。月初外部流量：流量費自籌；依已知持有交易：日曆或門檻；市場報酬與年費：不能反過來偷看",
+      "caption": "Bench每6期月初日曆再平衡；當期報酬在決策後施加。",
+      "readingTask": "沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-50",
+      "title": "絕對與相對偏離不是同一數字",
+      "file": "assets/figures/50.svg",
+      "alt": "長條圖：絕對與相對偏離不是同一數字。絕對偏離為3；相對目標偏離為5",
+      "caption": "目標60%、目前63%；前者單位是百分點，後者是百分比。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-51",
+      "title": "自籌成本先扣再達目標",
+      "file": "assets/figures/51.svg",
+      "alt": "長條圖：自籌成本先扣再達目標。原A為700；原B為300；交易後A為598.7975951903808；交易後B為399.1983967935872",
+      "caption": "費約2.004由資產支付，交易後總額997.996；模型允許可分割且無稅。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-52",
+      "title": "單期組合與基準差異",
+      "file": "assets/figures/52.svg",
+      "alt": "長條圖：單期組合與基準差異。組合為7.6；基準為5；主動差為2.6",
+      "caption": "期初權重與同口徑報酬；主動差2.6個百分點，不是相對增長52%。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-53",
+      "title": "績效比率的分母",
+      "file": "assets/figures/53.svg",
+      "alt": "表格：績效比率的分母。Sharpe、超額報酬標準差、未定義；資訊比率、主動報酬標準差、未定義；Sortino本課慣例、全期下檔平方平均根、未定義",
+      "caption": "年化需額外假設；單一比率不包含全部生活與支付風險。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-54",
+      "title": "單期歸因：三項合計主動差",
+      "file": "assets/figures/54.svg",
+      "alt": "長條圖：單期歸因：三項合計主動差。配置為0.6；選擇為1.5；交互為0.5；合計為2.6",
+      "caption": "基準權重各半、報酬8%與2%；組合60／40、組內12%與1%；非因果證明。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-55",
+      "title": "研究資料要保存可知時間",
+      "file": "assets/figures/55.svg",
+      "alt": "流程：研究資料要保存可知時間。原始與版本：發布日／公司行動；標準化與訊號：不偷看未來；交易及績效：同資金同成本",
+      "caption": "本課是合成模型驗算，未取得真實市場樣本外策略證據。",
+      "readingTask": "沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-56",
+      "title": "PortfolioBench的實際範圍",
+      "file": "assets/figures/56.svg",
+      "alt": "表格：PortfolioBench的實際範圍。規則、hold／calendar／threshold、3種；合成路徑、baseline／early／late／joint、4條；虛構月份、每組24期、288列帳簿",
+      "caption": "52項測試與18入口；所有路徑非真實行情，交易零列保留。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-57",
+      "title": "同一baseline，不同規則的封存終值",
+      "file": "assets/figures/57.svg",
+      "alt": "長條圖：同一baseline，不同規則的封存終值。hold為1153374.8283863782；calendar為1146625.2411510167；threshold為1151532.1654569064",
+      "caption": "初始百萬、前12期初投入1萬、後12期初取1.5萬；含假設交易及資產費，非勝率。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-58",
+      "title": "提款超出資產時，缺口不能消失",
+      "file": "assets/figures/58.svg",
+      "alt": "長條圖：提款超出資產時，缺口不能消失。原資產為100；實付提款為99.00990099009901；費用為0.9900990099009874；未滿足需求為100.99009900990099",
+      "caption": "要求提款200、每側費1%；剩餘資產零，不自動取得信用。",
+      "readingTask": "讀出金額與方向，對照本節公式，指出結果依賴哪些條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-59",
+      "title": "可維護政策書的三層",
+      "file": "assets/figures/59.svg",
+      "alt": "流程：可維護政策書的三層。目標與責任：資金不重複計入；曝險與產品：基準與成本；規則與治理：檢視／暫停／權限",
+      "caption": "核心作業不需程式，也不必公開真實帳戶或個資。",
+      "readingTask": "沿箭頭說明決策次序，指出哪一步需要資料與責任判斷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    },
+    {
+      "id": "investment-60",
+      "title": "交付報告要區分證據層次",
+      "file": "assets/figures/60.svg",
+      "alt": "表格：交付報告要區分證據層次。理論、定義與條件、市場保證；已執行、12組合成帳簿、真實樣本外策略；未實作、稅／交易／高維模型、正式認證或服務",
+      "caption": "來源查核2026-12-03，Python3.15.2；來源、假設、結果及限制各自可查。",
+      "readingTask": "逐列辨識假設、定義與限制，說明哪些數字不能直接互換。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實市場觀測、商品報價或個別投資建議。"
+    }
+  ]
+}

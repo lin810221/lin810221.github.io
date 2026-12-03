@@ -9346,6 +9346,498 @@
         ]
       },
       "policy": "定量主題逐節定義符號、期間、範圍、假設與算例。借貸相等不代表交易真實；淨應收的間接現金流不得重複加回信用損失，流量與平均存量、母公司與合併範圍分開。"
+    },
+    "investing": {
+      "units": 80,
+      "formulaSections": {
+        "002-objectives": [
+          {
+            "heading": "無中途流量的必要報酬",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-compound": [
+          {
+            "heading": "固定率複利",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "不同期間的等效率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-discount": [
+          {
+            "heading": "單筆未來付款",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "多筆付款分別折現",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-real-return": [
+          {
+            "heading": "精確的購買力換算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-expectations": [
+          {
+            "heading": "情境機率的期望值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-holding-return": [
+          {
+            "heading": "無外部流量的持有期",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-averages": [
+          {
+            "heading": "算術平均",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "幾何平均",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "年化需要標明頻率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-log-returns": [
+          {
+            "heading": "對數轉換",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "時間上的加總",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-cashflow-performance": [
+          {
+            "heading": "時間加權的簡化時點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "金額加權與內部報酬率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-variance": [
+          {
+            "heading": "樣本量數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "年化的條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-covariance": [
+          {
+            "heading": "配對樣本的共變異",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "無單位的相關",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-drawdown": [
+          {
+            "heading": "回撤的定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "損失後的復原率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "下行量數另有定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-tail-risk": [
+          {
+            "heading": "先固定損失符號",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "尾端平均損失",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-liquidity": [
+          {
+            "heading": "相對買賣價差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-leverage": [
+          {
+            "heading": "槓桿的簡化報酬",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-bond-price": [
+          {
+            "heading": "固定票息債的現值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-duration": [
+          {
+            "heading": "付款加權時間",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一階價格近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "加入凸性",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-credit-curve": [
+          {
+            "heading": "簡化預期信用損失",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-bond-portfolio": [
+          {
+            "heading": "一階負債敏感度配對",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-dividend-value": [
+          {
+            "heading": "有限期股利與期末價值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "永續固定成長",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-dcf": [
+          {
+            "heading": "簡化企業DCF",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-multiples": [
+          {
+            "heading": "基本倍數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "企業價值倍數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-fund-structure": [
+          {
+            "heading": "淨值的單位化",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-premium": [
+          {
+            "heading": "折溢價定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-tracking-fees": [
+          {
+            "heading": "追蹤差異與追蹤誤差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "費用複利算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-daily-reset": [
+          {
+            "heading": "每日目標連乘",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-portfolio-weights": [
+          {
+            "heading": "期初權重的報酬",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "期末權重漂移",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-portfolio-variance": [
+          {
+            "heading": "矩陣表達",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "兩資產展開",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-diversification": [
+          {
+            "heading": "權重集中度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-correlation-stress": [
+          {
+            "heading": "等波動等權的示範",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-minimum-variance": [
+          {
+            "heading": "兩資產解析解",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-frontier": [
+          {
+            "heading": "平均變異的問題",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-risk-free": [
+          {
+            "heading": "混合一個風險組合",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "切線與Sharpe",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-estimation": [
+          {
+            "heading": "簡化收縮",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-capm": [
+          {
+            "heading": "定價關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "beta的母體定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-beta-alpha": [
+          {
+            "heading": "超額報酬迴歸",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "047-factors": [
+          {
+            "heading": "多因子表達",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-human-capital": [
+          {
+            "heading": "人力資本的近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-liabilities": [
+          {
+            "heading": "資金覆蓋率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-lifecycle": [
+          {
+            "heading": "加入流量的財富遞推",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-risk-budget": [
+          {
+            "heading": "邊際與總貢獻",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "逆波動與風險平價",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-currency-return": [
+          {
+            "heading": "精確換算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-hedging": [
+          {
+            "heading": "固定名目遠期的例子",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-inflation-global": [
+          {
+            "heading": "同跌的組合算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-costs": [
+          {
+            "heading": "比例交易成本",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-threshold": [
+          {
+            "heading": "絕對權重偏離",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "相對門檻不同",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-flow-rebalance": [
+          {
+            "heading": "新增資金的簡式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-self-financing": [
+          {
+            "heading": "自籌方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "069-benchmark": [
+          {
+            "heading": "主動報酬的口徑",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "070-risk-adjusted": [
+          {
+            "heading": "樣本Sharpe",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "主動風險與資訊比率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-attribution": [
+          {
+            "heading": "單期Brinson-Fachler分解",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "072-downside-report": [
+          {
+            "heading": "一種下檔偏差慣例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "077-stress": [
+          {
+            "heading": "先保留需求與服務額",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "每個定量主題就地定義符號、時點、範圍、假設及算例；樣本統計不等於預測，成本與現金流須自籌且不得重複扣費。"
     }
   }
 }

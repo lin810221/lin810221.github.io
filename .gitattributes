@@ -26,3 +26,5 @@ time-series/examples/verification/* -text whitespace=cr-at-eol
 personal-finance/examples/verification/* -text whitespace=cr-at-eol
 
 accounting/examples/verification/* -text whitespace=cr-at-eol
+
+investing/examples/verification/* -text whitespace=cr-at-eol

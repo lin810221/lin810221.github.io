@@ -1,0 +1,13 @@
+{
+  "attribution.csv": "12eae54d5006824b22c503d66225856e7eaa721168ffdd71bcd16b6ddf5cbe8b",
+  "bonds.csv": "06e6e2266fe8c9f0a089e2e8ecb38443260d66c571379a909a6276226a7f253d",
+  "frontier.csv": "0cdeb69c502c40aaeb7f475cbc1b70df1aeed50be9cf58565c2c1fb73252e56a",
+  "fx.csv": "6d2563e2692a0c5d58ade73bad6d85b95eb997214b0eee9acd59a9f95956d730",
+  "holdings.csv": "98f95f1ffa8f92a9603d1af39abcf47edc802f984b9ad8578c9e84239ccf1412",
+  "ledger.csv": "fb141739311317c5e315f6cbb164468786e63cbcf86b48cc8f6783ff24fbfd06",
+  "results.csv": "2fe49052dfe36994a0ecca11f0a8aa6ce253d4d955c4dca23fbe199fd3f235e6",
+  "return_metrics.csv": "a1536688eacfa19e038556aec5251f3087e4474235982eb9e2e7206da86d626a",
+  "returns.csv": "28bfb43565e8669474e75224947333eada3d9c9863b55278e0370ef478e2ec22",
+  "summary.json": "ad66ad2c3f2438cba6dada58c22ccafe1194fb2bba2de78874b037763ab6c096",
+  "trades.csv": "ce848607dea8b25ca42c1828b3a482f5f1c60350bf223bb14f8b0a85f87aff2e"
+}
