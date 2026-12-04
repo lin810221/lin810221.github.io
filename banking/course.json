@@ -1,0 +1,1776 @@
+{
+  "slug": "banking",
+  "title": "金融市場、銀行與貨幣體系完整教學",
+  "shortTitle": "金融市場與貨幣體系",
+  "updated": "2026-12-04",
+  "baseline": "正式來源查核・核心閱讀不需程式",
+  "footerLabel": "THE BANKING SYSTEM FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    "reports",
+    ".runtime"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "study/risk-policy.md",
+    "study/templates/balance-sheet.csv",
+    "study/templates/policy-observation.csv",
+    "study/templates/stress-log.csv",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 40,
+  "searchHint": "搜尋 存款、準備金、央行、支付、通膨與金融穩定…",
+  "groups": [
+    {
+      "id": "map",
+      "number": "01",
+      "title": "金融體系的資金地圖",
+      "description": "機構、契約、市場與金融中介。"
+    },
+    {
+      "id": "money",
+      "number": "02",
+      "title": "貨幣的功能、層級與統計",
+      "description": "現金、存款、準備金與貨幣總計數。"
+    },
+    {
+      "id": "accounting",
+      "number": "03",
+      "title": "資產負債表與複式記帳",
+      "description": "存量、流量、權益與部門合併。"
+    },
+    {
+      "id": "credit",
+      "number": "04",
+      "title": "銀行如何創造與消滅存款",
+      "description": "放款、還本、利息及資本限制。"
+    },
+    {
+      "id": "payments",
+      "number": "05",
+      "title": "支付、跨行與清算",
+      "description": "同銀行、跨行、現金及淨額結算。"
+    },
+    {
+      "id": "funding",
+      "number": "06",
+      "title": "銀行資金與擔保品",
+      "description": "存款、批發融資、央行融通與折減。"
+    },
+    {
+      "id": "risk",
+      "number": "07",
+      "title": "銀行的主要風險",
+      "description": "流動性、償付、利率、信用與集中。"
+    },
+    {
+      "id": "metrics",
+      "number": "08",
+      "title": "銀行績效與穩健指標",
+      "description": "利差、報酬、RWA及流動性比率。"
+    },
+    {
+      "id": "money-market",
+      "number": "09",
+      "title": "貨幣市場與短期融資",
+      "description": "隔夜、repo、票券與基準利率。"
+    },
+    {
+      "id": "capital-market",
+      "number": "10",
+      "title": "資本市場與非銀行中介",
+      "description": "初級次級、委託簿、證券化與基金。"
+    },
+    {
+      "id": "central-bank",
+      "number": "11",
+      "title": "央行資產負債與操作框架",
+      "description": "準備金、走廊地板、公開操作與QE。"
+    },
+    {
+      "id": "transmission",
+      "number": "12",
+      "title": "貨幣政策傳導",
+      "description": "利率、信用、匯率、資產與預期。"
+    },
+    {
+      "id": "inflation",
+      "number": "13",
+      "title": "通膨、實質利率與政策取捨",
+      "description": "指數、預期、貨幣流通與規則邊界。"
+    },
+    {
+      "id": "open-economy",
+      "number": "14",
+      "title": "開放經濟與國際貨幣",
+      "description": "匯率制度、國際收支、流動與三難。"
+    },
+    {
+      "id": "stability",
+      "number": "15",
+      "title": "擠兌、傳染與安全網",
+      "description": "急售、存保、最後貸款與處置。"
+    },
+    {
+      "id": "regulation",
+      "number": "16",
+      "title": "監理與金融穩定治理",
+      "description": "個體總體、資本流動性與監督。"
+    },
+    {
+      "id": "case",
+      "number": "17",
+      "title": "BankBench完整案例",
+      "description": "雙銀行與央行，12事件及24壓力案例。"
+    },
+    {
+      "id": "innovation",
+      "number": "18",
+      "title": "金融科技、支付與新型貨幣",
+      "description": "快速支付、CBDC、穩定幣與詐騙風險。"
+    },
+    {
+      "id": "analysis",
+      "number": "19",
+      "title": "資料判讀與政策分析",
+      "description": "來源、指標、因果及機制備忘錄。"
+    },
+    {
+      "id": "synthesis",
+      "number": "20",
+      "title": "專題、練習與跨課整合",
+      "description": "從資金地圖走到可查證的判斷。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-purpose",
+      "group": "map",
+      "title": "金融體系在解決什麼問題",
+      "summary": "從家庭、企業與政府的資金需求開始。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "map"
+      ],
+      "visual": "banking-01",
+      "visualTask": "讀圖「金融體系：誰融資、誰支付、誰承擔」：沿融資、請求權與付款三種關係說出角色。 再回答本單元問題：為何資金箭頭不足以完整描述一筆放款？"
+    },
+    {
+      "id": "002-claims",
+      "group": "map",
+      "title": "金融資產、負債與實體資產",
+      "summary": "同一張契約在不同人帳上有相反角色。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "map"
+      ],
+      "visual": "banking-02",
+      "visualTask": "讀圖「同一存款，在兩張表的角色相反」：辨識存款人資產與銀行負債。 再回答本單元問題：家庭淨金融資產為負，一定表示總淨值也負嗎？"
+    },
+    {
+      "id": "003-markets",
+      "group": "map",
+      "title": "金融市場的四組分類",
+      "summary": "初級次級、短期長期、股權債權與場內場外各有用途。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "map"
+      ],
+      "visual": "banking-03",
+      "visualTask": "讀圖「四組市場分類可以交叉」：為同一張新公司債挑相容分類。 再回答本單元問題：甲把既有公司債賣給乙，企業會再收到一次本金嗎？"
+    },
+    {
+      "id": "004-intermediation",
+      "group": "map",
+      "title": "金融中介與銀行的特殊性",
+      "summary": "篩選、監督與轉換風險，同時也可能產生新脆弱性。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "map"
+      ],
+      "visual": "banking-03",
+      "visualTask": "讀圖「四組市場分類可以交叉」：為同一張新公司債挑相容分類。 再回答本單元問題：銀行和基金買債的貨幣效果為何可能不同？"
+    },
+    {
+      "id": "005-money-functions",
+      "group": "money",
+      "title": "貨幣的功能與信用基礎",
+      "summary": "可付款、可計價與可保存購買力不是同一件事。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "money"
+      ],
+      "visual": "banking-04",
+      "visualTask": "讀圖「名目不變，購買力仍可能改變」：在物價指數升高時讀出基期購買力。 再回答本單元問題：名目100不變，物價指數升至125，基期購買力多少？"
+    },
+    {
+      "id": "006-money-hierarchy",
+      "group": "money",
+      "title": "現金、銀行存款與央行準備金",
+      "summary": "使用者、發行者與結算層級不同。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "money"
+      ],
+      "visual": "banking-05",
+      "visualTask": "讀圖「公眾貨幣和銀行結算貨幣分層」：指出哪項是商業銀行負債。 再回答本單元問題：為何不能把所有銀行準備金直接加到家庭存款？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "007-aggregates",
+      "group": "money",
+      "title": "M1A、M1B、M2與統計涵蓋",
+      "summary": "同名貨幣量在不同國家未必可直接比較。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "money"
+      ],
+      "visual": "banking-06",
+      "visualTask": "讀圖「臺灣貨幣總計數：由窄到廣」：檢查活儲是否已包含在M1B。 再回答本單元問題：活儲已納入M1B，算M2時應再加一次嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "008-measurement",
+      "group": "money",
+      "title": "存量、平均數、成長率與資料版本",
+      "summary": "讀數字前先確認是月底還是期間平均。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "money"
+      ],
+      "visual": "banking-06",
+      "visualTask": "讀圖「臺灣貨幣總計數：由窄到廣」：檢查活儲是否已包含在M1B。 再回答本單元問題：月底M2增加10，能直接判定新增放款10嗎？"
+    },
+    {
+      "id": "009-balance-sheet",
+      "group": "accounting",
+      "title": "銀行資產負債表的左右兩邊",
+      "summary": "銀行有資產，不代表資產都是可立即支付的現金。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "accounting"
+      ],
+      "visual": "banking-07",
+      "visualTask": "讀圖「A銀行初始表：資產等於負債加權益」：逐欄加總並指出可即時結算的項目。 再回答本單元問題：為何存款對銀行列負債？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "010-double-entry",
+      "group": "accounting",
+      "title": "複式記帳與交易前後表",
+      "summary": "每筆交易都要指出相對科目。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "accounting"
+      ],
+      "visual": "banking-08",
+      "visualTask": "讀圖「同樣資產增加，資金性質不同」：比較新貸存款、借款和增資。 再回答本單元問題：兩邊都增加100，是否就一定代表放款？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "011-capital",
+      "group": "accounting",
+      "title": "權益、資本與可用現金",
+      "summary": "損失吸收能力與付款資產分開。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "accounting"
+      ],
+      "visual": "banking-09",
+      "visualTask": "讀圖「銀行互借與合併抵銷」：找出新增同業債權為何不是外部財富。 再回答本單元問題：權益80能直接拿80去支付跨行提款嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "012-consolidation",
+      "group": "accounting",
+      "title": "個別銀行與合併銀行部門",
+      "summary": "銀行間互借不會憑空增加整個部門的外部資產。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "accounting"
+      ],
+      "visual": "banking-09",
+      "visualTask": "讀圖「銀行互借與合併抵銷」：找出新增同業債權為何不是外部財富。 再回答本單元問題：銀行互借10，能說整個銀行體系新增10準備金嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "013-loan-creation",
+      "group": "credit",
+      "title": "新增放款如何同時產生存款",
+      "summary": "先有銀行資產與負債的成對增加。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "credit"
+      ],
+      "visual": "banking-10",
+      "visualTask": "讀圖「新增放款100：新增存款，不新增準備金」：沿兩個新增科目重建交易。 再回答本單元問題：新增貸款100，是否同時新增央行準備金100？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "014-repayment",
+      "group": "credit",
+      "title": "償還本金如何減少存款",
+      "summary": "本金、利息與呆帳不能混成同一筆。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "credit"
+      ],
+      "visual": "banking-11",
+      "visualTask": "讀圖「還本和呆帳核銷不是同一事件」：比較哪一項改變存款、哪一項改變權益。 再回答本單元問題：核銷呆帳20和還本金20，對存款效果相同嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "015-interest-income",
+      "group": "credit",
+      "title": "支付利息、銀行收入與股利",
+      "summary": "收入不是準備金從天而降。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "credit"
+      ],
+      "visual": "banking-12",
+      "visualTask": "讀圖「利息與股利的權益、存款方向」：核對收到3再付2的合併效果。 再回答本單元問題：客戶同銀行付利息3，銀行放款本金是否減3？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "016-credit-constraints",
+      "group": "credit",
+      "title": "銀行放款為何仍受限制",
+      "summary": "貨幣創造不是無限授信能力。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "credit"
+      ],
+      "visual": "banking-12",
+      "visualTask": "讀圖「利息與股利的權益、存款方向」：核對收到3再付2的合併效果。 再回答本單元問題：準備金很多是否保證銀行一定大量放款？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "017-same-bank",
+      "group": "payments",
+      "title": "同銀行轉帳：改變持有人而非總存款",
+      "summary": "客戶子帳戶與銀行總表有不同粒度。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "payments"
+      ],
+      "visual": "banking-13",
+      "visualTask": "讀圖「同銀行客戶轉帳：合計不變」：分清子帳戶變動與銀行總表。 再回答本單元問題：同銀行轉帳30，總存款不變是否代表沒有經濟交易？"
+    },
+    {
+      "id": "018-cross-bank",
+      "group": "payments",
+      "title": "跨行付款：存款和準備金一起移動",
+      "summary": "收款人拿到存款，收款銀行取得結算資產。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "payments"
+      ],
+      "visual": "banking-14",
+      "visualTask": "讀圖「跨行70：兩家銀行的準備金分布」：找出A為何不能再無條件付50。 再回答本單元問題：系統總準備金足夠，為何A仍可能付不出款？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "019-cash-withdrawal",
+      "group": "payments",
+      "title": "提款與存現：貨幣形式轉換",
+      "summary": "存款下降不一定代表公眾貨幣同額消失。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "payments"
+      ],
+      "visual": "banking-15",
+      "visualTask": "讀圖「提款與淨額結算：不同層次的守恆」：分開解釋貨幣形式轉換與批次淨額。 再回答本單元問題：提現20造成存款減20，廣義貨幣一定減20嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "020-net-settlement",
+      "group": "payments",
+      "title": "清算、總額結算與淨額結算",
+      "summary": "較少結算資金不等於沒有信用或日內風險。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "payments"
+      ],
+      "visual": "banking-15",
+      "visualTask": "讀圖「提款與淨額結算：不同層次的守恆」：分開解釋貨幣形式轉換與批次淨額。 再回答本單元問題：淨付款40是否證明整天只要40資金就一定順利？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "021-deposit-funding",
+      "group": "funding",
+      "title": "存款是負債，也是銀行的資金來源",
+      "summary": "能創造自家存款，不表示不在意存款流失。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "funding"
+      ],
+      "visual": "banking-16",
+      "visualTask": "讀圖「存款資金成本要按金額加權」：比較平均利率與帳戶數量平均。 再回答本單元問題：銀行既可創造存款，為何仍競爭吸收存款？"
+    },
+    {
+      "id": "022-wholesale",
+      "group": "funding",
+      "title": "同業與批發融資的期限錯配",
+      "summary": "今日借得到，不表示到期一定能續借。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "funding"
+      ],
+      "visual": "banking-17",
+      "visualTask": "讀圖「到期資金需求與未確認融資」：把沒有核准的續借留在方案而非已可用欄。 再回答本單元問題：未確認明天可續借50，可以先把缺口算成零嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "023-centralbank-loan",
+      "group": "funding",
+      "title": "央行融通：增加準備金，也增加負債",
+      "summary": "流動性支援不是銀行憑空獲利。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "funding"
+      ],
+      "visual": "banking-18",
+      "visualTask": "讀圖「央行借20：多準備金，也多借款」：確認權益不增加，並另核對擔保占用。 再回答本單元問題：央行借銀行20，銀行權益會自動增加20嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "024-collateral",
+      "group": "funding",
+      "title": "合格擔保、折減與可再動用資產",
+      "summary": "帳面證券不能同時拿去出售又全部抵押。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "funding"
+      ],
+      "visual": "banking-18",
+      "visualTask": "讀圖「央行借20：多準備金，也多借款」：確認權益不增加，並另核對擔保占用。 再回答本單元問題：借45、折減10%，能只占用45證券嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "025-liquidity-solvency",
+      "group": "risk",
+      "title": "流動性和償付能力的兩個維度",
+      "summary": "付款缺口與負淨值不能用同一個詞帶過。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "risk"
+      ],
+      "visual": "banking-19",
+      "visualTask": "讀圖「流動性與負權益是兩個座標」：找出現金多但淨值為負的象限。 再回答本單元問題：有100現金的銀行是否一定具有正淨值？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "026-interest-risk",
+      "group": "risk",
+      "title": "利率風險：淨利息與經濟價值",
+      "summary": "重新定價速度與期限曲率是不同視角。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "risk"
+      ],
+      "visual": "banking-20",
+      "visualTask": "讀圖「利率升高對經濟權益的一階影響」：說出為何不是當期會計淨利。 再回答本單元問題：升息使淨利息增加，能推論經濟價值也增加嗎？"
+    },
+    {
+      "id": "027-credit-loss",
+      "group": "risk",
+      "title": "信用風險、備抵與核銷",
+      "summary": "借款人不還錢，存款義務不會自動取消。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "risk"
+      ],
+      "visual": "banking-21",
+      "visualTask": "讀圖「信用損失與集中：兩種風險訊息」：分清損失額、期望損失與集中度。 再回答本單元問題：核銷100為何不等於消滅100公眾存款？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "028-concentration",
+      "group": "risk",
+      "title": "集中風險與相互關聯",
+      "summary": "很多帳戶可能仍屬同一類風險。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "risk"
+      ],
+      "visual": "banking-21",
+      "visualTask": "讀圖「信用損失與集中：兩種風險訊息」：分清損失額、期望損失與集中度。 再回答本單元問題：把大戶拆成多個帳號，是否就降低經濟集中？"
+    },
+    {
+      "id": "029-nim",
+      "group": "metrics",
+      "title": "淨利息收入與NIM",
+      "summary": "利差不是只用放款率減存款率。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "metrics"
+      ],
+      "visual": "banking-22",
+      "visualTask": "讀圖「NIM先扣利息成本，再除生息資產」：核對收入與分母的期間。 再回答本單元問題：NIM3%代表銀行淨利率3%嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "030-roa-roe",
+      "group": "metrics",
+      "title": "ROA、ROE與槓桿",
+      "summary": "高ROE可能來自更薄的權益緩衝。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "metrics"
+      ],
+      "visual": "banking-23",
+      "visualTask": "讀圖「相同ROA，更薄權益可以提高ROE」：同時讀出槓桿代價。 再回答本單元問題：ROE從10%變20%是否足以證明銀行改善？"
+    },
+    {
+      "id": "031-rwa",
+      "group": "metrics",
+      "title": "RWA、資本比率與槓桿比率",
+      "summary": "分子與分母都不是直接抄總資產。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "metrics"
+      ],
+      "visual": "banking-24",
+      "visualTask": "讀圖「資本與流動性：不同分母、不同期間」：把RWA、LCR和NSFR的條件分開。 再回答本單元問題：低RWA資產是否代表沒有利率風險？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "032-lcr-nsfr",
+      "group": "metrics",
+      "title": "LCR與NSFR：短期壓力和穩定資金",
+      "summary": "比率的期間與合格分類是定義的一部分。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "metrics"
+      ],
+      "visual": "banking-24",
+      "visualTask": "讀圖「資本與流動性：不同分母、不同期間」：把RWA、LCR和NSFR的條件分開。 再回答本單元問題：為何流入90不能全抵流出100？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "033-overnight",
+      "group": "money-market",
+      "title": "隔夜市場與準備金的分布",
+      "summary": "總量、分布與價格是三個問題。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "money-market"
+      ],
+      "visual": "banking-25",
+      "visualTask": "讀圖「隔夜利息與日數基礎」：比較1日和跨週末3日。 再回答本單元問題：同業借款使本行準備金增加，系統總量是否也增加？"
+    },
+    {
+      "id": "034-repo",
+      "group": "money-market",
+      "title": "Repo：擔保融資與haircut",
+      "summary": "同一份證券的所有權與經濟風險要按契約看。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "money-market"
+      ],
+      "visual": "banking-26",
+      "visualTask": "讀圖「Repo折減與利息是不同維度」：指出98本金如何來，利息從何計。 再回答本單元問題：Haircut2%等於借款利率2%嗎？"
+    },
+    {
+      "id": "035-bills-cp",
+      "group": "money-market",
+      "title": "國庫券、商業本票與短期價格",
+      "summary": "短天期仍有發行人、流動性與報價差異。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "money-market"
+      ],
+      "visual": "banking-27",
+      "visualTask": "讀圖「短票價格與收益率」：確認收益提高時固定付款價值下降。 再回答本單元問題：到期100、半年、單利4%，今天價一定98嗎？"
+    },
+    {
+      "id": "036-benchmarks",
+      "group": "money-market",
+      "title": "參考利率、政策利率與銀行報價",
+      "summary": "名稱相近不代表同一信用或期限。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "money-market"
+      ],
+      "visual": "banking-27",
+      "visualTask": "讀圖「短票價格與收益率」：確認收益提高時固定付款價值下降。 再回答本單元問題：政策升息0.5個百分點，所有貸款隔天都同幅調整嗎？"
+    },
+    {
+      "id": "037-primary-secondary",
+      "group": "capital-market",
+      "title": "初級發行、承銷與次級流動性",
+      "summary": "資金流向發行人還是既有持有人，要逐筆辨認。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "capital-market"
+      ],
+      "visual": "banking-28",
+      "visualTask": "讀圖「新發行資金與次級成交不同」：追蹤誰收到哪一筆資金。 再回答本單元問題：市值上漲100，企業銀行帳戶會自動多100嗎？"
+    },
+    {
+      "id": "038-orderbook",
+      "group": "capital-market",
+      "title": "委託簿、價差與市場深度",
+      "summary": "可成交價格依方向、數量與當時掛單決定。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "capital-market"
+      ],
+      "visual": "banking-29",
+      "visualTask": "讀圖「委託簿：吃完便宜量後要付更高價」：買25與買40分別會發生什麼？ 再回答本單元問題：買40但只掛30量，能把平均價套滿40嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "039-securitization",
+      "group": "capital-market",
+      "title": "證券化、風險轉移與服務角色",
+      "summary": "把放款包成證券不會讓信用風險消失。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "capital-market"
+      ],
+      "visual": "banking-30",
+      "visualTask": "讀圖「證券化分層：追蹤非銀行風險」：讀出損失進入和離開該層的折點，並說明持有人仍需評估贖回與淨值。 再回答本單元問題：資產池損8、分層承擔5到15，這層損多少？"
+    },
+    {
+      "id": "040-nonbank",
+      "group": "capital-market",
+      "title": "基金、保險與非銀行金融中介",
+      "summary": "相似的流動性承諾可能在不同法律外形下出現。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "capital-market"
+      ],
+      "visual": "banking-30",
+      "visualTask": "讀圖「證券化分層：追蹤非銀行風險」：讀出損失進入和離開該層的折點，並說明持有人仍需評估贖回與淨值。 再回答本單元問題：基金在銀行買到，是否因此有存保保障？"
+    },
+    {
+      "id": "041-cb-sheet",
+      "group": "central-bank",
+      "title": "中央銀行的資產負債表",
+      "summary": "準備金與通貨在央行是負債，不是資產。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "central-bank"
+      ],
+      "visual": "banking-31",
+      "visualTask": "讀圖「央行初始表：資產支持兩種貨幣負債」：把準備金180與通貨50加總。 再回答本單元問題：銀行準備金為何在央行表列負債？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "042-corridor-floor",
+      "group": "central-bank",
+      "title": "走廊、地板與充裕準備金",
+      "summary": "利率控制方式取決於制度與準備金需求。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "central-bank"
+      ],
+      "visual": "banking-32",
+      "visualTask": "讀圖「走廊與充裕準備金的需求曲線示意」：解釋右端供給增加為何未必大幅降息。 再回答本單元問題：準備金多一點，市場短率一定等比例下降嗎？"
+    },
+    {
+      "id": "043-open-market",
+      "group": "central-bank",
+      "title": "公開市場操作、買賣與暫時融通",
+      "summary": "永久買進和到期回收的交易路徑不同。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "central-bank"
+      ],
+      "visual": "banking-33",
+      "visualTask": "讀圖「公開操作要列回收與交易對手」：比較央行借款和向銀行買證券。 再回答本單元問題：央行融通到期收回5，為何要列入準備金調節？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "044-qe-qt",
+      "group": "central-bank",
+      "title": "QE與QT：交易對手改變存款效果",
+      "summary": "準備金增加不等於銀行被迫同額放款。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "central-bank"
+      ],
+      "visual": "banking-33",
+      "visualTask": "讀圖「公開操作要列回收與交易對手」：比較央行借款和向銀行買證券。 再回答本單元問題：兩筆QE都增準備金20，存款也都必增20嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "045-rates-channel",
+      "group": "transmission",
+      "title": "利率傳導：從政策到借貸決策",
+      "summary": "短率、長率、加碼與重設時間都會介入。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "transmission"
+      ],
+      "visual": "banking-34",
+      "visualTask": "讀圖「政策利率到客戶利率的中間環節」：指出固定舊貸款可能尚未重設。 再回答本單元問題：政策升1點而貸款只升0.8點，一定是銀行沒傳導嗎？"
+    },
+    {
+      "id": "046-credit-channel",
+      "group": "transmission",
+      "title": "信用、抵押與銀行資產負債表傳導",
+      "summary": "相同利率下，借款數量與資格也可能改變。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "transmission"
+      ],
+      "visual": "banking-35",
+      "visualTask": "讀圖「抵押跌價使LTV上升」：保持貸款80不變，沿抵押價值讀比率。 再回答本單元問題：放款變少，能直接說銀行供給信用變少嗎？"
+    },
+    {
+      "id": "047-fx-channel",
+      "group": "transmission",
+      "title": "匯率、資產價格與財富效果",
+      "summary": "同一變動對不同資產負債方向可能相反。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "transmission"
+      ],
+      "visual": "banking-36",
+      "visualTask": "讀圖「外幣部位與政策意外：方向不可混淆」：分辨實際決策、預期與負債換算。 再回答本單元問題：本幣貶值對所有企業都有利嗎？"
+    },
+    {
+      "id": "048-expectations",
+      "group": "transmission",
+      "title": "預期、溝通與政策時滯",
+      "summary": "市場回應的是新資訊，不只是宣布的總數。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "transmission"
+      ],
+      "visual": "banking-36",
+      "visualTask": "讀圖「外幣部位與政策意外：方向不可混淆」：分辨實際決策、預期與負債換算。 再回答本單元問題：升息後市場上漲，一定表示理論錯嗎？"
+    },
+    {
+      "id": "049-prices",
+      "group": "inflation",
+      "title": "物價水準、通膨率與基期效果",
+      "summary": "通膨下降不等於價格回到以前。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "inflation"
+      ],
+      "visual": "banking-37",
+      "visualTask": "讀圖「通膨放慢，價格仍可能上升」：不要把通膨下降看成價格回到100。 再回答本單元問題：通膨從10%降5%，價格是否回到原本水準？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "050-real-rate",
+      "group": "inflation",
+      "title": "名目利率、預期通膨與實質利率",
+      "summary": "事前決策和事後購買力不同。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "inflation"
+      ],
+      "visual": "banking-38",
+      "visualTask": "讀圖「名目率不變，預期通膨改變實質條件」：比較精確換算和小幅度近似。 再回答本單元問題：名目利率不變，預期通膨下降會怎樣？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "051-money-velocity",
+      "group": "inflation",
+      "title": "貨幣數量、流通速度與產出",
+      "summary": "恆等關係不是單一方向的因果預測。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "inflation"
+      ],
+      "visual": "banking-39",
+      "visualTask": "讀圖「貨幣、速度與產出一起看」：說出10%貨幣增長不必等於10%通膨的原因。 再回答本單元問題：為何貨幣增長不必和通膨率一樣？"
+    },
+    {
+      "id": "052-policy-rules",
+      "group": "inflation",
+      "title": "政策規則、目標與取捨",
+      "summary": "規則可以整理問題，不能自動取代判斷。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "inflation"
+      ],
+      "visual": "banking-39",
+      "visualTask": "讀圖「貨幣、速度與產出一起看」：說出10%貨幣增長不必等於10%通膨的原因。 再回答本單元問題：算出規則值3.5%是否能說央行應立即照做？"
+    },
+    {
+      "id": "053-fx-regimes",
+      "group": "open-economy",
+      "title": "匯率制度與央行干預",
+      "summary": "守匯率承諾需要資產、工具與可信度。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "open-economy"
+      ],
+      "visual": "banking-40",
+      "visualTask": "讀圖「匯率干預與沖銷的準備金淨額」：先列兩筆交易，再計淨效果。 再回答本單元問題：外匯存底增100，能直接說央行買匯100嗎？"
+    },
+    {
+      "id": "054-bop",
+      "group": "open-economy",
+      "title": "國際收支、金融帳與國際投資部位",
+      "summary": "跨境流量和對外資產存量要分開。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "open-economy"
+      ],
+      "visual": "banking-41",
+      "visualTask": "讀圖「國際收支流量與投資部位存量」：辨識金融帳方向與估值調整。 再回答本單元問題：金融帳負10一定表示資金全部流出10嗎？"
+    },
+    {
+      "id": "055-capital-flows",
+      "group": "open-economy",
+      "title": "跨境資金、幣別錯配與突然停止",
+      "summary": "淨額很小也可能有很大的雙向部位。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "open-economy"
+      ],
+      "visual": "banking-42",
+      "visualTask": "讀圖「淨額小仍可有很大雙向資金」：比較淨流量和總交易。 再回答本單元問題：淨流入10足以描述100進、90出的全部風險嗎？"
+    },
+    {
+      "id": "056-trilemma",
+      "group": "open-economy",
+      "title": "國際金融三難與政策邊界",
+      "summary": "制度取捨不是沒有例外條件的二選一口號。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "open-economy"
+      ],
+      "visual": "banking-42",
+      "visualTask": "讀圖「淨額小仍可有很大雙向資金」：比較淨流量和總交易。 再回答本單元問題：未拋補利差式是沒有風險的套利保證嗎？"
+    },
+    {
+      "id": "057-runs",
+      "group": "stability",
+      "title": "擠兌：個體行動與集體脆弱性",
+      "summary": "存款可快速撤回，資產卻可能長期回收。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "stability"
+      ],
+      "visual": "banking-43",
+      "visualTask": "讀圖「提款需求、實付與保留請求」：確認未付217仍在存款義務。 再回答本單元問題：要求提297、只付80，存款應減多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "058-fire-sales",
+      "group": "stability",
+      "title": "急售與資本侵蝕",
+      "summary": "換到現金的同時，可能認列損失。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "stability"
+      ],
+      "visual": "banking-44",
+      "visualTask": "讀圖「急售把資產換現金，也侵蝕權益」：分清帳面50、售款40與損失10。 再回答本單元問題：賣掉帳面50收40，能把40全記成利潤嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "059-insurance",
+      "group": "stability",
+      "title": "存款保險：保障範圍與歸戶",
+      "summary": "多帳戶不會自動增加同一機構的保障額。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "stability"
+      ],
+      "visual": "banking-45",
+      "visualTask": "讀圖「存保歸戶與不同機構」：指出拆同銀行帳戶為何不增加額度。 再回答本單元問題：同銀行350萬拆兩帳戶，保障上限會變600萬嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "060-resolution",
+      "group": "stability",
+      "title": "最後貸款人、重建資本與銀行處置",
+      "summary": "補現金、承擔損失與維持關鍵服務分工不同。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "stability"
+      ],
+      "visual": "banking-45",
+      "visualTask": "讀圖「存保歸戶與不同機構」：指出拆同銀行帳戶為何不增加額度。 再回答本單元問題：借款30能把負權益20直接變正10嗎？"
+    },
+    {
+      "id": "061-micro-macro",
+      "group": "regulation",
+      "title": "個體審慎與總體審慎",
+      "summary": "每家各自看似合理，合在一起可能放大風險。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "regulation"
+      ],
+      "visual": "banking-46",
+      "visualTask": "讀圖「個別去風險和系統外溢」：追蹤共同急售如何反過來削弱資本。 再回答本單元問題：每家都提高可賣資產計畫，系統就一定更安全嗎？"
+    },
+    {
+      "id": "062-basel",
+      "group": "regulation",
+      "title": "Basel資本、緩衝與當地實施",
+      "summary": "國際框架不等於每家機構只要達一個數字。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "regulation"
+      ],
+      "visual": "banking-47",
+      "visualTask": "讀圖「監理的分子、分母與多重要求」：不能以一個8%數字取代全部條件。 再回答本單元問題：總資本比率8%能否直接宣布全面合規？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "063-supervision",
+      "group": "regulation",
+      "title": "監督、壓力測試與治理",
+      "summary": "指標、資料、行動與責任必須相連。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "regulation"
+      ],
+      "visual": "banking-48",
+      "visualTask": "讀圖「監督與處置需要可執行責任」：從發現問題一路連到回復條件。 再回答本單元問題：壓力後仍有25資本，還要看什麼？"
+    },
+    {
+      "id": "064-resolution-controls",
+      "group": "regulation",
+      "title": "處置規劃、關鍵服務與操作韌性",
+      "summary": "不能等到無法付款才找誰有權決定。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "regulation"
+      ],
+      "visual": "banking-48",
+      "visualTask": "讀圖「監督與處置需要可執行責任」：從發現問題一路連到回復條件。 再回答本單元問題：模型帳平且現金足夠，是否保證付款一定能完成？"
+    },
+    {
+      "id": "065-bench-inputs",
+      "group": "case",
+      "title": "BankBench的兩銀行與央行",
+      "summary": "每個數字都是明示的原創教學條件。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "case"
+      ],
+      "visual": "banking-49",
+      "visualTask": "讀圖「BankBench：12事件後的貨幣分解」：找出QE交易對手和提款造成的不同效果。 再回答本單元問題：為何央行初始準備金負債是180而非公眾存款1080？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "066-bench-transactions",
+      "group": "case",
+      "title": "12事件與逐筆雙邊核帳",
+      "summary": "每個事件都可追溯存款、準備金與權益。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "case"
+      ],
+      "visual": "banking-50",
+      "visualTask": "讀圖「每筆銀行表與央行對手都平衡」：逐一說明不能省略的相對科目。 再回答本單元問題：若A負債減70但B沒增加存款，應先檢查哪裡？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "067-bench-stress",
+      "group": "case",
+      "title": "24壓力案例：流動性與權益分欄",
+      "summary": "先施加信用損失，再依固定資金政策處理提款。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "case"
+      ],
+      "visual": "banking-51",
+      "visualTask": "讀圖「同樣50%提款，四政策各有條件」：同時比較未付、借款和出售損失。 再回答本單元問題：實付足額但權益為負，應如何報告？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "068-reproduce",
+      "group": "case",
+      "title": "乾淨下載包、原始輸出與版本",
+      "summary": "重現計算和證明真實世界是兩件事。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "case"
+      ],
+      "visual": "banking-51",
+      "visualTask": "讀圖「同樣50%提款，四政策各有條件」：同時比較未付、借款和出售損失。 再回答本單元問題：輸出雜湊一致，是否表示可拿來判定真實銀行安全？"
+    },
+    {
+      "id": "069-fast-payments",
+      "group": "innovation",
+      "title": "快速支付與結算最終性",
+      "summary": "介面速度、資金可用與法律最終性分開。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "innovation"
+      ],
+      "visual": "banking-52",
+      "visualTask": "讀圖「快速支付要看五個時點」：不要把訊息成功當成最終清償。 再回答本單元問題：手機顯示已送出，應確認哪些時點？"
+    },
+    {
+      "id": "070-cbdc",
+      "group": "innovation",
+      "title": "CBDC、代幣化存款與數位介面",
+      "summary": "誰的負債，比使用哪種資料庫更根本。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "innovation"
+      ],
+      "visual": "banking-53",
+      "visualTask": "讀圖「數位貨幣先看誰的負債」：相似介面可以承載不同信用承諾。 再回答本單元問題：代幣化存款是否因為用了新技術就變央行負債？"
+    },
+    {
+      "id": "071-stablecoins",
+      "group": "innovation",
+      "title": "穩定幣、儲備與贖回承諾",
+      "summary": "價格錨定目標不等於任何時點都能無條件兌回。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "innovation"
+      ],
+      "visual": "banking-54",
+      "visualTask": "讀圖「穩定幣帳面儲備不等於即時可贖回」：比較承諾100和壓力可用94。 再回答本單元問題：儲備帳面102、可贖回100，為何仍可能有缺口？"
+    },
+    {
+      "id": "072-fraud",
+      "group": "innovation",
+      "title": "支付安全、詐騙與操作風險",
+      "summary": "可成功轉帳不代表交易目的可信。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "innovation"
+      ],
+      "visual": "banking-54",
+      "visualTask": "讀圖「穩定幣帳面儲備不等於即時可贖回」：比較承諾100和壓力可用94。 再回答本單元問題：交易技術上成功，能證明收款人與用途合法可信嗎？"
+    },
+    {
+      "id": "073-sources-data",
+      "group": "analysis",
+      "title": "如何查金融與貨幣資料",
+      "summary": "官方來源也要讀metadata與修訂。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "analysis"
+      ],
+      "visual": "banking-55",
+      "visualTask": "讀圖「金融資料先讀metadata」：從下載到判讀都保留版本。 再回答本單元問題：同一銀行財報與央行統計數字不同，一定有一方錯嗎？"
+    },
+    {
+      "id": "074-indicators",
+      "group": "analysis",
+      "title": "金融情勢與領先落後指標",
+      "summary": "一個儀表不能概括所有金融條件。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "analysis"
+      ],
+      "visual": "banking-56",
+      "visualTask": "讀圖「同尺度指標不等於同一因果」：辨識市場預期與落後發布資料。 再回答本單元問題：為何不能用未來全樣本平均標準化過去的事前判斷？"
+    },
+    {
+      "id": "075-identification",
+      "group": "analysis",
+      "title": "政策反應、共同衝擊與因果",
+      "summary": "先後或相關不等於政策效果。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "analysis"
+      ],
+      "visual": "banking-57",
+      "visualTask": "讀圖「政策、共同衝擊與結果」：指出為何看到兩者同變不能直接歸因。 再回答本單元問題：模型顯示借款能補現金，是否證明真實政策一定阻止擠兌？"
+    },
+    {
+      "id": "076-memo",
+      "group": "analysis",
+      "title": "金融體系機制備忘錄",
+      "summary": "把一句新聞轉成可檢查的資產負債與證據。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "analysis"
+      ],
+      "visual": "banking-57",
+      "visualTask": "讀圖「政策、共同衝擊與結果」：指出為何看到兩者同變不能直接歸因。 再回答本單元問題：新聞稱銀行「缺錢」，至少要拆成哪兩種問題？"
+    },
+    {
+      "id": "077-project",
+      "group": "synthesis",
+      "title": "整合專題：一筆融資走過整個體系",
+      "summary": "從企業借款追到付款、央行與壓力。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "synthesis"
+      ],
+      "visual": "banking-58",
+      "visualTask": "讀圖「專題沿一筆貸款走過金融體系」：每一步都列誰的資產負債改變。 再回答本單元問題：專題只報存款增加80，為何還不完整？"
+    },
+    {
+      "id": "078-practice",
+      "group": "synthesis",
+      "title": "能力驗收：辨識錯誤敘述",
+      "summary": "能指出哪個條件不成立，比背口號更重要。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "synthesis"
+      ],
+      "visual": "banking-59",
+      "visualTask": "讀圖「能力驗收：證據與未確認資訊」：為一個結論配上適合的檢查。 再回答本單元問題：資訊不足時為何不直接把缺項設零？"
+    },
+    {
+      "id": "079-cross-course",
+      "group": "synthesis",
+      "title": "跨課閱讀與課程分工",
+      "summary": "從體系機制走向資產、企業與風險分析。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "synthesis"
+      ],
+      "visual": "banking-60",
+      "visualTask": "讀圖「跨課與驗證層次各自清楚」：分辨教材、計算和實際版面是否驗收。 再回答本單元問題：為何本課仍要定義折現、資本與貨幣？"
+    },
+    {
+      "id": "080-sources",
+      "group": "synthesis",
+      "title": "正式來源、版本與驗證層次",
+      "summary": "新版本優先，但不虛構每年都有新指南。",
+      "tags": [
+        "銀行",
+        "貨幣體系",
+        "synthesis"
+      ],
+      "visual": "banking-60",
+      "visualTask": "讀圖「跨課與驗證層次各自清楚」：分辨教材、計算和實際版面是否驗收。 再回答本單元問題：2026查核為何仍引用2014貨幣教材？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "banking-01",
+      "title": "金融體系：誰融資、誰支付、誰承擔",
+      "file": "assets/figures/01.svg",
+      "alt": "金融體系：誰融資、誰支付、誰承擔；圖示角色關係，不表示央行承擔所有私人信用損失。",
+      "caption": "圖示角色關係，不表示央行承擔所有私人信用損失。",
+      "readingTask": "沿融資、請求權與付款三種關係說出角色。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-02",
+      "title": "同一存款，在兩張表的角色相反",
+      "file": "assets/figures/02.svg",
+      "alt": "同一存款，在兩張表的角色相反；部門與發行者先對齊，不能把同一項在不同視角重複計入。",
+      "caption": "部門與發行者先對齊，不能把同一項在不同視角重複計入。",
+      "readingTask": "辨識存款人資產與銀行負債。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-03",
+      "title": "四組市場分類可以交叉",
+      "file": "assets/figures/03.svg",
+      "alt": "四組市場分類可以交叉；分類描述不同面向，名稱不能單獨推論風險與保障。",
+      "caption": "分類描述不同面向，名稱不能單獨推論風險與保障。",
+      "readingTask": "為同一張新公司債挑相容分類。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-04",
+      "title": "名目不變，購買力仍可能改變",
+      "file": "assets/figures/04.svg",
+      "alt": "名目不變，購買力仍可能改變；未含利息與個人消費籃子差異；不是資產投資報酬。",
+      "caption": "未含利息與個人消費籃子差異；不是資產投資報酬。",
+      "readingTask": "在物價指數升高時讀出基期購買力。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-05",
+      "title": "公眾貨幣和銀行結算貨幣分層",
+      "file": "assets/figures/05.svg",
+      "alt": "公眾貨幣和銀行結算貨幣分層；無銀行庫存現金；教學廣義量不是正式M2。",
+      "caption": "無銀行庫存現金；教學廣義量不是正式M2。",
+      "readingTask": "指出哪項是商業銀行負債。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-06",
+      "title": "臺灣貨幣總計數：由窄到廣",
+      "file": "assets/figures/06.svg",
+      "alt": "臺灣貨幣總計數：由窄到廣；通貨10、支票20、活期30、活儲40、準貨幣100；正式細項依央行。",
+      "caption": "通貨10、支票20、活期30、活儲40、準貨幣100；正式細項依央行。",
+      "readingTask": "檢查活儲是否已包含在M1B。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-07",
+      "title": "A銀行初始表：資產等於負債加權益",
+      "file": "assets/figures/07.svg",
+      "alt": "A銀行初始表：資產等於負債加權益；原創簡化帳面值；權益80不是獨立現金帳戶。",
+      "caption": "原創簡化帳面值；權益80不是獨立現金帳戶。",
+      "readingTask": "逐欄加總並指出可即時結算的項目。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-08",
+      "title": "同樣資產增加，資金性質不同",
+      "file": "assets/figures/08.svg",
+      "alt": "同樣資產增加，資金性質不同；記帳同時核對相對科目，資產變大不代表資本同增。",
+      "caption": "記帳同時核對相對科目，資產變大不代表資本同增。",
+      "readingTask": "比較新貸存款、借款和增資。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-09",
+      "title": "銀行互借與合併抵銷",
+      "file": "assets/figures/09.svg",
+      "alt": "銀行互借與合併抵銷；只合併商業銀行時，不抵銷其對央行借款。",
+      "caption": "只合併商業銀行時，不抵銷其對央行借款。",
+      "readingTask": "找出新增同業債權為何不是外部財富。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-10",
+      "title": "新增放款100：新增存款，不新增準備金",
+      "file": "assets/figures/10.svg",
+      "alt": "新增放款100：新增存款，不新增準備金；本行放款存入本行，無費用備抵；可記帳不代表授信已核准。",
+      "caption": "本行放款存入本行，無費用備抵；可記帳不代表授信已核准。",
+      "readingTask": "沿兩個新增科目重建交易。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-11",
+      "title": "還本和呆帳核銷不是同一事件",
+      "file": "assets/figures/11.svg",
+      "alt": "還本和呆帳核銷不是同一事件；真實備抵與應計另處理；不可因不還款就刪除存款義務。",
+      "caption": "真實備抵與應計另處理；不可因不還款就刪除存款義務。",
+      "readingTask": "比較哪一項改變存款、哪一項改變權益。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-12",
+      "title": "利息與股利的權益、存款方向",
+      "file": "assets/figures/12.svg",
+      "alt": "利息與股利的權益、存款方向；無費用稅與應計；本金和準備金都不因這兩筆直接改變。",
+      "caption": "無費用稅與應計；本金和準備金都不因這兩筆直接改變。",
+      "readingTask": "核對收到3再付2的合併效果。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-13",
+      "title": "同銀行客戶轉帳：合計不變",
+      "file": "assets/figures/13.svg",
+      "alt": "同銀行客戶轉帳：合計不變；假設無費用透支；BankBench不假裝建立逐戶子帳系統。",
+      "caption": "假設無費用透支；BankBench不假裝建立逐戶子帳系統。",
+      "readingTask": "分清子帳戶變動與銀行總表。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-14",
+      "title": "跨行70：兩家銀行的準備金分布",
+      "file": "assets/figures/14.svg",
+      "alt": "跨行70：兩家銀行的準備金分布；系統合計180不變，存款相應移轉70；沒有自動同業額度。",
+      "caption": "系統合計180不變，存款相應移轉70；沒有自動同業額度。",
+      "readingTask": "找出A為何不能再無條件付50。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-15",
+      "title": "提款與淨額結算：不同層次的守恆",
+      "file": "assets/figures/15.svg",
+      "alt": "提款與淨額結算：不同層次的守恆；無銀行庫存現金；批次淨額和實際逐筆時序是不同問題。",
+      "caption": "無銀行庫存現金；批次淨額和實際逐筆時序是不同問題。",
+      "readingTask": "分開解釋貨幣形式轉換與批次淨額。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-16",
+      "title": "存款資金成本要按金額加權",
+      "file": "assets/figures/16.svg",
+      "alt": "存款資金成本要按金額加權；未含存保、營運與其他費用；不是直接用1%和2%各半平均。",
+      "caption": "未含存保、營運與其他費用；不是直接用1%和2%各半平均。",
+      "readingTask": "比較平均利率與帳戶數量平均。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-17",
+      "title": "到期資金需求與未確認融資",
+      "file": "assets/figures/17.svg",
+      "alt": "到期資金需求與未確認融資；已確認可用70、需100，仍缺30；後年放款回收不能自動補明天。",
+      "caption": "已確認可用70、需100，仍缺30；後年放款回收不能自動補明天。",
+      "readingTask": "把沒有核准的續借留在方案而非已可用欄。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-18",
+      "title": "央行借20：多準備金，也多借款",
+      "file": "assets/figures/18.svg",
+      "alt": "央行借20：多準備金，也多借款；兩側資產負債成對增加；10%折減需占用約22.222證券，不可重複出售。",
+      "caption": "兩側資產負債成對增加；10%折減需占用約22.222證券，不可重複出售。",
+      "readingTask": "確認權益不增加，並另核對擔保占用。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-19",
+      "title": "流動性與負權益是兩個座標",
+      "file": "assets/figures/19.svg",
+      "alt": "流動性與負權益是兩個座標；正帳面權益不等於完整經濟償付判定，付款足額也不等於合法正常營業。",
+      "caption": "正帳面權益不等於完整經濟償付判定，付款足額也不等於合法正常營業。",
+      "readingTask": "找出現金多但淨值為負的象限。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-20",
+      "title": "利率升高對經濟權益的一階影響",
+      "file": "assets/figures/20.svg",
+      "alt": "利率升高對經濟權益的一階影響；資產100期間5、負債90期間1；固定現金流，無凸性與行為選擇。",
+      "caption": "資產100期間5、負債90期間1；固定現金流，無凸性與行為選擇。",
+      "readingTask": "說出為何不是當期會計淨利。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-21",
+      "title": "信用損失與集中：兩種風險訊息",
+      "file": "assets/figures/21.svg",
+      "alt": "信用損失與集中：兩種風險訊息；未備抵直接核銷不是完整IFRS9；集中度不包含組間相關。",
+      "caption": "未備抵直接核銷不是完整IFRS9；集中度不包含組間相關。",
+      "readingTask": "分清損失額、期望損失與集中度。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-22",
+      "title": "NIM先扣利息成本，再除生息資產",
+      "file": "assets/figures/22.svg",
+      "alt": "NIM先扣利息成本，再除生息資產；平均生息資產600時NIM3%，尚未扣全部營運與信用成本。",
+      "caption": "平均生息資產600時NIM3%，尚未扣全部營運與信用成本。",
+      "readingTask": "核對收入與分母的期間。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-23",
+      "title": "相同ROA，更薄權益可以提高ROE",
+      "file": "assets/figures/23.svg",
+      "alt": "相同ROA，更薄權益可以提高ROE；高ROE未必較好，分子與平均口徑一致才可比較。",
+      "caption": "高ROE未必較好，分子與平均口徑一致才可比較。",
+      "readingTask": "同時讀出槓桿代價。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-24",
+      "title": "資本與流動性：不同分母、不同期間",
+      "file": "assets/figures/24.svg",
+      "alt": "資本與流動性：不同分母、不同期間；準備金玩具權重0；比率只算已給定輸入，不完成監理分類或合規判定。",
+      "caption": "準備金玩具權重0；比率只算已給定輸入，不完成監理分類或合規判定。",
+      "readingTask": "把RWA、LCR和NSFR的條件分開。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-25",
+      "title": "隔夜利息與日數基礎",
+      "file": "assets/figures/25.svg",
+      "alt": "隔夜利息與日數基礎；365基礎；複利指數、假日與實際契約另查。",
+      "caption": "365基礎；複利指數、假日與實際契約另查。",
+      "readingTask": "比較1日和跨週末3日。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-26",
+      "title": "Repo折減與利息是不同維度",
+      "file": "assets/figures/26.svg",
+      "alt": "Repo折減與利息是不同維度；僅明示單利經濟結構，未模擬完整法律repo與追加程序。",
+      "caption": "僅明示單利經濟結構，未模擬完整法律repo與追加程序。",
+      "readingTask": "指出98本金如何來，利息從何計。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-27",
+      "title": "短票價格與收益率",
+      "file": "assets/figures/27.svg",
+      "alt": "短票價格與收益率；不是銀行折價率，日數與報價口徑必須先核對。",
+      "caption": "不是銀行折價率，日數與報價口徑必須先核對。",
+      "readingTask": "確認收益提高時固定付款價值下降。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-28",
+      "title": "新發行資金與次級成交不同",
+      "file": "assets/figures/28.svg",
+      "alt": "新發行資金與次級成交不同；次級市場影響流動性與未來融資，但不讓發行人每次再收本金。",
+      "caption": "次級市場影響流動性與未來融資，但不讓發行人每次再收本金。",
+      "readingTask": "追蹤誰收到哪一筆資金。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-29",
+      "title": "委託簿：吃完便宜量後要付更高價",
+      "file": "assets/figures/29.svg",
+      "alt": "委託簿：吃完便宜量後要付更高價；靜態掛單、無費用與衝擊；未成交不以零價補量。",
+      "caption": "靜態掛單、無費用與衝擊；未成交不以零價補量。",
+      "readingTask": "買25與買40分別會發生什麼？",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-30",
+      "title": "證券化分層：追蹤非銀行風險",
+      "file": "assets/figures/30.svg",
+      "alt": "證券化分層：追蹤非銀行風險；簡化分層，無利息瀑布與相關模型；不表示優先層沒有風險。",
+      "caption": "簡化分層，無利息瀑布與相關模型；不表示優先層沒有風險。",
+      "readingTask": "讀出損失進入和離開該層的折點，並說明持有人仍需評估贖回與淨值。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-31",
+      "title": "央行初始表：資產支持兩種貨幣負債",
+      "file": "assets/figures/31.svg",
+      "alt": "央行初始表：資產支持兩種貨幣負債；原創簡化，不含政府存款、外匯與完整央行損益。",
+      "caption": "原創簡化，不含政府存款、外匯與完整央行損益。",
+      "readingTask": "把準備金180與通貨50加總。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-32",
+      "title": "走廊與充裕準備金的需求曲線示意",
+      "file": "assets/figures/32.svg",
+      "alt": "走廊與充裕準備金的需求曲線示意；原創形狀，非市場估計；資格、摩擦和管理利率使真實制度不同。",
+      "caption": "原創形狀，非市場估計；資格、摩擦和管理利率使真實制度不同。",
+      "readingTask": "解釋右端供給增加為何未必大幅降息。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-33",
+      "title": "公開操作要列回收與交易對手",
+      "file": "assets/figures/33.svg",
+      "alt": "公開操作要列回收與交易對手；QE與QT和融通不是同一工具；未估後續放款或物價效果。",
+      "caption": "QE與QT和融通不是同一工具；未估後續放款或物價效果。",
+      "readingTask": "比較央行借款和向銀行買證券。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-34",
+      "title": "政策利率到客戶利率的中間環節",
+      "file": "assets/figures/34.svg",
+      "alt": "政策利率到客戶利率的中間環節；機制箭頭不代表每個係數都固定或已識別因果。",
+      "caption": "機制箭頭不代表每個係數都固定或已識別因果。",
+      "readingTask": "指出固定舊貸款可能尚未重設。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-35",
+      "title": "抵押跌價使LTV上升",
+      "file": "assets/figures/35.svg",
+      "alt": "抵押跌價使LTV上升；本金不變，價值100→80使LTV80%→100%；不是法定成數建議。",
+      "caption": "本金不變，價值100→80使LTV80%→100%；不是法定成數建議。",
+      "readingTask": "保持貸款80不變，沿抵押價值讀比率。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-36",
+      "title": "外幣部位與政策意外：方向不可混淆",
+      "file": "assets/figures/36.svg",
+      "alt": "外幣部位與政策意外：方向不可混淆；固定其他輸入的示例；預期政策和實際市場因果需另外識別。",
+      "caption": "固定其他輸入的示例；預期政策和實際市場因果需另外識別。",
+      "readingTask": "分辨實際決策、預期與負債換算。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-37",
+      "title": "通膨放慢，價格仍可能上升",
+      "file": "assets/figures/37.svg",
+      "alt": "通膨放慢，價格仍可能上升；同一籃子與口徑；第二期漲幅減半，但水準仍高於起點。",
+      "caption": "同一籃子與口徑；第二期漲幅減半，但水準仍高於起點。",
+      "readingTask": "不要把通膨下降看成價格回到100。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-38",
+      "title": "名目率不變，預期通膨改變實質條件",
+      "file": "assets/figures/38.svg",
+      "alt": "名目率不變，預期通膨改變實質條件；名目4%，同期間；隨機物價的期望比值另需模型。",
+      "caption": "名目4%，同期間；隨機物價的期望比值另需模型。",
+      "readingTask": "比較精確換算和小幅度近似。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-39",
+      "title": "貨幣、速度與產出一起看",
+      "file": "assets/figures/39.svg",
+      "alt": "貨幣、速度與產出一起看；數量關係是恆等整理，不是單一方向政策因果。",
+      "caption": "數量關係是恆等整理，不是單一方向政策因果。",
+      "readingTask": "說出10%貨幣增長不必等於10%通膨的原因。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-40",
+      "title": "匯率干預與沖銷的準備金淨額",
+      "file": "assets/figures/40.svg",
+      "alt": "匯率干預與沖銷的準備金淨額；外匯存底另有估值變動；不直接推出放款或通膨同增20。",
+      "caption": "外匯存底另有估值變動；不直接推出放款或通膨同增20。",
+      "readingTask": "先列兩筆交易，再計淨效果。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-41",
+      "title": "國際收支流量與投資部位存量",
+      "file": "assets/figures/41.svg",
+      "alt": "國際收支流量與投資部位存量；BPM7發布和各地採用分開；正式數列需讀版本與符號。",
+      "caption": "BPM7發布和各地採用分開；正式數列需讀版本與符號。",
+      "readingTask": "辨識金融帳方向與估值調整。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-42",
+      "title": "淨額小仍可有很大雙向資金",
+      "file": "assets/figures/42.svg",
+      "alt": "淨額小仍可有很大雙向資金；期限、幣別和部門仍需分解，不把淨額小當低風險。",
+      "caption": "期限、幣別和部門仍需分解，不把淨額小當低風險。",
+      "readingTask": "比較淨流量和總交易。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-43",
+      "title": "提款需求、實付與保留請求",
+      "file": "assets/figures/43.svg",
+      "alt": "提款需求、實付與保留請求；只用準備金政策；沒有隱藏新借款，也不刪除未付存款。",
+      "caption": "只用準備金政策；沒有隱藏新借款，也不刪除未付存款。",
+      "readingTask": "確認未付217仍在存款義務。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-44",
+      "title": "急售把資產換現金，也侵蝕權益",
+      "file": "assets/figures/44.svg",
+      "alt": "急售把資產換現金，也侵蝕權益；無費用與先前重估；買方資金有限，不能重複賣已抵押資產。",
+      "caption": "無費用與先前重估；買方資金有限，不能重複賣已抵押資產。",
+      "readingTask": "分清帳面50、售款40與損失10。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-45",
+      "title": "存保歸戶與不同機構",
+      "file": "assets/figures/45.svg",
+      "alt": "存保歸戶與不同機構；臺灣一般示例，同一存款人每要保機構300萬元；非存款商品不納入。",
+      "caption": "臺灣一般示例，同一存款人每要保機構300萬元；非存款商品不納入。",
+      "readingTask": "指出拆同銀行帳戶為何不增加額度。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-46",
+      "title": "個別去風險和系統外溢",
+      "file": "assets/figures/46.svg",
+      "alt": "個別去風險和系統外溢；機制示意，BankBench未模擬內生價格或完整風險網路。",
+      "caption": "機制示意，BankBench未模擬內生價格或完整風險網路。",
+      "readingTask": "追蹤共同急售如何反過來削弱資本。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-47",
+      "title": "監理的分子、分母與多重要求",
+      "file": "assets/figures/47.svg",
+      "alt": "監理的分子、分母與多重要求；國際基本標準和機構實際完整要求不同，教學比率不作合規判斷。",
+      "caption": "國際基本標準和機構實際完整要求不同，教學比率不作合規判斷。",
+      "readingTask": "不能以一個8%數字取代全部條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-48",
+      "title": "監督與處置需要可執行責任",
+      "file": "assets/figures/48.svg",
+      "alt": "監督與處置需要可執行責任；模型平衡不能取代授權，借款支援也不等於重建資本。",
+      "caption": "模型平衡不能取代授權，借款支援也不等於重建資本。",
+      "readingTask": "從發現問題一路連到回復條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-49",
+      "title": "BankBench：12事件後的貨幣分解",
+      "file": "assets/figures/49.svg",
+      "alt": "BankBench：12事件後的貨幣分解；不是歷史時序，事件按固定教材順序；正式M2另有涵蓋定義。",
+      "caption": "不是歷史時序，事件按固定教材順序；正式M2另有涵蓋定義。",
+      "readingTask": "找出QE交易對手和提款造成的不同效果。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-50",
+      "title": "每筆銀行表與央行對手都平衡",
+      "file": "assets/figures/50.svg",
+      "alt": "每筆銀行表與央行對手都平衡；恆等式是必要檢查，不證明估值、授權或模型適用性。",
+      "caption": "恆等式是必要檢查，不證明估值、授權或模型適用性。",
+      "readingTask": "逐一說明不能省略的相對科目。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-51",
+      "title": "同樣50%提款，四政策各有條件",
+      "file": "assets/figures/51.svg",
+      "alt": "同樣50%提款，四政策各有條件；同一起點、同0.8售價與10%擔保折減；政策不是實際央行規則。",
+      "caption": "同一起點、同0.8售價與10%擔保折減；政策不是實際央行規則。",
+      "readingTask": "同時比較未付、借款和出售損失。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-52",
+      "title": "快速支付要看五個時點",
+      "file": "assets/figures/52.svg",
+      "alt": "快速支付要看五個時點；速度不消除詐騙、操作與流動性風險，實際爭議另依規則。",
+      "caption": "速度不消除詐騙、操作與流動性風險，實際爭議另依規則。",
+      "readingTask": "不要把訊息成功當成最終清償。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-53",
+      "title": "數位貨幣先看誰的負債",
+      "file": "assets/figures/53.svg",
+      "alt": "數位貨幣先看誰的負債；技術名稱不自動改變負債層級，未宣稱特定國家推出本課設計。",
+      "caption": "技術名稱不自動改變負債層級，未宣稱特定國家推出本課設計。",
+      "readingTask": "相似介面可以承載不同信用承諾。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-54",
+      "title": "穩定幣帳面儲備不等於即時可贖回",
+      "file": "assets/figures/54.svg",
+      "alt": "穩定幣帳面儲備不等於即時可贖回；原創折損8，法律權利、保管和可用性另查，不是代幣投資建議。",
+      "caption": "原創折損8，法律權利、保管和可用性另查，不是代幣投資建議。",
+      "readingTask": "比較承諾100和壓力可用94。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-55",
+      "title": "金融資料先讀metadata",
+      "file": "assets/figures/55.svg",
+      "alt": "金融資料先讀metadata；官方網址不消除統計範圍與估值差異。",
+      "caption": "官方網址不消除統計範圍與估值差異。",
+      "readingTask": "從下載到判讀都保留版本。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-56",
+      "title": "同尺度指標不等於同一因果",
+      "file": "assets/figures/56.svg",
+      "alt": "同尺度指標不等於同一因果；跨指標標準化只是整理資料，不能自動識別政策效果。",
+      "caption": "跨指標標準化只是整理資料，不能自動識別政策效果。",
+      "readingTask": "辨識市場預期與落後發布資料。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-57",
+      "title": "政策、共同衝擊與結果",
+      "file": "assets/figures/57.svg",
+      "alt": "政策、共同衝擊與結果；BankBench是會計機制展示，沒有估真實政策因果。",
+      "caption": "BankBench是會計機制展示，沒有估真實政策因果。",
+      "readingTask": "指出為何看到兩者同變不能直接歸因。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-58",
+      "title": "專題沿一筆貸款走過金融體系",
+      "file": "assets/figures/58.svg",
+      "alt": "專題沿一筆貸款走過金融體系；核心不需程式，可用表格完成；合成案例不改名成歷史預測。",
+      "caption": "核心不需程式，可用表格完成；合成案例不改名成歷史預測。",
+      "readingTask": "每一步都列誰的資產負債改變。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-59",
+      "title": "能力驗收：證據與未確認資訊",
+      "file": "assets/figures/59.svg",
+      "alt": "能力驗收：證據與未確認資訊；答題通過不等於交易、會計或監理資格。",
+      "caption": "答題通過不等於交易、會計或監理資格。",
+      "readingTask": "為一個結論配上適合的檢查。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    },
+    {
+      "id": "banking-60",
+      "title": "跨課與驗證層次各自清楚",
+      "file": "assets/figures/60.svg",
+      "alt": "跨課與驗證層次各自清楚；其他已完成課程另附連結；未實作的專業引擎明列邊界。",
+      "caption": "其他已完成課程另附連結；未實作的專業引擎明列邊界。",
+      "readingTask": "分辨教材、計算和實際版面是否驗收。",
+      "source": "本課原創圖解及明示假設下的教學計算；非真實銀行、政策預測或個別投資建議。"
+    }
+  ]
+}

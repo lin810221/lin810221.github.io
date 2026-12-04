@@ -1,0 +1,21 @@
+{
+  "checked": "2026-12-04",
+  "contentBaselineDate": "2026-12-04",
+  "python": "3.15.2",
+  "packages": "standard library only",
+  "coreReading": "No programming required",
+  "officialPython": "https://www.python.org/downloads/release/python-3152/",
+  "standards": {
+    "boe": "2014 money creation; current mechanism cross-check",
+    "pfmi": "2012 foundational principles",
+    "cbdc": "2020 joint foundational report",
+    "svb": "2023 official review",
+    "stablecoin": "2023 FSB recommendations; not universal local law",
+    "bpm7": "Released 2025-03-20; local adoption checked separately"
+  },
+  "verification": {
+    "calculation": "71 tests and 20 entrypoints, actual CPython 3.15.2",
+    "case": "12 baseline events, 24 stress cases, 61 stress events, 10 CSV, 11 output hashes",
+    "browser": "DOM, source and SVG verification are separate from actual browser desktop/mobile layout"
+  }
+}

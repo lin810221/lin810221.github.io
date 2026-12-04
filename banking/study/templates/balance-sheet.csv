@@ -1,0 +1,2 @@
+entity,as_of,reserves,securities,loans,interbank_asset,deposits,wholesale,cb_borrow,interbank_borrow,equity,valuation_basis
+synthetic-A,initial,100,180,420,0,580,40,0,0,80,teaching-book

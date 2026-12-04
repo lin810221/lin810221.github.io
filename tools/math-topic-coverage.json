@@ -11423,6 +11423,481 @@
         ]
       },
       "policy": "原稿明列契約、公式、符號、條件及算例；離散ES納入邊界質量，現金缺口與定價限制保留。"
+    },
+    "banking": {
+      "units": 80,
+      "formulaSections": {
+        "002-claims": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-money-functions": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-money-hierarchy": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-aggregates": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-measurement": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-balance-sheet": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-double-entry": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-capital": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-consolidation": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-loan-creation": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-repayment": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-interest-income": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-credit-constraints": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-same-bank": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-cross-bank": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-cash-withdrawal": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-net-settlement": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-deposit-funding": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-wholesale": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-centralbank-loan": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-collateral": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-liquidity-solvency": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-interest-risk": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-credit-loss": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-concentration": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-nim": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-roa-roe": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-rwa": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-lcr-nsfr": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-overnight": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-repo": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "035-bills-cp": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-benchmarks": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-primary-secondary": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-orderbook": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-securitization": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-nonbank": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-cb-sheet": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-corridor-floor": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-open-market": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-qe-qt": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-rates-channel": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-credit-channel": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "047-fx-channel": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-expectations": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-prices": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-real-rate": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-money-velocity": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-policy-rules": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-fx-regimes": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-bop": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "055-capital-flows": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-trilemma": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-runs": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-fire-sales": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-insurance": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-resolution": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-basel": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "063-supervision": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-bench-inputs": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-bench-transactions": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-bench-stress": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-reproduce": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-stablecoins": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "074-indicators": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "075-identification": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "077-project": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "原稿逐主題明列公式、符號、範圍、條件與算例；存款、準備金、權益及現金缺口分開核對，不用公式配額替代概念。"
     }
   }
 }

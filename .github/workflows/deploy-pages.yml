@@ -78,6 +78,8 @@ jobs:
           node tools/test-rates-reader.mjs
           python tools/derivative_reference_vectors.py --output .qa/derivative-reference-vectors.json
           node tools/test-derivative-reader.mjs
+          python tools/banking_reference_vectors.py --output .qa/banking-reference-vectors.json
+          node tools/test-banking-reader.mjs
           node tools/test-library.mjs
 
       - name: Verify signals formulas, source correspondence and portable audio/data bundles
@@ -106,6 +108,9 @@ jobs:
 
       - name: Verify derivative definitions, cash identities and portable materials
         run: python -m unittest discover -s tools -p test_derivative_materials.py -v
+
+      - name: Verify bank definitions, double-entry evidence and portable materials
+        run: python -m unittest discover -s tools -p test_banking_materials.py -v
 
       - name: Verify math boundaries, encoding and all-course illustration coverage
         run: python -m unittest discover -s tools -p 'test_site_*.py' -v
@@ -835,8 +840,25 @@ jobs:
       - name: Independently execute synthetic HedgeBench
         run: python derivatives/examples/hedgebench.py --output /tmp/hedgebench-ci
 
+  banking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up verified stable banking runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+      - name: Verify money, counterparties, atomic transactions and cash constraints
+        run: python -m unittest discover -s banking/examples -p test_banking.py -v
+      - name: Independently execute synthetic BankBench
+        run: python banking/examples/bankbench.py --output /tmp/bankbench-ci
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance, accounting, investing, corporate_finance, fixed_income, derivatives]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance, accounting, investing, corporate_finance, fixed_income, derivatives, banking]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

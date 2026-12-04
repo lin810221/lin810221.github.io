@@ -1,0 +1,7 @@
+event,amount,delta_base,delta_broad,delta_reserves,delta_deposits,delta_equity
+qe_bank,20,20.0,0.0,20,0,0
+qe_nonbank,20,20.0,20.0,20,20,0
+qt_bank,20,-20.0,0.0,-20,0,0
+qt_nonbank,20,-20.0,-20.0,-20,-20,0
+cb_loan,20,20.0,0.0,20,0,0
+cb_repay,20,-20.0,0.0,-20,0,0

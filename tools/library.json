@@ -118,7 +118,8 @@
     "investing": "投資與配置",
     "corporate-finance": "公司理財",
     "fixed-income": "固定收益",
-    "derivatives": "衍生商品"
+    "derivatives": "衍生商品",
+    "banking": "銀行與貨幣"
   },
   "featuredTags": [
     "python",
@@ -138,7 +139,8 @@
     "investing",
     "corporate-finance",
     "fixed-income",
-    "derivatives"
+    "derivatives",
+    "banking"
   ],
   "routes": [
     {
@@ -389,6 +391,19 @@
       "note": "三門課各自完整；衍生課也從契約定義開始，核心閱讀不需寫程式。",
       "courses": [
         "investing",
+        "fixed-income",
+        "derivatives"
+      ]
+    },
+    {
+      "id": "banking-path",
+      "domain": "society",
+      "title": "從經濟與銀行體系走向利率和風險",
+      "description": "先建立經濟背景，再讀貨幣、支付與央行，接到市場曲線及非線性避險。",
+      "note": "四門課各自完整；銀行課從資產負債表重建必要基礎，核心閱讀不需寫程式。",
+      "courses": [
+        "economics",
+        "banking",
         "fixed-income",
         "derivatives"
       ]
@@ -1760,6 +1775,39 @@
           "20 個互動實驗・核心閱讀不需程式"
         ],
         "action": "理解契約，核對價格與風險責任",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "banking": {
+      "domain": "society",
+      "group": "經濟與決策",
+      "level": "foundation",
+      "order": 20,
+      "title": "金融市場、銀行與貨幣體系",
+      "prerequisite": "建議有基本經濟學概念；課內從部門、資產負債與貨幣開始，核心閱讀不需程式",
+      "tags": [
+        "banking",
+        "policy",
+        "risk",
+        "data-analysis",
+        "research"
+      ],
+      "description": "從金融中介、銀行記帳與存款創造，到跨行支付、央行操作、政策傳導及金融穩定。用雙銀行與央行案例分清現金、準備金、權益與未付需求。",
+      "coverCaption": "BALANCE SHEETS → PAYMENTS → MONEY",
+      "classicOrder": 44,
+      "classic": {
+        "name": "Banking & Money",
+        "subtitle": "金融市場、銀行與貨幣體系",
+        "eyebrow": "THE BANKING SYSTEM FIELD GUIDE",
+        "description": "看見資金流動，也看懂背後的承諾。從銀行與央行的相對科目，理解貨幣、支付、政策、擠兌、監理與數位金融。",
+        "extraMeta": [
+          "60 張原創圖解・80 個閱讀單元",
+          "20 個互動面板・核心閱讀不需程式"
+        ],
+        "action": "追出資金與風險，建立可查證的判讀",
         "artClasses": [
           "subject-art",
           "transformer-art"

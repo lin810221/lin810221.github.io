@@ -1,0 +1,2 @@
+scenario,requested,confirmed_cash,new_confirmed_funding,paid,unpaid,equity,collateral_available,legal_status
+original-stress,100,30,0,30,70,80,unconfirmed,not-modelled
