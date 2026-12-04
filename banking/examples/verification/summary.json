@@ -19,9 +19,9 @@
   },
   "source_sha256": {
     "banking_core.py": "bd1b1d3d22895df0e2f4a641a5efbe4b3dcb156b8d1718b85ae9b13d8d8945c3",
-    "bankbench.py": "f39296ac63e00b01b5513a64a8cc060e9904458c00621ea654bc858a91c4f1dd",
+    "bankbench.py": "e051f95d490a9716732f7ce42b1100b2e77efd6f7f7824b2e25ccbe5d819cb43",
     "run_examples.py": "34501874f07e2f5d8465d3358357fad3bad8da8a0fe64a8c45970de2b441296f",
-    "test_banking.py": "2bc46f17dceb74454713bb85075f6b9d5cdbfa038361b7bf311e2570801725b4",
+    "test_banking.py": "4d0484cbd6c9d01239a76119bc57e63fb8db19eeafaf311cc99153a995ca3bd4",
     "requirements.txt": "659c4d7c2ecb29ba599c0da0e7cae524789603c30a36fbf9f7e52a4342f9df78"
   },
   "baseline_final": {
@@ -655,5 +655,6 @@
       "base": 295.0,
       "broad": 1124.3333333333333
     }
-  ]
+  ],
+  "output_format": "UTF-8; CSV uses explicit CRLF, JSON uses explicit LF on every operating system."
 }

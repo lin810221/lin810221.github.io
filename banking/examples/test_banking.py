@@ -121,6 +121,9 @@ class Scenario(unittest.TestCase):
         root=Path(__file__).resolve().parent/'reports';root.mkdir(exist_ok=True);target=root/('test-'+uuid.uuid4().hex)
         try:
             s=generate(target);self.assertEqual(len(s['csv_rows']),10);self.assertEqual(len(s['results']),24);m=json.loads((target/'manifest.json').read_text());self.assertEqual(len(m),11)
+            for name in ('summary.json','manifest.json'):self.assertNotIn(b'\r\n',(target/name).read_bytes())
+            for name in s['csv_rows']:
+                raw=(target/(name+'.csv')).read_bytes();self.assertGreater(raw.count(b'\r\n'),0);self.assertEqual(raw.count(b'\r\n'),raw.count(b'\n'))
             for n,h in m.items():self.assertEqual(hashlib.sha256((target/n).read_bytes()).hexdigest(),h)
             self.assertRaises(ValueError,generate,target)
         finally:

@@ -29,11 +29,12 @@ def generate(output):
             model=System();before=model.banks['A'].equity;model.execute('sale',book,price=p);data['fire_sales'].append(dict(book=book,price=p,proceeds=book*p,loss=book*(1-p),equity_before=before,equity_after=model.banks['A'].equity,total_reserves=model.aggregates()['reserves'],delta_broad=model.history[-1]['delta_broad']))
     for name,rows in data.items():
         with (output/(name+'.csv')).open('w',encoding='utf-8',newline='') as f:
-            w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+            w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\r\n');w.writeheader();w.writerows(rows)
     names=('banking_core.py','bankbench.py','run_examples.py','test_banking.py','requirements.txt')
     summary=dict(course='banking',checked='2026-12-04',python=platform.python_version(),provenance='Original synthetic two banks and one central bank; no observed financial institutions, historical returns, forecasts or scenario probabilities.',policy='Twelve baseline events with atomic double-entry updates. Stress: three credit losses, two cash-withdrawal requests, four ex-ante funding policies. Unpaid withdrawals remain deposits; no invisible borrowing.',limitations='No vault cash, fees, taxes, interest accrual, maturity schedule, deposit subaccounts, whole-economy net wealth, market price discovery or legal resolution process. Nonbank securities tracked as book units, not a complete household balance sheet. Toy central-bank facility requires positive equity and collateral; not an actual eligibility or solvency test. RWA weights are educational, equity is not regulatory CET1. Immediate sale price 0.8, collateral haircut 0.1, no price impact.',csv_rows={k:len(v) for k,v in data.items()},source_sha256={n:hashlib.sha256((BASE/n).read_bytes().replace(b'\r\n',b'\n')).hexdigest() for n in names},baseline_final=s.snapshot(),results=results)
-    (output/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    manifest={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(output.iterdir())};(output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+    summary['output_format']='UTF-8; CSV uses explicit CRLF, JSON uses explicit LF on every operating system.'
+    (output/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+    manifest={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(output.iterdir())};(output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
     return summary
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',default='reports/bankbench');a=p.parse_args();print(json.dumps(generate(a.output),indent=2))
