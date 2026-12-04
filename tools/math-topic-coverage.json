@@ -10871,6 +10871,558 @@
         ]
       },
       "policy": "逐主題定義符號、期間、複利、現金時點與適用條件；曲線、殖利率及利差不可混用，風險近似與精確重估分開。"
+    },
+    "derivatives": {
+      "units": 80,
+      "formulaSections": {
+        "001-purpose": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "002-rights": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "003-hedging-speculation": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "004-contract-units": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-forward-payoff": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-carry": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-forward-value": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-fx-commodity": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-mark-to-market": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-margin": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-basis": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-minimum-variance": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-call-put": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-option-profit": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-bounds": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-parity": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-protective-put": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-covered-call": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-spreads": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-volatility-strategies": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-replication": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-risk-neutral": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-binomial-tree": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-american": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-bsm-assumptions": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-bsm-price": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-inputs": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-degeneracy": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-delta": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-gamma": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-vega": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-theta-rho": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-implied-vol": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-smile": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "035-vol-risk": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-calibration": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-self-financing": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-discrete-hedge": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-jumps-costs": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-hedging-policy": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-swap-legs": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-swap-value": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-rate-options": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-cross-currency": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-measures": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-pde": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "047-monte-carlo": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "048-model-validation": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-losses": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-var": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-es": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-parametric": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-aggregation": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-backtesting": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "055-stress": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-liquidity": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-exposure": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-netting": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "059-cva": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "060-clearing": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-collateral": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-margin-liquidity": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "063-wrong-way": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "064-limits": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-bench-inputs": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "066-ledger": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "067-results": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "068-reproduce": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "069-corporate": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "070-portfolio-insurance": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "071-hedge-accounting": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "072-trade-controls": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "073-risk-appetite": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "074-independent-validation": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "075-model-risk": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "076-incident": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "077-policy": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "078-final-project": [
+          {
+            "heading": "定義、單位與條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "原稿明列契約、公式、符號、條件及算例；離散ES納入邊界質量，現金缺口與定價限制保留。"
     }
   }
 }

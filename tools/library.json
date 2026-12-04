@@ -117,7 +117,8 @@
     "accounting": "會計與報表",
     "investing": "投資與配置",
     "corporate-finance": "公司理財",
-    "fixed-income": "固定收益"
+    "fixed-income": "固定收益",
+    "derivatives": "衍生商品"
   },
   "featuredTags": [
     "python",
@@ -136,7 +137,8 @@
     "accounting",
     "investing",
     "corporate-finance",
-    "fixed-income"
+    "fixed-income",
+    "derivatives"
   ],
   "routes": [
     {
@@ -377,6 +379,18 @@
         "investing",
         "corporate-finance",
         "fixed-income"
+      ]
+    },
+    {
+      "id": "derivatives-path",
+      "domain": "society",
+      "title": "從資產配置與利率走向非線性風險",
+      "description": "先建立投資與曲線基礎，再進入選擇權定價、避險、尾端及資金管理。",
+      "note": "三門課各自完整；衍生課也從契約定義開始，核心閱讀不需寫程式。",
+      "courses": [
+        "investing",
+        "fixed-income",
+        "derivatives"
       ]
     }
   ],
@@ -1714,6 +1728,38 @@
           "20 個互動實驗・核心閱讀不需程式"
         ],
         "action": "讀懂曲線，辨識風險與避險邊界",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "derivatives": {
+      "domain": "society",
+      "group": "企業財務與投資",
+      "level": "advanced",
+      "order": 40,
+      "title": "衍生性商品與金融風險管理",
+      "prerequisite": "建議有投資或固定收益概念；課內重建契約、折現與機率定義，核心閱讀不需程式",
+      "tags": [
+        "derivatives",
+        "risk",
+        "data-analysis",
+        "research"
+      ],
+      "description": "從遠期、期貨與選擇權，到複製、二項樹、BSM、Greeks、波動與自籌避險。以完整帳簿看清尾端、保證金、信用與資金限制。",
+      "coverCaption": "CONTRACTS → PRICING → RISK",
+      "classicOrder": 43,
+      "classic": {
+        "name": "Derivatives & Risk",
+        "subtitle": "衍生性商品與金融風險管理",
+        "eyebrow": "THE DERIVATIVES FIELD GUIDE",
+        "description": "看懂付款，也看見付款之前的風險。從非線性定價走向離散避險、尾端、對手與資金，建立能重算與說明限制的決策。",
+        "extraMeta": [
+          "60 張原創圖解・80 個閱讀單元",
+          "20 個互動實驗・核心閱讀不需程式"
+        ],
+        "action": "理解契約，核對價格與風險責任",
         "artClasses": [
           "subject-art",
           "transformer-art"

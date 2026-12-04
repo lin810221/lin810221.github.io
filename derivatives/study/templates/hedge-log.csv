@@ -1,0 +1,2 @@
+time,spot,opening_shares,cash,option_value,trade,fee,interest,unfunded,reviewer
+example,100,0.6,-50,9.4,0,0,0,0,unassigned

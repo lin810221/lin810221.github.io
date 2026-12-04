@@ -32,3 +32,5 @@ investing/examples/verification/* -text whitespace=cr-at-eol
 corporate-finance/examples/verification/* -text whitespace=cr-at-eol
 
 fixed-income/examples/verification/* -text whitespace=cr-at-eol
+
+derivatives/examples/verification/* -text whitespace=cr-at-eol

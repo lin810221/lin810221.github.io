@@ -1,0 +1,1786 @@
+{
+  "slug": "derivatives",
+  "title": "衍生性商品與金融風險管理完整教學",
+  "shortTitle": "衍生商品與金融風險",
+  "updated": "2026-12-04",
+  "baseline": "正式來源查核・核心閱讀不需程式",
+  "footerLabel": "THE DERIVATIVES FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    "reports",
+    ".runtime"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "study/risk-policy.md",
+    "study/templates/contract-review.csv",
+    "study/templates/scenario-inputs.csv",
+    "study/templates/hedge-log.csv",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 60,
+  "searchHint": "搜尋 遠期、選擇權、Greeks、避險、ES、保證金…",
+  "groups": [
+    {
+      "id": "map",
+      "number": "01",
+      "title": "衍生商品的契約地圖",
+      "description": "從經濟需求、權利義務與名目單位開始。"
+    },
+    {
+      "id": "forwards",
+      "number": "02",
+      "title": "遠期與持有成本",
+      "description": "新契約的交割價、舊契約的價值與基差。"
+    },
+    {
+      "id": "futures",
+      "number": "03",
+      "title": "期貨、保證金與避險比率",
+      "description": "逐日結算、補款、交叉避險與資金限制。"
+    },
+    {
+      "id": "options",
+      "number": "04",
+      "title": "選擇權的價值骨架",
+      "description": "買權賣權、損益、界限與買賣權平價。"
+    },
+    {
+      "id": "strategies",
+      "number": "05",
+      "title": "組合策略與風險輪廓",
+      "description": "保護、覆蓋、價差與波動曝險。"
+    },
+    {
+      "id": "trees",
+      "number": "06",
+      "title": "二項樹與複製定價",
+      "description": "無套利機率、向後推算與提前履約。"
+    },
+    {
+      "id": "bsm",
+      "number": "07",
+      "title": "Black–Scholes–Merton模型",
+      "description": "從假設到公式、輸入與退化邊界。"
+    },
+    {
+      "id": "greeks",
+      "number": "08",
+      "title": "Greeks與非線性",
+      "description": "Delta、Gamma、Vega、Theta與Rho的單位。"
+    },
+    {
+      "id": "volatility",
+      "number": "09",
+      "title": "波動率與市場校準",
+      "description": "隱含解、微笑、期限結構與資料品質。"
+    },
+    {
+      "id": "hedging",
+      "number": "10",
+      "title": "動態避險與自籌帳簿",
+      "description": "調倉、利息、成本、跳躍與操作政策。"
+    },
+    {
+      "id": "swaps",
+      "number": "11",
+      "title": "交換與利率選擇權",
+      "description": "曲線、固定浮動、cap及跨幣別現金。"
+    },
+    {
+      "id": "methods",
+      "number": "12",
+      "title": "機率測度與數值方法",
+      "description": "定價與預測分工、PDE、模擬與驗證。"
+    },
+    {
+      "id": "market-risk",
+      "number": "13",
+      "title": "VaR與Expected Shortfall",
+      "description": "損失口徑、分位數、尾端機率質量與常態模型。"
+    },
+    {
+      "id": "portfolio",
+      "number": "14",
+      "title": "組合、回測與壓力",
+      "description": "完整重估、例外、聯合情境與流動性。"
+    },
+    {
+      "id": "counterparty",
+      "number": "15",
+      "title": "交易對手與信用估值",
+      "description": "曝險、淨額、簡化CVA與集中結算。"
+    },
+    {
+      "id": "funding",
+      "number": "16",
+      "title": "擔保品、資金與限額",
+      "description": "現金調度、錯向風險及可執行限制。"
+    },
+    {
+      "id": "case",
+      "number": "17",
+      "title": "HedgeBench完整案例",
+      "description": "四條原創路徑、三策略、兩成本與逐筆核帳。"
+    },
+    {
+      "id": "applications",
+      "number": "18",
+      "title": "企業與投資組合應用",
+      "description": "風險來源、保護、避險會計與交易控制。"
+    },
+    {
+      "id": "governance",
+      "number": "19",
+      "title": "風險治理與模型責任",
+      "description": "風險胃納、獨立驗證、模型風險與事故。"
+    },
+    {
+      "id": "synthesis",
+      "number": "20",
+      "title": "決策備忘錄與能力驗收",
+      "description": "政策、整合專題、跨課閱讀與正式來源。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-purpose",
+      "group": "map",
+      "title": "為什麼需要衍生商品",
+      "summary": "先找原本的風險，再看契約如何改變它。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "map"
+      ],
+      "visual": "derivatives-01",
+      "visualTask": "讀圖「先有曝險，再有工具」：沿箭頭找出工具改變哪一筆現金。 再回答本單元問題：工具賺18而營運損20，能說避險失敗嗎？"
+    },
+    {
+      "id": "002-rights",
+      "group": "map",
+      "title": "遠期、期貨、選擇權與交換的權利",
+      "summary": "義務對義務，和買方有選擇權，是不同結構。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "map"
+      ],
+      "visual": "derivatives-02",
+      "visualTask": "讀圖「同一方向，不同權利義務」：比較終價低於100時兩條線。 再回答本單元問題：買權不用行使，為何還可能虧損？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "003-hedging-speculation",
+      "group": "map",
+      "title": "避險、投機與套利如何區分",
+      "summary": "部位的用途要和原有曝險一起判斷。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "map"
+      ],
+      "visual": "derivatives-03",
+      "visualTask": "讀圖「名目、權利金與保證金不是一件事」：說出每欄所衡量的東西。 再回答本單元問題：Delta歸零是否代表完全避險？"
+    },
+    {
+      "id": "004-contract-units",
+      "group": "map",
+      "title": "名目本金、乘數與報價單位",
+      "summary": "先把一點、每口與整個部位分清楚。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "map"
+      ],
+      "visual": "derivatives-03",
+      "visualTask": "讀圖「名目、權利金與保證金不是一件事」：說出每欄所衡量的東西。 再回答本單元問題：兩口、每點50、報價12，權利金是多少？"
+    },
+    {
+      "id": "005-forward-payoff",
+      "group": "forwards",
+      "title": "遠期的交割付款與合併售價",
+      "summary": "鎖定未來價格不代表契約每天價值為零。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "forwards"
+      ],
+      "visual": "derivatives-04",
+      "visualTask": "讀圖「現貨與空頭遠期的合併售價」：確認工具賺與現貨跌是否同時發生。 再回答本單元問題：空頭遠期虧20時，持有的同量現貨會怎樣？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "006-carry",
+      "group": "forwards",
+      "title": "持有成本與新遠期價格",
+      "summary": "比較今天買入持有，和未來才買入的全部現金。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "forwards"
+      ],
+      "visual": "derivatives-05",
+      "visualTask": "讀圖「持有成本與新遠期價」：比較固定收益率下資金率如何改變遠期。 再回答本單元問題：預期股價漲8%，是否應把遠期價訂108？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "007-forward-value",
+      "group": "forwards",
+      "title": "既有遠期的今日價值",
+      "summary": "新的公平交割價，和舊契約固定價格之間要折現。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "forwards"
+      ],
+      "visual": "derivatives-06",
+      "visualTask": "讀圖「新遠期價差與舊合約現值」：指出兩線為何屬不同日期。 再回答本單元問題：新遠期價差和既有合約今日價值為何不同？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "008-fx-commodity",
+      "group": "forwards",
+      "title": "匯率與商品的口徑轉換",
+      "summary": "報價方向、收入與可交割標的都會改變公式含義。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "forwards"
+      ],
+      "visual": "derivatives-06",
+      "visualTask": "讀圖「新遠期價差與舊合約現值」：指出兩線為何屬不同日期。 再回答本單元問題：外幣利率較高為何可能有遠期折價？"
+    },
+    {
+      "id": "009-mark-to-market",
+      "group": "futures",
+      "title": "期貨逐日結算與遠期的差別",
+      "summary": "付款時點會改變資金需求，也可能改變定價。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "futures"
+      ],
+      "visual": "derivatives-07",
+      "visualTask": "讀圖「逐期結算：終點相同仍要先付款」：追蹤100到90再100的兩筆現金。 再回答本單元問題：終點回到原價，為何仍可能無法持有？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "010-margin",
+      "group": "futures",
+      "title": "初始、維持保證金與未滿足追繳",
+      "summary": "保證金是履約擔保，補款是資金移轉。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "futures"
+      ],
+      "visual": "derivatives-08",
+      "visualTask": "讀圖「假設保證金帳戶與未滿足追繳」：找出有補款但總財富仍下降的原因。 再回答本單元問題：初始10、維持7、虧4、有5現金，補款和損失各是多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "011-basis",
+      "group": "futures",
+      "title": "基差、到期與展期風險",
+      "summary": "同方向變動仍不保證完全抵銷。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "futures"
+      ],
+      "visual": "derivatives-09",
+      "visualTask": "讀圖「基差殘差與交叉避險」：比較現貨、空期貨及合併變動。 再回答本單元問題：基差由負2變負1，一對一空頭避險的合併價格損益呢？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "012-minimum-variance",
+      "group": "futures",
+      "title": "最小變異避險比率與口數",
+      "summary": "統計比率需要轉成可交易的契約規模。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "futures"
+      ],
+      "visual": "derivatives-09",
+      "visualTask": "讀圖「基差殘差與交叉避險」：比較現貨、空期貨及合併變動。 再回答本單元問題：期貨樣本變異為零能得到可靠比率嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "013-call-put",
+      "group": "options",
+      "title": "買權與賣權的到期付款",
+      "summary": "把價內、價平、價外連到真正的收付。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "options"
+      ],
+      "visual": "derivatives-10",
+      "visualTask": "讀圖「買權與賣權的到期付款」：沿履約價100找出兩個折點。 再回答本單元問題：價內買權一定獲利嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "014-option-profit",
+      "group": "options",
+      "title": "權利金、付款與損益平衡",
+      "summary": "淨損益需要共同日期的全部現金。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "options"
+      ],
+      "visual": "derivatives-11",
+      "visualTask": "讀圖「付款不等於淨利：權利金要計息」：找出淨利線跨過零的位置。 再回答本單元問題：權利金10、一年3%，終價110能損益平衡嗎？"
+    },
+    {
+      "id": "015-bounds",
+      "group": "options",
+      "title": "歐式價格的上下界",
+      "summary": "先檢查是否可能，再討論哪個模型合適。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "options"
+      ],
+      "visual": "derivatives-12",
+      "visualTask": "讀圖「歐式價格界限與平價差額」：確認BSM曲線位於界限內。 再回答本單元問題：上述條件下買權報1，應先做什麼？"
+    },
+    {
+      "id": "016-parity",
+      "group": "options",
+      "title": "買賣權平價與合成部位",
+      "summary": "同終點付款的組合應有一致今日成本。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "options"
+      ],
+      "visual": "derivatives-12",
+      "visualTask": "讀圖「歐式價格界限與平價差額」：確認BSM曲線位於界限內。 再回答本單元問題：買權減賣權是否等於今日現價減未折現履約價？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "017-protective-put",
+      "group": "strategies",
+      "title": "保護性賣權與到期地板",
+      "summary": "保住到期價值需要付出權利金。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "strategies"
+      ],
+      "visual": "derivatives-13",
+      "visualTask": "讀圖「保護性賣權的到期地板」：指出地板和初始投入的差別。 再回答本單元問題：到期地板100為何不等於投資保本？"
+    },
+    {
+      "id": "018-covered-call",
+      "group": "strategies",
+      "title": "備兌買權的上檔與下檔",
+      "summary": "權利金收入換來賣出上漲空間的義務。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "strategies"
+      ],
+      "visual": "derivatives-14",
+      "visualTask": "讀圖「備兌買權限制上檔，沒有下檔地板」：比較下跌區兩條線的斜率。 再回答本單元問題：備兌買權能像保護性賣權一樣建立地板嗎？"
+    },
+    {
+      "id": "019-spreads",
+      "group": "strategies",
+      "title": "垂直價差、蝶式與領口",
+      "summary": "把每一腿加起來，再談最大損益。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "strategies"
+      ],
+      "visual": "derivatives-15",
+      "visualTask": "讀圖「垂直價差與跨式的付款輪廓」：先列各腿，再辨識上界與折點。 再回答本單元問題：垂直價差付款上限10，是否代表淨利上限10？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "020-volatility-strategies",
+      "group": "strategies",
+      "title": "跨式、勒式與波動交易",
+      "summary": "方向接近中性仍可能有強烈時間與波動風險。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "strategies"
+      ],
+      "visual": "derivatives-15",
+      "visualTask": "讀圖「垂直價差與跨式的付款輪廓」：先列各腿，再辨識上界與折點。 再回答本單元問題：看對有大波動，跨式為何還可能虧？"
+    },
+    {
+      "id": "021-replication",
+      "group": "trees",
+      "title": "一期間複製：股票與現金如何合成買權",
+      "summary": "先逐狀態配付款，再計算今天成本。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "trees"
+      ],
+      "visual": "derivatives-16",
+      "visualTask": "讀圖「兩狀態複製樹」：逐一核對股票與借款能否支付買權。 再回答本單元問題：例子中的10是預期報酬折現出來的嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "022-risk-neutral",
+      "group": "trees",
+      "title": "風險中性機率與無套利條件",
+      "summary": "定價權重不是股價上漲的預測機率。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "trees"
+      ],
+      "visual": "derivatives-17",
+      "visualTask": "讀圖「定價權重與實體預測分開」：說明為何不以實體0.7改寫複製價。 再回答本單元問題：算出風險中性上機率1.2應怎麼辦？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "023-binomial-tree",
+      "group": "trees",
+      "title": "CRR多期樹與向後推算",
+      "summary": "終點付款倒推，並觀察網格收斂。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "trees"
+      ],
+      "visual": "derivatives-18",
+      "visualTask": "讀圖「CRR網格與解析基準」：比較偶奇步誤差，不只看單一點。 再回答本單元問題：200步一定比100步在每個履約價都更準嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "024-american",
+      "group": "trees",
+      "title": "美式提前履約與延續價值",
+      "summary": "每一個可履約節點都要比較兩個選擇。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "trees"
+      ],
+      "visual": "derivatives-18",
+      "visualTask": "讀圖「CRR網格與解析基準」：比較偶奇步誤差，不只看單一點。 再回答本單元問題：為何美式賣權可能比歐式貴？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "025-bsm-assumptions",
+      "group": "bsm",
+      "title": "BSM的市場與價格假設",
+      "summary": "解析公式是條件模型，不是自然法則。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "bsm"
+      ],
+      "visual": "derivatives-19",
+      "visualTask": "讀圖「定價與預測使用不同測度」：沿各支路說出問題與分布。 再回答本單元問題：BSM不用實體漂移是否代表預期報酬不重要？"
+    },
+    {
+      "id": "026-bsm-price",
+      "group": "bsm",
+      "title": "歐式買權與賣權的解析公式",
+      "summary": "定義每個符號，並把價格和機率區分。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "bsm"
+      ],
+      "visual": "derivatives-20",
+      "visualTask": "讀圖「BSM歐式今日價格」：比較現價變動下買權與賣權。 再回答本單元問題：20%波動在程式輸入應寫20還是0.2？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "027-inputs",
+      "group": "bsm",
+      "title": "估值輸入、年化與可用資訊",
+      "summary": "漂亮公式不能修補錯誤的資料時點。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "bsm"
+      ],
+      "visual": "derivatives-21",
+      "visualTask": "讀圖「輸入年化與退化邊界」：找出可用價格但普通Greeks不提供的情況。 再回答本單元問題：為何歷史波動不能直接等於隱含波動？"
+    },
+    {
+      "id": "028-degeneracy",
+      "group": "bsm",
+      "title": "到期、零波動與數值邊界",
+      "summary": "價格有極限，不代表所有敏感度也有普通值。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "bsm"
+      ],
+      "visual": "derivatives-21",
+      "visualTask": "讀圖「輸入年化與退化邊界」：找出可用價格但普通Greeks不提供的情況。 再回答本單元問題：零波動買權一定沒價值嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "029-delta",
+      "group": "greeks",
+      "title": "Delta：局部方向風險與部位數量",
+      "summary": "導數單位是每一單位標的價格的價值變化。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "greeks"
+      ],
+      "visual": "derivatives-22",
+      "visualTask": "讀圖「Delta是當前斜率」：比較買權與賣權的方向。 再回答本單元問題：空頭買權Delta負0.6，用什麼方向的現貨局部避險？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "030-gamma",
+      "group": "greeks",
+      "title": "Gamma：斜率會如何改變",
+      "summary": "二階項解釋大幅價格變動的近似殘差。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "greeks"
+      ],
+      "visual": "derivatives-23",
+      "visualTask": "讀圖「Gamma讓Delta隨現價改變」：找出曲率最集中的價位。 再回答本單元問題：Gamma乘上價格變動平方時，為何有一半？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "031-vega",
+      "group": "greeks",
+      "title": "Vega：原始導數與一個百分點",
+      "summary": "波動率20%到21%是增加0.01。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "greeks"
+      ],
+      "visual": "derivatives-24",
+      "visualTask": "讀圖「Vega的百分點單位」：比較原始導數與每百分點值。 再回答本單元問題：Vega原始值40，波動提高2個百分點，一階變多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "032-theta-rho",
+      "group": "greeks",
+      "title": "Theta、Rho與多因素近似",
+      "summary": "時間流逝與剩餘時間增加的符號相反。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "greeks"
+      ],
+      "visual": "derivatives-24",
+      "visualTask": "讀圖「Vega的百分點單位」：比較原始導數與每百分點值。 再回答本單元問題：剩餘期限減一天，應如何使用年Theta？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "033-implied-vol",
+      "group": "volatility",
+      "title": "隱含波動率與二分搜尋",
+      "summary": "先驗證價格範圍，再反解模型參數。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "volatility"
+      ],
+      "visual": "derivatives-25",
+      "visualTask": "讀圖「價格反解IV：單調但有範圍」：先查目標價格有沒有被區間包住。 再回答本單元問題：有效價格但IV超過工具300%上限，是否一定套利？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "034-smile",
+      "group": "volatility",
+      "title": "波動微笑、偏斜與期限曲面",
+      "summary": "一個波動率不能同時描述整張市場報價。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "volatility"
+      ],
+      "visual": "derivatives-26",
+      "visualTask": "讀圖「原創波動偏斜與期限座標」：指出曲線是合成示意而非行情。 再回答本單元問題：兩年IV低於一年，總隱含變異也一定較低嗎？"
+    },
+    {
+      "id": "035-vol-risk",
+      "group": "volatility",
+      "title": "隱含與實現波動、Gamma與Theta",
+      "summary": "波動交易的結果需要整條價格與調倉路徑。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "volatility"
+      ],
+      "visual": "derivatives-27",
+      "visualTask": "讀圖「低Vega放大反解不確定性」：比較同樣0.2價格誤差的IV影響。 再回答本單元問題：實現波動高於模型波動，買方一定賺嗎？"
+    },
+    {
+      "id": "036-calibration",
+      "group": "volatility",
+      "title": "報價清理、校準與估計不確定性",
+      "summary": "匹配一個中間價，不代表模型已獲市場認證。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "volatility"
+      ],
+      "visual": "derivatives-27",
+      "visualTask": "讀圖「低Vega放大反解不確定性」：比較同樣0.2價格誤差的IV影響。 再回答本單元問題：為何深價外近到期IV常不穩定？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "037-self-financing",
+      "group": "hedging",
+      "title": "自籌資金的避險帳簿",
+      "summary": "買入股票需要現金，負現金代表明示借款。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "hedging"
+      ],
+      "visual": "derivatives-28",
+      "visualTask": "讀圖「初始避險現金不是權利金本身」：核對股票成本超過權利金的差額。 再回答本單元問題：收了9.4權利金，為何避險帳戶還會借50以上？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "038-discrete-hedge",
+      "group": "hedging",
+      "title": "離散調倉的逐期現金與損益",
+      "summary": "用帳簿恆等式抓出漏算利息或重複費用。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "hedging"
+      ],
+      "visual": "derivatives-29",
+      "visualTask": "讀圖「離散自籌帳簿的時序」：找出利息與持股價格損益的發生順序。 再回答本單元問題：為何股票價變乘期初持股，不乘調倉後持股？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "039-jumps-costs",
+      "group": "hedging",
+      "title": "跳空、成本與離散避險誤差",
+      "summary": "連續模型的複製結論不能直接搬到實際成交。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "hedging"
+      ],
+      "visual": "derivatives-30",
+      "visualTask": "讀圖「同路徑下的調倉與成本」：比較定期避險有費與零費淨值。 再回答本單元問題：調倉越頻繁一定越好嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "040-hedging-policy",
+      "group": "hedging",
+      "title": "事前固定避險政策與公平比較",
+      "summary": "把目標、資訊與調整時點先寫好。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "hedging"
+      ],
+      "visual": "derivatives-30",
+      "visualTask": "讀圖「同路徑下的調倉與成本」：比較定期避險有費與零費淨值。 再回答本單元問題：如何用測試抓出偷看未來？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "041-swap-legs",
+      "group": "swaps",
+      "title": "利率交換的固定腿與浮動腿",
+      "summary": "交換的是付款規則，不一定交換名目本金。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "swaps"
+      ],
+      "visual": "derivatives-31",
+      "visualTask": "讀圖「交換兩腿的一期付款」：按收固定方向判斷符號。 再回答本單元問題：收固定4%、付已重設5%，半年100名目要收還是付？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "042-swap-value",
+      "group": "swaps",
+      "title": "交換估值、平價率與多曲線",
+      "summary": "預測現金與折現現金可以使用不同曲線。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "swaps"
+      ],
+      "visual": "derivatives-32",
+      "visualTask": "讀圖「既有交換的遠期率敏感度」：固定率不動，觀察價值轉正或負。 再回答本單元問題：固定率等於加權平價率時，初始基準價值為何？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "043-rate-options",
+      "group": "swaps",
+      "title": "Cap、floor與swaption的權利結構",
+      "summary": "先辨識參考利率與行使後取得什麼。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "swaps"
+      ],
+      "visual": "derivatives-33",
+      "visualTask": "讀圖「Caplet付款和跨幣別估值分工」：先定位付款時點，後選定價模型。 再回答本單元問題：Caplet到期付款式能取代今日定價嗎？"
+    },
+    {
+      "id": "044-cross-currency",
+      "group": "swaps",
+      "title": "跨幣別交換、匯率與結算風險",
+      "summary": "兩種幣別的現金不能未換算就相加。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "swaps"
+      ],
+      "visual": "derivatives-33",
+      "visualTask": "讀圖「Caplet付款和跨幣別估值分工」：先定位付款時點，後選定價模型。 再回答本單元問題：外幣腿現值30可以直接從本幣1000扣30嗎？"
+    },
+    {
+      "id": "045-measures",
+      "group": "methods",
+      "title": "實體機率與風險中性機率的分工",
+      "summary": "用定價分布估未來實際損失，可能回答錯問題。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "methods"
+      ],
+      "visual": "derivatives-34",
+      "visualTask": "讀圖「實體、定價與壓力三種問題」：給每一欄配一個可以回答的問題。 再回答本單元問題：四條合成路徑可以用來宣稱策略勝率75%嗎？"
+    },
+    {
+      "id": "046-pde",
+      "group": "methods",
+      "title": "BSM偏微分方程與複製直覺",
+      "summary": "消去擴散項後，融資項仍必須存在。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "methods"
+      ],
+      "visual": "derivatives-35",
+      "visualTask": "讀圖「PDE保留融資與曲率項」：說明每一項和帳簿的關係。 再回答本單元問題：PDE裡Theta用每日還是每年？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "047-monte-carlo",
+      "group": "methods",
+      "title": "Monte Carlo、反向配對與標準誤",
+      "summary": "抽樣近似的誤差要和模型誤差分開。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "methods"
+      ],
+      "visual": "derivatives-36",
+      "visualTask": "讀圖「反向配對模擬與獨立誤差單位」：辨識4000對和8000獨立樣本的差別。 再回答本單元問題：4000對反向樣本應用4000還是8000算獨立樣本標準誤？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "048-model-validation",
+      "group": "methods",
+      "title": "模型驗證：界限、恆等式與獨立算法",
+      "summary": "通過一組預期答案不足以建立可信度。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "methods"
+      ],
+      "visual": "derivatives-36",
+      "visualTask": "讀圖「反向配對模擬與獨立誤差單位」：辨識4000對和8000獨立樣本的差別。 再回答本單元問題：兩套程式結果一樣是否就證明模型正確？"
+    },
+    {
+      "id": "049-losses",
+      "group": "market-risk",
+      "title": "損失、損益與風險期間",
+      "summary": "先約定正號代表損失，再談尾端。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "market-risk"
+      ],
+      "visual": "derivatives-37",
+      "visualTask": "讀圖「損益反號才是正損失」：確認收現金不會被當成損失。 再回答本單元問題：全部情境獲利時，負的ES代表程式錯嗎？"
+    },
+    {
+      "id": "050-var",
+      "group": "market-risk",
+      "title": "VaR：分位數並非最大損失",
+      "summary": "說清信心水準、期間與分布來源。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "market-risk"
+      ],
+      "visual": "derivatives-38",
+      "visualTask": "讀圖「左分位數VaR與尾端最差值」：找出75%水準的首次累積跨越點。 再回答本單元問題：75% VaR為10是否表示損失不會超過10？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "051-es",
+      "group": "market-risk",
+      "title": "Expected Shortfall與離散邊界質量",
+      "summary": "平均最差尾端的指定機率，不把重複門檻全塞進去。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "market-risk"
+      ],
+      "visual": "derivatives-39",
+      "visualTask": "讀圖「離散ES只取足尾端質量」：解釋為何不是10與40直接平均。 再回答本單元問題：最差25%中有20%損40，另5%損10，ES是多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "052-parametric",
+      "group": "market-risk",
+      "title": "常態VaR、ES與線性曝險",
+      "summary": "常態假設在哪裡成立，要明白寫出來。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "market-risk"
+      ],
+      "visual": "derivatives-39",
+      "visualTask": "讀圖「離散ES只取足尾端質量」：解釋為何不是10與40直接平均。 再回答本單元問題：95%常態ES20.6可否當成最壞會損20.6？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "053-aggregation",
+      "group": "portfolio",
+      "title": "組合聚合、共變異與完整重估",
+      "summary": "逐腿風險不能隨便相加當組合風險。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "portfolio"
+      ],
+      "visual": "derivatives-40",
+      "visualTask": "讀圖「相關性改變分散效果」：比較相關0與1，並保持相同單位。 再回答本單元問題：可以把兩腿各自的VaR直接相加宣稱組合VaR嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "054-backtesting",
+      "group": "portfolio",
+      "title": "VaR回測、例外與資料分離",
+      "summary": "回測應使用當時可得的風險預測。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "portfolio"
+      ],
+      "visual": "derivatives-41",
+      "visualTask": "讀圖「回測資訊必須先於實際損失」：沿時序找出不得覆寫的預測。 再回答本單元問題：實際損失剛好等於VaR，本課算例外嗎？"
+    },
+    {
+      "id": "055-stress",
+      "group": "portfolio",
+      "title": "聯合壓力與反向壓力測試",
+      "summary": "嚴重而有機制的故事，比任意放大單一數字更有用。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "portfolio"
+      ],
+      "visual": "derivatives-42",
+      "visualTask": "讀圖「價格與波動聯合壓力的完整重估」：比較完整估價與局部Taylor近似。 再回答本單元問題：壓力情境是否一定要有機率？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "056-liquidity",
+      "group": "portfolio",
+      "title": "市場流動性與資金流動性",
+      "summary": "能估出價格，不代表能按該價平倉或付出現金。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "portfolio"
+      ],
+      "visual": "derivatives-42",
+      "visualTask": "讀圖「價格與波動聯合壓力的完整重估」：比較完整估價與局部Taylor近似。 再回答本單元問題：明天有10入帳，能直接填今天7的缺口嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "057-exposure",
+      "group": "counterparty",
+      "title": "交易對手曝險與未來替代成本",
+      "summary": "名目本金、當前市值與信用曝險是三件事。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "counterparty"
+      ],
+      "visual": "derivatives-43",
+      "visualTask": "讀圖「市值、擔保與正曝險」：比較負市值與正曝險的差別。 再回答本單元問題：新交換初始價值零，為何仍需信用限額？"
+    },
+    {
+      "id": "058-netting",
+      "group": "counterparty",
+      "title": "淨額結算、集合與法律可執行性",
+      "summary": "數學相加不會自動產生法律抵銷權。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "counterparty"
+      ],
+      "visual": "derivatives-44",
+      "visualTask": "讀圖「只有合格集合才可淨額」：判斷負7在哪些條件下可抵正10。 再回答本單元問題：同品牌兩家公司部位正10與負7，能直接算曝險3嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "059-cva",
+      "group": "counterparty",
+      "title": "簡化CVA：信用損失的定價調整",
+      "summary": "增量違約機率不能重複當累積機率相加。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "counterparty"
+      ],
+      "visual": "derivatives-45",
+      "visualTask": "讀圖「簡化CVA與集中結算的邊界」：指出獨立假設和缺漏的聯動。 再回答本單元問題：兩期累積PD為1%、3%，求和應用哪些增量？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "060-clearing",
+      "group": "counterparty",
+      "title": "集中結算、擔保與風險轉移",
+      "summary": "中央交易對手改變風險結構，並未消除所有風險。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "counterparty"
+      ],
+      "visual": "derivatives-45",
+      "visualTask": "讀圖「簡化CVA與集中結算的邊界」：指出獨立假設和缺漏的聯動。 再回答本單元問題：集中結算後為何還需要資金壓力測試？"
+    },
+    {
+      "id": "061-collateral",
+      "group": "funding",
+      "title": "擔保品、折減與可動用價值",
+      "summary": "資產市值不等於今天可交付的擔保價值。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "funding"
+      ],
+      "visual": "derivatives-46",
+      "visualTask": "讀圖「價格跌、折減升的雙重擔保壓力」：先用市值再用適用折減算可用值。 再回答本單元問題：市值100、折減10%，能覆蓋95追繳嗎？"
+    },
+    {
+      "id": "062-margin-liquidity",
+      "group": "funding",
+      "title": "保證金現金階梯與資金缺口",
+      "summary": "把要求、支付與未支付逐時列清楚。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "funding"
+      ],
+      "visual": "derivatives-47",
+      "visualTask": "讀圖「要求、實付與未付必須分欄」：不要把未滿足7藏到自動借款。 再回答本單元問題：要求12、有5，程式應保留哪些欄位？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "063-wrong-way",
+      "group": "funding",
+      "title": "錯向風險與壓力相關",
+      "summary": "最需要對手付款時，對手也可能最脆弱。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "funding"
+      ],
+      "visual": "derivatives-48",
+      "visualTask": "讀圖「錯向風險與多重限額」：沿箭頭說明信用與資金如何同時惡化。 再回答本單元問題：為何獨立CVA可能低估錯向風險？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "064-limits",
+      "group": "funding",
+      "title": "限額、停止規則與例外管理",
+      "summary": "風險數字要能連到有責任人的行動。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "funding"
+      ],
+      "visual": "derivatives-48",
+      "visualTask": "讀圖「錯向風險與多重限額」：沿箭頭說明信用與資金如何同時惡化。 再回答本單元問題：Delta零而Vega使用率120%，能說整體風險已合格嗎？"
+    },
+    {
+      "id": "065-bench-inputs",
+      "group": "case",
+      "title": "HedgeBench的輸入與可比較性",
+      "summary": "這是機制案例，不是歷史市場回測。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "case"
+      ],
+      "visual": "derivatives-49",
+      "visualTask": "讀圖「HedgeBench四條原創價格路徑」：找出跳躍與震盪發生時點。 再回答本單元問題：24案能估計哪個策略明年勝率較高嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "066-ledger",
+      "group": "case",
+      "title": "逐筆核帳與到期清償",
+      "summary": "最後的現金，必須來自完整而守恆的過程。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "case"
+      ],
+      "visual": "derivatives-50",
+      "visualTask": "讀圖「帳簿每筆都要守恆」：選一點把資產與義務重新相減。 再回答本單元問題：到期已扣付款，還能再把選擇權負債留在淨值嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "067-results",
+      "group": "case",
+      "title": "比較損益、交易成本與融資需求",
+      "summary": "最佳終點結果不一定是最能承受的策略。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "case"
+      ],
+      "visual": "derivatives-51",
+      "visualTask": "讀圖「同路徑三政策的結果不會一致」：同時查看費用與最大借款，而非只排終值。 再回答本單元問題：有費與零費損益差為何可能不等於總費？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "068-reproduce",
+      "group": "case",
+      "title": "從乾淨下載包重跑與核對雜湊",
+      "summary": "驗證教材應包含程式、環境與原始結果。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "case"
+      ],
+      "visual": "derivatives-51",
+      "visualTask": "讀圖「同路徑三政策的結果不會一致」：同時查看費用與最大借款，而非只排終值。 再回答本單元問題：輸出雜湊相同，能證明沒有金融模型風險嗎？"
+    },
+    {
+      "id": "069-corporate",
+      "group": "applications",
+      "title": "企業匯率、原料與利率避險",
+      "summary": "目標是控制營運不確定性，不是讓工具單獨賺錢。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "applications"
+      ],
+      "visual": "derivatives-52",
+      "visualTask": "讀圖「企業先自然抵銷再建立工具」：找出哪部分已被營運付款抵銷。 再回答本單元問題：為何應先做自然抵銷再選工具？"
+    },
+    {
+      "id": "070-portfolio-insurance",
+      "group": "applications",
+      "title": "投資組合保護與動態保險",
+      "summary": "真正的權利與交易規則，是不同形式的保護。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "applications"
+      ],
+      "visual": "derivatives-53",
+      "visualTask": "讀圖「動態保險的跳躍反例」：說明為何規則地板不是付款承諾。 再回答本單元問題：CPPI寫了地板90，為何仍可能跌到88？"
+    },
+    {
+      "id": "071-hedge-accounting",
+      "group": "applications",
+      "title": "經濟避險與避險會計",
+      "summary": "會計指定需要文件與條件，並非工具名稱自動決定。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "applications"
+      ],
+      "visual": "derivatives-54",
+      "visualTask": "讀圖「經濟避險、會計與作業分工」：指出哪一欄不能由公式自動核准。 再回答本單元問題：合併價變接近零，是否自動取得避險會計資格？"
+    },
+    {
+      "id": "072-trade-controls",
+      "group": "applications",
+      "title": "成交、確認、結算與作業風險",
+      "summary": "模型之外，錯口數與錯付款也能造成重大損失。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "applications"
+      ],
+      "visual": "derivatives-54",
+      "visualTask": "讀圖「經濟避險、會計與作業分工」：指出哪一欄不能由公式自動核准。 再回答本單元問題：公式測試全過，為何仍需獨立部位對帳？"
+    },
+    {
+      "id": "073-risk-appetite",
+      "group": "governance",
+      "title": "風險胃納、承受能力與責任",
+      "summary": "風險願意承擔多少，需受實際資金能力限制。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "governance"
+      ],
+      "visual": "derivatives-55",
+      "visualTask": "讀圖「資金能力要通過每個指定壓力」：比較平均需求與最差缺口。 再回答本單元問題：平均需求低於可用現金，為何還會不合政策？"
+    },
+    {
+      "id": "074-independent-validation",
+      "group": "governance",
+      "title": "獨立模型驗證與變更管理",
+      "summary": "作者自測、獨立檢查和核准用途分開。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "governance"
+      ],
+      "visual": "derivatives-56",
+      "visualTask": "讀圖「獨立驗證與模型變更的責任」：追蹤誰撰寫、誰檢查、誰核准用途。 再回答本單元問題：只改曲線來源、不改函數，需要模型變更評估嗎？"
+    },
+    {
+      "id": "075-model-risk",
+      "group": "governance",
+      "title": "模型風險與不可辨識的差異",
+      "summary": "同樣匹配今天價格，未來風險仍可能不同。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "governance"
+      ],
+      "visual": "derivatives-57",
+      "visualTask": "讀圖「模型差距與事故流程」：區分數值差異、真價與對帳差額。 再回答本單元問題：BSM與CRR一致是否消除了跳躍模型風險？"
+    },
+    {
+      "id": "076-incident",
+      "group": "governance",
+      "title": "異常報價、模型失效與事故應變",
+      "summary": "先控制新風險，再保存證據與恢復流程。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "governance"
+      ],
+      "visual": "derivatives-57",
+      "visualTask": "讀圖「模型差距與事故流程」：區分數值差異、真價與對帳差額。 再回答本單元問題：對帳差8能直接當成實際虧損嗎？"
+    },
+    {
+      "id": "077-policy",
+      "group": "synthesis",
+      "title": "可檢查的衍生商品風險備忘錄",
+      "summary": "讓讀者能從資料重建決策，而不只接受結論。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "synthesis"
+      ],
+      "visual": "derivatives-58",
+      "visualTask": "讀圖「決策備忘錄的五個必要問題」：檢查缺哪一項會使建議無法執行。 再回答本單元問題：備忘錄最容易被忽略但會阻止交易的是什麼？"
+    },
+    {
+      "id": "078-final-project",
+      "group": "synthesis",
+      "title": "整合專題：從曝險到可重跑審查",
+      "summary": "用完整帳目與反例說明自己的方案。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "synthesis"
+      ],
+      "visual": "derivatives-59",
+      "visualTask": "讀圖「專題以相同條件比較方案」：說出為何不能各選最有利路徑。 再回答本單元問題：專題只展示最終獲利圖夠嗎？"
+    },
+    {
+      "id": "079-cross-course",
+      "group": "synthesis",
+      "title": "跨課閱讀與本課邊界",
+      "summary": "相關課程提供不同視角，本課主線仍完整。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "synthesis"
+      ],
+      "visual": "derivatives-60",
+      "visualTask": "讀圖「跨課閱讀與證據的層次」：分清理論、實作、DOM與實際版面。 再回答本單元問題：課內進階內容與跨課閱讀如何區分？"
+    },
+    {
+      "id": "080-sources",
+      "group": "synthesis",
+      "title": "正式來源、版本與證據索引",
+      "summary": "查核日期不等於指南出版日期。",
+      "tags": [
+        "衍生商品",
+        "金融風險",
+        "synthesis"
+      ],
+      "visual": "derivatives-60",
+      "visualTask": "讀圖「跨課閱讀與證據的層次」：分清理論、實作、DOM與實際版面。 再回答本單元問題：為何2026查核頁可以引用2024文件？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "derivatives-01",
+      "title": "先有曝險，再有工具",
+      "file": "assets/figures/01.svg",
+      "alt": "先有曝險，再有工具；三步驟是分析順序，沒有消除所有風險。",
+      "caption": "三步驟是分析順序，沒有消除所有風險。",
+      "readingTask": "沿箭頭找出工具改變哪一筆現金。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-02",
+      "title": "同一方向，不同權利義務",
+      "file": "assets/figures/02.svg",
+      "alt": "同一方向，不同權利義務；原創條款：履約或交割價100，乘數1，未含權利金。",
+      "caption": "原創條款：履約或交割價100，乘數1，未含權利金。",
+      "readingTask": "比較終價低於100時兩條線。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-03",
+      "title": "名目、權利金與保證金不是一件事",
+      "file": "assets/figures/03.svg",
+      "alt": "名目、權利金與保證金不是一件事；不可用初始現金取代所有情境的損失上限。",
+      "caption": "不可用初始現金取代所有情境的損失上限。",
+      "readingTask": "說出每欄所衡量的東西。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-04",
+      "title": "現貨與空頭遠期的合併售價",
+      "file": "assets/figures/04.svg",
+      "alt": "現貨與空頭遠期的合併售價；同量、同標的、同日期、交割100，無成本或違約。",
+      "caption": "同量、同標的、同日期、交割100，無成本或違約。",
+      "readingTask": "確認工具賺與現貨跌是否同時發生。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-05",
+      "title": "持有成本與新遠期價",
+      "file": "assets/figures/05.svg",
+      "alt": "持有成本與新遠期價；現價100、連續收益，為條件價格關係，非價格預測。",
+      "caption": "現價100、連續收益，為條件價格關係，非價格預測。",
+      "readingTask": "比較固定收益率下資金率如何改變遠期。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-06",
+      "title": "新遠期價差與舊合約現值",
+      "file": "assets/figures/06.svg",
+      "alt": "新遠期價差與舊合約現值；交割100、剩一年、3%連續率、無收益；今日值有折現。",
+      "caption": "交割100、剩一年、3%連續率、無收益；今日值有折現。",
+      "readingTask": "指出兩線為何屬不同日期。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-07",
+      "title": "逐期結算：終點相同仍要先付款",
+      "file": "assets/figures/07.svg",
+      "alt": "逐期結算：終點相同仍要先付款；乘數1、價100→90→100；先付10再收10。",
+      "caption": "乘數1、價100→90→100；先付10再收10。",
+      "readingTask": "追蹤100到90再100的兩筆現金。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-08",
+      "title": "假設保證金帳戶與未滿足追繳",
+      "file": "assets/figures/08.svg",
+      "alt": "假設保證金帳戶與未滿足追繳；初始10、維持7全為假設；補款移轉不是第二筆損失。",
+      "caption": "初始10、維持7全為假設；補款移轉不是第二筆損失。",
+      "readingTask": "找出有補款但總財富仍下降的原因。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-09",
+      "title": "基差殘差與交叉避險",
+      "file": "assets/figures/09.svg",
+      "alt": "基差殘差與交叉避險；現貨100→90、期貨102→91；基差由負2變負1。",
+      "caption": "現貨100→90、期貨102→91；基差由負2變負1。",
+      "readingTask": "比較現貨、空期貨及合併變動。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-10",
+      "title": "買權與賣權的到期付款",
+      "file": "assets/figures/10.svg",
+      "alt": "買權與賣權的到期付款；只畫到期付款，未扣權利金、費用或利息。",
+      "caption": "只畫到期付款，未扣權利金、費用或利息。",
+      "readingTask": "沿履約價100找出兩個折點。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-11",
+      "title": "付款不等於淨利：權利金要計息",
+      "file": "assets/figures/11.svg",
+      "alt": "付款不等於淨利：權利金要計息；履約100、初始權利金10、一年3%；損益平衡約110.3045。",
+      "caption": "履約100、初始權利金10、一年3%；損益平衡約110.3045。",
+      "readingTask": "找出淨利線跨過零的位置。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-12",
+      "title": "歐式價格界限與平價差額",
+      "file": "assets/figures/12.svg",
+      "alt": "歐式價格界限與平價差額；履約100、一年3%、波動20%、無收益；同條款才可比較。",
+      "caption": "履約100、一年3%、波動20%、無收益；同條款才可比較。",
+      "readingTask": "確認BSM曲線位於界限內。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-13",
+      "title": "保護性賣權的到期地板",
+      "file": "assets/figures/13.svg",
+      "alt": "保護性賣權的到期地板；履約地板100；尚未扣資產、賣權成本與融資。",
+      "caption": "履約地板100；尚未扣資產、賣權成本與融資。",
+      "readingTask": "指出地板和初始投入的差別。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-14",
+      "title": "備兌買權限制上檔，沒有下檔地板",
+      "file": "assets/figures/14.svg",
+      "alt": "備兌買權限制上檔，沒有下檔地板；標的一單位，空履約110買權；權利金另列，非保本。",
+      "caption": "標的一單位，空履約110買權；權利金另列，非保本。",
+      "readingTask": "比較下跌區兩條線的斜率。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-15",
+      "title": "垂直價差與跨式的付款輪廓",
+      "file": "assets/figures/15.svg",
+      "alt": "垂直價差與跨式的付款輪廓；同到期歐式、每腿一單位；淨利還需扣權利金與資金成本。",
+      "caption": "同到期歐式、每腿一單位；淨利還需扣權利金與資金成本。",
+      "readingTask": "先列各腿，再辨識上界與折點。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-16",
+      "title": "兩狀態複製樹",
+      "file": "assets/figures/16.svg",
+      "alt": "兩狀態複製樹；利率零、履約100；成本10，兩個終點都精確匹配。",
+      "caption": "利率零、履約100；成本10，兩個終點都精確匹配。",
+      "readingTask": "逐一核對股票與借款能否支付買權。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-17",
+      "title": "定價權重與實體預測分開",
+      "file": "assets/figures/17.svg",
+      "alt": "定價權重與實體預測分開；付款20或0；風險中性不是實際上漲機率。",
+      "caption": "付款20或0；風險中性不是實際上漲機率。",
+      "readingTask": "說明為何不以實體0.7改寫複製價。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-18",
+      "title": "CRR網格與解析基準",
+      "file": "assets/figures/18.svg",
+      "alt": "CRR網格與解析基準；現價履約100、一年3%、波動20%；樹為近似，美式需逐節點比較。",
+      "caption": "現價履約100、一年3%、波動20%；樹為近似，美式需逐節點比較。",
+      "readingTask": "比較偶奇步誤差，不只看單一點。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-19",
+      "title": "定價與預測使用不同測度",
+      "file": "assets/figures/19.svg",
+      "alt": "定價與預測使用不同測度；假設與用途先寫清，不把定價漂移當未來預期報酬。",
+      "caption": "假設與用途先寫清，不把定價漂移當未來預期報酬。",
+      "readingTask": "沿各支路說出問題與分布。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-20",
+      "title": "BSM歐式今日價格",
+      "file": "assets/figures/20.svg",
+      "alt": "BSM歐式今日價格；履約100、一年3%、波動20%、收益0；到期前曲線平滑。",
+      "caption": "履約100、一年3%、波動20%、收益0；到期前曲線平滑。",
+      "readingTask": "比較現價變動下買權與賣權。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-21",
+      "title": "輸入年化與退化邊界",
+      "file": "assets/figures/21.svg",
+      "alt": "輸入年化與退化邊界；不以假的零填補未定義項；時間、利率與波動均需相容年化。",
+      "caption": "不以假的零填補未定義項；時間、利率與波動均需相容年化。",
+      "readingTask": "找出可用價格但普通Greeks不提供的情況。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-22",
+      "title": "Delta是當前斜率",
+      "file": "assets/figures/22.svg",
+      "alt": "Delta是當前斜率；履約100、一年3%、波動20%、無收益；空頭取反號。",
+      "caption": "履約100、一年3%、波動20%、無收益；空頭取反號。",
+      "readingTask": "比較買權與賣權的方向。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-23",
+      "title": "Gamma讓Delta隨現價改變",
+      "file": "assets/figures/23.svg",
+      "alt": "Gamma讓Delta隨現價改變；相同BSM買權賣權Gamma一致，短倉反號；不是無成本收益。",
+      "caption": "相同BSM買權賣權Gamma一致，短倉反號；不是無成本收益。",
+      "readingTask": "找出曲率最集中的價位。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-24",
+      "title": "Vega的百分點單位",
+      "file": "assets/figures/24.svg",
+      "alt": "Vega的百分點單位；原始Vega需乘0.01；Theta另分年與日，Rho另分小數與百分點。",
+      "caption": "原始Vega需乘0.01；Theta另分年與日，Rho另分小數與百分點。",
+      "readingTask": "比較原始導數與每百分點值。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-25",
+      "title": "價格反解IV：單調但有範圍",
+      "file": "assets/figures/25.svg",
+      "alt": "價格反解IV：單調但有範圍；現價履約100、一年3%、無收益；到期無唯一IV，超範圍不硬補。",
+      "caption": "現價履約100、一年3%、無收益；到期無唯一IV，超範圍不硬補。",
+      "readingTask": "先查目標價格有沒有被區間包住。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-26",
+      "title": "原創波動偏斜與期限座標",
+      "file": "assets/figures/26.svg",
+      "alt": "原創波動偏斜與期限座標；原創三點：總隱含變異還需乘期限，插值不自動保證無套利。",
+      "caption": "原創三點：總隱含變異還需乘期限，插值不自動保證無套利。",
+      "readingTask": "指出曲線是合成示意而非行情。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-27",
+      "title": "低Vega放大反解不確定性",
+      "file": "assets/figures/27.svg",
+      "alt": "低Vega放大反解不確定性；價格誤差0.2除原始Vega，再轉百分點；並非實際市場估計。",
+      "caption": "價格誤差0.2除原始Vega，再轉百分點；並非實際市場估計。",
+      "readingTask": "比較同樣0.2價格誤差的IV影響。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-28",
+      "title": "初始避險現金不是權利金本身",
+      "file": "assets/figures/28.svg",
+      "alt": "初始避險現金不是權利金本身；寫一單位買權並買Delta股；負現金是明示假設借款。",
+      "caption": "寫一單位買權並買Delta股；負現金是明示假設借款。",
+      "readingTask": "核對股票成本超過權利金的差額。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-29",
+      "title": "離散自籌帳簿的時序",
+      "file": "assets/figures/29.svg",
+      "alt": "離散自籌帳簿的時序；無股利、同借貸率；到期另清股與支付履約款。",
+      "caption": "無股利、同借貸率；到期另清股與支付履約款。",
+      "readingTask": "找出利息與持股價格損益的發生順序。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-30",
+      "title": "同路徑下的調倉與成本",
+      "file": "assets/figures/30.svg",
+      "alt": "同路徑下的調倉與成本；原創震盪路徑；12月觀察，非每日；成本含初始與最終清股。",
+      "caption": "原創震盪路徑；12月觀察，非每日；成本含初始與最終清股。",
+      "readingTask": "比較定期避險有費與零費淨值。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-31",
+      "title": "交換兩腿的一期付款",
+      "file": "assets/figures/31.svg",
+      "alt": "交換兩腿的一期付款；半年年分0.5、利率已確定；不是今天整張交換的價值。",
+      "caption": "半年年分0.5、利率已確定；不是今天整張交換的價值。",
+      "readingTask": "按收固定方向判斷符號。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-32",
+      "title": "既有交換的遠期率敏感度",
+      "file": "assets/figures/32.svg",
+      "alt": "既有交換的遠期率敏感度；兩個年付款，折現0.97與0.94固定；不是完整曲線校準。",
+      "caption": "兩個年付款，折現0.97與0.94固定；不是完整曲線校準。",
+      "readingTask": "固定率不動，觀察價值轉正或負。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-33",
+      "title": "Caplet付款和跨幣別估值分工",
+      "file": "assets/figures/33.svg",
+      "alt": "Caplet付款和跨幣別估值分工；100名目、半年、履約4%；利率可負，本圖不提供今日選擇權價。",
+      "caption": "100名目、半年、履約4%；利率可負，本圖不提供今日選擇權價。",
+      "readingTask": "先定位付款時點，後選定價模型。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-34",
+      "title": "實體、定價與壓力三種問題",
+      "file": "assets/figures/34.svg",
+      "alt": "實體、定價與壓力三種問題；不同用途不能因共用隨機數或模型名稱就混在一起。",
+      "caption": "不同用途不能因共用隨機數或模型名稱就混在一起。",
+      "readingTask": "給每一欄配一個可以回答的問題。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-35",
+      "title": "PDE保留融資與曲率項",
+      "file": "assets/figures/35.svg",
+      "alt": "PDE保留融資與曲率項；在BSM連續擴散條件下，前三項合計等於資金成本。",
+      "caption": "在BSM連續擴散條件下，前三項合計等於資金成本。",
+      "readingTask": "說明每一項和帳簿的關係。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-36",
+      "title": "反向配對模擬與獨立誤差單位",
+      "file": "assets/figures/36.svg",
+      "alt": "反向配對模擬與獨立誤差單位；正負亂數同對相關；近似區間僅反映抽樣誤差，不反映模型錯誤。",
+      "caption": "正負亂數同對相關；近似區間僅反映抽樣誤差，不反映模型錯誤。",
+      "readingTask": "辨識4000對和8000獨立樣本的差別。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-37",
+      "title": "損益反號才是正損失",
+      "file": "assets/figures/37.svg",
+      "alt": "損益反號才是正損失；初值100、末值94、收2；未計利息的簡例。",
+      "caption": "初值100、末值94、收2；未計利息的簡例。",
+      "readingTask": "確認收現金不會被當成損失。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-38",
+      "title": "左分位數VaR與尾端最差值",
+      "file": "assets/figures/38.svg",
+      "alt": "左分位數VaR與尾端最差值；五個等權原創損失；VaR不是最大損失。",
+      "caption": "五個等權原創損失；VaR不是最大損失。",
+      "readingTask": "找出75%水準的首次累積跨越點。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-39",
+      "title": "離散ES只取足尾端質量",
+      "file": "assets/figures/39.svg",
+      "alt": "離散ES只取足尾端質量；尾端平均中，損40貢獻32，損10貢獻2；合計34，邊界只取5%機率。",
+      "caption": "尾端平均中，損40貢獻32，損10貢獻2；合計34，邊界只取5%機率。",
+      "readingTask": "解釋為何不是10與40直接平均。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-40",
+      "title": "相關性改變分散效果",
+      "file": "assets/figures/40.svg",
+      "alt": "相關性改變分散效果；兩曝險各10、因子標準差各1；不包含選擇權曲率。",
+      "caption": "兩曝險各10、因子標準差各1；不包含選擇權曲率。",
+      "readingTask": "比較相關0與1，並保持相同單位。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-41",
+      "title": "回測資訊必須先於實際損失",
+      "file": "assets/figures/41.svg",
+      "alt": "回測資訊必須先於實際損失；合成情境不是具有統計代表性的歷史回測。",
+      "caption": "合成情境不是具有統計代表性的歷史回測。",
+      "readingTask": "沿時序找出不得覆寫的預測。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-42",
+      "title": "價格與波動聯合壓力的完整重估",
+      "file": "assets/figures/42.svg",
+      "alt": "價格與波動聯合壓力的完整重估；同時波動20%→30%，無時間推進；不含交叉與更高階的近似有殘差。",
+      "caption": "同時波動20%→30%，無時間推進；不含交叉與更高階的近似有殘差。",
+      "readingTask": "比較完整估價與局部Taylor近似。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-43",
+      "title": "市值、擔保與正曝險",
+      "file": "assets/figures/43.svg",
+      "alt": "市值、擔保與正曝險；擔保8須已確認可有效抵減；未含平倉期間與法律成本。",
+      "caption": "擔保8須已確認可有效抵減；未含平倉期間與法律成本。",
+      "readingTask": "比較負市值與正曝險的差別。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-44",
+      "title": "只有合格集合才可淨額",
+      "file": "assets/figures/44.svg",
+      "alt": "只有合格集合才可淨額；兩契約價10與−7；不同實體或無可執行協議不得任意抵銷。",
+      "caption": "兩契約價10與−7；不同實體或無可執行協議不得任意抵銷。",
+      "readingTask": "判斷負7在哪些條件下可抵正10。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-45",
+      "title": "簡化CVA與集中結算的邊界",
+      "file": "assets/figures/45.svg",
+      "alt": "簡化CVA與集中結算的邊界；不含錯向、資金與其他XVA；集中結算仍有追繳和操作風險。",
+      "caption": "不含錯向、資金與其他XVA；集中結算仍有追繳和操作風險。",
+      "readingTask": "指出獨立假設和缺漏的聯動。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-46",
+      "title": "價格跌、折減升的雙重擔保壓力",
+      "file": "assets/figures/46.svg",
+      "alt": "價格跌、折減升的雙重擔保壓力；原市值100折減10%；壓力市值90折減20%，可用值72。",
+      "caption": "原市值100折減10%；壓力市值90折減20%，可用值72。",
+      "readingTask": "先用市值再用適用折減算可用值。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-47",
+      "title": "要求、實付與未付必須分欄",
+      "file": "assets/figures/47.svg",
+      "alt": "要求、實付與未付必須分欄；可用5、要求12；示範規則不足即平倉，不代表實際券商通用規則。",
+      "caption": "可用5、要求12；示範規則不足即平倉，不代表實際券商通用規則。",
+      "readingTask": "不要把未滿足7藏到自動借款。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-48",
+      "title": "錯向風險與多重限額",
+      "file": "assets/figures/48.svg",
+      "alt": "錯向風險與多重限額；機制示意，未估真實相關；名目、Greeks、對手與現金各有限額。",
+      "caption": "機制示意，未估真實相關；名目、Greeks、對手與現金各有限額。",
+      "readingTask": "沿箭頭說明信用與資金如何同時惡化。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-49",
+      "title": "HedgeBench四條原創價格路徑",
+      "file": "assets/figures/49.svg",
+      "alt": "HedgeBench四條原創價格路徑；每年12次觀察；不是歷史行情、BSM抽樣或具有實際機率的預測。",
+      "caption": "每年12次觀察；不是歷史行情、BSM抽樣或具有實際機率的預測。",
+      "readingTask": "找出跳躍與震盪發生時點。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-50",
+      "title": "帳簿每筆都要守恆",
+      "file": "assets/figures/50.svg",
+      "alt": "帳簿每筆都要守恆；跳躍路徑、定期Delta、費率0.25%；到期清股並付買權，非實際信用額度。",
+      "caption": "跳躍路徑、定期Delta、費率0.25%；到期清股並付買權，非實際信用額度。",
+      "readingTask": "選一點把資產與義務重新相減。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-51",
+      "title": "同路徑三政策的結果不會一致",
+      "file": "assets/figures/51.svg",
+      "alt": "同路徑三政策的結果不會一致；跳躍路徑、費率0.25%，24案例僅支持條件比較，不估勝率。",
+      "caption": "跳躍路徑、費率0.25%，24案例僅支持條件比較，不估勝率。",
+      "readingTask": "同時查看費用與最大借款，而非只排終值。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-52",
+      "title": "企業先自然抵銷再建立工具",
+      "file": "assets/figures/52.svg",
+      "alt": "企業先自然抵銷再建立工具；預計收入有不確定性，工具數量應依事前政策調整。",
+      "caption": "預計收入有不確定性，工具數量應依事前政策調整。",
+      "readingTask": "找出哪部分已被營運付款抵銷。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-53",
+      "title": "動態保險的跳躍反例",
+      "file": "assets/figures/53.svg",
+      "alt": "動態保險的跳躍反例；CPPI乘數3，風險資產30跌40%，未能調倉前組合先到88。",
+      "caption": "CPPI乘數3，風險資產30跌40%，未能調倉前組合先到88。",
+      "readingTask": "說明為何規則地板不是付款承諾。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-54",
+      "title": "經濟避險、會計與作業分工",
+      "file": "assets/figures/54.svg",
+      "alt": "經濟避險、會計與作業分工；數學抵銷不等於取得會計資格；正確定價不取代交易授權。",
+      "caption": "數學抵銷不等於取得會計資格；正確定價不取代交易授權。",
+      "readingTask": "指出哪一欄不能由公式自動核准。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-55",
+      "title": "資金能力要通過每個指定壓力",
+      "file": "assets/figures/55.svg",
+      "alt": "資金能力要通過每個指定壓力；平均需求可低於30，但最差情境仍缺10；不自動新增授信。",
+      "caption": "平均需求可低於30，但最差情境仍缺10；不自動新增授信。",
+      "readingTask": "比較平均需求與最差缺口。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-56",
+      "title": "獨立驗證與模型變更的責任",
+      "file": "assets/figures/56.svg",
+      "alt": "獨立驗證與模型變更的責任；BSM、CRR和模擬一致主要驗證數值，不消除共同模型假設風險。",
+      "caption": "BSM、CRR和模擬一致主要驗證數值，不消除共同模型假設風險。",
+      "readingTask": "追蹤誰撰寫、誰檢查、誰核准用途。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-57",
+      "title": "模型差距與事故流程",
+      "file": "assets/figures/57.svg",
+      "alt": "模型差距與事故流程；差額不是自動等於損失；模型價格區間也不是統計保證。",
+      "caption": "差額不是自動等於損失；模型價格區間也不是統計保證。",
+      "readingTask": "區分數值差異、真價與對帳差額。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-58",
+      "title": "決策備忘錄的五個必要問題",
+      "file": "assets/figures/58.svg",
+      "alt": "決策備忘錄的五個必要問題；計算有解只是開始，還要有可確認的執行條件。",
+      "caption": "計算有解只是開始，還要有可確認的執行條件。",
+      "readingTask": "檢查缺哪一項會使建議無法執行。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-59",
+      "title": "專題以相同條件比較方案",
+      "file": "assets/figures/59.svg",
+      "alt": "專題以相同條件比較方案；情境比較不是歷史績效、因果證據或未來預期收益。",
+      "caption": "情境比較不是歷史績效、因果證據或未來預期收益。",
+      "readingTask": "說出為何不能各選最有利路徑。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    },
+    {
+      "id": "derivatives-60",
+      "title": "跨課閱讀與證據的層次",
+      "file": "assets/figures/60.svg",
+      "alt": "跨課閱讀與證據的層次；其他獨立課程另附連結；未實作進階引擎明示研究方向。",
+      "caption": "其他獨立課程另附連結；未實作進階引擎明示研究方向。",
+      "readingTask": "分清理論、實作、DOM與實際版面。",
+      "source": "本課原創圖解及明示假設下的教學計算；非市場報價、歷史回測或個別投資建議。"
+    }
+  ]
+}

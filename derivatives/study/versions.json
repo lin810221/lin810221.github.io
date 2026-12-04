@@ -1,0 +1,16 @@
+{
+  "checked": "2026-12-04",
+  "contentBaselineDate": "2026-12-04",
+  "python": "3.15.2",
+  "packages": "standard library only",
+  "coreReading": "No programming required",
+  "officialPython": "https://www.python.org/downloads/release/python-3152/",
+  "odd": "OCC landing lists June 2024 ODD as checked; not a fabricated 2026 revision",
+  "mit": "Fall 2024 OCW",
+  "provenance": "Original synthetic examples, no observed prices",
+  "verification": {
+    "calculation": "73 Python tests and 20 entrypoints; actual CPython 3.15.2",
+    "case": "24 results, 288 ledger updates, 10 CSV, 11 raw output hashes",
+    "browser": "DOM and SVG checks are separate from actual desktop/mobile browser layout inspection"
+  }
+}

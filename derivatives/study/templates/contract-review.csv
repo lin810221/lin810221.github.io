@@ -1,0 +1,2 @@
+contract,underlying,side,quantity,multiplier,currency,strike,expiry,exercise_style,settlement,source_time,confirmed
+synthetic-call,synthetic-spot,short,1,1,teaching,100,one-year,European,cash,2026-12-04,example-only

@@ -76,6 +76,8 @@ jobs:
           node tools/test-corporate-reader.mjs
           python tools/rates_reference_vectors.py --output .qa/rates-reference-vectors.json
           node tools/test-rates-reader.mjs
+          python tools/derivative_reference_vectors.py --output .qa/derivative-reference-vectors.json
+          node tools/test-derivative-reader.mjs
           node tools/test-library.mjs
 
       - name: Verify signals formulas, source correspondence and portable audio/data bundles
@@ -101,6 +103,9 @@ jobs:
 
       - name: Verify fixed-income definitions, curve evidence and portable materials
         run: python -m unittest discover -s tools -p test_rates_materials.py -v
+
+      - name: Verify derivative definitions, cash identities and portable materials
+        run: python -m unittest discover -s tools -p test_derivative_materials.py -v
 
       - name: Verify math boundaries, encoding and all-course illustration coverage
         run: python -m unittest discover -s tools -p 'test_site_*.py' -v
@@ -813,8 +818,25 @@ jobs:
       - name: Independently execute synthetic BondBench curve repricing
         run: python fixed-income/examples/bondbench.py --output /tmp/bondbench-ci
 
+  derivatives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up verified stable derivative runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+      - name: Verify pricing, sensitivities, tails and financing ledgers
+        run: python -m unittest discover -s derivatives/examples -p test_derivatives.py -v
+      - name: Independently execute synthetic HedgeBench
+        run: python derivatives/examples/hedgebench.py --output /tmp/hedgebench-ci
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance, accounting, investing, corporate_finance, fixed_income]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance, accounting, investing, corporate_finance, fixed_income, derivatives]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -1,0 +1,13 @@
+sample,alpha,var,es
+mixed,0.75,10,34.0
+mixed,0.8,10,40.0
+mixed,0.95,40,40.0
+mixed,0.99,40,40.0
+all_gains,0.75,-4,-2.4
+all_gains,0.8,-4,-2.0
+all_gains,0.95,-2,-2.0
+all_gains,0.99,-2,-2.0
+jump,0.75,1,80.2
+jump,0.8,1,100.0
+jump,0.95,100,100.0
+jump,0.99,100,100.0

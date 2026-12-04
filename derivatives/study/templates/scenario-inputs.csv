@@ -1,0 +1,2 @@
+scenario,spot_change,vol_change_decimal,rate_change_decimal,funding_available,required_cash,probability_source
+original-stress,-20,0.1,0,5,12,no assigned probability
