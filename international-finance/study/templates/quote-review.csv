@@ -1,0 +1,2 @@
+source,observed_at,published_at,numerator_currency,denominator_currency,bid,ask,size,value_date,fee_currency,fee,reference_or_executable
+synthetic-example,,,D,F,29.95,30.05,100,,,,reference

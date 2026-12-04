@@ -1,0 +1,2 @@
+entity,currency,due_date,confirmed_receipt,forecast_receipt,payment,existing_hedge_sell,confidence,owner,last_updated
+synthetic-exporter,F,,0,100,0,0,unconfirmed,,

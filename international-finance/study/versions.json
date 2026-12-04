@@ -1,0 +1,20 @@
+{
+  "checked": "2026-12-04",
+  "contentBaselineDate": "2026-12-04",
+  "python": "3.15.2",
+  "packages": "standard library only",
+  "coreReading": "No programming required",
+  "officialPython": "https://www.python.org/downloads/release/python-3152/",
+  "standards": {
+    "bpm7": "Released 2025-03-20; national adoption checked separately",
+    "fxGlobalCode": "December 2024; update announcement January 2025",
+    "pvp": "BIS June 2026 analysis of 2025 survey",
+    "ipf": "Official framework plus May 2026 low-income application",
+    "cip": "BIS 2016 mechanism; historical Libor not treated as current benchmark"
+  },
+  "verification": {
+    "calculation": "70 tests; 20 entrypoints; actual CPython 3.15.2",
+    "case": "36 scenarios; 468 monthly rows; 15 funding cases; 10 CSV; 11 raw output hashes",
+    "browser": "DOM and SVG checks are separate from actual desktop/mobile browser layout"
+  }
+}

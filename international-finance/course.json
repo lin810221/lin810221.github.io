@@ -1,0 +1,1762 @@
+{
+  "slug": "international-finance",
+  "title": "國際金融與匯率完整教學",
+  "shortTitle": "國際金融與匯率",
+  "updated": "2026-12-04",
+  "baseline": "正式來源查核・核心閱讀不需程式",
+  "footerLabel": "THE INTERNATIONAL FINANCE FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    "reports",
+    ".runtime"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "study/risk-policy.md",
+    "study/templates/quote-review.csv",
+    "study/templates/exposure-register.csv",
+    "study/templates/liquidity-log.csv",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 50,
+  "searchHint": "搜尋 報價、利率平價、遠期、國際收支與匯率風險…",
+  "groups": [
+    {
+      "id": "map",
+      "number": "01",
+      "title": "跨境資金與報價入門",
+      "description": "角色、方向、價差及交割時點。"
+    },
+    {
+      "id": "conversion",
+      "number": "02",
+      "title": "換匯、交叉匯率與執行",
+      "description": "倒數、幣別消去、三角路徑及成本。"
+    },
+    {
+      "id": "external",
+      "number": "03",
+      "title": "國際收支與對外部位",
+      "description": "居住者、流量、存量及估值。"
+    },
+    {
+      "id": "regimes",
+      "number": "04",
+      "title": "匯率制度與政策取捨",
+      "description": "浮動、固定、干預、三難與準備。"
+    },
+    {
+      "id": "parity",
+      "number": "05",
+      "title": "利率平價與資金成本",
+      "description": "複利、借貸價差、可執行界限與避險報酬。"
+    },
+    {
+      "id": "forwards",
+      "number": "06",
+      "title": "遠期、結算與展期",
+      "description": "點數、舊合約價值、交割方式及滾動。"
+    },
+    {
+      "id": "swaps",
+      "number": "07",
+      "title": "換匯交易與跨幣資金",
+      "description": "兩腿、隱含利率、基差及交叉貨幣交換。"
+    },
+    {
+      "id": "purchasing-power",
+      "number": "08",
+      "title": "購買力與實質匯率",
+      "description": "絕對相對PPP、雙邊實質及有效指數。"
+    },
+    {
+      "id": "expectations",
+      "number": "09",
+      "title": "預期、套利與預測",
+      "description": "UIP、套息、遠期偏誤與樣本外驗證。"
+    },
+    {
+      "id": "exposure",
+      "number": "10",
+      "title": "企業外匯暴險",
+      "description": "交易、換算、經濟與自然避險。"
+    },
+    {
+      "id": "hedging",
+      "number": "11",
+      "title": "避險工具與決策",
+      "description": "遠期、貨幣市場、選擇權及政策。"
+    },
+    {
+      "id": "liquidity",
+      "number": "12",
+      "title": "擔保、融資與交割",
+      "description": "追加擔保、資金線、未付款及PvP。"
+    },
+    {
+      "id": "portfolio",
+      "number": "13",
+      "title": "國際投資與幣別配置",
+      "description": "報酬換算、覆蓋、共變異與歸因。"
+    },
+    {
+      "id": "global",
+      "number": "14",
+      "title": "全球資金與美元體系",
+      "description": "融資鏈、資金流、央行交換與循環。"
+    },
+    {
+      "id": "country-risk",
+      "number": "15",
+      "title": "國家風險與國際危機",
+      "description": "幣別期限錯配、準備、突然停止及傳染。"
+    },
+    {
+      "id": "policy",
+      "number": "16",
+      "title": "政策工具與國際架構",
+      "description": "整合框架、資本流動管理、IMF與治理。"
+    },
+    {
+      "id": "case",
+      "number": "17",
+      "title": "FxBench完整案例",
+      "description": "36個固定策略情境及逐月資金帳。"
+    },
+    {
+      "id": "research",
+      "number": "18",
+      "title": "資料與研究判讀",
+      "description": "參考價、有效指數、統計版本與識別。"
+    },
+    {
+      "id": "practice",
+      "number": "19",
+      "title": "實務工作流與獨立驗證",
+      "description": "預算、模型覆核、壓力及事件應變。"
+    },
+    {
+      "id": "synthesis",
+      "number": "20",
+      "title": "專題、複習與學習延伸",
+      "description": "建立報價到資金的完整判斷鏈。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-purpose",
+      "group": "map",
+      "title": "國際金融在解決什麼問題",
+      "summary": "先把跨境商品、資金、貨幣和風險畫在同一張圖。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "map"
+      ],
+      "visual": "fx-01",
+      "visualTask": "讀圖「國際金融先看四種關係」：說明誰收、誰付、何時及誰承擔。 再回答本單元問題：同幣別、同金額的應收與應付，為何還可能有風險？"
+    },
+    {
+      "id": "002-quote-direction",
+      "group": "map",
+      "title": "報價方向與升貶值",
+      "summary": "先寫每一單位外幣值多少本幣，再談方向。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "map"
+      ],
+      "visual": "fx-02",
+      "visualTask": "讀圖「同一匯率，兩個相反方向」：比較報價增加和倒數價格下降的百分比。 再回答本單元問題：本幣／外幣報價上升 $10\\%$，本幣是否剛好貶值 $10\\%$？"
+    },
+    {
+      "id": "003-bid-ask",
+      "group": "map",
+      "title": "買價、賣價與交易者視角",
+      "summary": "銀行買外幣的價格，是客戶賣外幣可得到的價格。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "map"
+      ],
+      "visual": "fx-03",
+      "visualTask": "讀圖「買賣側與價值日要一起讀」：指出買外幣的付價及實際交付時點。 再回答本單元問題：客戶賣外幣應用買價還是賣價？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "004-spot-dates",
+      "group": "map",
+      "title": "成交日、交割日與日曆",
+      "summary": "現在成交不代表現在已收到可以花的外幣。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "map"
+      ],
+      "visual": "fx-03",
+      "visualTask": "讀圖「買賣側與價值日要一起讀」：指出買外幣的付價及實際交付時點。 再回答本單元問題：定盤日已有價格，為何仍可能沒有可用現金？"
+    },
+    {
+      "id": "005-inverse",
+      "group": "conversion",
+      "title": "倒數報價必須交換買賣側",
+      "summary": "把分子分母倒過來，便宜與昂貴的一側也交換。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "conversion"
+      ],
+      "visual": "fx-04",
+      "visualTask": "讀圖「倒數雙邊報價交換側別」：用倒數兩次回原報價自我檢查。 再回答本單元問題：原報價 $2/4$，倒數報價是多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "006-cross",
+      "group": "conversion",
+      "title": "交叉匯率與幣別消去",
+      "summary": "把匯率看成帶單位的換算因子。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "conversion"
+      ],
+      "visual": "fx-05",
+      "visualTask": "讀圖「交叉匯率沿幣別消去」：沿兩腿說明相乘後剩下的單位。 再回答本單元問題：共同分子的兩張報價相除，為何分母要用相反側？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "007-triangle",
+      "group": "conversion",
+      "title": "三角路徑與條件式套利檢查",
+      "summary": "乘積超過一，只是進一步查證的起點。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "conversion"
+      ],
+      "visual": "fx-06",
+      "visualTask": "讀圖「三角路徑要走可成交側」：比較兩個方向回到起始貨幣的倍數。 再回答本單元問題：三個中間價顯示獲利，還缺哪些證據？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "008-execution-cost",
+      "group": "conversion",
+      "title": "執行成本、滑價與比較基準",
+      "summary": "匯率好看不代表總成本最低。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "conversion"
+      ],
+      "visual": "fx-06",
+      "visualTask": "讀圖「三角路徑要走可成交側」：比較兩個方向回到起始貨幣的倍數。 再回答本單元問題：兩家服務報價相同，是否可視為成本相同？"
+    },
+    {
+      "id": "009-residence",
+      "group": "external",
+      "title": "居住者、幣別與跨境不是同一件事",
+      "summary": "國際收支按經濟居住關係分類，不按護照或交易幣別。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "external"
+      ],
+      "visual": "fx-07",
+      "visualTask": "讀圖「國際收支的金融帳符號」：代回經常加資本減金融加誤差的恆等式。 再回答本單元問題：本幣債券被非居住者持有，是否仍可算對外負債？"
+    },
+    {
+      "id": "010-balance-of-payments",
+      "group": "external",
+      "title": "國際收支：經常、資本與金融帳",
+      "summary": "固定金融帳的正負號，再讀順差與逆差。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "external"
+      ],
+      "visual": "fx-08",
+      "visualTask": "讀圖「對外部位改變要拆三塊」：找出沒有交易也可能出現的變動。 再回答本單元問題：金融帳為正可以直接叫外資淨流入嗎？"
+    },
+    {
+      "id": "011-niip",
+      "group": "external",
+      "title": "國際投資部位：交易以外還有估值",
+      "summary": "對外淨資產改變，不一定是經常帳改變。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "external"
+      ],
+      "visual": "fx-09",
+      "visualTask": "讀圖「淨部位相同，總額與期限可能不同」：說出淨零不能顯示的流動性差異。 再回答本單元問題：對外淨資產變差是否一定代表資金外逃？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "012-gross-flows",
+      "group": "external",
+      "title": "總額與淨額：看似平衡也可能脆弱",
+      "summary": "淨值會把不同期限、幣別和機構的需求藏起來。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "external"
+      ],
+      "visual": "fx-09",
+      "visualTask": "讀圖「淨部位相同，總額與期限可能不同」：說出淨零不能顯示的流動性差異。 再回答本單元問題：同一國的海外基金資產，能否直接抵銀行明日美元到期款？"
+    },
+    {
+      "id": "013-regime-spectrum",
+      "group": "regimes",
+      "title": "浮動、固定與管理浮動",
+      "summary": "制度是承諾與操作的組合，不是只有名稱。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "regimes"
+      ],
+      "visual": "fx-10",
+      "visualTask": "讀圖「匯率制度是承諾的光譜」：比較價格調整與維持承諾的不同需求。 再回答本單元問題：固定匯率能否讓企業完全不需要管理外幣風險？"
+    },
+    {
+      "id": "014-intervention",
+      "group": "regimes",
+      "title": "外匯干預與沖銷",
+      "summary": "買外匯會改變央行表，也可能伴隨另一筆回收操作。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "regimes"
+      ],
+      "visual": "fx-11",
+      "visualTask": "讀圖「干預與沖銷的兩腿」：核對買外匯300與回收240後的準備金。 再回答本單元問題：完全沖銷是否表示央行從未買入外匯？"
+    },
+    {
+      "id": "015-trilemma",
+      "group": "regimes",
+      "title": "政策三難與有限自主",
+      "summary": "固定匯率、資本自由與獨立政策之間有約束。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "regimes"
+      ],
+      "visual": "fx-12",
+      "visualTask": "讀圖「政策三難與準備可用性」：將三個目標和實際資源限制一起閱讀。 再回答本單元問題：浮動匯率是否等於國內政策不再受全球資金影響？"
+    },
+    {
+      "id": "016-reserves",
+      "group": "regimes",
+      "title": "外匯準備與可用資源",
+      "summary": "總額、可用性與短期到期義務要一起看。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "regimes"
+      ],
+      "visual": "fx-12",
+      "visualTask": "讀圖「政策三難與準備可用性」：將三個目標和實際資源限制一起閱讀。 再回答本單元問題：進口覆蓋高，就能確定不會遇到外幣流動性壓力嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "017-cip-simple",
+      "group": "parity",
+      "title": "有拋補利率平價：單利版本",
+      "summary": "用兩條確定現金流路徑推導遠期。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "parity"
+      ],
+      "visual": "fx-13",
+      "visualTask": "讀圖「單利平價的兩條到期路徑」：追一單位本幣如何都到1.03。 再回答本單元問題：本幣利率高於外幣時，這個方向的遠期高還是低？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "018-cip-continuous",
+      "group": "parity",
+      "title": "連續複利、折現因子與一致單位",
+      "summary": "同一個經濟關係可以用不同利率表示。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "parity"
+      ],
+      "visual": "fx-14",
+      "visualTask": "讀圖「單利與連續率不是同一累積因子」：比較同數字年率在不同期限的平價。 再回答本單元問題：為何兩個平價面板同樣填三和一，輸出略有不同？"
+    },
+    {
+      "id": "019-executable-band",
+      "group": "parity",
+      "title": "借貸價差與可執行平價區間",
+      "summary": "沒有唯一可成交利率時，無套利約束是一個區間。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "parity"
+      ],
+      "visual": "fx-15",
+      "visualTask": "讀圖「可執行區間與理想中間值」：指出借貸及即期價差擴大的區間。 再回答本單元問題：遠期買價高於上界時，還要驗證什麼？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "020-covered-return",
+      "group": "parity",
+      "title": "拋補報酬：鎖匯後還剩多少利差",
+      "summary": "高外幣利率不會自動變成高本幣確定收益。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "parity"
+      ],
+      "visual": "fx-15",
+      "visualTask": "讀圖「可執行區間與理想中間值」：指出借貸及即期價差擴大的區間。 再回答本單元問題：只把存款本金鎖遠期，利息部分還有什麼風險？"
+    },
+    {
+      "id": "021-forward-points",
+      "group": "forwards",
+      "title": "遠期點數與升貼水",
+      "summary": "點數是報價差，不是額外百分比報酬。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "forwards"
+      ],
+      "visual": "fx-16",
+      "visualTask": "讀圖「遠期點數先還原尺度」：核對倍率不同仍可對應同一價格差。 再回答本單元問題：遠期點數為正，是否表示買外幣保證賺錢？"
+    },
+    {
+      "id": "022-forward-value",
+      "group": "forwards",
+      "title": "新遠期價格與舊遠期價值",
+      "summary": "新約通常近零價值，舊約會有正負市值。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "forwards"
+      ],
+      "visual": "fx-17",
+      "visualTask": "讀圖「出口商舊遠期價值會隨即期下降」：沿負市值區說明為何可能追加擔保。 再回答本單元問題：出口商賣遠期後，外幣變貴為何遠期市值可能為負？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "023-settlement-types",
+      "group": "forwards",
+      "title": "實物交割、現金結算與NDF",
+      "summary": "相同損益概念，付款幣別與總額需求可以不同。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "forwards"
+      ],
+      "visual": "fx-18",
+      "visualTask": "讀圖「實物、差額與展期的資金不同」：列出實物交割與現金差額，指出舊約不能消失。 再回答本單元問題：差額結算與實物交割的資金需求是否相同？"
+    },
+    {
+      "id": "024-rolls",
+      "group": "forwards",
+      "title": "展期、提前解約與再定價",
+      "summary": "展期通常包含關閉舊約與開新約兩件事。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "forwards"
+      ],
+      "visual": "fx-18",
+      "visualTask": "讀圖「實物、差額與展期的資金不同」：列出實物交割與現金差額，指出舊約不能消失。 再回答本單元問題：銀行提供看似沿用舊價格的展期，應追問什麼？"
+    },
+    {
+      "id": "025-fx-swap",
+      "group": "swaps",
+      "title": "換匯交易：近端與遠端兩腿",
+      "summary": "短期取得外幣的同時，承諾未來換回。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "swaps"
+      ],
+      "visual": "fx-19",
+      "visualTask": "讀圖「FX swap先拿資金，後面仍要還」：逐腿列出誰取得何種貨幣。 再回答本單元問題：近端取得美元後，能把遠端美元付款義務忽略嗎？"
+    },
+    {
+      "id": "026-implied-funding",
+      "group": "swaps",
+      "title": "換匯隱含資金率",
+      "summary": "從遠期比例反推成本前，先說哪一腿加價。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "swaps"
+      ],
+      "visual": "fx-20",
+      "visualTask": "讀圖「本課基差加在本幣單利腿」：看清正基差推高本方向遠期。 再回答本單元問題：遠期偏離理想平價，可直接解讀為某國未來升息嗎？"
+    },
+    {
+      "id": "027-basis",
+      "group": "swaps",
+      "title": "跨幣基差：符號先約定",
+      "summary": "相同市場現象，換一腿加價可能改變基差正負。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "swaps"
+      ],
+      "visual": "fx-21",
+      "visualTask": "讀圖「交叉貨幣交換要有全期現金流」：分開本金、利息與抵押的角色。 再回答本單元問題：兩張報表一個正基差、一個負基差，是否互相矛盾？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "028-cross-currency-swap",
+      "group": "swaps",
+      "title": "交叉貨幣交換與長期融資",
+      "summary": "本金、兩種利息與到期返還都要列出。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "swaps"
+      ],
+      "visual": "fx-21",
+      "visualTask": "讀圖「交叉貨幣交換要有全期現金流」：分開本金、利息與抵押的角色。 再回答本單元問題：只比較交換兩側票息，為何可能低估風險？"
+    },
+    {
+      "id": "029-absolute-ppp",
+      "group": "purchasing-power",
+      "title": "絕對購買力平價",
+      "summary": "比較同一籃商品，不能拿兩國基期指數直接相除。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "purchasing-power"
+      ],
+      "visual": "fx-22",
+      "visualTask": "讀圖「PPP比較的是可比商品籃」：區分真實價格與各國CPI的任意一百。 再回答本單元問題：兩國CPI都為一百，絕對PPP就等於一嗎？"
+    },
+    {
+      "id": "030-relative-ppp",
+      "group": "purchasing-power",
+      "title": "相對PPP與通膨差",
+      "summary": "從同一基準匯率推算維持購買力的變動。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "purchasing-power"
+      ],
+      "visual": "fx-23",
+      "visualTask": "讀圖「相對PPP與通膨差的條件路徑」：固定外國2%通膨，讀本國通膨改變的報價。 再回答本單元問題：本國通膨較高是否代表下週本幣必定貶值？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "031-real-exchange-rate",
+      "group": "purchasing-power",
+      "title": "雙邊實質匯率與基期指數",
+      "summary": "先確認指數上升代表實質升值還是貶值。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "purchasing-power"
+      ],
+      "visual": "fx-24",
+      "visualTask": "讀圖「雙邊實質與有效指數方向相反」：用同一10%名目貶值核對兩種定義。 再回答本單元問題：此指數上升百分之十，是否能直接讀成BIS REER也上升百分之十？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "032-effective-indices",
+      "group": "purchasing-power",
+      "title": "名目與實質有效匯率",
+      "summary": "多個貿易對手需要權重與統一方向。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "purchasing-power"
+      ],
+      "visual": "fx-24",
+      "visualTask": "讀圖「雙邊實質與有效指數方向相反」：用同一10%名目貶值核對兩種定義。 再回答本單元問題：本國通膨比夥伴高、名目匯率不變，這裡REER怎麼動？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "033-uip",
+      "group": "expectations",
+      "title": "未拋補利率平價與風險預期",
+      "summary": "不鎖遠期，就不再是確定的複製報酬。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "expectations"
+      ],
+      "visual": "fx-25",
+      "visualTask": "讀圖「CIP鎖定付款，UIP留下未知匯率」：說出哪條路徑仍有隨機結果。 再回答本單元問題：UIP不成立是否直接表示人人有無風險套利？"
+    },
+    {
+      "id": "034-carry",
+      "group": "expectations",
+      "title": "套息交易與匯率反轉",
+      "summary": "賺利差時，同時承擔未避險的貨幣與融資風險。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "expectations"
+      ],
+      "visual": "fx-26",
+      "visualTask": "讀圖「高息也可能在換回本幣時虧損」：沿外幣跌價區讀完整本幣報酬。 再回答本單元問題：高外幣存款利率是否足以判斷套息有利？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "035-forward-bias",
+      "group": "expectations",
+      "title": "遠期偏誤與預測回歸",
+      "summary": "一個回歸係數承載的是一整組聯合假設。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "expectations"
+      ],
+      "visual": "fx-27",
+      "visualTask": "讀圖「預測驗證先鎖資訊，再看結果」：指出哪個步驟若偷看未來就失效。 再回答本單元問題：回歸斜率不是一，就能證明遠期完全沒有資訊嗎？"
+    },
+    {
+      "id": "036-forecast-validation",
+      "group": "expectations",
+      "title": "匯率預測的樣本外檢驗",
+      "summary": "先決定在當時能知道什麼，再計算誤差。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "expectations"
+      ],
+      "visual": "fx-27",
+      "visualTask": "讀圖「預測驗證先鎖資訊，再看結果」：指出哪個步驟若偷看未來就失效。 再回答本單元問題：可以用全樣本挑最佳模型，再稱剩下資料是樣本外嗎？"
+    },
+    {
+      "id": "037-transaction-exposure",
+      "group": "exposure",
+      "title": "交易暴險與應收應付登錄",
+      "summary": "先按幣別和到期日盤點契約金額。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "exposure"
+      ],
+      "visual": "fx-28",
+      "visualTask": "讀圖「確定應收與已避險要同桶對應」：對照訂單下修前後的淨暴險。 再回答本單元問題：原本百分之百避險，訂單減少後一定更安全嗎？"
+    },
+    {
+      "id": "038-translation-exposure",
+      "group": "exposure",
+      "title": "換算暴險與會計報告",
+      "summary": "報表換算變動未必是同日現金損益。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "exposure"
+      ],
+      "visual": "fx-29",
+      "visualTask": "讀圖「換算變動不等於當日現金流」：把固定淨資產200的換算與支付分開。 再回答本單元問題：海外資產換算損失等額於今天現金流出嗎？"
+    },
+    {
+      "id": "039-economic-exposure",
+      "group": "exposure",
+      "title": "經濟暴險與營運競爭",
+      "summary": "即使發票用本幣，利潤仍可能受匯率影響。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "exposure"
+      ],
+      "visual": "fx-30",
+      "visualTask": "讀圖「自然避險仍要看先付後收」：判斷週一缺口而非只看全週合計。 再回答本單元問題：出口商本幣貶值是否必定增加利潤？"
+    },
+    {
+      "id": "040-natural-hedge",
+      "group": "exposure",
+      "title": "自然避險與時間錯配",
+      "summary": "同幣別收付先配對，但不能忽略法律與資金時點。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "exposure"
+      ],
+      "visual": "fx-30",
+      "visualTask": "讀圖「自然避險仍要看先付後收」：判斷週一缺口而非只看全週合計。 再回答本單元問題：同月應收應付相等，是否代表月內每天都沒有資金缺口？"
+    },
+    {
+      "id": "041-export-forward",
+      "group": "hedging",
+      "title": "出口商遠期避險與超額交割",
+      "summary": "鎖定價格後，實際外幣數量仍可能改變。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "hedging"
+      ],
+      "visual": "fx-31",
+      "visualTask": "讀圖「應收下降後，實物遠期需補買」：核對淨收入1618和預先備款1442的不同。 再回答本單元問題：淨收入仍為正，為何銀行還可能要求預先備款？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "042-money-market-hedge",
+      "group": "hedging",
+      "title": "貨幣市場避險",
+      "summary": "把未來外幣先折現借出，再換成本幣存放。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "hedging"
+      ],
+      "visual": "fx-32",
+      "visualTask": "讀圖「貨幣市場避險先借、再存、最後還」：沿借100外幣到一年後用101應收還款。 再回答本單元問題：沒有簽遠期，貨幣市場避險就沒有信用或資金風險嗎？"
+    },
+    {
+      "id": "043-currency-options",
+      "group": "hedging",
+      "title": "貨幣選擇權：付款與保費",
+      "summary": "買入賣權保留下行保護，但成本和數量仍要交代。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "hedging"
+      ],
+      "visual": "fx-33",
+      "visualTask": "讀圖「賣權付款有底，保費另列」：比較賣權與空外幣遠期的到期付款。 再回答本單元問題：賣權到期付零，是否代表這筆避險完全沒有成本？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "044-garman-kohlhagen",
+      "group": "hedging",
+      "title": "歐式貨幣選擇權的雙利率模型",
+      "summary": "外幣利率像持有外幣資產的收益率。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "hedging"
+      ],
+      "visual": "fx-33",
+      "visualTask": "讀圖「賣權付款有底，保費另列」：比較賣權與空外幣遠期的到期付款。 再回答本單元問題：為何只用本幣利率的股票公式可能不適合貨幣選擇權？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "045-margin",
+      "group": "liquidity",
+      "title": "市值、追加擔保與損益",
+      "summary": "抵押是資金占用，不能和損失重複計算。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "liquidity"
+      ],
+      "visual": "fx-34",
+      "visualTask": "讀圖「貼擔保與借款是資產負債轉移」：指出哪一項才會改變淨財富。 再回答本單元問題：貼出兩百擔保，就要在衍生商品損失之外再扣兩百損益嗎？"
+    },
+    {
+      "id": "046-facility",
+      "group": "liquidity",
+      "title": "本金額度、應計利息與可用現金",
+      "summary": "借款帳面增加，不代表又收到同額資金。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "liquidity"
+      ],
+      "visual": "fx-35",
+      "visualTask": "讀圖「本金額度和應計總債務不同」：核對尚可支用與到期需還的差別。 再回答本單元問題：總借款從四百八十升到四百九十，是否代表手中現金多十？"
+    },
+    {
+      "id": "047-unfunded-close",
+      "group": "liquidity",
+      "title": "補款失敗、平倉與未付款",
+      "summary": "資金缺口需要改變狀態，不能只在報表加註。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "liquidity"
+      ],
+      "visual": "fx-36",
+      "visualTask": "讀圖「補款失敗後不能抹掉未付義務」：區分關閉衍生部位和消滅債務。 再回答本單元問題：平倉後衍生商品市值歸零，原本負市值是否消失？"
+    },
+    {
+      "id": "048-settlement-risk",
+      "group": "liquidity",
+      "title": "交割風險與付款對付款",
+      "summary": "兩腿不同步時，風險可能是整筆本金。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "liquidity"
+      ],
+      "visual": "fx-36",
+      "visualTask": "讀圖「補款失敗後不能抹掉未付義務」：區分關閉衍生部位和消滅債務。 再回答本單元問題：採PvP後是否完全不需要流動性管理？"
+    },
+    {
+      "id": "049-international-return",
+      "group": "portfolio",
+      "title": "海外投資的本幣總報酬",
+      "summary": "資產報酬與匯率報酬相乘，還有交互項。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "portfolio"
+      ],
+      "visual": "fx-37",
+      "visualTask": "讀圖「海外資產和貨幣報酬有交互項」：將5%與10%合成為15.5%。 再回答本單元問題：美元計價基金是否代表只承擔美元資產風險？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "050-portfolio-overlay",
+      "group": "portfolio",
+      "title": "投資組合的貨幣覆蓋",
+      "summary": "避險比例是事前規則，資產價值會在期間改變。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "portfolio"
+      ],
+      "visual": "fx-38",
+      "visualTask": "讀圖「固定遠期本金隨資產變動偏離全避險」：核對起點100避險與期末剩餘。 再回答本單元問題：標示全避險級別是否保證任何時刻完全沒有匯率影響？"
+    },
+    {
+      "id": "051-currency-covariance",
+      "group": "portfolio",
+      "title": "資產與貨幣共變異",
+      "summary": "有時貨幣風險會抵消，有時會放大。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "portfolio"
+      ],
+      "visual": "fx-39",
+      "visualTask": "讀圖「貨幣與資產相關會改變波動」：在固定兩邊10%標準差下讀相關影響。 再回答本單元問題：兩種風險各百分之十，總標準差是否一定百分之二十？"
+    },
+    {
+      "id": "052-attribution",
+      "group": "portfolio",
+      "title": "報酬歸因與避險成本",
+      "summary": "把價格、貨幣、交互項及避險分開。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "portfolio"
+      ],
+      "visual": "fx-39",
+      "visualTask": "讀圖「貨幣與資產相關會改變波動」：在固定兩邊10%標準差下讀相關影響。 再回答本單元問題：只看遠期虧損，能否判定避險失敗？"
+    },
+    {
+      "id": "053-dollar-funding",
+      "group": "global",
+      "title": "美元融資鏈與離岸負債",
+      "summary": "美元業務不只發生在美國境內。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "global"
+      ],
+      "visual": "fx-40",
+      "visualTask": "讀圖「美元融資鏈包含遠端付款義務」：沿短融長貸找出展期時點。 再回答本單元問題：已把匯率風險鎖住，為何還會遇到美元問題？"
+    },
+    {
+      "id": "054-capital-flows",
+      "group": "global",
+      "title": "跨境資金流的分類與動機",
+      "summary": "直接投資、證券與銀行資金有不同穩定性與風險。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "global"
+      ],
+      "visual": "fx-41",
+      "visualTask": "讀圖「央行間交換還要透過合格中介」：指出一般企業不能直接提領的那一層。 再回答本單元問題：外資買本國股票增加，是否就能確定本幣當期升值？"
+    },
+    {
+      "id": "055-swap-lines",
+      "group": "global",
+      "title": "央行流動性交換與傳導",
+      "summary": "央行間安排不是所有企業可直接提款的額度。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "global"
+      ],
+      "visual": "fx-42",
+      "visualTask": "讀圖「全球衝擊透過脆弱性放大」：分清共同衝擊與已證明的因果箭頭。 再回答本單元問題：央行開通美元工具是否表示企業美元債務被免除？"
+    },
+    {
+      "id": "056-global-cycle",
+      "group": "global",
+      "title": "全球金融循環與衝擊傳導",
+      "summary": "國內穩定仍可能受到外部融資重定價影響。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "global"
+      ],
+      "visual": "fx-42",
+      "visualTask": "讀圖「全球衝擊透過脆弱性放大」：分清共同衝擊與已證明的因果箭頭。 再回答本單元問題：兩國同時貶值，是否足以證明其中一國傳染另一國？"
+    },
+    {
+      "id": "057-currency-mismatch",
+      "group": "country-risk",
+      "title": "外幣債務與期限錯配",
+      "summary": "還款幣別、收入幣別和重設時點一起壓力測試。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "country-risk"
+      ],
+      "visual": "fx-43",
+      "visualTask": "讀圖「匯率和收入一起影響償債負擔」：比較固定外幣本息10的兩種收入。 再回答本單元問題：外幣貸款利率較低，是否就代表總融資成本一定較低？"
+    },
+    {
+      "id": "058-country-liquidity",
+      "group": "country-risk",
+      "title": "短期外債、準備與融資需求",
+      "summary": "風險評估需要逐期總額資金表。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "country-risk"
+      ],
+      "visual": "fx-44",
+      "visualTask": "讀圖「國家準備和企業資金不可直接畫等號」：核對持有人、資格與時間。 再回答本單元問題：有足額國家外匯存底，是否代表每家企業都能拿到外幣？"
+    },
+    {
+      "id": "059-sudden-stop",
+      "group": "country-risk",
+      "title": "資金突然停止與反饋迴圈",
+      "summary": "再融資失敗可能比匯率價格本身更快造成壓力。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "country-risk"
+      ],
+      "visual": "fx-45",
+      "visualTask": "讀圖「突然停止與急售的反饋」：找出資金與價格之間可能互相放大的環節。 再回答本單元問題：資產帳面大於負債，為何仍可能到期付不出來？"
+    },
+    {
+      "id": "060-crisis-transmission",
+      "group": "country-risk",
+      "title": "貨幣、銀行與主權風險的連結",
+      "summary": "把各部門負債接起來，避免把相關都叫傳染。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "country-risk"
+      ],
+      "visual": "fx-45",
+      "visualTask": "讀圖「突然停止與急售的反饋」：找出資金與價格之間可能互相放大的環節。 再回答本單元問題：市場同跌就能證明直接金融傳染嗎？"
+    },
+    {
+      "id": "061-integrated-policy",
+      "group": "policy",
+      "title": "整合政策框架與工具搭配",
+      "summary": "先診斷摩擦與暴險，再選政策。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "policy"
+      ],
+      "visual": "fx-46",
+      "visualTask": "讀圖「政策工具先對準摩擦與目標」：將診斷放在選工具之前。 再回答本單元問題：看到匯率大幅波動，就能直接決定應干預嗎？"
+    },
+    {
+      "id": "062-capital-management",
+      "group": "policy",
+      "title": "資本流動管理與總體審慎",
+      "summary": "分類要看目的、設計與影響，不只看名稱。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "policy"
+      ],
+      "visual": "fx-47",
+      "visualTask": "讀圖「國際安全網的資源有不同條件」：指出哪些尚未批准、不能計入今日現金。 再回答本單元問題：國際組織允許某條件下使用工具，是否等於本地企業已獲交易許可？"
+    },
+    {
+      "id": "063-architecture",
+      "group": "policy",
+      "title": "國際貨幣架構、IMF與安全網",
+      "summary": "常態市場、央行工具與國際協助的角色不同。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "policy"
+      ],
+      "visual": "fx-48",
+      "visualTask": "讀圖「交易治理從報價走到獨立確認」：找出不應由同一人無覆核完成的步驟。 再回答本單元問題：國際安全網金額很大，就能說私人借款完全有保障嗎？"
+    },
+    {
+      "id": "064-governance",
+      "group": "policy",
+      "title": "外匯交易治理與FX Global Code",
+      "summary": "交易前、中、後都需要可追溯責任。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "policy"
+      ],
+      "visual": "fx-48",
+      "visualTask": "讀圖「交易治理從報價走到獨立確認」：找出不應由同一人無覆核完成的步驟。 再回答本單元問題：簽署Code是否等同所有交易都被政府保證？"
+    },
+    {
+      "id": "065-fxbench-inputs",
+      "group": "case",
+      "title": "FxBench：事前固定策略與原創輸入",
+      "summary": "先決定策略，再走所有相同情境。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "case"
+      ],
+      "visual": "fx-49",
+      "visualTask": "讀圖「FxBench事前固定的36個案例」：核對匯率、實收與策略的組合。 再回答本單元問題：為何不能從三十六個案例直接算真實損失機率？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "066-fxbench-events",
+      "group": "case",
+      "title": "FxBench：逐月事件順序",
+      "summary": "現金、擔保、借款與衍生商品要同時核帳。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "case"
+      ],
+      "visual": "fx-50",
+      "visualTask": "讀圖「同一案例的擔保、本金與未付款」：讀取已執行FX32，找出關閉後保留的義務。 再回答本單元問題：模型看到資金不足，為何不能只把現金設零仍保留完整遠期？"
+    },
+    {
+      "id": "067-fxbench-ledger",
+      "group": "case",
+      "title": "FxBench：財富調節與資金轉移",
+      "summary": "借到錢或退回擔保不會自動增加淨財富。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "case"
+      ],
+      "visual": "fx-51",
+      "visualTask": "讀圖「下載、測試、重跑、核對來源與結果」：說明雜湊在證明哪一層一致性。 再回答本單元問題：每月殘差接近零，是否代表模型已能直接拿去真實交易？"
+    },
+    {
+      "id": "068-fxbench-results",
+      "group": "case",
+      "title": "FxBench：讀結果與乾淨重跑",
+      "summary": "同一頁保留已執行逐月帳，不把它冒充即時模擬。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "case"
+      ],
+      "visual": "fx-51",
+      "visualTask": "讀圖「下載、測試、重跑、核對來源與結果」：說明雜湊在證明哪一層一致性。 再回答本單元問題：改完程式後沿用舊摘要，會造成什麼問題？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "069-data-quotes",
+      "group": "research",
+      "title": "參考匯率、定盤與可成交報價",
+      "summary": "正式來源也有用途範圍。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "research"
+      ],
+      "visual": "fx-52",
+      "visualTask": "讀圖「資料欄位比一個匯率數字重要」：替參考價和成交價各補齊必要欄位。 再回答本單元問題：官方參考匯率是否必須和零售銀行牌告完全相同？"
+    },
+    {
+      "id": "070-data-effective",
+      "group": "research",
+      "title": "有效匯率資料的比較與修訂",
+      "summary": "同名REER也要查權重、物價與基期。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "research"
+      ],
+      "visual": "fx-53",
+      "visualTask": "讀圖「統計標準發布和國家採用分開」：指出轉版前後必須保留的證據。 再回答本單元問題：指數一百二十就代表本幣高估百分之二十嗎？"
+    },
+    {
+      "id": "071-bpm-versions",
+      "group": "research",
+      "title": "BPM7與資料版本轉換",
+      "summary": "發布新標準，不等於所有歷史表已換版。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "research"
+      ],
+      "visual": "fx-54",
+      "visualTask": "讀圖「政策決策與意外不是同一數字」：用預期升0.5、實際升0.25拆出訊息。 再回答本單元問題：新標準已發布，可以直接把舊資料檔標成新版嗎？"
+    },
+    {
+      "id": "072-identification",
+      "group": "research",
+      "title": "匯率、利率與因果識別",
+      "summary": "市場回應的是消息與預期差，不只是政策數字。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "research"
+      ],
+      "visual": "fx-54",
+      "visualTask": "讀圖「政策決策與意外不是同一數字」：用預期升0.5、實際升0.25拆出訊息。 再回答本單元問題：政策上調而貨幣下跌，是否一定違反經濟理論？"
+    },
+    {
+      "id": "073-budget-policy",
+      "group": "practice",
+      "title": "企業匯率預算與避險政策",
+      "summary": "目標應來自營運需求，不只來自匯率猜測。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "practice"
+      ],
+      "visual": "fx-55",
+      "visualTask": "讀圖「避險比例會隨暴險更新而改變」：核對同樣60外幣遠期的兩個比例。 再回答本單元問題：以預算匯率為目標，是否可以不設成本與額度上限？"
+    },
+    {
+      "id": "074-independent-validation",
+      "group": "practice",
+      "title": "獨立覆核與模型邊界",
+      "summary": "先驗方向，再驗恒等，最後驗外部條款。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "practice"
+      ],
+      "visual": "fx-56",
+      "visualTask": "讀圖「驗證的三個層次」：分辨內部一致、模型適用與真實操作。 再回答本單元問題：兩個程式輸出相同，就能確定公式正確嗎？"
+    },
+    {
+      "id": "075-joint-stress",
+      "group": "practice",
+      "title": "聯合壓力與敏感度",
+      "summary": "匯率、收款和額度可能一起惡化。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "practice"
+      ],
+      "visual": "fx-57",
+      "visualTask": "讀圖「事件應變保留現況與未付」：排出發現問題到復原的可查流程。 再回答本單元問題：更多額度是否必定讓所有情境的期末淨值更高？"
+    },
+    {
+      "id": "076-incident",
+      "group": "practice",
+      "title": "交易異常、資料錯誤與應變",
+      "summary": "先保留現況和義務，再決定更正。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "practice"
+      ],
+      "visual": "fx-57",
+      "visualTask": "讀圖「事件應變保留現況與未付」：排出發現問題到復原的可查流程。 再回答本單元問題：模型修正後重算沒有缺口，是否可以刪除原先未付款？"
+    },
+    {
+      "id": "077-project",
+      "group": "synthesis",
+      "title": "完整專題：從報價走到可付款",
+      "summary": "交付一份讀者能追溯與重算的外匯備忘錄。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "synthesis"
+      ],
+      "visual": "fx-58",
+      "visualTask": "讀圖「完整專題要能從頭追到付款」：找出每個結論支持它的原始條件。 再回答本單元問題：專題最重要的可檢查交付是什麼？"
+    },
+    {
+      "id": "078-review",
+      "group": "synthesis",
+      "title": "綜合練習與常見誤讀",
+      "summary": "用反例檢查你是否把幾種概念混在一起。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "synthesis"
+      ],
+      "visual": "fx-59",
+      "visualTask": "讀圖「五個容易混淆的概念」：為每一對概念說一個不相等的情境。 再回答本單元問題：請列出一組淨值與流動性不同的情況。"
+    },
+    {
+      "id": "079-connections",
+      "group": "synthesis",
+      "title": "跨課銜接與延伸範圍",
+      "summary": "本課獨立完整，後續閱讀依問題選擇。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "synthesis"
+      ],
+      "visual": "fx-60",
+      "visualTask": "讀圖「跨課閱讀與更新證據鏈」：區分延伸主題、已有課程和本次驗證。 再回答本單元問題：延伸範圍是否表示一定有另一門同名課？"
+    },
+    {
+      "id": "080-sources",
+      "group": "synthesis",
+      "title": "來源、版本、限制與下一次更新",
+      "summary": "讓知識、軟體與資料都能追到明確版本。",
+      "tags": [
+        "匯率",
+        "國際金融",
+        "synthesis"
+      ],
+      "visual": "fx-60",
+      "visualTask": "讀圖「跨課閱讀與更新證據鏈」：區分延伸主題、已有課程和本次驗證。 再回答本單元問題：來源查核日與來源出版年為何必須分開？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "fx-01",
+      "title": "國際金融先看四種關係",
+      "file": "assets/figures/01.svg",
+      "alt": "國際金融先看四種關係；四層需要互相對應；工具價格與到期資金不是同一問題。",
+      "caption": "四層需要互相對應；工具價格與到期資金不是同一問題。",
+      "readingTask": "說明誰收、誰付、何時及誰承擔。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-02",
+      "title": "同一匯率，兩個相反方向",
+      "file": "assets/figures/02.svg",
+      "alt": "同一匯率，兩個相反方向；所有數字原創；百分比的期初分母不同，不能只改正負號。",
+      "caption": "所有數字原創；百分比的期初分母不同，不能只改正負號。",
+      "readingTask": "比較報價增加和倒數價格下降的百分比。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-03",
+      "title": "買賣側與價值日要一起讀",
+      "file": "assets/figures/03.svg",
+      "alt": "買賣側與價值日要一起讀；銀行買價29.95、賣價30.05；成交確認不等於現金已到帳。",
+      "caption": "銀行買價29.95、賣價30.05；成交確認不等於現金已到帳。",
+      "readingTask": "指出買外幣的付價及實際交付時點。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-04",
+      "title": "倒數雙邊報價交換側別",
+      "file": "assets/figures/04.svg",
+      "alt": "倒數雙邊報價交換側別；正報價倒數時，原賣價變新買價分母，不能原側直接保留。",
+      "caption": "正報價倒數時，原賣價變新買價分母，不能原側直接保留。",
+      "readingTask": "用倒數兩次回原報價自我檢查。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-05",
+      "title": "交叉匯率沿幣別消去",
+      "file": "assets/figures/05.svg",
+      "alt": "交叉匯率沿幣別消去；同時、同價值日、足量且無額外費用的合成報價。",
+      "caption": "同時、同價值日、足量且無額外費用的合成報價。",
+      "readingTask": "沿兩腿說明相乘後剩下的單位。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-06",
+      "title": "三角路徑要走可成交側",
+      "file": "assets/figures/06.svg",
+      "alt": "三角路徑要走可成交側；此組合兩向都低於1；未含額外費用、融資、不同步及深度。",
+      "caption": "此組合兩向都低於1；未含額外費用、融資、不同步及深度。",
+      "readingTask": "比較兩個方向回到起始貨幣的倍數。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-07",
+      "title": "國際收支的金融帳符號",
+      "file": "assets/figures/07.svg",
+      "alt": "國際收支的金融帳符號；同期間、同幣別的合成帳；會計平衡不證明經濟因果。",
+      "caption": "同期間、同幣別的合成帳；會計平衡不證明經濟因果。",
+      "readingTask": "代回經常加資本減金融加誤差的恆等式。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-08",
+      "title": "對外部位改變要拆三塊",
+      "file": "assets/figures/08.svg",
+      "alt": "對外部位改變要拆三塊；部位差額不等於金融帳，更不能直接全部叫資金外逃。",
+      "caption": "部位差額不等於金融帳，更不能直接全部叫資金外逃。",
+      "readingTask": "找出沒有交易也可能出現的變動。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-09",
+      "title": "淨部位相同，總額與期限可能不同",
+      "file": "assets/figures/09.svg",
+      "alt": "淨部位相同，總額與期限可能不同；不同法律主體及時間不能無條件互抵；國籍、居住者和幣別分開。",
+      "caption": "不同法律主體及時間不能無條件互抵；國籍、居住者和幣別分開。",
+      "readingTask": "說出淨零不能顯示的流動性差異。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-10",
+      "title": "匯率制度是承諾的光譜",
+      "file": "assets/figures/10.svg",
+      "alt": "匯率制度是承諾的光譜；制度名稱與實際操作分開，固定不代表永遠無跳躍或兌換限制。",
+      "caption": "制度名稱與實際操作分開，固定不代表永遠無跳躍或兌換限制。",
+      "readingTask": "比較價格調整與維持承諾的不同需求。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-11",
+      "title": "干預與沖銷的兩腿",
+      "file": "assets/figures/11.svg",
+      "alt": "干預與沖銷的兩腿；以30買10外幣，先增300再回收240；估值與其他央行科目忽略。",
+      "caption": "以30買10外幣，先增300再回收240；估值與其他央行科目忽略。",
+      "readingTask": "核對買外匯300與回收240後的準備金。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-12",
+      "title": "政策三難與準備可用性",
+      "file": "assets/figures/12.svg",
+      "alt": "政策三難與準備可用性；不是固定二選一遊戲；準備總額和企業可支用額度不同。",
+      "caption": "不是固定二選一遊戲；準備總額和企業可支用額度不同。",
+      "readingTask": "將三個目標和實際資源限制一起閱讀。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-13",
+      "title": "單利平價的兩條到期路徑",
+      "file": "assets/figures/13.svg",
+      "alt": "單利平價的兩條到期路徑；本幣3%、外幣1%；遠期約30.594059，不是期末即期預測。",
+      "caption": "本幣3%、外幣1%；遠期約30.594059，不是期末即期預測。",
+      "readingTask": "追一單位本幣如何都到1.03。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-14",
+      "title": "單利與連續率不是同一累積因子",
+      "file": "assets/figures/14.svg",
+      "alt": "單利與連續率不是同一累積因子；兩者輸入年率都是3%和1%，但數字相同不代表經濟累積相同。",
+      "caption": "兩者輸入年率都是3%和1%，但數字相同不代表經濟累積相同。",
+      "readingTask": "比較同數字年率在不同期限的平價。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-15",
+      "title": "可執行區間與理想中間值",
+      "file": "assets/figures/15.svg",
+      "alt": "可執行區間與理想中間值；即期買價29.95、賣價30.05；本幣存借3%與4%、外幣1%與2%，費用及額度另查。",
+      "caption": "即期買價29.95、賣價30.05；本幣存借3%與4%、外幣1%與2%，費用及額度另查。",
+      "readingTask": "指出借貸及即期價差擴大的區間。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-16",
+      "title": "遠期點數先還原尺度",
+      "file": "assets/figures/16.svg",
+      "alt": "遠期點數先還原尺度；點數倍率依來源定義；遠期升水不代表未來即期必定上升。",
+      "caption": "點數倍率依來源定義；遠期升水不代表未來即期必定上升。",
+      "readingTask": "核對倍率不同仍可對應同一價格差。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-17",
+      "title": "出口商舊遠期價值會隨即期下降",
+      "file": "assets/figures/17.svg",
+      "alt": "出口商舊遠期價值會隨即期下降；舊鎖價30.6、剩半年、連續率3%及1%；負市值不等於同日已付款。",
+      "caption": "舊鎖價30.6、剩半年、連續率3%及1%；負市值不等於同日已付款。",
+      "readingTask": "沿負市值區說明為何可能追加擔保。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-18",
+      "title": "實物、差額與展期的資金不同",
+      "file": "assets/figures/18.svg",
+      "alt": "實物、差額與展期的資金不同；差額式依報價、名目與結算幣別而異，不是所有NDF的通則。",
+      "caption": "差額式依報價、名目與結算幣別而異，不是所有NDF的通則。",
+      "readingTask": "列出實物交割與現金差額，指出舊約不能消失。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-19",
+      "title": "FX swap先拿資金，後面仍要還",
+      "file": "assets/figures/19.svg",
+      "alt": "FX swap先拿資金，後面仍要還；收為正、付為負；不是多收60就無條件賺60，資金用途與成本需核對。",
+      "caption": "收為正、付為負；不是多收60就無條件賺60，資金用途與成本需核對。",
+      "readingTask": "逐腿列出誰取得何種貨幣。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-20",
+      "title": "本課基差加在本幣單利腿",
+      "file": "assets/figures/20.svg",
+      "alt": "本課基差加在本幣單利腿；本課約定而非通用市場符號；換加點腿、方向或曲線會改定義。",
+      "caption": "本課約定而非通用市場符號；換加點腿、方向或曲線會改定義。",
+      "readingTask": "看清正基差推高本方向遠期。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-21",
+      "title": "交叉貨幣交換要有全期現金流",
+      "file": "assets/figures/21.svg",
+      "alt": "交叉貨幣交換要有全期現金流；與只有近遠端的FX swap不同；實際估值需抵押與跨幣曲線一致。",
+      "caption": "與只有近遠端的FX swap不同；實際估值需抵押與跨幣曲線一致。",
+      "readingTask": "分開本金、利息與抵押的角色。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-22",
+      "title": "PPP比較的是可比商品籃",
+      "file": "assets/figures/22.svg",
+      "alt": "PPP比較的是可比商品籃；運輸、稅、品質、非交易品與權重差異都可能使差異持續。",
+      "caption": "運輸、稅、品質、非交易品與權重差異都可能使差異持續。",
+      "readingTask": "區分真實價格與各國CPI的任意一百。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-23",
+      "title": "相對PPP與通膨差的條件路徑",
+      "file": "assets/figures/23.svg",
+      "alt": "相對PPP與通膨差的條件路徑；基準30、外國2%；這是條件模型，沒有短期預測或保證均衡含意。",
+      "caption": "基準30、外國2%；這是條件模型，沒有短期預測或保證均衡含意。",
+      "readingTask": "固定外國2%通膨，讀本國通膨改變的報價。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-24",
+      "title": "雙邊實質與有效指數方向相反",
+      "file": "assets/figures/24.svg",
+      "alt": "雙邊實質與有效指數方向相反；雙邊單一幣對與多邊權重不同，不能只比較指數上升兩個字。",
+      "caption": "雙邊單一幣對與多邊權重不同，不能只比較指數上升兩個字。",
+      "readingTask": "用同一10%名目貶值核對兩種定義。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-25",
+      "title": "CIP鎖定付款，UIP留下未知匯率",
+      "file": "assets/figures/25.svg",
+      "alt": "CIP鎖定付款，UIP留下未知匯率；UIP的條件期望不是每次實現值，更不是無風險套利承諾。",
+      "caption": "UIP的條件期望不是每次實現值，更不是無風險套利承諾。",
+      "readingTask": "說出哪條路徑仍有隨機結果。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-26",
+      "title": "高息也可能在換回本幣時虧損",
+      "file": "assets/figures/26.svg",
+      "alt": "高息也可能在換回本幣時虧損；起點30、未含融資與交易成本；終點27時報酬-5.5%。",
+      "caption": "起點30、未含融資與交易成本；終點27時報酬-5.5%。",
+      "readingTask": "沿外幣跌價區讀完整本幣報酬。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-27",
+      "title": "預測驗證先鎖資訊，再看結果",
+      "file": "assets/figures/27.svg",
+      "alt": "預測驗證先鎖資訊，再看結果；遠期偏誤回歸與可交易獲利不同；重疊預測期要處理誤差相關。",
+      "caption": "遠期偏誤回歸與可交易獲利不同；重疊預測期要處理誤差相關。",
+      "readingTask": "指出哪個步驟若偷看未來就失效。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-28",
+      "title": "確定應收與已避險要同桶對應",
+      "file": "assets/figures/28.svg",
+      "alt": "確定應收與已避險要同桶對應；同幣別、同主體及可調度日期；取消訂單不會自動取消遠期。",
+      "caption": "同幣別、同主體及可調度日期；取消訂單不會自動取消遠期。",
+      "readingTask": "對照訂單下修前後的淨暴險。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-29",
+      "title": "換算變動不等於當日現金流",
+      "file": "assets/figures/29.svg",
+      "alt": "換算變動不等於當日現金流；簡化單一匯率，不是正式會計分錄；損益或其他綜合損益依準則。",
+      "caption": "簡化單一匯率，不是正式會計分錄；損益或其他綜合損益依準則。",
+      "readingTask": "把固定淨資產200的換算與支付分開。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-30",
+      "title": "自然避險仍要看先付後收",
+      "file": "assets/figures/30.svg",
+      "alt": "自然避險仍要看先付後收；同幣別同總額不代表同時可調度；經濟暴險另含價格和需求反應。",
+      "caption": "同幣別同總額不代表同時可調度；經濟暴險另含價格和需求反應。",
+      "readingTask": "判斷週一缺口而非只看全週合計。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-31",
+      "title": "應收下降後，實物遠期需補買",
+      "file": "assets/figures/31.svg",
+      "alt": "應收下降後，實物遠期需補買；鎖賣100、價30.6，實收60；即期買價35.95、賣價36.05，備款與收入時點另查。",
+      "caption": "鎖賣100、價30.6，實收60；即期買價35.95、賣價36.05，備款與收入時點另查。",
+      "readingTask": "核對淨收入1618和預先備款1442的不同。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-32",
+      "title": "貨幣市場避險先借、再存、最後還",
+      "file": "assets/figures/32.svg",
+      "alt": "貨幣市場避險先借、再存、最後還；沒有遠期仍有借款義務，訂單取消後也要還外幣。",
+      "caption": "沒有遠期仍有借款義務，訂單取消後也要還外幣。",
+      "readingTask": "沿借100外幣到一年後用101應收還款。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-33",
+      "title": "賣權付款有底，保費另列",
+      "file": "assets/figures/33.svg",
+      "alt": "賣權付款有底，保費另列；兩者履約30；尚未扣保費、價差及資金成本，不是淨策略排名。",
+      "caption": "兩者履約30；尚未扣保費、價差及資金成本，不是淨策略排名。",
+      "readingTask": "比較賣權與空外幣遠期的到期付款。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-34",
+      "title": "貼擔保與借款是資產負債轉移",
+      "file": "assets/figures/34.svg",
+      "alt": "貼擔保與借款是資產負債轉移；抵押是否可退與合格需另查；不能把貼出本金又當一次損失。",
+      "caption": "抵押是否可退與合格需另查；不能把貼出本金又當一次損失。",
+      "readingTask": "指出哪一項才會改變淨財富。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-35",
+      "title": "本金額度和應計總債務不同",
+      "file": "assets/figures/35.svg",
+      "alt": "本金額度和應計總債務不同；實際銀行可能以總暴險或其他條件限制，必須讀契約而非照搬。",
+      "caption": "實際銀行可能以總暴險或其他條件限制，必須讀契約而非照搬。",
+      "readingTask": "核對尚可支用與到期需還的差別。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-36",
+      "title": "補款失敗後不能抹掉未付義務",
+      "file": "assets/figures/36.svg",
+      "alt": "補款失敗後不能抹掉未付義務；PvP可處理本金交付條件，但不替企業創造流動性或消除所有風險。",
+      "caption": "PvP可處理本金交付條件，但不替企業創造流動性或消除所有風險。",
+      "readingTask": "區分關閉衍生部位和消滅債務。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-37",
+      "title": "海外資產和貨幣報酬有交互項",
+      "file": "assets/figures/37.svg",
+      "alt": "海外資產和貨幣報酬有交互項；單期間、無外部加減碼與費用；有配息需明定再投資和日期。",
+      "caption": "單期間、無外部加減碼與費用；有配息需明定再投資和日期。",
+      "readingTask": "將5%與10%合成為15.5%。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-38",
+      "title": "固定遠期本金隨資產變動偏離全避險",
+      "file": "assets/figures/38.svg",
+      "alt": "固定遠期本金隨資產變動偏離全避險；全避險通常只針對特定觀察日與口徑，不保證每刻零暴險。",
+      "caption": "全避險通常只針對特定觀察日與口徑，不保證每刻零暴險。",
+      "readingTask": "核對起點100避險與期末剩餘。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-39",
+      "title": "貨幣與資產相關會改變波動",
+      "file": "assets/figures/39.svg",
+      "alt": "貨幣與資產相關會改變波動；忽略報酬交互項；相關-1的一階零波動不代表尾端和模型風險歸零。",
+      "caption": "忽略報酬交互項；相關-1的一階零波動不代表尾端和模型風險歸零。",
+      "readingTask": "在固定兩邊10%標準差下讀相關影響。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-40",
+      "title": "美元融資鏈包含遠端付款義務",
+      "file": "assets/figures/40.svg",
+      "alt": "美元融資鏈包含遠端付款義務；匯率已對沖也可能有美元流動性風險，地理位置不是幣別分類。",
+      "caption": "匯率已對沖也可能有美元流動性風險，地理位置不是幣別分類。",
+      "readingTask": "沿短融長貸找出展期時點。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-41",
+      "title": "央行間交換還要透過合格中介",
+      "file": "assets/figures/41.svg",
+      "alt": "央行間交換還要透過合格中介；Federal Reserve機制核對，不引用當日利率或動用量。",
+      "caption": "Federal Reserve機制核對，不引用當日利率或動用量。",
+      "readingTask": "指出一般企業不能直接提領的那一層。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-42",
+      "title": "全球衝擊透過脆弱性放大",
+      "file": "assets/figures/42.svg",
+      "alt": "全球衝擊透過脆弱性放大；這是機制假說圖，沒有估計固定係數；共同下跌不直接證明傳染。",
+      "caption": "這是機制假說圖，沒有估計固定係數；共同下跌不直接證明傳染。",
+      "readingTask": "分清共同衝擊與已證明的因果箭頭。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-43",
+      "title": "匯率和收入一起影響償債負擔",
+      "file": "assets/figures/43.svg",
+      "alt": "匯率和收入一起影響償債負擔；未扣營運費用及其他債務；收入下降與匯率可形成聯合壓力。",
+      "caption": "未扣營運費用及其他債務；收入下降與匯率可形成聯合壓力。",
+      "readingTask": "比較固定外幣本息10的兩種收入。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-44",
+      "title": "國家準備和企業資金不可直接畫等號",
+      "file": "assets/figures/44.svg",
+      "alt": "國家準備和企業資金不可直接畫等號；總體適足與私人付款能力不同；沒有固定單一比率能保證安全。",
+      "caption": "總體適足與私人付款能力不同；沒有固定單一比率能保證安全。",
+      "readingTask": "核對持有人、資格與時間。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-45",
+      "title": "突然停止與急售的反饋",
+      "file": "assets/figures/45.svg",
+      "alt": "突然停止與急售的反饋；銀行、主權與企業連結要有具體持有或保證證據，不把相關都叫傳染。",
+      "caption": "銀行、主權與企業連結要有具體持有或保證證據，不把相關都叫傳染。",
+      "readingTask": "找出資金與價格之間可能互相放大的環節。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-46",
+      "title": "政策工具先對準摩擦與目標",
+      "file": "assets/figures/46.svg",
+      "alt": "政策工具先對準摩擦與目標；IMF整合框架不是機械指令，也不取代必要的總體調整。",
+      "caption": "IMF整合框架不是機械指令，也不取代必要的總體調整。",
+      "readingTask": "將診斷放在選工具之前。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-47",
+      "title": "國際安全網的資源有不同條件",
+      "file": "assets/figures/47.svg",
+      "alt": "國際安全網的資源有不同條件；工具總額不能直接全部加成企業可用授信，國際觀點亦非本地法律。",
+      "caption": "工具總額不能直接全部加成企業可用授信，國際觀點亦非本地法律。",
+      "readingTask": "指出哪些尚未批准、不能計入今日現金。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-48",
+      "title": "交易治理從報價走到獨立確認",
+      "file": "assets/figures/48.svg",
+      "alt": "交易治理從報價走到獨立確認；FX Global Code本次核對2024年12月版，原則不是政府擔保。",
+      "caption": "FX Global Code本次核對2024年12月版，原則不是政府擔保。",
+      "readingTask": "找出不應由同一人無覆核完成的步驟。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-49",
+      "title": "FxBench事前固定的36個案例",
+      "file": "assets/figures/49.svg",
+      "alt": "FxBench事前固定的36個案例；本金額度500；每個策略都走相同情境，不事後挑選贏家。",
+      "caption": "本金額度500；每個策略都走相同情境，不事後挑選贏家。",
+      "readingTask": "核對匯率、實收與策略的組合。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-50",
+      "title": "同一案例的擔保、本金與未付款",
+      "file": "assets/figures/50.svg",
+      "alt": "同一案例的擔保、本金與未付款；補款不足即關閉，未付款仍在；期末先收業務款再按玩具順序付債。",
+      "caption": "補款不足即關閉，未付款仍在；期末先收業務款再按玩具順序付債。",
+      "readingTask": "讀取已執行FX32，找出關閉後保留的義務。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-51",
+      "title": "下載、測試、重跑、核對來源與結果",
+      "file": "assets/figures/51.svg",
+      "alt": "下載、測試、重跑、核對來源與結果；雜湊支持追溯與完整性，不保證模型假設或真實交易合規。",
+      "caption": "雜湊支持追溯與完整性，不保證模型假設或真實交易合規。",
+      "readingTask": "說明雜湊在證明哪一層一致性。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-52",
+      "title": "資料欄位比一個匯率數字重要",
+      "file": "assets/figures/52.svg",
+      "alt": "資料欄位比一個匯率數字重要；ECB參考匯率為資訊用途；本課不抓取任何即時行情。",
+      "caption": "ECB參考匯率為資訊用途；本課不抓取任何即時行情。",
+      "readingTask": "替參考價和成交價各補齊必要欄位。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-53",
+      "title": "統計標準發布和國家採用分開",
+      "file": "assets/figures/53.svg",
+      "alt": "統計標準發布和國家採用分開；不能因新標準已發表，就把舊資料改標為新版。",
+      "caption": "不能因新標準已發表，就把舊資料改標為新版。",
+      "readingTask": "指出轉版前後必須保留的證據。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-54",
+      "title": "政策決策與意外不是同一數字",
+      "file": "assets/figures/54.svg",
+      "alt": "政策決策與意外不是同一數字；升息仍可相對預期偏寬鬆；差額未必已滿足因果識別。",
+      "caption": "升息仍可相對預期偏寬鬆；差額未必已滿足因果識別。",
+      "readingTask": "用預期升0.5、實際升0.25拆出訊息。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-55",
+      "title": "避險比例會隨暴險更新而改變",
+      "file": "assets/figures/55.svg",
+      "alt": "避險比例會隨暴險更新而改變；淨應收為零時比例不適用，不能把未定義當無風險。",
+      "caption": "淨應收為零時比例不適用，不能把未定義當無風險。",
+      "readingTask": "核對同樣60外幣遠期的兩個比例。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-56",
+      "title": "驗證的三個層次",
+      "file": "assets/figures/56.svg",
+      "alt": "驗證的三個層次；兩程式相同可能共享錯誤；需要獨立關係和外部證據。",
+      "caption": "兩程式相同可能共享錯誤；需要獨立關係和外部證據。",
+      "readingTask": "分辨內部一致、模型適用與真實操作。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-57",
+      "title": "事件應變保留現況與未付",
+      "file": "assets/figures/57.svg",
+      "alt": "事件應變保留現況與未付；修正模型不會自動撤銷已成交契約或免除未付款。",
+      "caption": "修正模型不會自動撤銷已成交契約或免除未付款。",
+      "readingTask": "排出發現問題到復原的可查流程。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-58",
+      "title": "完整專題要能從頭追到付款",
+      "file": "assets/figures/58.svg",
+      "alt": "完整專題要能從頭追到付款；可全程手算；不以猜對匯率或最高期末獲利作唯一評分。",
+      "caption": "可全程手算；不以猜對匯率或最高期末獲利作唯一評分。",
+      "readingTask": "找出每個結論支持它的原始條件。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-59",
+      "title": "五個容易混淆的概念",
+      "file": "assets/figures/59.svg",
+      "alt": "五個容易混淆的概念；讀圖後可回到80題學習單，先寫條件再看解析。",
+      "caption": "讀圖後可回到80題學習單，先寫條件再看解析。",
+      "readingTask": "為每一對概念說一個不相等的情境。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    },
+    {
+      "id": "fx-60",
+      "title": "跨課閱讀與更新證據鏈",
+      "file": "assets/figures/60.svg",
+      "alt": "跨課閱讀與更新證據鏈；延伸範圍不保證已有同名課；只有明確連結代表可閱讀的既有課程。",
+      "caption": "延伸範圍不保證已有同名課；只有明確連結代表可閱讀的既有課程。",
+      "readingTask": "區分延伸主題、已有課程和本次驗證。",
+      "source": "本課原創圖解及明示假設下的教學計算；原創合成情境，非行情、預測或交易建議。"
+    }
+  ]
+}

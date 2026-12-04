@@ -1,0 +1,2 @@
+time_bucket,currency,due,opening_available_cash,confirmed_inflow_before_payment,confirmed_cash_draw,paid,unpaid,collateral,loan_principal,accrued_interest,status
+original-week,D,120,30,20,40,90,30,0,40,0,unpaid-retained

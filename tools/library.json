@@ -119,7 +119,8 @@
     "corporate-finance": "公司理財",
     "fixed-income": "固定收益",
     "derivatives": "衍生商品",
-    "banking": "銀行與貨幣"
+    "banking": "銀行與貨幣",
+    "forex": "國際金融與匯率"
   },
   "featuredTags": [
     "python",
@@ -140,7 +141,8 @@
     "corporate-finance",
     "fixed-income",
     "derivatives",
-    "banking"
+    "banking",
+    "forex"
   ],
   "routes": [
     {
@@ -405,6 +407,19 @@
         "economics",
         "banking",
         "fixed-income",
+        "derivatives"
+      ]
+    },
+    {
+      "id": "international-finance-path",
+      "domain": "society",
+      "title": "從經濟與銀行走向跨幣別風險",
+      "description": "先建立總體與支付資金概念，再深入報價、平價與外幣暴險，最後接到非線性工具及風險管理。",
+      "note": "四門各自完整；國際金融從必要報價重建，核心閱讀不需程式，延伸定價可銜接衍生商品。",
+      "courses": [
+        "economics",
+        "banking",
+        "international-finance",
         "derivatives"
       ]
     }
@@ -1808,6 +1823,41 @@
           "20 個互動面板・核心閱讀不需程式"
         ],
         "action": "追出資金與風險，建立可查證的判讀",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "international-finance": {
+      "domain": "society",
+      "group": "經濟與決策",
+      "level": "foundation",
+      "order": 30,
+      "title": "國際金融與匯率",
+      "prerequisite": "建議基本經濟學與財務；課內重建報價、利率和跨境資金基礎，核心不需程式",
+      "tags": [
+        "forex",
+        "banking",
+        "policy",
+        "risk",
+        "investing",
+        "research",
+        "data-analysis"
+      ],
+      "description": "從換匯報價、國際收支與利率平價，到遠期、換匯、企業避險、國際投資、全球資金與危機。分清工具損益、擔保與能否付款。",
+      "coverCaption": "QUOTES → HEDGING → CROSS-BORDER FLOWS",
+      "classicOrder": 45,
+      "classic": {
+        "name": "International Finance",
+        "subtitle": "國際金融與匯率",
+        "eyebrow": "THE INTERNATIONAL FINANCE FIELD GUIDE",
+        "description": "讀懂每一次換匯，也追出背後的資金。從報價方向、平價與外幣暴險，走到避險、國際收支、美元融資與政策風險。",
+        "extraMeta": [
+          "60 張原創圖解・80 個閱讀單元",
+          "20 個互動面板・核心閱讀不需程式"
+        ],
+        "action": "連起匯率、暴險與資金，建立可查證的判斷",
         "artClasses": [
           "subject-art",
           "transformer-art"

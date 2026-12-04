@@ -80,6 +80,8 @@ jobs:
           node tools/test-derivative-reader.mjs
           python tools/banking_reference_vectors.py --output .qa/banking-reference-vectors.json
           node tools/test-banking-reader.mjs
+          python tools/fx_reference_vectors.py --output .qa/fx-reference-vectors.json
+          node tools/test-fx-reader.mjs
           node tools/test-library.mjs
 
       - name: Verify signals formulas, source correspondence and portable audio/data bundles
@@ -111,6 +113,9 @@ jobs:
 
       - name: Verify bank definitions, double-entry evidence and portable materials
         run: python -m unittest discover -s tools -p test_banking_materials.py -v
+
+      - name: Verify FX definitions, funding evidence and portable materials
+        run: python -m unittest discover -s tools -p test_fx_materials.py -v
 
       - name: Verify math boundaries, encoding and all-course illustration coverage
         run: python -m unittest discover -s tools -p 'test_site_*.py' -v
@@ -857,8 +862,25 @@ jobs:
       - name: Independently execute synthetic BankBench
         run: python banking/examples/bankbench.py --output /tmp/bankbench-ci
 
+  international_finance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up verified stable international-finance runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+      - name: Verify quotes, parity, pricing, margin and unpaid funding constraints
+        run: python -m unittest discover -s international-finance/examples -p test_fx.py -v
+      - name: Independently execute original synthetic FxBench
+        run: python international-finance/examples/fxbench.py --output /tmp/fxbench-ci
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance, accounting, investing, corporate_finance, fixed_income, derivatives, banking]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance, accounting, investing, corporate_finance, fixed_income, derivatives, banking, international_finance]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
