@@ -1,0 +1,1772 @@
+{
+  "slug": "fixed-income",
+  "title": "固定收益與利率市場完整教學",
+  "shortTitle": "固定收益與利率市場",
+  "updated": "2026-12-04",
+  "baseline": "現金流、曲線與風險",
+  "footerLabel": "THE FIXED INCOME FIELD GUIDE",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    "reports",
+    ".runtime"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/glossary.md",
+    "study/sources.md",
+    "study/versions.json",
+    "study/risk-policy.md",
+    "study/templates/bond-review.csv",
+    "study/templates/curve-inputs.csv",
+    "study/templates/hedge-log.csv",
+    "assets/figures/README.md",
+    "examples/VERIFICATION.md",
+    "examples/DATA_DICTIONARY.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 60,
+  "searchHint": "搜尋 票息、殖利率、曲線、DV01、利差、交換與避險…",
+  "groups": [
+    {
+      "id": "market",
+      "number": "01",
+      "title": "固定收益的市場地圖",
+      "description": "權利、現金、參與者與風險。"
+    },
+    {
+      "id": "conventions",
+      "number": "02",
+      "title": "報價、計息與交割",
+      "description": "基點、日數、淨價全價與時點。"
+    },
+    {
+      "id": "pricing",
+      "number": "03",
+      "title": "債券定價與報酬",
+      "description": "現金流、YTM、收益率及實現回報。"
+    },
+    {
+      "id": "curve",
+      "number": "04",
+      "title": "折現因子與曲線建置",
+      "description": "即期、平價、逐步求解與內插。"
+    },
+    {
+      "id": "forwards",
+      "number": "05",
+      "title": "遠期、持有與曲線資訊",
+      "description": "隱含遠期、carry、roll與期限溢酬。"
+    },
+    {
+      "id": "duration",
+      "number": "06",
+      "title": "存續期間與凸性",
+      "description": "Macaulay、modified、DV01與二階近似。"
+    },
+    {
+      "id": "curve-risk",
+      "number": "07",
+      "title": "曲線風險與關鍵利率",
+      "description": "有效風險、節點、扭轉與組合。"
+    },
+    {
+      "id": "credit",
+      "number": "08",
+      "title": "信用分析與利差",
+      "description": "違約、損失、風險溢酬與OAS。"
+    },
+    {
+      "id": "credit-tools",
+      "number": "09",
+      "title": "信用工具與壓力",
+      "description": "回收、CDS、流動性及相關風險。"
+    },
+    {
+      "id": "funding",
+      "number": "10",
+      "title": "貨幣市場與附買回",
+      "description": "短率、repo、haircut與融資限制。"
+    },
+    {
+      "id": "floating",
+      "number": "11",
+      "title": "浮息與通膨連結",
+      "description": "重設、隔夜複利、TIPS與損益平衡通膨。"
+    },
+    {
+      "id": "embedded",
+      "number": "12",
+      "title": "內含選擇權與證券化",
+      "description": "贖回、提前還款、延長及模型邊界。"
+    },
+    {
+      "id": "swaps",
+      "number": "13",
+      "title": "利率交換與曲線口徑",
+      "description": "現金、平價、重估與多曲線。"
+    },
+    {
+      "id": "derivatives",
+      "number": "14",
+      "title": "遠期、期貨與利率選擇權",
+      "description": "FRA、SOFR期貨、CTD與非線性。"
+    },
+    {
+      "id": "hedging",
+      "number": "15",
+      "title": "避險與風險限制",
+      "description": "平行、節點、基差與保證金。"
+    },
+    {
+      "id": "portfolio",
+      "number": "16",
+      "title": "債券組合與負債管理",
+      "description": "梯形、現金配對、免疫及績效。"
+    },
+    {
+      "id": "execution",
+      "number": "17",
+      "title": "交易、資料與模型控制",
+      "description": "可執行價格、文件、版本與驗算。"
+    },
+    {
+      "id": "stress",
+      "number": "18",
+      "title": "聯合情境與壓力測試",
+      "description": "平移、扭轉、信用融資與流動性。"
+    },
+    {
+      "id": "case",
+      "number": "19",
+      "title": "BondBench完整案例",
+      "description": "三曲線、三資產策略、四情境的逐筆重估。"
+    },
+    {
+      "id": "synthesis",
+      "number": "20",
+      "title": "研究報告與能力驗收",
+      "description": "決策程序、風險政策與正式來源。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-purpose",
+      "group": "market",
+      "title": "固定收益在解決什麼問題",
+      "summary": "從付款承諾開始，分開收益、價格、風險與用途。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "market"
+      ],
+      "visual": "rates-01",
+      "visualTask": "讀「固定收益從權利走到風險」：指出票息固定為何不保證價格固定。再回答本單元問題：票息固定，是否等於一年後賣出價格固定？"
+    },
+    {
+      "id": "002-contract",
+      "group": "market",
+      "title": "讀懂一張債券的條款",
+      "summary": "名稱和評級之前，先確認你持有哪一種請求權。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "market"
+      ],
+      "visual": "rates-02",
+      "visualTask": "讀「一張債券的條款地圖」：選一個條款，說明改變後哪些模型要重做。再回答本單元問題：看到五年到期，為何仍需查贖回與順位？"
+    },
+    {
+      "id": "003-market",
+      "group": "market",
+      "title": "發行、交易、保管與基準",
+      "summary": "市場不是單一價格螢幕，報價有來源與用途。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "market"
+      ],
+      "visual": "rates-03",
+      "visualTask": "讀「利率、信用與資金分層」：說明只看總duration會漏掉哪些層次。再回答本單元問題：估價曲線上的價格是否表示指定數量一定能成交？"
+    },
+    {
+      "id": "004-risk-map",
+      "group": "market",
+      "title": "固定收益的風險地圖",
+      "summary": "先分風險來源，再選量尺與情境。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "market"
+      ],
+      "visual": "rates-03",
+      "visualTask": "讀「利率、信用與資金分層」：說明只看總duration會漏掉哪些層次。再回答本單元問題：基準公債利率降了，企業債一定上漲嗎？"
+    },
+    {
+      "id": "005-units",
+      "group": "conventions",
+      "title": "百分比、基點與複利口徑",
+      "summary": "先把單位統一，避免看似很小的百倍錯誤。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "conventions"
+      ],
+      "visual": "rates-04",
+      "visualTask": "讀「同一率的不同複利量尺」：辨識百分點、基點及複利之間的差別。再回答本單元問題：利率3%升到4%，是多少基點？"
+    },
+    {
+      "id": "006-daycount",
+      "group": "conventions",
+      "title": "日數慣例與付款日曆",
+      "summary": "相同利率乘不同年分數，利息可能不同。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "conventions"
+      ],
+      "visual": "rates-05",
+      "visualTask": "讀「30天，不同日數基礎」：重算兩根柱，指出分母差異。再回答本單元問題：同30天、相同本金年率，$\\text{ACT/360}$與$\\text{ACT/365F}$利息完全相同嗎？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "007-clean-dirty",
+      "group": "conventions",
+      "title": "淨價、全價與應計利息",
+      "summary": "買方付出的現金要包含當期已累積的利息。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "conventions"
+      ],
+      "visual": "rates-06",
+      "visualTask": "讀「淨價、應計與全價」：說明下一筆整期票息不能全部算新買方賺取。再回答本單元問題：面額100、4%半年付，過$\\frac{45}{180}$期，淨價99，全價多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "008-settlement",
+      "group": "conventions",
+      "title": "交易日、交割日與現金截止",
+      "summary": "價格、利息和持有權利要對準同一日期。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "conventions"
+      ],
+      "visual": "rates-06",
+      "visualTask": "讀「淨價、應計與全價」：說明下一筆整期票息不能全部算新買方賺取。再回答本單元問題：為何同時需要交易日與交割日？"
+    },
+    {
+      "id": "009-cashflows",
+      "group": "pricing",
+      "title": "先排現金，再談債券價格",
+      "summary": "零息、固定息票和攤還本金的付款路徑不同。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "pricing"
+      ],
+      "visual": "rates-07",
+      "visualTask": "讀「五年4%債的承諾現金」：找出票息與本金，避免到期本金重算。再回答本單元問題：面額100、4%半年付，最後一期共付多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "010-yield-price",
+      "group": "pricing",
+      "title": "用YTM定價：一個率概括多期現金",
+      "summary": "YTM是價格對應的內部率，不是完整即期曲線。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "pricing"
+      ],
+      "visual": "rates-08",
+      "visualTask": "讀「殖利率與固定現金價格」：找出YTM4%時價格100，以及5%時約95.67。再回答本單元問題：票息4%、五年、年付、YTM5%，100面額價格高於還是低於100？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "011-yield-measures",
+      "group": "pricing",
+      "title": "票面、當期、到期與最差殖利率",
+      "summary": "每個收益率回答不同問題，不可互換。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "pricing"
+      ],
+      "visual": "rates-09",
+      "visualTask": "讀「實現報酬需要全部現金」：重算單期1%總報酬。再回答本單元問題：當期收益率4.21%是否已計入95買入、100還本的價差？"
+    },
+    {
+      "id": "012-realized-return",
+      "group": "pricing",
+      "title": "實現報酬與票息再投資",
+      "summary": "持有期間真正賺多少，需要所有實收與支出。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "pricing"
+      ],
+      "visual": "rates-09",
+      "visualTask": "讀「實現報酬需要全部現金」：重算單期1%總報酬。再回答本單元問題：100買、收4、98賣、另費1，單期總報酬？"
+    },
+    {
+      "id": "013-discount-factors",
+      "group": "curve",
+      "title": "折現因子是曲線的共同語言",
+      "summary": "先建立每個付款日的一元現值，再轉成利率。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "curve"
+      ],
+      "visual": "rates-10",
+      "visualTask": "讀「零息曲線轉成折現因子」：說明時間零因子1與五年因子的意義。再回答本單元問題：兩年連續零息率3%，100未來付款的現值約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "014-zero-par",
+      "group": "curve",
+      "title": "即期、平價與YTM曲線",
+      "summary": "同一價格系統可以產生不同的曲線表示。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "curve"
+      ],
+      "visual": "rates-11",
+      "visualTask": "讀「平價票息與重估價格」：用其中一列核對固定票息和本金現值。再回答本單元問題：一年折現因子0.96，年付平價票息約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "015-bootstrap",
+      "group": "curve",
+      "title": "逐步求解折現因子",
+      "summary": "讓每個新期限都能重建輸入的平價價格。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "curve"
+      ],
+      "visual": "rates-12",
+      "visualTask": "讀「節點之間：logDF內插」：找出1.5年約0.959792，並說明外推限制。再回答本單元問題：兩年平價5%、一年因子約0.961538，兩年因子約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "016-interpolation",
+      "group": "curve",
+      "title": "內插、外推與曲線模型",
+      "summary": "節點之間怎麼連線，本身也是估值假設。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "curve"
+      ],
+      "visual": "rates-12",
+      "visualTask": "讀「節點之間：logDF內插」：找出1.5年約0.959792，並說明外推限制。再回答本單元問題：一年0.98、兩年0.94，logDF內插1.5年因子約多少？"
+    },
+    {
+      "id": "017-forward-rates",
+      "group": "forwards",
+      "title": "遠期利率由哪裡來",
+      "summary": "隱含遠期來自同一折現系統，不等於未來實際利率。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "forwards"
+      ],
+      "visual": "rates-13",
+      "visualTask": "讀「即期與隱含遠期不是同一條線」：指出遠期為何不是未來利率預言。再回答本單元問題：一年0.96、兩年0.91，第二年單利遠期約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "018-carry-roll",
+      "group": "forwards",
+      "title": "Carry與roll-down",
+      "summary": "持有收益、時間流逝與新市場變動要分清楚。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "forwards"
+      ],
+      "visual": "rates-14",
+      "visualTask": "讀「Carry與roll的時點」：說明瞬時壓力不能直接當一年總報酬。再回答本單元問題：瞬時曲線上移的價格損失，可直接稱一年持有總報酬嗎？"
+    },
+    {
+      "id": "019-rate-expectations",
+      "group": "forwards",
+      "title": "曲線、政策預期與期限溢酬",
+      "summary": "一條曲線不能唯一識別市場的所有想法。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "forwards"
+      ],
+      "visual": "rates-15",
+      "visualTask": "讀「曲線資料需要保留的定義」：選兩個欄位，說明遺漏如何造成錯估。再回答本單元問題：曲線倒掛能唯一證明市場預期某日降息嗎？"
+    },
+    {
+      "id": "020-curve-data",
+      "group": "forwards",
+      "title": "曲線資料的來源與版本",
+      "summary": "可重現不只存數字，也要存它代表什麼。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "forwards"
+      ],
+      "visual": "rates-15",
+      "visualTask": "讀「曲線資料需要保留的定義」：選兩個欄位，說明遺漏如何造成錯估。再回答本單元問題：歷史檔有修訂，為何不能直接作事前策略訊號？"
+    },
+    {
+      "id": "021-macaulay",
+      "group": "duration",
+      "title": "Macaulay存續期間",
+      "summary": "它是現值權重的付款時間，不是到期日的別名。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "duration"
+      ],
+      "visual": "rates-16",
+      "visualTask": "讀「年期、Macaulay及修正期間」：指出五年零息修正期間為何不是5。再回答本單元問題：五年零息的Macaulay期間為何？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "022-modified",
+      "group": "duration",
+      "title": "Modified duration與價格近似",
+      "summary": "把時間權重轉成對所定殖利率的敏感度。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "duration"
+      ],
+      "visual": "rates-17",
+      "visualTask": "讀「期間相同，金額風險不同」：以修正期間5核對每根柱。再回答本單元問題：修正期間5、YTM上升20基點，一階價格變動約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "023-dv01",
+      "group": "duration",
+      "title": "DV01、名目本金與正負號",
+      "summary": "同樣期間，部位金額不同，金額風險就不同。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "duration"
+      ],
+      "visual": "rates-18",
+      "visualTask": "讀「一階、二階與精確價格」：比較離5%較遠時的近似誤差。再回答本單元問題：100萬價值、修正期間5，DV01約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "024-convexity",
+      "group": "duration",
+      "title": "凸性與二階價格修正",
+      "summary": "價格曲線不是直線，大幅變動需檢查近似誤差。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "duration"
+      ],
+      "visual": "rates-18",
+      "visualTask": "讀「一階、二階與精確價格」：比較離5%較遠時的近似誤差。再回答本單元問題：期間5、凸性30，率升1個百分點，二階價格近似？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "025-effective",
+      "group": "curve-risk",
+      "title": "有效期間與曲線式敏感度",
+      "summary": "先說明改的是哪條曲線，現金是否重新預測。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "curve-risk"
+      ],
+      "visual": "rates-19",
+      "visualTask": "讀「改變的利率參數決定duration」：說明兩個數字不同為何不一定是錯誤。再回答本單元問題：五年零息的連續平移期間5，為何可不同於YTM修正期間？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "026-key-rate",
+      "group": "curve-risk",
+      "title": "關鍵利率與節點DV01",
+      "summary": "總期間相同，曲線風險位置仍可能不同。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "curve-risk"
+      ],
+      "visual": "rates-20",
+      "visualTask": "讀「每個節點的金額風險」：看長端本金如何集中風險。再回答本單元問題：兩節點DV01為100、200，各升10、降5基點，一階價格變動？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "027-factor-shocks",
+      "group": "curve-risk",
+      "title": "平移、陡峭化與曲率",
+      "summary": "用多種形狀看見單一duration的盲點。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "curve-risk"
+      ],
+      "visual": "rates-21",
+      "visualTask": "讀「同總風險，不同曲線形狀」：說明為何不能用平均變動代替整個向量。再回答本單元問題：總DV01配對後，短降長升的情境仍可能損失嗎？"
+    },
+    {
+      "id": "028-portfolio-risk",
+      "group": "curve-risk",
+      "title": "組合風險的加總與標準化",
+      "summary": "先加金額曝險，再除相容組合價值。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "curve-risk"
+      ],
+      "visual": "rates-21",
+      "visualTask": "讀「同總風險，不同曲線形狀」：說明為何不能用平均變動代替整個向量。再回答本單元問題：等市值長倉期間2與8，期間為何？"
+    },
+    {
+      "id": "029-credit-analysis",
+      "group": "credit",
+      "title": "信用分析：能否付、何時付、回收多少",
+      "summary": "價格上的高收益，可能是承擔更多損失風險。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "credit"
+      ],
+      "visual": "rates-22",
+      "visualTask": "讀「預期損失不是最大損失」：找出PD2%對應1.2並解釋其限制。再回答本單元問題：有擔保是否表示違約損失必為零？"
+    },
+    {
+      "id": "030-expected-loss",
+      "group": "credit",
+      "title": "預期損失與風險中性機率",
+      "summary": "損失模型需要清楚的機率、期間及曝險。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "credit"
+      ],
+      "visual": "rates-23",
+      "visualTask": "讀「利差不只有違約損失」：提出高利差的兩種替代解釋。再回答本單元問題：曝險100、PD2%、LGD60%，EL多少？"
+    },
+    {
+      "id": "031-spreads",
+      "group": "credit",
+      "title": "利差包含什麼",
+      "summary": "利差不是只有違約損失，也需要比較基準。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "credit"
+      ],
+      "visual": "rates-24",
+      "visualTask": "讀「Z-spread與固定承諾現金」：說明這條線為何不能直接用於MBS的OAS。再回答本單元問題：5%企業債減3%基準，200基點是否全是違約損失？"
+    },
+    {
+      "id": "032-zspread-oas",
+      "group": "credit",
+      "title": "Z-spread、OAS與模型依賴",
+      "summary": "一個利差數字，需要對應完整定價假設。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "credit"
+      ],
+      "visual": "rates-24",
+      "visualTask": "讀「Z-spread與固定承諾現金」：說明這條線為何不能直接用於MBS的OAS。再回答本單元問題：一年100、因子0.97、市價95，連續Z-spread約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "033-default-recovery",
+      "group": "credit-tools",
+      "title": "違約、存續與回收時點",
+      "summary": "同樣回收率，何時收到仍會改變價值。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "credit-tools"
+      ],
+      "visual": "rates-25",
+      "visualTask": "讀「違約與期末回收的受限模型」：比較相同危險率不同回收，並指出回收日期。再回答本單元問題：面額100、DF0.9、存續0.8、回收40%，期末回收特例價格？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "034-cds",
+      "group": "credit-tools",
+      "title": "CDS：保護買方與賣方",
+      "summary": "交換信用風險，仍要看契約、結算與對手方。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "credit-tools"
+      ],
+      "visual": "rates-26",
+      "visualTask": "讀「CDS：保費與信用保護」：指出保護不自動覆蓋所有利率或基差風險。再回答本單元問題：名目100、結算回收40%，簡化信用保護額？"
+    },
+    {
+      "id": "035-rating-liquidity",
+      "group": "credit-tools",
+      "title": "評級、遷移與流動性",
+      "summary": "還沒違約，也可能產生重大的價格和資金損失。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "credit-tools"
+      ],
+      "visual": "rates-27",
+      "visualTask": "讀「信用遷移與流動性」：選一列，說明為何最後沒違約仍可損失。再回答本單元問題：未違約但降評，為何持有人仍可能損失？"
+    },
+    {
+      "id": "036-credit-stress",
+      "group": "credit-tools",
+      "title": "基準、信用與流動性的聯合變動",
+      "summary": "風險不是把互不相干的好情境相加。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "credit-tools"
+      ],
+      "visual": "rates-27",
+      "visualTask": "讀「信用遷移與流動性」：選一列，說明為何最後沒違約仍可損失。再回答本單元問題：DV01與CS01各100，基準降50bp、利差升150bp，近似損益？"
+    },
+    {
+      "id": "037-money-market",
+      "group": "funding",
+      "title": "貨幣市場與短期利率報價",
+      "summary": "折價率、單利投資率及有效率有不同分母。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "funding"
+      ],
+      "visual": "rates-28",
+      "visualTask": "讀「Repo：今天借與到期還」：指出融資利息和債券票息為何不同。再回答本單元問題：98買100、半年到期，單利投資年率約多少？"
+    },
+    {
+      "id": "038-repo",
+      "group": "funding",
+      "title": "Repo與reverse repo",
+      "summary": "同一筆交易從借款人和出資人看，有不同名稱。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "funding"
+      ],
+      "visual": "rates-29",
+      "visualTask": "讀「Haircut改變初始資金需求」：比較5%和20%haircut，說明不是損失上限。再回答本單元問題：借95、4%、30天、365基礎，repo利息約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "039-haircut",
+      "group": "funding",
+      "title": "Haircut、槓桿與補款",
+      "summary": "擔保品小跌幅也可能造成大的自有資金壓力。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "funding"
+      ],
+      "visual": "rates-30",
+      "visualTask": "讀「價格下跌帶來現金還款」：找出跌到95時需求4.9。再回答本單元問題：100擔保、2%haircut、借98，跌至95，同haircut現金還款需求？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "040-funding",
+      "group": "funding",
+      "title": "融資成本、續借與流動性",
+      "summary": "價格避險成功，仍可能發生現金危機。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "funding"
+      ],
+      "visual": "rates-30",
+      "visualTask": "讀「價格下跌帶來現金還款」：找出跌到95時需求4.9。再回答本單元問題：現券與期貨DV01相抵，是否保證不需準備現金？"
+    },
+    {
+      "id": "041-frn",
+      "group": "floating",
+      "title": "浮動利率債與重設",
+      "summary": "浮息能減少部分利率風險，信用與條款仍在。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "floating"
+      ],
+      "visual": "rates-31",
+      "visualTask": "讀「浮息票息仍需讀重設條款」：找出參考3%時票息1.75，並說明下限套用範圍。再回答本單元問題：100名目、參考3%、加碼0.5%、總率下限0%、半年，票息？"
+    },
+    {
+      "id": "042-overnight",
+      "group": "floating",
+      "title": "SOFR與隔夜複利",
+      "summary": "隔夜指標、期限率與事後複利不是同一東西。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "floating"
+      ],
+      "visual": "rates-32",
+      "visualTask": "讀「隔夜率有日權重與複利」：說明週末三天為何不等於三個獨立觀察。再回答本單元問題：3%一天、3.2%三天，360基礎的複利年化率約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "043-inflation-linked",
+      "group": "floating",
+      "title": "通膨連結債與原始面額保護",
+      "summary": "TIPS保護的基礎不是每位買方的購入價格。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "floating"
+      ],
+      "visual": "rates-33",
+      "visualTask": "讀「TIPS保護原始面額，不是買價」：說明若買入110，為何到期下限仍不是110。再回答本單元問題：原始100、到期比值0.98，但你買110，保護額是100還是110？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "044-breakeven",
+      "group": "floating",
+      "title": "損益平衡通膨與補償",
+      "summary": "市場差額包含風險和流動性，不是純通膨預測。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "floating"
+      ],
+      "visual": "rates-33",
+      "visualTask": "讀「TIPS保護原始面額，不是買價」：說明若買入110，為何到期下限仍不是110。再回答本單元問題：名目4%、實質1.5%，一期精確損益平衡通膨約多少？"
+    },
+    {
+      "id": "045-call-put",
+      "group": "embedded",
+      "title": "可贖回與可賣回債",
+      "summary": "選擇權讓現金路徑取決於狀態與決策。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "embedded"
+      ],
+      "visual": "rates-34",
+      "visualTask": "讀「同一行使節點的選擇權」：指出這不是今天價格直接截在100的模型。再回答本單元問題：同一除息行使節點，延續120、發行人可100贖回，投資人節點值？"
+    },
+    {
+      "id": "046-mbs",
+      "group": "embedded",
+      "title": "房貸證券化與提前還款",
+      "summary": "本金何時收回，本身就是風險。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "embedded"
+      ],
+      "visual": "rates-35",
+      "visualTask": "讀「CPR到SMM不是直接除12」：比較12%年CPR的精確月轉換和簡單除法。再回答本單元問題：CPR12%是否可以直接除12得到精確SMM？"
+    },
+    {
+      "id": "047-effective-options",
+      "group": "embedded",
+      "title": "含選擇權風險為何要重建現金",
+      "summary": "價格曲線的彎曲，可能來自付款行為改變。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "embedded"
+      ],
+      "visual": "rates-36",
+      "visualTask": "讀「從固定現金到含權模型」：說明固定現金測試通過為何不能轉稱MBS已驗證。再回答本單元問題：只改折現率不重建提前還款，能稱完整MBS有效期間嗎？"
+    },
+    {
+      "id": "048-valuation-boundaries",
+      "group": "embedded",
+      "title": "從示範公式到完整估值的距離",
+      "summary": "看清已知現金、模型現金和正式契約三個層次。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "embedded"
+      ],
+      "visual": "rates-36",
+      "visualTask": "讀「從固定現金到含權模型」：說明固定現金測試通過為何不能轉稱MBS已驗證。再回答本單元問題：能算折現現值，是否等於已能正式定價所有固定收益產品？"
+    },
+    {
+      "id": "049-swap-cash",
+      "group": "swaps",
+      "title": "利率交換的兩條現金腿",
+      "summary": "本金是計息基礎，通常不是每期真的交換本金。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "swaps"
+      ],
+      "visual": "rates-37",
+      "visualTask": "讀「交換先看兩條利息腿」：用100名目說明本金不等於每期實付金額。再回答本單元問題：名目100、固定4%、半年年分數0.5，固定腿每期多少？"
+    },
+    {
+      "id": "050-par-swap",
+      "group": "swaps",
+      "title": "平價交換率與折現年金",
+      "summary": "零初始價值的固定率，取決於兩腿現值。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "swaps"
+      ],
+      "visual": "rates-38",
+      "visualTask": "讀「年金與平價交換率」：核對一減到期因子除折現年金。再回答本單元問題：兩年因子0.94、年金1.91，單曲線平價交換率約多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "051-swap-value",
+      "group": "swaps",
+      "title": "既有交換重估與收付方向",
+      "summary": "當市場率改變，原固定率契約可能有正負價值。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "swaps"
+      ],
+      "visual": "rates-39",
+      "visualTask": "讀「原固定率不變，交換價值會變」：比較升率和降率對收固定的方向。再回答本單元問題：名目100、K3%、年金1.91、到期DF0.94，收固定價值？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "052-multicurve",
+      "group": "swaps",
+      "title": "折現與預測曲線為何要分開",
+      "summary": "契約、擔保與參考率決定曲線用途。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "swaps"
+      ],
+      "visual": "rates-39",
+      "visualTask": "讀「原固定率不變，交換價值會變」：比較升率和降率對收固定的方向。再回答本單元問題：因子0.97、0.94，預測4%、4.5%，固定4%、100名目，收固定價值？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "053-fra",
+      "group": "derivatives",
+      "title": "FRA：鎖定一段未來利率",
+      "summary": "價差結算的支付時點會改變公式。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "derivatives"
+      ],
+      "visual": "rates-40",
+      "visualTask": "讀「FRA：支付日期改變金額」：找出5%時期末0.5與期初約0.4878。再回答本單元問題：100名目，5%對4%、半年，期初結算收浮動約收多少？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "054-rate-futures",
+      "group": "derivatives",
+      "title": "SOFR期貨、報價與結算",
+      "summary": "期貨價格、隱含率和交換遠期不能直接互換。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "derivatives"
+      ],
+      "visual": "rates-41",
+      "visualTask": "讀「短率期貨：100減百分數率」：找出4.2%對應95.8，並確認率單位。再回答本單元問題：契約率4.2%，100減率報價多少？"
+    },
+    {
+      "id": "055-bond-futures",
+      "group": "derivatives",
+      "title": "公債期貨、轉換因子與CTD",
+      "summary": "交割選擇權使期貨不是單一債券的簡單複製。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "derivatives"
+      ],
+      "visual": "rates-42",
+      "visualTask": "讀「CTD、轉換因子與每口風險」：指出每100面額和每口不可直接混加。再回答本單元問題：CTD同契約面額DV01為60、因子0.8，期貨近似DV01？"
+    },
+    {
+      "id": "056-options",
+      "group": "derivatives",
+      "title": "Cap、floor與swaption",
+      "summary": "到期損益和今天的選擇權價格是不同問題。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "derivatives"
+      ],
+      "visual": "rates-42",
+      "visualTask": "讀「CTD、轉換因子與每口風險」：指出每100面額和每口不可直接混加。再回答本單元問題：100名目、半年、L5%、K4%，caplet到期付款0.5等於今天價格嗎？"
+    },
+    {
+      "id": "057-duration-hedge",
+      "group": "hedging",
+      "title": "以DV01配對一個風險方向",
+      "summary": "算出避險數量，還要補資金與殘差。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "hedging"
+      ],
+      "visual": "rates-43",
+      "visualTask": "讀「DV01避險只是局部方向」：找出1500對應負20，列出剩餘風險。再回答本單元問題：DV01為1500、每口工具75，局部避險有符號數量？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "058-keyrate-hedge",
+      "group": "hedging",
+      "title": "多節點避險與可解性",
+      "summary": "總DV01歸零，不代表每個節點都歸零。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "hedging"
+      ],
+      "visual": "rates-44",
+      "visualTask": "讀「多節點配對與可解性」：說明工具共線時為何不一定有穩定唯一解。再回答本單元問題：兩節點曝險100、200，對應工具每單位10、20且互不跨節點，需各多少？"
+    },
+    {
+      "id": "059-basis-margin",
+      "group": "hedging",
+      "title": "基差、保證金與避險執行",
+      "summary": "模型方向相抵，實際現金與價格仍可能分離。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "hedging"
+      ],
+      "visual": "rates-45",
+      "visualTask": "讀「方向相抵，不代表現金同時到位」：舉一個避險仍需準備現金的理由。再回答本單元問題：避險工具今日虧、現券今日帳面賺，為何仍可能有危機？"
+    },
+    {
+      "id": "060-risk-limits",
+      "group": "hedging",
+      "title": "風險限額與停止條件",
+      "summary": "限額要對應責任、資金及模型能處理的範圍。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "hedging"
+      ],
+      "visual": "rates-45",
+      "visualTask": "讀「方向相抵，不代表現金同時到位」：舉一個避險仍需準備現金的理由。再回答本單元問題：淨DV01很小，是否可以省略總長短部位及融資限額？"
+    },
+    {
+      "id": "061-ladder-bullet-barbell",
+      "group": "portfolio",
+      "title": "梯形、集中與槓鈴配置",
+      "summary": "同期間配置，也可能有不同現金與曲率風險。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "portfolio"
+      ],
+      "visual": "rates-46",
+      "visualTask": "讀「五個年末的固定支付責任」：說明205名目為何不同於今天資金成本。再回答本單元問題：一年與五年零息各半市值，連續期間是多少？"
+    },
+    {
+      "id": "062-liability-match",
+      "group": "portfolio",
+      "title": "現金流配對與負債現值",
+      "summary": "準時支付責任，比追求最高票息更具體。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "portfolio"
+      ],
+      "visual": "rates-47",
+      "visualTask": "讀「同現值與一階的兩端零息」：指出市值配對後仍未逐期配現金。再回答本單元問題：每年資產現金恰等負債，同曲線重估剩餘為何？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "063-immunization",
+      "group": "portfolio",
+      "title": "免疫：現值與一階期間配對",
+      "summary": "局部抵銷不等於完整現金配對。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "portfolio"
+      ],
+      "visual": "rates-48",
+      "visualTask": "讀「現金配對與期間配對不同」：比較兩種配對在扭轉情境為何不同。再回答本單元問題：現值100、期間3，以一年五年零息各半市值，是否所有曲線風險零？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "064-return-attribution",
+      "group": "portfolio",
+      "title": "債券績效：現金、曲線、信用與殘差",
+      "summary": "歸因先定規則，不能把近似分項當精確恆等式。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "portfolio"
+      ],
+      "visual": "rates-48",
+      "visualTask": "讀「現金配對與期間配對不同」：比較兩種配對在扭轉情境為何不同。再回答本單元問題：為何不能把瞬時BondBench結果稱為一年策略績效？"
+    },
+    {
+      "id": "065-liquidity",
+      "group": "execution",
+      "title": "可執行價格、價差與交易量",
+      "summary": "估價接近不代表能無成本進出。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "execution"
+      ],
+      "visual": "rates-49",
+      "visualTask": "讀「中價、買價與賣價的成本」：說明使用中價回測會少計什麼。再回答本單元問題：面額10000、ask101，未計息價金多少？"
+    },
+    {
+      "id": "066-trade-check",
+      "group": "execution",
+      "title": "交易前檢查與對帳",
+      "summary": "先把文件、款券與現金對齊，再談策略績效。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "execution"
+      ],
+      "visual": "rates-50",
+      "visualTask": "讀「交易前到對帳的證據路徑」：找出模型和對帳不同時該查的兩個欄位。再回答本單元問題：模型全價與對帳金額不同，能直接設一個調整欄補平嗎？"
+    },
+    {
+      "id": "067-data-quality",
+      "group": "execution",
+      "title": "市場資料品質與時間邊界",
+      "summary": "數值能讀入，仍可能是錯的資料。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "execution"
+      ],
+      "visual": "rates-51",
+      "visualTask": "讀「模型驗證分三層」：說明雜湊完整為何不等於原數據正確。再回答本單元問題：資料雜湊正確，是否證明利率和價格原本正確？"
+    },
+    {
+      "id": "068-model-controls",
+      "group": "execution",
+      "title": "模型控制與獨立驗證",
+      "summary": "算術正確、口徑相容和用途適合都要過關。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "execution"
+      ],
+      "visual": "rates-51",
+      "visualTask": "讀「模型驗證分三層」：說明雜湊完整為何不等於原數據正確。再回答本單元問題：驗算風險導數時，為何加入中央差分對照？"
+    },
+    {
+      "id": "069-parallel",
+      "group": "stress",
+      "title": "平行衝擊：一階、二階與精確重估",
+      "summary": "壓力幅度越大，越需要直接重算現金現值。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "stress"
+      ],
+      "visual": "rates-52",
+      "visualTask": "讀「連續平移：一階與二階的誤差」：找出上100基點的三種價格。再回答本單元問題：五年零息初始價100、連續率上升1%，精確新價約多少？"
+    },
+    {
+      "id": "070-twist",
+      "group": "stress",
+      "title": "曲線扭轉：總duration看不到的部分",
+      "summary": "比較相同初始資金下，不同期限現金的反應。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "stress"
+      ],
+      "visual": "rates-53",
+      "visualTask": "讀「扭轉不能用平均率替代」：指出總DV01相同為何仍可能損益不同。再回答本單元問題：初始期間相同，為何扭轉情境還可出現負剩餘？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "071-credit-funding",
+      "group": "stress",
+      "title": "信用與融資的聯合壓力",
+      "summary": "估值損失和必須立即付出的現金不同。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "stress"
+      ],
+      "visual": "rates-54",
+      "visualTask": "讀「聯合壓力要同時看價格和現金」：指出三十六組曲線情境沒有涵蓋哪幾列。再回答本單元問題：壓力缺口在表內填「新增借款」，是否已解決資金問題？"
+    },
+    {
+      "id": "072-scenarios",
+      "group": "stress",
+      "title": "情境不是機率分布",
+      "summary": "有很多結果，也不能自動宣稱信心水準。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "stress"
+      ],
+      "visual": "rates-54",
+      "visualTask": "讀「聯合壓力要同時看價格和現金」：指出三十六組曲線情境沒有涵蓋哪幾列。再回答本單元問題：四個壓力情境能直接各給25%當市場機率嗎？"
+    },
+    {
+      "id": "073-case-data",
+      "group": "case",
+      "title": "BondBench：曲線、責任與資料",
+      "summary": "全部原創輸入公開，讓每個步驟都能離線重算。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "case"
+      ],
+      "visual": "rates-55",
+      "visualTask": "讀「三條原創連續零息曲線」：比較三種形狀，確認不是當期行情。再回答本單元問題：三條曲線、三策略、四變化，共幾組重估？"
+    },
+    {
+      "id": "074-case-positions",
+      "group": "case",
+      "title": "案例部位：同預算、不同現金輪廓",
+      "summary": "先核對自籌資金，再比較剩餘。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "case"
+      ],
+      "visual": "rates-56",
+      "visualTask": "讀「同預算三策略，不同現金輪廓」：找出哪個策略每年恰好等於責任。再回答本單元問題：VL100、DL3，一年五年零息配現值及一階，各需多少市值？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "075-case-results",
+      "group": "case",
+      "title": "案例結果：避掉什麼、留下什麼",
+      "summary": "對照精確重估與近似，而不是只看一個漂亮總額。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "case"
+      ],
+      "visual": "rates-57",
+      "visualTask": "讀「案例結果：期間配對仍有扭轉損失」：比較期間配對與現金配對，解釋零剩餘的條件。再回答本單元問題：上斜案例期間配對在扭轉剩餘約多少，代表什麼？",
+      "example": "run_examples.py"
+    },
+    {
+      "id": "076-case-reproduce",
+      "group": "case",
+      "title": "重現BondBench與完整性核對",
+      "summary": "把已執行計算和環境、版本、假設一起保存。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "case"
+      ],
+      "visual": "rates-57",
+      "visualTask": "讀「案例結果：期間配對仍有扭轉損失」：比較期間配對與現金配對，解釋零剩餘的條件。再回答本單元問題：為何重現時要求新的輸出資料夾？"
+    },
+    {
+      "id": "077-decision-checks",
+      "group": "synthesis",
+      "title": "從問題選方法：固定收益決策檢查",
+      "summary": "工具的選擇應由權利、責任和風險決定。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "synthesis"
+      ],
+      "visual": "rates-58",
+      "visualTask": "讀「先由問題選模型」：選一個缺資料的情境，說明應停在哪一步。再回答本單元問題：同一個duration可以直接替代信用、曲線和資金檢查嗎？"
+    },
+    {
+      "id": "078-policy",
+      "group": "synthesis",
+      "title": "寫出一份固定收益風險政策",
+      "summary": "用事前規則管理責任與資料，保留可檢查紀錄。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "synthesis"
+      ],
+      "visual": "rates-59",
+      "visualTask": "讀「風險政策的四張表」：寫出一個事前停止規則及需要的證據。再回答本單元問題：政策為何要在事前寫下複查與停止規則？"
+    },
+    {
+      "id": "079-report-practice",
+      "group": "synthesis",
+      "title": "正式資料取數與研究報告練習",
+      "summary": "將來源、假設、計算與結論串成可審閱證據。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "synthesis"
+      ],
+      "visual": "rates-60",
+      "visualTask": "讀「跨課閱讀各有決策對象」：說明本課如何補足既有債券概論。再回答本單元問題：取數時只留利率數字而不留曲線種類，會有什麼問題？"
+    },
+    {
+      "id": "080-sources",
+      "group": "synthesis",
+      "title": "正式來源、版本與跨課路線",
+      "summary": "保留查核日期，區分原理、實作與未來規劃。",
+      "tags": [
+        "固定收益",
+        "利率市場",
+        "synthesis"
+      ],
+      "visual": "rates-60",
+      "visualTask": "讀「跨課閱讀各有決策對象」：說明本課如何補足既有債券概論。再回答本單元問題：本課提到完整信用模型，是否表示已另有完成的獨立課？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "rates-01",
+      "title": "固定收益從權利走到風險",
+      "file": "assets/figures/01.svg",
+      "alt": "固定收益從權利走到風險。核心先讀權利和現金，不以殖利率高低代替完整判斷。",
+      "caption": "核心先讀權利和現金，不以殖利率高低代替完整判斷。",
+      "readingTask": "指出票息固定為何不保證價格固定。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-02",
+      "title": "一張債券的條款地圖",
+      "file": "assets/figures/02.svg",
+      "alt": "一張債券的條款地圖。正式文件先於平台摘要；基金受益權不同於直接持有單張債。",
+      "caption": "正式文件先於平台摘要；基金受益權不同於直接持有單張債。",
+      "readingTask": "選一個條款，說明改變後哪些模型要重做。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-03",
+      "title": "利率、信用與資金分層",
+      "file": "assets/figures/03.svg",
+      "alt": "利率、信用與資金分層。高票息與短到期都不是總風險保證。",
+      "caption": "高票息與短到期都不是總風險保證。",
+      "readingTask": "說明只看總duration會漏掉哪些層次。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-04",
+      "title": "同一率的不同複利量尺",
+      "file": "assets/figures/04.svg",
+      "alt": "同一率的不同複利量尺。利率、時間與名目倍率須一致，不能只因標年率就直接互換。",
+      "caption": "利率、時間與名目倍率須一致，不能只因標年率就直接互換。",
+      "readingTask": "辨識百分點、基點及複利之間的差別。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-05",
+      "title": "30天，不同日數基礎",
+      "file": "assets/figures/05.svg",
+      "alt": "30天，不同日數基礎。固定單利4%，實際30天；不包含所有日曆及其他實際日數慣例。",
+      "caption": "固定單利4%，實際30天；不包含所有日曆及其他實際日數慣例。",
+      "readingTask": "重算兩根柱，指出分母差異。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-06",
+      "title": "淨價、應計與全價",
+      "file": "assets/figures/06.svg",
+      "alt": "淨價、應計與全價。100面額、4%半年付、過45天共180天，應計0.5；未含其他費用。",
+      "caption": "100面額、4%半年付、過45天共180天，應計0.5；未含其他費用。",
+      "readingTask": "說明下一筆整期票息不能全部算新買方賺取。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-07",
+      "title": "五年4%債的承諾現金",
+      "file": "assets/figures/07.svg",
+      "alt": "五年4%債的承諾現金。假設規則年末、無違約、無選擇權；最後一期含本金。",
+      "caption": "假設規則年末、無違約、無選擇權；最後一期含本金。",
+      "readingTask": "找出票息與本金，避免到期本金重算。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-08",
+      "title": "殖利率與固定現金價格",
+      "file": "assets/figures/08.svg",
+      "alt": "殖利率與固定現金價格。所有現金及其他條件固定；不代表信用及選擇權也固定。",
+      "caption": "所有現金及其他條件固定；不代表信用及選擇權也固定。",
+      "readingTask": "找出YTM4%時價格100，以及5%時約95.67。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-09",
+      "title": "實現報酬需要全部現金",
+      "file": "assets/figures/09.svg",
+      "alt": "實現報酬需要全部現金。同全價口徑、無外部流量；費用尚未反映在賣出價。",
+      "caption": "同全價口徑、無外部流量；費用尚未反映在賣出價。",
+      "readingTask": "重算單期1%總報酬。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-10",
+      "title": "零息曲線轉成折現因子",
+      "file": "assets/figures/10.svg",
+      "alt": "零息曲線轉成折現因子。五個原創連續零息節點，以logDF內插，沒有五年外推。",
+      "caption": "五個原創連續零息節點，以logDF內插，沒有五年外推。",
+      "readingTask": "說明時間零因子1與五年因子的意義。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-11",
+      "title": "平價票息與重估價格",
+      "file": "assets/figures/11.svg",
+      "alt": "平價票息與重估價格。本課年付逐步求解可重建輸入；貼合價格不等於來源已正確。",
+      "caption": "本課年付逐步求解可重建輸入；貼合價格不等於來源已正確。",
+      "readingTask": "用其中一列核對固定票息和本金現值。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-12",
+      "title": "節點之間：logDF內插",
+      "file": "assets/figures/12.svg",
+      "alt": "節點之間：logDF內插。幾何連接正因子；零息率儲存與對數因子內插是不同操作。",
+      "caption": "幾何連接正因子；零息率儲存與對數因子內插是不同操作。",
+      "readingTask": "找出1.5年約0.959792，並說明外推限制。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-13",
+      "title": "即期與隱含遠期不是同一條線",
+      "file": "assets/figures/13.svg",
+      "alt": "即期與隱含遠期不是同一條線。同一原創因子可推導兩種量尺；沒有校準市場預期機率。",
+      "caption": "同一原創因子可推導兩種量尺；沒有校準市場預期機率。",
+      "readingTask": "指出遠期為何不是未來利率預言。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-14",
+      "title": "Carry與roll的時點",
+      "file": "assets/figures/14.svg",
+      "alt": "Carry與roll的時點。相同剩餘期限曲線與沿遠期演變是不同假設。",
+      "caption": "相同剩餘期限曲線與沿遠期演變是不同假設。",
+      "readingTask": "說明瞬時壓力不能直接當一年總報酬。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-15",
+      "title": "曲線資料需要保留的定義",
+      "file": "assets/figures/15.svg",
+      "alt": "曲線資料需要保留的定義。官方估計曲線不是每一節點都能成交的報價。",
+      "caption": "官方估計曲線不是每一節點都能成交的報價。",
+      "readingTask": "選兩個欄位，說明遺漏如何造成錯估。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-16",
+      "title": "年期、Macaulay及修正期間",
+      "file": "assets/figures/16.svg",
+      "alt": "年期、Macaulay及修正期間。年YTM5%；Macaulay與modified對應不同解釋及參數。",
+      "caption": "年YTM5%；Macaulay與modified對應不同解釋及參數。",
+      "readingTask": "指出五年零息修正期間為何不是5。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-17",
+      "title": "期間相同，金額風險不同",
+      "file": "assets/figures/17.svg",
+      "alt": "期間相同，金額風險不同。同幣別與同YTM方向，DV01是金額，不是百分比。",
+      "caption": "同幣別與同YTM方向，DV01是金額，不是百分比。",
+      "readingTask": "以修正期間5核對每根柱。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-18",
+      "title": "一階、二階與精確價格",
+      "file": "assets/figures/18.svg",
+      "alt": "一階、二階與精確價格。固定現金五年4%年付；二階仍有高階誤差，不含選擇權。",
+      "caption": "固定現金五年4%年付；二階仍有高階誤差，不含選擇權。",
+      "readingTask": "比較離5%較遠時的近似誤差。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-19",
+      "title": "改變的利率參數決定duration",
+      "file": "assets/figures/19.svg",
+      "alt": "改變的利率參數決定duration。連續零息平移與名目年YTM不是同一參數，不能無說明互換。",
+      "caption": "連續零息平移與名目年YTM不是同一參數，不能無說明互換。",
+      "readingTask": "說明兩個數字不同為何不一定是錯誤。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-20",
+      "title": "每個節點的金額風險",
+      "file": "assets/figures/20.svg",
+      "alt": "每個節點的金額風險。上斜原創曲線、五年4%債，單節點上下1基點中央差分。",
+      "caption": "上斜原創曲線、五年4%債，單節點上下1基點中央差分。",
+      "readingTask": "看長端本金如何集中風險。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-21",
+      "title": "同總風險，不同曲線形狀",
+      "file": "assets/figures/21.svg",
+      "alt": "同總風險，不同曲線形狀。基點方向為明示假設，沒有統計機率。",
+      "caption": "基點方向為明示假設，沒有統計機率。",
+      "readingTask": "說明為何不能用平均變動代替整個向量。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-22",
+      "title": "預期損失不是最大損失",
+      "file": "assets/figures/22.svg",
+      "alt": "預期損失不是最大損失。實體單期EL算例；不等於定價機率或正式減損模型。",
+      "caption": "實體單期EL算例；不等於定價機率或正式減損模型。",
+      "readingTask": "找出PD2%對應1.2並解釋其限制。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-23",
+      "title": "利差不只有違約損失",
+      "file": "assets/figures/23.svg",
+      "alt": "利差不只有違約損失。200基點差額不能無條件轉成實際違約機率。",
+      "caption": "200基點差額不能無條件轉成實際違約機率。",
+      "readingTask": "提出高利差的兩種替代解釋。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-24",
+      "title": "Z-spread與固定承諾現金",
+      "file": "assets/figures/24.svg",
+      "alt": "Z-spread與固定承諾現金。固定基準曲線及現金；含權工具需行使與波動模型。",
+      "caption": "固定基準曲線及現金；含權工具需行使與波動模型。",
+      "readingTask": "說明這條線為何不能直接用於MBS的OAS。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-25",
+      "title": "違約與期末回收的受限模型",
+      "file": "assets/figures/25.svg",
+      "alt": "違約與期末回收的受限模型。回收明示延後到原到期，非一般即時回收或完整附息信用債。",
+      "caption": "回收明示延後到原到期，非一般即時回收或完整附息信用債。",
+      "readingTask": "比較相同危險率不同回收，並指出回收日期。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-26",
+      "title": "CDS：保費與信用保護",
+      "file": "assets/figures/26.svg",
+      "alt": "CDS：保費與信用保護。付款、應計和結算按契約；本課未建完整CDS定價器。",
+      "caption": "付款、應計和結算按契約；本課未建完整CDS定價器。",
+      "readingTask": "指出保護不自動覆蓋所有利率或基差風險。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-27",
+      "title": "信用遷移與流動性",
+      "file": "assets/figures/27.svg",
+      "alt": "信用遷移與流動性。價格、資金和權利都需檢查，評級不是全部風險保證。",
+      "caption": "價格、資金和權利都需檢查，評級不是全部風險保證。",
+      "readingTask": "選一列，說明為何最後沒違約仍可損失。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-28",
+      "title": "Repo：今天借與到期還",
+      "file": "assets/figures/28.svg",
+      "alt": "Repo：今天借與到期還。同一交易從出資人看是reverse repo；不含其他費用及複雜條款。",
+      "caption": "同一交易從出資人看是reverse repo；不含其他費用及複雜條款。",
+      "readingTask": "指出融資利息和債券票息為何不同。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-29",
+      "title": "Haircut改變初始資金需求",
+      "file": "assets/figures/29.svg",
+      "alt": "Haircut改變初始資金需求。借款加自有資金等於100；實際融資仍需信用與契約。",
+      "caption": "借款加自有資金等於100；實際融資仍需信用與契約。",
+      "readingTask": "比較5%和20%haircut，說明不是損失上限。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-30",
+      "title": "價格下跌帶來現金還款",
+      "file": "assets/figures/30.svg",
+      "alt": "價格下跌帶來現金還款。原借98，這是現金還款方式；補證券價值是另一個定義。",
+      "caption": "原借98，這是現金還款方式；補證券價值是另一個定義。",
+      "readingTask": "找出跌到95時需求4.9。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-31",
+      "title": "浮息票息仍需讀重設條款",
+      "file": "assets/figures/31.svg",
+      "alt": "浮息票息仍需讀重設條款。總票息率下限0%；不代表所有FRN使用相同指標或下限。",
+      "caption": "總票息率下限0%；不代表所有FRN使用相同指標或下限。",
+      "readingTask": "找出參考3%時票息1.75，並說明下限套用範圍。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-32",
+      "title": "隔夜率有日權重與複利",
+      "file": "assets/figures/32.svg",
+      "alt": "隔夜率有日權重與複利。明示日權重乘積；沒有真實假日、回看或指數歷史。",
+      "caption": "明示日權重乘積；沒有真實假日、回看或指數歷史。",
+      "readingTask": "說明週末三天為何不等於三個獨立觀察。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-33",
+      "title": "TIPS保護原始面額，不是買價",
+      "file": "assets/figures/33.svg",
+      "alt": "TIPS保護原始面額，不是買價。此下限為TIPS原始本金規則，不保護提前賣價或所有通膨債產品。",
+      "caption": "此下限為TIPS原始本金規則，不保護提前賣價或所有通膨債產品。",
+      "readingTask": "說明若買入110，為何到期下限仍不是110。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-34",
+      "title": "同一行使節點的選擇權",
+      "file": "assets/figures/34.svg",
+      "alt": "同一行使節點的選擇權。今日定價還需狀態、機率、折現及所有行使日期。",
+      "caption": "今日定價還需狀態、機率、折現及所有行使日期。",
+      "readingTask": "指出這不是今天價格直接截在100的模型。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-35",
+      "title": "CPR到SMM不是直接除12",
+      "file": "assets/figures/35.svg",
+      "alt": "CPR到SMM不是直接除12。完整MBS還需正常攤還、費用、池資料及提前還款行為。",
+      "caption": "完整MBS還需正常攤還、費用、池資料及提前還款行為。",
+      "readingTask": "比較12%年CPR的精確月轉換和簡單除法。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-36",
+      "title": "從固定現金到含權模型",
+      "file": "assets/figures/36.svg",
+      "alt": "從固定現金到含權模型。工具範圍要隨教材和測試公開，不靠一個折現函式外推全部產品。",
+      "caption": "工具範圍要隨教材和測試公開，不靠一個折現函式外推全部產品。",
+      "readingTask": "說明固定現金測試通過為何不能轉稱MBS已驗證。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-37",
+      "title": "交換先看兩條利息腿",
+      "file": "assets/figures/37.svg",
+      "alt": "交換先看兩條利息腿。教學單期固定3、浮動4；實際日期、擔保與費用另核對。",
+      "caption": "教學單期固定3、浮動4；實際日期、擔保與費用另核對。",
+      "readingTask": "用100名目說明本金不等於每期實付金額。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-38",
+      "title": "年金與平價交換率",
+      "file": "assets/figures/38.svg",
+      "alt": "年金與平價交換率。即期開始、單曲線、相容重設及無其他差異的特例。",
+      "caption": "即期開始、單曲線、相容重設及無其他差異的特例。",
+      "readingTask": "核對一減到期因子除折現年金。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-39",
+      "title": "原固定率不變，交換價值會變",
+      "file": "assets/figures/39.svg",
+      "alt": "原固定率不變，交換價值會變。規則年付單曲線示例；不含已進期間、CSA及XVA完整調整。",
+      "caption": "規則年付單曲線示例；不含已進期間、CSA及XVA完整調整。",
+      "readingTask": "比較升率和降率對收固定的方向。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-40",
+      "title": "FRA：支付日期改變金額",
+      "file": "assets/figures/40.svg",
+      "alt": "FRA：支付日期改變金額。名目100、固定4%、半年；今天價格仍需預測及折現。",
+      "caption": "名目100、固定4%、半年；今天價格仍需預測及折現。",
+      "readingTask": "找出5%時期末0.5與期初約0.4878。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-41",
+      "title": "短率期貨：100減百分數率",
+      "file": "assets/figures/41.svg",
+      "alt": "短率期貨：100減百分數率。SR1平均和SR3複利不同；保證金與凸性調整未在此線中處理。",
+      "caption": "SR1平均和SR3複利不同；保證金與凸性調整未在此線中處理。",
+      "readingTask": "找出4.2%對應95.8，並確認率單位。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-42",
+      "title": "CTD、轉換因子與每口風險",
+      "file": "assets/figures/42.svg",
+      "alt": "CTD、轉換因子與每口風險。假想同倍率且CTD固定；未建真實交割籃子或成交模型。",
+      "caption": "假想同倍率且CTD固定；未建真實交割籃子或成交模型。",
+      "readingTask": "指出每100面額和每口不可直接混加。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-43",
+      "title": "DV01避險只是局部方向",
+      "file": "assets/figures/43.svg",
+      "alt": "DV01避險只是局部方向。負數代表本課方向下短工具；還需資金、基差、節點及凸性。",
+      "caption": "負數代表本課方向下短工具；還需資金、基差、節點及凸性。",
+      "readingTask": "找出1500對應負20，列出剩餘風險。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-44",
+      "title": "多節點配對與可解性",
+      "file": "assets/figures/44.svg",
+      "alt": "多節點配對與可解性。只示範方程，不宣稱已實作高維受限最佳化或完全避險。",
+      "caption": "只示範方程，不宣稱已實作高維受限最佳化或完全避險。",
+      "readingTask": "說明工具共線時為何不一定有穩定唯一解。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-45",
+      "title": "方向相抵，不代表現金同時到位",
+      "file": "assets/figures/45.svg",
+      "alt": "方向相抵，不代表現金同時到位。基差、融資和交割時點可能在平行DV01之外造成損失。",
+      "caption": "基差、融資和交割時點可能在平行DV01之外造成損失。",
+      "readingTask": "舉一個避險仍需準備現金的理由。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-46",
+      "title": "五個年末的固定支付責任",
+      "file": "assets/figures/46.svg",
+      "alt": "五個年末的固定支付責任。三條曲線各自計負債現值，三策略在該曲線用同初始預算。",
+      "caption": "三條曲線各自計負債現值，三策略在該曲線用同初始預算。",
+      "readingTask": "說明205名目為何不同於今天資金成本。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-47",
+      "title": "同現值與一階的兩端零息",
+      "file": "assets/figures/47.svg",
+      "alt": "同現值與一階的兩端零息。面額要由市值除對應因子；不使用免費融資或不同起始資本金。",
+      "caption": "面額要由市值除對應因子；不使用免費融資或不同起始資本金。",
+      "readingTask": "指出市值配對後仍未逐期配現金。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-48",
+      "title": "現金配對與期間配對不同",
+      "file": "assets/figures/48.svg",
+      "alt": "現金配對與期間配對不同。案例零剩餘依賴確定同幣別現金及無其他差異，非真實市場總風險零。",
+      "caption": "案例零剩餘依賴確定同幣別現金及無其他差異，非真實市場總風險零。",
+      "readingTask": "比較兩種配對在扭轉情境為何不同。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-49",
+      "title": "中價、買價與賣價的成本",
+      "file": "assets/figures/49.svg",
+      "alt": "中價、買價與賣價的成本。每100面額報價，不含應計及其他費用；大額未必能按此全成交。",
+      "caption": "每100面額報價，不含應計及其他費用；大額未必能按此全成交。",
+      "readingTask": "說明使用中價回測會少計什麼。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-50",
+      "title": "交易前到對帳的證據路徑",
+      "file": "assets/figures/50.svg",
+      "alt": "交易前到對帳的證據路徑。教學模板可用虛構資料；沒有帳戶連線或交易指令。",
+      "caption": "教學模板可用虛構資料；沒有帳戶連線或交易指令。",
+      "readingTask": "找出模型和對帳不同時該查的兩個欄位。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-51",
+      "title": "模型驗證分三層",
+      "file": "assets/figures/51.svg",
+      "alt": "模型驗證分三層。已執行測試、模型假設和未完成項目分開記錄。",
+      "caption": "已執行測試、模型假設和未完成項目分開記錄。",
+      "readingTask": "說明雜湊完整為何不等於原數據正確。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-52",
+      "title": "連續平移：一階與二階的誤差",
+      "file": "assets/figures/52.svg",
+      "alt": "連續平移：一階與二階的誤差。初始價格100而非任意面額；二階仍非精確重估。",
+      "caption": "初始價格100而非任意面額；二階仍非精確重估。",
+      "readingTask": "找出上100基點的三種價格。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-53",
+      "title": "扭轉不能用平均率替代",
+      "file": "assets/figures/53.svg",
+      "alt": "扭轉不能用平均率替代。扭轉需逐節點重建與重估；不把平行凸性直接套入非平行。",
+      "caption": "扭轉需逐節點重建與重估；不把平行凸性直接套入非平行。",
+      "readingTask": "指出總DV01相同為何仍可能損益不同。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-54",
+      "title": "聯合壓力要同時看價格和現金",
+      "file": "assets/figures/54.svg",
+      "alt": "聯合壓力要同時看價格和現金。情境未校準機率，不當成VaR、ES或真實信用資金壓力系統。",
+      "caption": "情境未校準機率，不當成VaR、ES或真實信用資金壓力系統。",
+      "readingTask": "指出三十六組曲線情境沒有涵蓋哪幾列。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-55",
+      "title": "三條原創連續零息曲線",
+      "file": "assets/figures/55.svg",
+      "alt": "三條原創連續零息曲線。三曲線五節點為明示輸入；未估央行政策或市場機率。",
+      "caption": "三曲線五節點為明示輸入；未估央行政策或市場機率。",
+      "readingTask": "比較三種形狀，確認不是當期行情。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-56",
+      "title": "同預算三策略，不同現金輪廓",
+      "file": "assets/figures/56.svg",
+      "alt": "同預算三策略，不同現金輪廓。上斜曲線同初始現值；現金配對直接按五期責任配置。",
+      "caption": "上斜曲線同初始現值；現金配對直接按五期責任配置。",
+      "readingTask": "找出哪個策略每年恰好等於責任。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-57",
+      "title": "案例結果：期間配對仍有扭轉損失",
+      "file": "assets/figures/57.svg",
+      "alt": "案例結果：期間配對仍有扭轉損失。數據取自同版已驗算原創模型；不是持有期報酬或獨立市場證據。",
+      "caption": "數據取自同版已驗算原創模型；不是持有期報酬或獨立市場證據。",
+      "readingTask": "比較期間配對與現金配對，解釋零剩餘的條件。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-58",
+      "title": "先由問題選模型",
+      "file": "assets/figures/58.svg",
+      "alt": "先由問題選模型。不要求每個問題都輸出單一價格，結論強度需配證據。",
+      "caption": "不要求每個問題都輸出單一價格，結論強度需配證據。",
+      "readingTask": "選一個缺資料的情境，說明應停在哪一步。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-59",
+      "title": "風險政策的四張表",
+      "file": "assets/figures/59.svg",
+      "alt": "風險政策的四張表。模板只存在本地；未傳送個人或企業財務輸入。",
+      "caption": "模板只存在本地；未傳送個人或企業財務輸入。",
+      "readingTask": "寫出一個事前停止規則及需要的證據。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    },
+    {
+      "id": "rates-60",
+      "title": "跨課閱讀各有決策對象",
+      "file": "assets/figures/60.svg",
+      "alt": "跨課閱讀各有決策對象。已完成課程有實際入口；完整信用及利率模型另列未來可規劃方向。",
+      "caption": "已完成課程有實際入口；完整信用及利率模型另列未來可規劃方向。",
+      "readingTask": "說明本課如何補足既有債券概論。",
+      "source": "本課原創圖解及明示定價情境；非真實行情、成交承諾或個別投資建議。"
+    }
+  ]
+}

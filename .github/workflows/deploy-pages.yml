@@ -74,6 +74,8 @@ jobs:
           node tools/test-investment-reader.mjs
           python tools/corporate_reference_vectors.py --output .qa/corporate-reference-vectors.json
           node tools/test-corporate-reader.mjs
+          python tools/rates_reference_vectors.py --output .qa/rates-reference-vectors.json
+          node tools/test-rates-reader.mjs
           node tools/test-library.mjs
 
       - name: Verify signals formulas, source correspondence and portable audio/data bundles
@@ -96,6 +98,9 @@ jobs:
 
       - name: Verify corporate-finance definitions, statements, valuation and portable materials
         run: python -m unittest discover -s tools -p test_corporate_materials.py -v
+
+      - name: Verify fixed-income definitions, curve evidence and portable materials
+        run: python -m unittest discover -s tools -p test_rates_materials.py -v
 
       - name: Verify math boundaries, encoding and all-course illustration coverage
         run: python -m unittest discover -s tools -p 'test_site_*.py' -v
@@ -791,8 +796,25 @@ jobs:
       - name: Independently execute synthetic five-year ValuationBench
         run: python corporate-finance/examples/valuationbench.py --output /tmp/valuationbench-ci
 
+  fixed_income:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+      - name: Set up verified stable fixed-income runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.2"
+      - name: Verify bond math, dates, curves, sensitivities and liability matching
+        run: python -m unittest discover -s fixed-income/examples -p test_rates.py -v
+      - name: Independently execute synthetic BondBench curve repricing
+        run: python fixed-income/examples/bondbench.py --output /tmp/bondbench-ci
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance, accounting, investing, corporate_finance]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance, accounting, investing, corporate_finance, fixed_income]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

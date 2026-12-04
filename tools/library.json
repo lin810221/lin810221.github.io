@@ -116,7 +116,8 @@
     "personal-finance": "個人理財",
     "accounting": "會計與報表",
     "investing": "投資與配置",
-    "corporate-finance": "公司理財"
+    "corporate-finance": "公司理財",
+    "fixed-income": "固定收益"
   },
   "featuredTags": [
     "python",
@@ -134,7 +135,8 @@
     "personal-finance",
     "accounting",
     "investing",
-    "corporate-finance"
+    "corporate-finance",
+    "fixed-income"
   ],
   "routes": [
     {
@@ -363,6 +365,18 @@
         "accounting",
         "corporate-finance",
         "investing"
+      ]
+    },
+    {
+      "id": "fixed-income-path",
+      "domain": "society",
+      "title": "從投資與企業融資走向利率市場",
+      "description": "先建立持有人和企業視角，再深入債券曲線、信用、衍生工具與資產負債配對。",
+      "note": "三門課各自完整；固定收益課補齊必要基礎，核心閱讀不需程式。",
+      "courses": [
+        "investing",
+        "corporate-finance",
+        "fixed-income"
       ]
     }
   ],
@@ -1668,6 +1682,38 @@
           "20 個互動實驗・核心閱讀不需程式"
         ],
         "action": "連起企業決策、現金流與價值",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "fixed-income": {
+      "domain": "society",
+      "group": "企業財務與投資",
+      "level": "foundation",
+      "order": 30,
+      "title": "固定收益與利率市場",
+      "prerequisite": "建議有基本投資或公司理財概念；課內重建現金流、複利與風險定義，核心閱讀不需程式",
+      "tags": [
+        "fixed-income",
+        "risk",
+        "data-analysis",
+        "research"
+      ],
+      "description": "從條款、日數、票息與殖利率，到即期遠期曲線、DV01、凸性、信用、repo、交換與期貨。以同預算負債配對案例看清避險殘差與資金風險。",
+      "coverCaption": "CASH FLOWS → CURVES → RISK",
+      "classicOrder": 42,
+      "classic": {
+        "name": "Fixed Income",
+        "subtitle": "固定收益與利率市場",
+        "eyebrow": "THE FIXED INCOME FIELD GUIDE",
+        "description": "利率有期限，風險有位置。從付款承諾讀懂曲線、信用與融資，以精確重估和同預算案例建立可檢查的風險政策。",
+        "extraMeta": [
+          "60 張原創圖解・80 個閱讀單元",
+          "20 個互動實驗・核心閱讀不需程式"
+        ],
+        "action": "讀懂曲線，辨識風險與避險邊界",
         "artClasses": [
           "subject-art",
           "transformer-art"

@@ -10394,6 +10394,483 @@
         ]
       },
       "policy": "每個定量主題定義符號、期間、幣別、權利、假設及算例；現金流與必要報酬配對，終值需再投資，資金與三表須核對。"
+    },
+    "fixed-income": {
+      "units": 80,
+      "formulaSections": {
+        "005-units": [
+          {
+            "heading": "百分比與基點",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "不同複利的換算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-daycount": [
+          {
+            "heading": "實際日數的兩個例子",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-clean-dirty": [
+          {
+            "heading": "淨價到交割全價",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-cashflows": [
+          {
+            "heading": "一般現金定價",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "規則固定息票",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-yield-price": [
+          {
+            "heading": "規則票息日定價",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-yield-measures": [
+          {
+            "heading": "票面與當期收益",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "到期與贖回",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-realized-return": [
+          {
+            "heading": "單期持有報酬",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "多期終值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-discount-factors": [
+          {
+            "heading": "一元未來付款",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-zero-par": [
+          {
+            "heading": "平價票息",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-bootstrap": [
+          {
+            "heading": "年付平價的遞推",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-interpolation": [
+          {
+            "heading": "logDF內插",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-forward-rates": [
+          {
+            "heading": "區間單利遠期",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "連續遠期",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-carry-roll": [
+          {
+            "heading": "滾動價格",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-macaulay": [
+          {
+            "heading": "現值加權時間",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-modified": [
+          {
+            "heading": "修正存續期間",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一階近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-dv01": [
+          {
+            "heading": "殖利率DV01",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "中央差分口徑",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-convexity": [
+          {
+            "heading": "定義與規則債公式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "二階近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-effective": [
+          {
+            "heading": "有效風險的中央差分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "固定現金的連續平移",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-key-rate": [
+          {
+            "heading": "單節點變動",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "從平移到扭轉",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-portfolio-risk": [
+          {
+            "heading": "金額風險線性加總",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "加權期間",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-expected-loss": [
+          {
+            "heading": "單期預期損失",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-spreads": [
+          {
+            "heading": "基準差額",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-zspread-oas": [
+          {
+            "heading": "固定現金Z-spread",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-default-recovery": [
+          {
+            "heading": "風險中性存續",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "期末回收的零息特例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "034-cds": [
+          {
+            "heading": "保護金額簡例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "粗略利差關係",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-credit-stress": [
+          {
+            "heading": "簡化雙風險近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-money-market": [
+          {
+            "heading": "單利投資率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "折價報價",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-repo": [
+          {
+            "heading": "單利買回金額",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-haircut": [
+          {
+            "heading": "初始資金",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "維持原折減的補款",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "041-frn": [
+          {
+            "heading": "票息公式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "042-overnight": [
+          {
+            "heading": "按日數複利",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "043-inflation-linked": [
+          {
+            "heading": "調整本金",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "到期本金下限",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "044-breakeven": [
+          {
+            "heading": "同期間有效率對照",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "045-call-put": [
+          {
+            "heading": "同一決策節點的比較",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "投資人賣回",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "046-mbs": [
+          {
+            "heading": "年到月提前還款率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "049-swap-cash": [
+          {
+            "heading": "每期固定現金",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "050-par-swap": [
+          {
+            "heading": "單曲線特例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "051-swap-value": [
+          {
+            "heading": "收固定的價值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "052-multicurve": [
+          {
+            "heading": "一般已給定輸入的交換",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "平價率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "053-fra": [
+          {
+            "heading": "期初結算特例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "054-rate-futures": [
+          {
+            "heading": "報價語言",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "損益與逐日結算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "055-bond-futures": [
+          {
+            "heading": "交割與轉換",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "風險比例近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "056-options": [
+          {
+            "heading": "一期caplet現金",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "057-duration-hedge": [
+          {
+            "heading": "單工具局部避險",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "058-keyrate-hedge": [
+          {
+            "heading": "節點方程",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "061-ladder-bullet-barbell": [
+          {
+            "heading": "市值和期間",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "062-liability-match": [
+          {
+            "heading": "現值和剩餘",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "063-immunization": [
+          {
+            "heading": "初始兩個條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "064-return-attribution": [
+          {
+            "heading": "分解與殘差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "065-liquidity": [
+          {
+            "heading": "買賣價的方向",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "069-parallel": [
+          {
+            "heading": "連續曲線的二階",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "072-scenarios": [
+          {
+            "heading": "有依據的加權",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "074-case-positions": [
+          {
+            "heading": "現值加一階配對",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "逐主題定義符號、期間、複利、現金時點與適用條件；曲線、殖利率及利差不可混用，風險近似與精確重估分開。"
     }
   }
 }
