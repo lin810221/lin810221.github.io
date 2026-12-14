@@ -1,0 +1,795 @@
+{
+  "slug": "quant-backtesting",
+  "title": "量化研究與回測工程完整教學",
+  "shortTitle": "量化研究與回測工程",
+  "updated": "2026-12-14",
+  "baseline": "Python 3.15.3 · 離線事件回放",
+  "footerLabel": "QUANT RESEARCH & BACKTESTING",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    "reports"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/sources.md",
+    "study/research-card.md",
+    "examples/DATA_DICTIONARY.md",
+    "assets/figures/README.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 21,
+  "searchHint": "搜尋 滑價、現金、點時資料、走步驗證與部分成交…",
+  "groups": [
+    {
+      "id": "research",
+      "number": "01",
+      "title": "研究契約與實驗設計",
+      "description": "從可反駁假說、比較基準到可重做的實驗。"
+    },
+    {
+      "id": "time",
+      "number": "02",
+      "title": "時間戳、資料版本與 SQL",
+      "description": "對每欄問何時觀察、何時發布、何時可用。"
+    },
+    {
+      "id": "universe",
+      "number": "03",
+      "title": "可投資母體與公司行動",
+      "description": "保存退出者、現金回收與股數變換。"
+    },
+    {
+      "id": "signals",
+      "number": "04",
+      "title": "訊號生成與持倉目標",
+      "description": "由觀察窗、排名、等權基準到整股委託。"
+    },
+    {
+      "id": "events",
+      "number": "05",
+      "title": "事件驅動與撮合優先權",
+      "description": "用公司行動、開盤交易、收盤估值與下次決策分層。"
+    },
+    {
+      "id": "costs",
+      "number": "06",
+      "title": "費用、滑價與容量",
+      "description": "分辨逐筆價差成本、費用不同口徑和流動性限制。"
+    },
+    {
+      "id": "ledger",
+      "number": "07",
+      "title": "資金、持倉與可稽核帳本",
+      "description": "逐日重建現金、庫存、估值和部位異常。"
+    },
+    {
+      "id": "metrics",
+      "number": "08",
+      "title": "績效、回撤與換手",
+      "description": "讓報酬、風險與交易強度都可以比較。"
+    },
+    {
+      "id": "validation",
+      "number": "09",
+      "title": "走步驗證、資料洩漏與配對比較",
+      "description": "提前凍結切點與候選，逐段驗收決策。"
+    },
+    {
+      "id": "selection",
+      "number": "10",
+      "title": "多重試驗與穩健性",
+      "description": "區分訊號證據、選型運氣與資料探勘。"
+    },
+    {
+      "id": "case",
+      "number": "11",
+      "title": "ReplayBench 案例與證據",
+      "description": "由合成資料、選型切點到四條逐日路徑。"
+    },
+    {
+      "id": "systems",
+      "number": "12",
+      "title": "工程分層與可重播流程",
+      "description": "將資料、策略、撮合、帳本與報表拆成明確責任。"
+    },
+    {
+      "id": "paper",
+      "number": "13",
+      "title": "模擬交易、影子驗收與操作",
+      "description": "用同一意圖對照模擬、交易回報和資金。"
+    },
+    {
+      "id": "capstone",
+      "number": "14",
+      "title": "專題、複習與資料版本",
+      "description": "從一個假說交付完整可複查研究。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-scope",
+      "group": "research",
+      "title": "量化研究要回答哪個問題",
+      "summary": "把想法轉成可驗證的資料、行為和失敗條件。",
+      "tags": [
+        "research",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-01",
+      "visualTask": "指出哪一步需要獨立的驗收區間。 一個回測圖很好看，還缺哪些最低限度的資料？"
+    },
+    {
+      "id": "002-benchmark",
+      "group": "research",
+      "title": "比較基準、交易權限與估計目標",
+      "summary": "基準承擔相同預算、日期、交易與部位口徑。",
+      "tags": [
+        "research",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-01",
+      "visualTask": "指出哪一步需要獨立的驗收區間。 基準用收盤成交，策略用隔日開盤，可以直接歸因訊號嗎？"
+    },
+    {
+      "id": "003-experiment-registry",
+      "group": "research",
+      "title": "實驗登錄、版本與重跑",
+      "summary": "每次改參數或資料都保留完整候選紀錄。",
+      "tags": [
+        "research",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-01",
+      "visualTask": "指出哪一步需要獨立的驗收區間。 只保留勝出設定，之後會失去什麼？"
+    },
+    {
+      "id": "004-timestamps",
+      "group": "time",
+      "title": "事件時間、發布與可用時間",
+      "summary": "行情被觀察到和模型能讀到它有不同條件。",
+      "tags": [
+        "time",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-02",
+      "visualTask": "找出截在二十一時整時可以使用哪個值。 時刻相同就一定可以在同一成交看到資料嗎？"
+    },
+    {
+      "id": "005-as-of",
+      "group": "time",
+      "title": "SQLite 點時查詢與晚到修訂",
+      "summary": "先取決策前可見列，再取其最新版本。",
+      "tags": [
+        "time",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-02",
+      "visualTask": "找出截在二十一時整時可以使用哪個值。 為何先找全表最新版再過濾可能遺失原值？",
+      "example": "point_in_time.py"
+    },
+    {
+      "id": "006-calendar",
+      "group": "time",
+      "title": "交易日曆、非同步市場與缺值",
+      "summary": "用交易所交易階段決定下一個可成交時點。",
+      "tags": [
+        "time",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-02",
+      "visualTask": "找出截在二十一時整時可以使用哪個值。 休市價格能否補零到成交欄？"
+    },
+    {
+      "id": "007-survivorship",
+      "group": "universe",
+      "title": "存活偏誤與時點成分",
+      "summary": "從當時存在且符合條件的資產挑選。",
+      "tags": [
+        "universe",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-03",
+      "visualTask": "核對哪一項會清除持倉。 能用今天的指數成分表做十年前的可投資名單嗎？"
+    },
+    {
+      "id": "008-splits",
+      "group": "universe",
+      "title": "拆股與交易價格的兩種口徑",
+      "summary": "持倉用原始價格，訊號歷史才轉換股數尺度。",
+      "tags": [
+        "universe",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-03",
+      "visualTask": "核對哪一項會清除持倉。 拆股後仍用舊股數乘新價格，會出現什麼？"
+    },
+    {
+      "id": "009-dividend-delist",
+      "group": "universe",
+      "title": "股息、退市回收與持倉退出",
+      "summary": "分開實際現金入帳、未實現估值與回收。",
+      "tags": [
+        "universe",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-03",
+      "visualTask": "核對哪一項會清除持倉。 盤中買進可以領同日開盤前已鎖定的股息嗎？"
+    },
+    {
+      "id": "010-momentum",
+      "group": "signals",
+      "title": "動能分數與可見視窗",
+      "summary": "使用完整已觀察窗口計算明示報酬。",
+      "tags": [
+        "signals",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-04",
+      "visualTask": "將目標二十股減掉現有七股。 同方向的兩項資產，哪個會被選？"
+    },
+    {
+      "id": "011-target-shares",
+      "group": "signals",
+      "title": "權重、現金預留與整股目標",
+      "summary": "換算價格基準後得到可查的股數差。",
+      "tags": [
+        "signals",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-04",
+      "visualTask": "將目標二十股減掉現有七股。 目標二十股、現有七股，實際委託是什麼？"
+    },
+    {
+      "id": "012-baseline",
+      "group": "signals",
+      "title": "等權基準與再平衡週期",
+      "summary": "量化排序和持有母體的差異需在共通機制下量測。",
+      "tags": [
+        "signals",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-04",
+      "visualTask": "將目標二十股減掉現有七股。 等權到當日真的每檔完全相等嗎？"
+    },
+    {
+      "id": "013-pipeline",
+      "group": "events",
+      "title": "事件佇列與交易生命週期",
+      "summary": "在同一循環把資訊與帳務各放到正確時刻。",
+      "tags": [
+        "events",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-05",
+      "visualTask": "指出晚一個交易日成交的委託何時形成。 把次一日開盤價拿來設定前一日目標股數有何問題？"
+    },
+    {
+      "id": "014-order-state",
+      "group": "events",
+      "title": "委託數量、部分成交與到期",
+      "summary": "保存要求、成交和未交付的差額。",
+      "tags": [
+        "events",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-05",
+      "visualTask": "指出晚一個交易日成交的委託何時形成。 未成部分可以在最後用收盤價自動補完嗎？"
+    },
+    {
+      "id": "015-opening",
+      "group": "events",
+      "title": "開盤撮合、價格跳空與可見供給",
+      "summary": "區分事前送單資訊與拍賣成交資訊。",
+      "tags": [
+        "events",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-05",
+      "visualTask": "指出晚一個交易日成交的委託何時形成。 為何不以當日全日成交推定一開盤一定成交？"
+    },
+    {
+      "id": "016-transaction-costs",
+      "group": "costs",
+      "title": "佣金、價差和取整規則",
+      "summary": "手續費在成交價之外，價差已內含在價格中。",
+      "tags": [
+        "costs",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-06",
+      "visualTask": "找出拍賣量五十股時可成交幾股。 買入現金已用含價差的成交價，還要再扣滑價金額嗎？"
+    },
+    {
+      "id": "017-capacity",
+      "group": "costs",
+      "title": "拍賣供給比例與市場影響",
+      "summary": "用相同時段的供給限制可成交股數。",
+      "tags": [
+        "costs",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-06",
+      "visualTask": "找出拍賣量五十股時可成交幾股。 拍賣量二百、容量一成五，現金只夠買二十股，成交上限是多少？"
+    },
+    {
+      "id": "018-opportunity-cost",
+      "group": "costs",
+      "title": "實施缺口與未成交機會成本",
+      "summary": "成交成本與未完成交易造成的機會成本分開列。",
+      "tags": [
+        "costs",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-06",
+      "visualTask": "找出拍賣量五十股時可成交幾股。 案例的已成滑價可否代表所有未完成交易的損失？"
+    },
+    {
+      "id": "019-cash",
+      "group": "ledger",
+      "title": "現金守恆、買賣順序與可負擔的股數",
+      "summary": "用整數金額和明確的日內可用性還原實際支出。",
+      "tags": [
+        "ledger",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-07",
+      "visualTask": "將公司行動和已成交現金流加回期初現金。 買單名目金額剛好等於現金，能保證滿額成交嗎？"
+    },
+    {
+      "id": "020-nav",
+      "group": "ledger",
+      "title": "持倉估值、停牌陳舊價與淨值",
+      "summary": "把現金和未出售部位合到同一報告幣。",
+      "tags": [
+        "ledger",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-07",
+      "visualTask": "將公司行動和已成交現金流加回期初現金。 淨值一千一百，就能以一千一百買新股票嗎？"
+    },
+    {
+      "id": "021-reconciliation",
+      "group": "ledger",
+      "title": "逐筆不變量與資料表對帳",
+      "summary": "比對狀態、事件價值和手算結果。",
+      "tags": [
+        "ledger",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-07",
+      "visualTask": "將公司行動和已成交現金流加回期初現金。 同樣的期末本金，能證明每筆交易相同嗎？"
+    },
+    {
+      "id": "022-returns",
+      "group": "metrics",
+      "title": "單期淨值報酬與複利",
+      "summary": "在相同現金流約定下重建期末成長。",
+      "tags": [
+        "metrics",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-08",
+      "visualTask": "在谷底先取當時已知的峰值作分母。 同一天追加一筆外部資金，可以直接把淨值增加算收益嗎？"
+    },
+    {
+      "id": "023-drawdown",
+      "group": "metrics",
+      "title": "峰值、回撤與恢復時間",
+      "summary": "用歷史最高值定義每一日下跌比例。",
+      "tags": [
+        "metrics",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-08",
+      "visualTask": "在谷底先取當時已知的峰值作分母。 不同策略總報酬相同，最大回撤一定相同嗎？"
+    },
+    {
+      "id": "024-sharpe-turnover",
+      "group": "metrics",
+      "title": "Sharpe、換手率與流動性對照",
+      "summary": "使用同一頻率且明示年化、費用和分母。",
+      "tags": [
+        "metrics",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-08",
+      "visualTask": "在谷底先取當時已知的峰值作分母。 雙側五成換手和單側換手可以直接比較嗎？"
+    },
+    {
+      "id": "025-walk-forward",
+      "group": "validation",
+      "title": "走步選型與狀態跨區段",
+      "summary": "用之前的資料選設定，把後一段交給固定規則。",
+      "tags": [
+        "validation",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-09",
+      "visualTask": "指出步40的信號何時能成交。 為何訓練候選重設本金，樣本外不能每段重設？"
+    },
+    {
+      "id": "026-purge",
+      "group": "validation",
+      "title": "標籤重疊、隔離與時間切分",
+      "summary": "以結果成熟時點決定哪筆樣本可用。",
+      "tags": [
+        "validation",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-09",
+      "visualTask": "指出步40的信號何時能成交。 把重疊資料改成只用 X 軸的開始日排序，能避免洩漏嗎？"
+    },
+    {
+      "id": "027-look-ahead",
+      "group": "validation",
+      "title": "以前看擾動測試防止前視偏誤",
+      "summary": "改未來資料，前一日的決策必須一致。",
+      "tags": [
+        "validation",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-09",
+      "visualTask": "指出步40的信號何時能成交。 未來價格被擾動後，當日之前的現金也改變，應先查什麼？"
+    },
+    {
+      "id": "028-multiple-testing",
+      "group": "selection",
+      "title": "多重測試與幸運勝出",
+      "summary": "同一資料試更多條規則，極端績效更容易出現。",
+      "tags": [
+        "selection",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-10",
+      "visualTask": "比較只試一次與嘗試二十次的差。 如果挑出最高 Sharpe 再只對那一條做一次檢定會怎樣？"
+    },
+    {
+      "id": "029-robustness",
+      "group": "selection",
+      "title": "鄰近參數、子期間與成本敏感度",
+      "summary": "用一組預先指定的比較檢視穩健性。",
+      "tags": [
+        "selection",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-10",
+      "visualTask": "比較只試一次與嘗試二十次的差。 低容量虧得比較少，是否代表提高流動性成本有好處？"
+    },
+    {
+      "id": "030-uncertainty",
+      "group": "selection",
+      "title": "區塊重抽樣與績效差異",
+      "summary": "保留共同日、序列相依與有限樣本的限制。",
+      "tags": [
+        "selection",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-10",
+      "visualTask": "比較只試一次與嘗試二十次的差。 配對比較為何要同一天一起抽？"
+    },
+    {
+      "id": "031-case-data",
+      "group": "case",
+      "title": "原創行情、試驗區間與例外事件",
+      "summary": "在同一資料看正常、壓力、停牌和退市。",
+      "tags": [
+        "case",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-11",
+      "visualTask": "找出第86步附近的變化，再到公司行動表核對回收。 期末仍上市的資產只有 A 和 B，可以把 C 從前面資料整段移除嗎？",
+      "example": "replaybench.py"
+    },
+    {
+      "id": "032-case-results",
+      "group": "case",
+      "title": "四個情境與退市損失追查",
+      "summary": "從事件明細了解不同淨值何以分岔。",
+      "tags": [
+        "case",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-11",
+      "visualTask": "找出第86步附近的變化，再到公司行動表核對回收。 低容量情境虧得較少，可以說它產生較強訊號嗎？",
+      "example": "replaybench.py"
+    },
+    {
+      "id": "033-case-rerun",
+      "group": "case",
+      "title": "乾淨下載包重跑與驗證",
+      "summary": "用 CLI、雜湊和逐筆費用重建研究紀錄。",
+      "tags": [
+        "case",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-11",
+      "visualTask": "找出第86步附近的變化，再到公司行動表核對回收。 摘要相同但逐筆委託不同時，應判定已重現嗎？",
+      "example": "replaybench.py"
+    },
+    {
+      "id": "034-architecture",
+      "group": "systems",
+      "title": "資料、策略、撮合與帳本介面",
+      "summary": "把可見資料與狀態變更放在可驗證邊界。",
+      "tags": [
+        "systems",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-12",
+      "visualTask": "指出哪一層能將已成交的現金扣款寫入事件帳。 為何策略有權生成目標，卻不應自行改持倉？"
+    },
+    {
+      "id": "035-idempotence",
+      "group": "systems",
+      "title": "重播、重複事件與恢復",
+      "summary": "用唯一事件識別防止重複扣款。",
+      "tags": [
+        "systems",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-12",
+      "visualTask": "指出哪一層能將已成交的現金扣款寫入事件帳。 使用不同的接收時間戳可避免一筆成交被重複記帳嗎？"
+    },
+    {
+      "id": "036-testing",
+      "group": "systems",
+      "title": "單元、整合、對照和屬性測試",
+      "summary": "以會失敗的反例鎖住關鍵交易與時序。",
+      "tags": [
+        "systems",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-12",
+      "visualTask": "指出哪一層能將已成交的現金扣款寫入事件帳。 只測最終淨值，為何可能漏帳務錯誤？"
+    },
+    {
+      "id": "037-paper-trading",
+      "group": "paper",
+      "title": "紙上模擬、影子流程與真實成交差距",
+      "summary": "檢查技術流程、資料延遲和對手回報。",
+      "tags": [
+        "paper",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-13",
+      "visualTask": "把委託業務識別和重複回報連起來。 紙上交易順利是否足以判定將來實際成交價？"
+    },
+    {
+      "id": "038-monitoring",
+      "group": "paper",
+      "title": "撮合差異、資料缺口與監控",
+      "summary": "讓異常告警對得到明確的下一個行動。",
+      "tags": [
+        "paper",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-13",
+      "visualTask": "把委託業務識別和重複回報連起來。 當天沒有送單時，完成率應標成百分之百嗎？"
+    },
+    {
+      "id": "039-incident",
+      "group": "paper",
+      "title": "異常重播、基準和上線前回退",
+      "summary": "從資料快照重建現況再決定是否恢復。",
+      "tags": [
+        "paper",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-13",
+      "visualTask": "把委託業務識別和重複回報連起來。 重跑後回測結果正常，可以直接把真實未成交委託刪掉嗎？"
+    },
+    {
+      "id": "040-project",
+      "group": "capstone",
+      "title": "專題：可稽核的策略研究",
+      "summary": "從登錄假說到模擬驗收，交付每個判斷的依據。",
+      "tags": [
+        "capstone",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-14",
+      "visualTask": "提出另一位讀者能獨立重算的兩項輸出。 一份回測專題最重要的可檢查成果是什麼？"
+    },
+    {
+      "id": "041-cross-course",
+      "group": "capstone",
+      "title": "跨課閱讀與工程邊界",
+      "summary": "依問題補強投資、統計、資料工程與風險模型。",
+      "tags": [
+        "capstone",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-14",
+      "visualTask": "提出另一位讀者能獨立重算的兩項輸出。 風險模型 VaR 超標少等同策略做得好嗎？"
+    },
+    {
+      "id": "042-sources",
+      "group": "capstone",
+      "title": "來源、版本與離線交付",
+      "summary": "讓讀者可追出每個研究設定與教材版本。",
+      "tags": [
+        "capstone",
+        "回測工程",
+        "量化研究"
+      ],
+      "visual": "quant-14",
+      "visualTask": "提出另一位讀者能獨立重算的兩項輸出。 如何判斷下載的實跑結果與你當前程式相符？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "quant-01",
+      "title": "從研究假說到可重跑帳本",
+      "file": "assets/figures/01.svg",
+      "alt": "依序固定假說、資訊、成交條件與檢查。",
+      "caption": "每項結果都要能追回資料版本和決策時間。",
+      "readingTask": "指出哪一步需要獨立的驗收區間。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-02",
+      "title": "同日觀察與發布之間的時間差",
+      "file": "assets/figures/02.svg",
+      "alt": "二十一時市場事件、零五分才可見，之後再出現修訂。",
+      "caption": "固定用 UTC 文字排序，保留可用時間與版本。",
+      "readingTask": "找出截在二十一時整時可以使用哪個值。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-03",
+      "title": "公司行動如何影響股數與現金",
+      "file": "assets/figures/03.svg",
+      "alt": "拆股改變股數和價，股息與退出增加現金。",
+      "caption": "股息和回收用案例明示現金時點；實際事件依契約。",
+      "readingTask": "核對哪一項會清除持倉。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-04",
+      "title": "從分數到整股委託",
+      "file": "assets/figures/04.svg",
+      "alt": "使用決策收盤價、目標權重和現有股數計算委託。",
+      "caption": "下一拍賣才能知道可成交價格、容量與實付費用。",
+      "readingTask": "將目標二十股減掉現有七股。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-05",
+      "title": "一個交易日的事件順序",
+      "file": "assets/figures/05.svg",
+      "alt": "開盤前公司行動、前晚委託成交、收盤估值與新決策。",
+      "caption": "次一拍賣在下一個合成交易日，停牌或容量不足留未成。",
+      "readingTask": "指出晚一個交易日成交的委託何時形成。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-06",
+      "title": "容量階梯：要求二十股時的成交上限",
+      "file": "assets/figures/06.svg",
+      "alt": "拍賣量增加會提高可成交數，直到買滿要求量。",
+      "caption": "僅比較委託與量限制，實際仍受現金、費用和個股可交易性約束。",
+      "readingTask": "找出拍賣量五十股時可成交幾股。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-07",
+      "title": "帳本核對現金、部位與估值",
+      "file": "assets/figures/07.svg",
+      "alt": "現金期初一千、股息二十、交易與費用負五百零一，得到五百一十九。",
+      "caption": "用成交價扣款已含價差，滑價分解不能重複扣。",
+      "readingTask": "將公司行動和已成交現金流加回期初現金。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-08",
+      "title": "回撤由已見高點衡量",
+      "file": "assets/figures/08.svg",
+      "alt": "本金先升至120，再回到90，最大回撤25%。",
+      "caption": "最多回撤在谷底；期末尚未恢復到120。",
+      "readingTask": "在谷底先取當時已知的峰值作分母。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-09",
+      "title": "走步切點先封存訓練再決策",
+      "file": "assets/figures/09.svg",
+      "alt": "前四十筆訓練，下一個二十日區間進行樣本外決策。",
+      "caption": "第119步只估值；案例沒有樣本之後的拍賣可成交。",
+      "readingTask": "指出步40的信號何時能成交。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-10",
+      "title": "試驗數增加時，至少一項假陽性機率",
+      "file": "assets/figures/10.svg",
+      "alt": "獨立試驗每次5%假陽性，做二十次時超過六成。",
+      "caption": "獨立試驗的條件例子；實際策略相依需要另外判讀。",
+      "readingTask": "比較只試一次與嘗試二十次的差。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-11",
+      "title": "三條合成淨值路徑與退市事件",
+      "file": "assets/figures/11.svg",
+      "alt": "相同合成區間內，基準動能及低容量路徑在退市附近下跌。",
+      "caption": "低容量持現與暴露自成路徑；第四條無成本對照保存在案例面板。",
+      "readingTask": "找出第86步附近的變化，再到公司行動表核對回收。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-12",
+      "title": "避免策略直接改現金的介面",
+      "file": "assets/figures/12.svg",
+      "alt": "市場快照輸入策略、成交機制、帳本及報表。",
+      "caption": "責任清楚可單獨測試資料和經濟結果。",
+      "readingTask": "指出哪一層能將已成交的現金扣款寫入事件帳。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-13",
+      "title": "從影子意圖到差異監控",
+      "file": "assets/figures/13.svg",
+      "alt": "先保存意圖與可得資訊，再核對回報及資料延遲。",
+      "caption": "模擬與實際流動性、交易規則和資金條件有差異。",
+      "readingTask": "把委託業務識別和重複回報連起來。",
+      "source": "本課原創圖解與離線合成案例。"
+    },
+    {
+      "id": "quant-14",
+      "title": "完整專題的證據鏈",
+      "file": "assets/figures/14.svg",
+      "alt": "從研究契約、點時資料一路到真實可追帳的相同結果。",
+      "caption": "固定資料、鎖版本、保留變更及反例，才能比較結果。",
+      "readingTask": "提出另一位讀者能獨立重算的兩項輸出。",
+      "source": "本課原創圖解與離線合成案例。"
+    }
+  ]
+}

@@ -38,3 +38,5 @@ derivatives/examples/verification/* -text whitespace=cr-at-eol
 banking/examples/verification/* -text whitespace=cr-at-eol
 
 international-finance/examples/verification/* -text whitespace=cr-at-eol
+
+quant-backtesting/examples/verification/* -text

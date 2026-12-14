@@ -121,7 +121,8 @@
     "derivatives": "衍生商品",
     "banking": "銀行與貨幣",
     "forex": "國際金融與匯率",
-    "financial-econometrics": "金融計量"
+    "financial-econometrics": "金融計量",
+    "backtesting": "量化回測"
   },
   "featuredTags": [
     "python",
@@ -144,7 +145,8 @@
     "derivatives",
     "banking",
     "forex",
-    "financial-econometrics"
+    "financial-econometrics",
+    "backtesting"
   ],
   "routes": [
     {
@@ -436,6 +438,19 @@
         "investing",
         "time-series",
         "financial-econometrics"
+      ]
+    },
+    {
+      "id": "quant-research-path",
+      "domain": "society",
+      "title": "從投資與金融計量走到回測工程",
+      "description": "以投資和時間序列打底，讀市場風險檢驗，再建可逐筆核對的回測。",
+      "note": "量化回測有獨立主線，可從資料口徑和開盤成交開始。",
+      "courses": [
+        "investing",
+        "time-series",
+        "financial-econometrics",
+        "quant-backtesting"
       ]
     }
   ],
@@ -1905,6 +1920,38 @@
           "6 個互動面板・完整離線案例"
         ],
         "action": "閱讀金融計量與風險模型",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "quant-backtesting": {
+      "domain": "society",
+      "group": "企業財務與投資",
+      "level": "advanced",
+      "order": 60,
+      "title": "量化研究與回測工程",
+      "prerequisite": "建議先讀投資學、應用統計及基礎 Python、SQL；手算與面板可獨立操作",
+      "tags": [
+        "backtesting",
+        "risk",
+        "research",
+        "data-analysis"
+      ],
+      "description": "從點時資料、交易日曆、公司行動及訊號，走到事件驅動撮合、交易成本、稽核帳本和走步驗證。",
+      "coverCaption": "POINT-IN-TIME DATA → EXECUTION → REPLAY",
+      "classicOrder": 47,
+      "classic": {
+        "name": "Quantitative Backtesting",
+        "subtitle": "量化研究與回測工程",
+        "eyebrow": "DATA, EXECUTION & VALIDATION",
+        "description": "把每次訊號追到成交和現金。比較四種合成情境，查出資料洩漏、成交容量、費用和紙上績效的實務差異。",
+        "extraMeta": [
+          "14 張原創圖解・42 個閱讀單元",
+          "6 個互動面板・完整離線回放案例"
+        ],
+        "action": "閱讀量化研究與回測工程",
         "artClasses": [
           "subject-art",
           "transformer-art"

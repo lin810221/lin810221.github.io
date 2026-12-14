@@ -83,6 +83,7 @@ jobs:
           python tools/fx_reference_vectors.py --output .qa/fx-reference-vectors.json
           node tools/test-fx-reader.mjs
           node tools/test-risk-reader.mjs
+          node tools/test-quant-reader.mjs
           node tools/test-library.mjs
 
       - name: Verify signals formulas, source correspondence and portable audio/data bundles
@@ -893,8 +894,21 @@ jobs:
       - name: Execute the synthetic risk comparison
         run: python financial-econometrics/examples/riskbench.py --output /tmp/riskbench-ci
 
+  quant_backtesting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.15.3"
+      - name: Verify SQL time cutoffs, execution, corporate actions and accounting
+        run: python -m unittest discover -s quant-backtesting/examples -p test_backtest.py -v
+      - name: Execute the synthetic backtest
+        run: python quant-backtesting/examples/replaybench.py --output /tmp/replaybench-ci
+
   deploy:
-    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance, accounting, investing, corporate_finance, fixed_income, derivatives, banking, international_finance, financial_econometrics]
+    needs: [build, statistics, mcp, search, economics, nutrition, exercise_science, metabolic_health, mental_health, ergonomics, image_recognition, transformer, finetuning, django, sql, multimodal, fastapi, circuits, analog_electronics, digital_logic, semiconductors, ic_fabrication, packaging_reliability, signals_systems, causal_inference, time_series, personal_finance, accounting, investing, corporate_finance, fixed_income, derivatives, banking, international_finance, financial_econometrics, quant_backtesting]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -12561,6 +12561,159 @@
         ]
       },
       "policy": "逐主題附公式、符號、範圍、假設與算例。"
+    },
+    "quant-backtesting": {
+      "units": 42,
+      "formulaSections": {
+        "002-benchmark": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-as-of": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-splits": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-dividend-delist": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-momentum": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-target-shares": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-baseline": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-order-state": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-transaction-costs": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-capacity": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-opportunity-cost": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-cash": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-nav": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-returns": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-drawdown": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-sharpe-turnover": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-walk-forward": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-purge": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-multiple-testing": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-uncertainty": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-monitoring": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "逐主題在原稿保留公式、符號、範圍、條件和算例。"
     }
   }
 }

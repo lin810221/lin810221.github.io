@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" role="img" aria-labelledby="title desc">
+<title id="title">量化研究與回測工程</title><desc id="desc">成交時間線、金色資產曲線和藍色淨值回復虛線，標示逐筆事件。</desc>
+<rect width="260" height="180" rx="18" fill="#22211f"/>
+<path d="M25 28V148H235M25 58H235M25 88H235M25 118H235" fill="none" stroke="#61594d" stroke-width="1.5"/>
+<path d="M37 108L66 94L99 101L124 74L151 80L169 118L194 111L224 96" fill="none" stroke="#f2bc82" stroke-width="4" stroke-linejoin="round"/>
+<path d="M37 105L66 94L99 92L124 82L151 76L169 86L194 79L224 68" fill="none" stroke="#8fd4e9" stroke-width="3" stroke-dasharray="5 5"/>
+<g fill="#b8c99c"><circle cx="66" cy="94" r="5"/><circle cx="124" cy="74" r="5"/><circle cx="169" cy="118" r="5"/></g></svg>

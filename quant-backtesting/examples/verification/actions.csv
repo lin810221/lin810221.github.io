@@ -1,0 +1,13 @@
+scenario,step,date,symbol,kind,value,shares_before,shares_after,cash_delta
+base,55,2026-03-25,A,split,2,152,304,0
+base,68,2026-04-14,B,dividend,150,0,0,0
+base,86,2026-05-08,C,delist,2100,220,0,462000
+no_cost,55,2026-03-25,A,split,2,152,304,0
+no_cost,68,2026-04-14,B,dividend,150,0,0,0
+no_cost,86,2026-05-08,C,delist,2100,223,0,468300
+low_capacity,55,2026-03-25,A,split,2,157,314,0
+low_capacity,68,2026-04-14,B,dividend,150,0,0,0
+low_capacity,86,2026-05-08,C,delist,2100,82,0,172200
+equal_weight,55,2026-03-25,A,split,2,52,104,0
+equal_weight,68,2026-04-14,B,dividend,150,38,38,5700
+equal_weight,86,2026-05-08,C,delist,2100,83,0,174300

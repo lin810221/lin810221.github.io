@@ -1,0 +1,68 @@
+{
+  "python": "3.15.3",
+  "synthetic": true,
+  "initial_cash": 2000000,
+  "training": 40,
+  "sample_out": 80,
+  "units": "integer cents and shares",
+  "models": {
+    "base": {
+      "final_nav": 720422,
+      "total_return": -0.6397889999999999,
+      "max_drawdown": -0.6777667486370144,
+      "sharpe_zero_cash": -1.8061237384878415,
+      "fees": 6428,
+      "slippage": 20303,
+      "orders": 26,
+      "filled_orders": 26,
+      "expired_shares": 1377
+    },
+    "no_cost": {
+      "final_nav": 733711,
+      "total_return": -0.6331445,
+      "max_drawdown": -0.6741259187092944,
+      "sharpe_zero_cash": -1.7527409639227223,
+      "fees": 0,
+      "slippage": 0,
+      "orders": 27,
+      "filled_orders": 27,
+      "expired_shares": 1384
+    },
+    "low_capacity": {
+      "final_nav": 1385041,
+      "total_return": -0.3074795,
+      "max_drawdown": -0.3165183645569217,
+      "sharpe_zero_cash": -2.4184483720049417,
+      "fees": 4938,
+      "slippage": 11461,
+      "orders": 35,
+      "filled_orders": 35,
+      "expired_shares": 3640
+    },
+    "equal_weight": {
+      "final_nav": 1555115,
+      "total_return": -0.2224425,
+      "max_drawdown": -0.23406120801089558,
+      "sharpe_zero_cash": -1.79795821679055,
+      "fees": 1695,
+      "slippage": 4352,
+      "orders": 45,
+      "filled_orders": 45,
+      "expired_shares": 131
+    }
+  },
+  "rows": {
+    "market": 324,
+    "trials": 12,
+    "daily": 320,
+    "decisions": 80,
+    "orders": 133,
+    "actions": 12
+  },
+  "source_sha256_lf": {
+    "backtest.py": "766603a3e19378e4d29fbee2d934eb4101bc69cfd2ca3459e7fadb594b892903",
+    "point_in_time.py": "a42032cc11f269046a19de8e66ba3f2fe156c8d85b675c039b32c45d5da5291e",
+    "replaybench.py": "2da1d62d6335e72559d79809a00f204f9c5e9ffc0c2758232ca4864ce5930502",
+    "test_backtest.py": "40032f11895d74f8da865969506794fa823b390d79d1bb6c723b1b952ebceb9d"
+  }
+}
