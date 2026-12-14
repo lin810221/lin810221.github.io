@@ -109,15 +109,22 @@ def outputs():
 <div class="domain-heading"><span class="domain-symbol" aria-hidden="true">{domain['symbol']}</span><div><span class="domain-english">{domain['english']}</span><h2 id="heading-{domain['id']}">{domain['title']}</h2></div><span class="domain-result-count">{len(subset)} 門課程</span></div>
 {''.join(groups)}</section>''')
     lookup = {c['slug']: c for c in courses}
-    routes = []
+    route_groups = {domain['id']: [] for domain in data['domains']}
     for route in data['routes']:
         route_steps = ''.join(f'<li>{esc(lookup[s]["title"])}</li>' for s in route['courses'])
-        routes.append(f'''<article class="route-card"><h3>{esc(route['title'])}</h3><p>{esc(route['description'])}</p><ol class="route-steps">{route_steps}</ol><p class="route-note">{esc(route['note'])}</p><button class="route-select enhancement" hidden type="button" data-route="{route['id']}" aria-pressed="false">查看這條路線 <span aria-hidden="true">↗</span></button></article>''')
+        route_groups[route['domain']].append(f'''<article class="route-card"><h2>{esc(route['title'])}</h2><p>{esc(route['description'])}</p><ol class="route-steps">{route_steps}</ol><p class="route-note">{esc(route['note'])}</p><a class="route-select" href="#course-library" data-route="{route['id']}">查看這條路線的課程 <span aria-hidden="true">↗</span></a></article>''')
+    routes = []
+    for domain in data['domains']:
+        group = route_groups[domain['id']]
+        if group:
+            routes.append(f'''<details class="route-domain" name="route-domains" data-route-domain="{domain['id']}">
+<summary><span class="domain-symbol" aria-hidden="true">{domain['symbol']}</span><strong>{esc(domain['title'])}</strong><span class="route-count">{len(group)} 條路線</span></summary>
+<div class="routes-grid">{''.join(group)}</div></details>''')
     levels = '<button type="button" class="filter-pill" data-level="all" aria-pressed="true">全部起點</button>' + ''.join(f'<button type="button" class="filter-pill" data-level="{l["id"]}" aria-pressed="false" title="{esc(l["description"])}">{l["title"]}</button>' for l in data['levels'])
     tags = lambda keys: ''.join(tag_button(t, data, sum(t in c['tags'] for c in courses)) for t in keys)
     recent = ''.join(f'<li><time datetime="{c["updated"]}">{c["updated"]}</time><a href="{c["href"]}#{c["units"][0]}">{esc(c["title"])}</a></li>' for c in sorted(courses, key=lambda c: (c['updated'], c['slug']), reverse=True)[:3])
     template = Template((ROOT/'tools/library-template.html').read_text(encoding='utf-8'))
-    page = template.substitute(total=len(courses), domain_total=f'{len(data["domains"]):02d}', unit_total=f'{sum(len(c["units"]) for c in courses):,}',
+    page = template.substitute(total=len(courses), domain_total=len(data['domains']),
         domain_cards='\n'.join(domain_cards), course_sections='\n'.join(sections), routes='\n'.join(routes),
         level_filters=levels, featured_tags=tags(data['featuredTags']),
         more_tags=tags([t for t in data['tags'] if t not in data['featuredTags']]), recent=recent)

@@ -7,6 +7,8 @@
   const $$ = selector => [...document.querySelectorAll(selector)];
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const defaults = {domain:'all', level:'all', tag:'', q:'', route:''};
+  const pageTitles = {home:'library-title', domains:'explore-title', routes:'routes-title', courses:'catalog-title'};
+  const oldSections = {'#explore':'domains', '#learning-routes':'routes', '#course-library':'courses'};
   const VIEW_KEY = 'learning-notes:library:card-view:v1';
   const validView = view => view === 'compact' || view === 'detailed';
   const domainNames = new Map(library.domains.map(d => [d.id,d.title]));
@@ -17,6 +19,7 @@
   const normalize = value => String(value).normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();
   const searchable = new Map(library.courses.map(c => [c.slug,normalize([c.title,c.fullTitle,c.description,c.prerequisite,c.group,domainNames.get(c.domain),...c.tags.map(t => library.tags[t])].join(' '))]));
   let state = {...defaults};
+  let page = 'home';
 
   function readCardView() {
     try {
@@ -45,10 +48,14 @@
   }
 
   function readURL() {
-    let params;
-    try { params = new URL(window.location.href).searchParams; } catch { return {...defaults}; }
-    return {
-      domain:domainNames.has(params.get('domain')) ? params.get('domain') : 'all',
+    const {searchParams:params,hash} = new URL(window.location.href);
+    const domainFromHash = hash.startsWith('#domain-') ? hash.slice(8) : '';
+    const requestedPage = params.get('view');
+    page = Object.hasOwn(pageTitles,requestedPage) ? requestedPage
+      : oldSections[hash] || (domainNames.has(domainFromHash) || Object.keys(defaults).some(key => params.has(key)) ? 'courses' : 'home');
+    state = {
+      domain:domainNames.has(params.get('domain')) ? params.get('domain')
+        : domainNames.has(domainFromHash) ? domainFromHash : 'all',
       level:levelNames.has(params.get('level')) ? params.get('level') : 'all',
       tag:Object.hasOwn(library.tags,params.get('tag')) ? params.get('tag') : '',
       q:(params.get('q') || '').slice(0,200),
@@ -56,14 +63,24 @@
     };
   }
 
+  function pageURL(destination, filters=state) {
+    const url = new URL(window.location.href);
+    url.hash = '';
+    url.searchParams.delete('view');
+    for (const key of Object.keys(defaults)) {
+      url.searchParams.delete(key);
+      if (filters[key] !== defaults[key]) url.searchParams.set(key,filters[key]);
+    }
+    if (destination !== 'home' || Object.keys(defaults).some(key => filters[key] !== defaults[key])) {
+      url.searchParams.set('view',destination);
+    }
+    return url.href;
+  }
+
   function writeURL(mode) {
     try {
-      const url = new URL(window.location.href);
-      for (const key of Object.keys(defaults)) {
-        url.searchParams.delete(key);
-        if (state[key] !== defaults[key]) url.searchParams.set(key,state[key]);
-      }
-      window.history[mode === 'replace' ? 'replaceState' : 'pushState'](null,'',url.href);
+      const url = pageURL(page);
+      if (url !== window.location.href) window.history[mode === 'replace' ? 'replaceState' : 'pushState'](null,'',url);
     } catch { /* Filters still work in restricted file viewers. */ }
   }
 
@@ -77,6 +94,14 @@
 
   function render() {
     const classic = document.body.dataset.cardView === 'compact';
+    for (const panel of $$('[data-library-page]')) {
+      panel.hidden = panel.dataset.libraryPage !== (classic ? 'courses' : page);
+    }
+    for (const link of $$('[data-library-nav]')) link.href = pageURL(link.dataset.libraryNav);
+    for (const link of $$('.library-top-nav [data-library-nav]')) {
+      if (link.dataset.libraryNav === page) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
     const visible = classic ? classicCourses : library.courses.filter(c => matches(c));
     const ids = new Set(visible.map(c => c.slug));
     for (const [slug,card] of cards) card.hidden = !ids.has(slug);
@@ -106,14 +131,18 @@
       section.querySelector('.domain-result-count').textContent = `${count} 門課程`;
     }
     $('#empty-results').hidden = classic || visible.length !== 0;
+    $('#catalog-title').textContent = route?.title || domainNames.get(state.domain) || '所有課程';
+    $('#catalog-description').textContent = route
+      ? '課程依建議閱讀順序排列。'
+      : '用課名、主題、起點或標籤找課。';
     $('#result-count').textContent = `顯示 ${visible.length} / ${library.courses.length} 門課程${state.tag ? ' · #'+library.tags[state.tag] : ''}${route ? ' · '+route.title : ''}`;
     $('#sort-description').textContent = route ? '依建議路線順序' : '領域 → 主題 → 學習起點';
     $('#course-search').value = state.q;
     for (const option of [...$('#domain-filter').options]) option.selected = option.value === state.domain;
     for (const button of $$('[data-level]')) button.setAttribute('aria-pressed',String(button.dataset.level === state.level));
     for (const button of $$('[data-tag]')) button.setAttribute('aria-pressed',String(button.dataset.tag === state.tag));
-    for (const button of $$('[data-route]')) button.setAttribute('aria-pressed',String(button.dataset.route === state.route));
     for (const link of $$('[data-domain]')) {
+      link.href = pageURL('courses',{...state,domain:link.dataset.domain,route:''});
       if (link.dataset.domain === state.domain) link.setAttribute('aria-current','true');
       else link.removeAttribute('aria-current');
     }
@@ -124,13 +153,14 @@
     $('#clear-filters').hidden = !Object.values(labels).some(Boolean);
   }
 
-  function change(patch,{mode='push',scroll=false}={}) {
+  function change(patch,{mode='push',scroll=false,destination=page}={}) {
     state = {...state,...patch};
+    page = destination;
     render();
     writeURL(mode);
     if (scroll) {
-      $('#course-library').scrollIntoView?.({block:'start'});
-      $('#catalog-title').focus?.({preventScroll:true});
+      window.scrollTo?.({top:0,behavior:'instant'});
+      document.getElementById(pageTitles[page]).focus?.({preventScroll:true});
     }
   }
 
@@ -163,29 +193,33 @@
     option.textContent = domain.title;
     $('#domain-filter').append(option);
   }
+  for (const link of $$('[data-route]')) link.href = pageURL('courses',{...defaults,route:link.dataset.route});
   const routeGrid = document.createElement('div');
   routeGrid.id = 'route-results';
   routeGrid.className = 'course-grid';
   routeGrid.hidden = true;
   $('#course-results').prepend(routeGrid);
-  $('#catalog-title').setAttribute('tabindex','-1');
-  state = readURL();
+  readURL();
   document.addEventListener('click', event => {
-    const target = event.target.closest?.('[data-domain],[data-level],[data-tag],[data-route],[data-remove],#clear-filters,#empty-reset');
+    const target = event.target.closest?.('[data-library-nav],[data-domain],[data-level],[data-tag],[data-route],[data-remove],#clear-filters,#empty-reset');
     if (!target) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
-    if (target.hasAttribute('data-domain')) {
+    if (target.hasAttribute('data-library-nav')) {
+      if (document.body.dataset.cardView === 'compact') return;
       event.preventDefault();
-      change({domain:target.dataset.domain,route:''},{scroll:true});
+      change({}, {destination:target.dataset.libraryNav,scroll:true});
+    } else if (target.hasAttribute('data-domain')) {
+      event.preventDefault();
+      change({domain:target.dataset.domain,route:''},{destination:'courses',scroll:true});
     } else if (target.hasAttribute('data-level')) {
       change({level:target.dataset.level});
     } else if (target.hasAttribute('data-tag')) {
       const insideCard = !!target.closest('[data-course]');
       change({tag:state.tag === target.dataset.tag ? '' : target.dataset.tag},{scroll:insideCard});
     } else if (target.hasAttribute('data-route')) {
-      const r = routeMap.get(target.dataset.route);
+      event.preventDefault();
       // Routes may span domains (e.g. statistics → health), so start with all domains.
-      change({...defaults,route:state.route === r.id ? '' : r.id},{scroll:true});
+      change({...defaults,route:target.dataset.route},{destination:'courses',scroll:true});
     } else if (target.hasAttribute('data-remove')) {
       const key = target.dataset.remove;
       change({[key]:defaults[key]});
@@ -203,7 +237,7 @@
       if (button.dataset.cardViewOption !== document.body.dataset.cardView) setCardView(button.dataset.cardViewOption,true);
     });
   }
-  window.addEventListener('popstate', () => {state = readURL();render();});
+  window.addEventListener('popstate', () => {readURL();render();});
   window.addEventListener('pageshow',refreshProgress);
   window.addEventListener('focus',refreshProgress);
   window.addEventListener('storage',event => {
