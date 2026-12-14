@@ -12296,6 +12296,271 @@
         ]
       },
       "policy": "原稿逐主題明列公式、符號、範圍、條件與算例；報價、到期損益、擔保、借款與未付款分開核對，不用公式配額替代概念。"
+    },
+    "financial-econometrics": {
+      "units": 48,
+      "formulaSections": {
+        "003-total-return": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "004-simple-log": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-portfolio-loss": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-horizon": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-sample-vol": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-heavy-tails": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-realized-variance": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-ols-beta": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-factor-variance": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-hac": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-ewma": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-garch": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-garch-calibration": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-student": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-asymmetry": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-qlike": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-var": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-es": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-normal-tail": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-historical": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-filtered-history": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "024-monte-carlo": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "025-covariance": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "026-risk-contribution": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "027-tail-dependence": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "028-pot": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "029-evt-es": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-bootstrap": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-coverage": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "032-independence": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "033-scoring": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "035-duration-stress": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "036-liquidity": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "037-pd-lgd-ead": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "038-credit-calibration": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "039-credit-tail": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "040-case-data": [
+          {
+            "heading": "定義與算例",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      },
+      "policy": "逐主題附公式、符號、範圍、假設與算例。"
     }
   }
 }

@@ -120,7 +120,8 @@
     "fixed-income": "固定收益",
     "derivatives": "衍生商品",
     "banking": "銀行與貨幣",
-    "forex": "國際金融與匯率"
+    "forex": "國際金融與匯率",
+    "financial-econometrics": "金融計量"
   },
   "featuredTags": [
     "python",
@@ -142,7 +143,8 @@
     "fixed-income",
     "derivatives",
     "banking",
-    "forex"
+    "forex",
+    "financial-econometrics"
   ],
   "routes": [
     {
@@ -421,6 +423,19 @@
         "banking",
         "international-finance",
         "derivatives"
+      ]
+    },
+    {
+      "id": "financial-risk-research",
+      "domain": "society",
+      "title": "從統計與投資走到金融風險驗收",
+      "description": "先熟悉統計和報酬口徑，接到時間序列驗證，再用金融資料比較尾部風險模型。",
+      "note": "可直接從金融計量的報酬與波動開始，遇到估計或時間序列細節再回讀。",
+      "courses": [
+        "applied-statistics",
+        "investing",
+        "time-series",
+        "financial-econometrics"
       ]
     }
   ],
@@ -1858,6 +1873,38 @@
           "20 個互動面板・核心閱讀不需程式"
         ],
         "action": "連起匯率、暴險與資金，建立可查證的判斷",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "financial-econometrics": {
+      "domain": "society",
+      "group": "企業財務與投資",
+      "level": "advanced",
+      "order": 50,
+      "title": "金融計量與風險模型",
+      "prerequisite": "建議先讀應用統計、時間序列及投資學，Python 可用於重跑專題",
+      "tags": [
+        "financial-econometrics",
+        "risk",
+        "research",
+        "data-analysis"
+      ],
+      "description": "以金融報酬、因子、EWMA 與 GARCH 建立風險預測，接到 VaR、ES、極值、樣本外回測、信用與壓力測試。",
+      "coverCaption": "VOLATILITY → TAIL RISK → BACKTESTING",
+      "classicOrder": 46,
+      "classic": {
+        "name": "Financial Econometrics",
+        "subtitle": "金融計量與風險模型",
+        "eyebrow": "MARKET RISK & MODEL VALIDATION",
+        "description": "從資料時點和因子暴險出發，用同一組合比較四種風險模型，再追查超標群聚、尾損和壓力來源。",
+        "extraMeta": [
+          "16 張原創圖解・48 個閱讀單元",
+          "6 個互動面板・完整離線案例"
+        ],
+        "action": "閱讀金融計量與風險模型",
         "artClasses": [
           "subject-art",
           "transformer-art"

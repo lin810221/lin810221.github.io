@@ -1,0 +1,902 @@
+{
+  "slug": "financial-econometrics",
+  "title": "金融計量與風險模型完整教學",
+  "shortTitle": "金融計量與風險模型",
+  "updated": "2026-12-14",
+  "baseline": "Python 3.15.3 · 原創合成資料",
+  "footerLabel": "FINANCIAL ECONOMETRICS & RISK",
+  "exampleBundle": "examples.zip",
+  "exampleExcludeDirectories": [
+    "reports"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/worksheet.md",
+    "study/answers.md",
+    "study/sources.md",
+    "study/model-card.md",
+    "examples/DATA_DICTIONARY.md",
+    "assets/figures/README.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 37,
+  "searchHint": "搜尋 VaR、ES、GARCH、因子、信用與回測…",
+  "groups": [
+    {
+      "id": "data",
+      "number": "01",
+      "title": "資料與時間",
+      "description": "從收盤價、公司行動和發布時點建立可稽核資料。"
+    },
+    {
+      "id": "returns",
+      "number": "02",
+      "title": "報酬與損失",
+      "description": "定義可相加的量、投資組合權重以及正損失。"
+    },
+    {
+      "id": "features",
+      "number": "03",
+      "title": "金融報酬的特性",
+      "description": "辨認厚尾、波動叢聚與實現波動代理。"
+    },
+    {
+      "id": "factors",
+      "number": "04",
+      "title": "因子迴歸",
+      "description": "解讀敏感度、模型殘差與推論限制。"
+    },
+    {
+      "id": "volatility",
+      "number": "05",
+      "title": "條件波動",
+      "description": "從滾動估計走到 EWMA、ARCH 與 GARCH。"
+    },
+    {
+      "id": "distributions",
+      "number": "06",
+      "title": "分布與預測評分",
+      "description": "用分布選擇、非對稱波動與波動評分檢驗假設。"
+    },
+    {
+      "id": "tail",
+      "number": "07",
+      "title": "VaR 與 Expected Shortfall",
+      "description": "從分位損失走到尾部嚴重度。"
+    },
+    {
+      "id": "simulation",
+      "number": "08",
+      "title": "歷史、過濾與模擬",
+      "description": "用一致持倉和報酬口徑比較三種方法。"
+    },
+    {
+      "id": "portfolio",
+      "number": "09",
+      "title": "投資組合與尾部依賴",
+      "description": "從線性共變異走到邊際分解和共同極端。"
+    },
+    {
+      "id": "extreme",
+      "number": "10",
+      "title": "極值與估計不確定性",
+      "description": "定義可外推的條件、樣本稀疏和風險誤差。"
+    },
+    {
+      "id": "backtesting",
+      "number": "11",
+      "title": "樣本外回測",
+      "description": "檢查超標比例、群聚及適當的評分。"
+    },
+    {
+      "id": "stress",
+      "number": "12",
+      "title": "壓力測試與流動性",
+      "description": "由衝擊到重估損失，再查資金是否真能支應。"
+    },
+    {
+      "id": "credit",
+      "number": "13",
+      "title": "信用風險基礎",
+      "description": "把違約概率、損失率、暴險與集中風險接起來。"
+    },
+    {
+      "id": "case",
+      "number": "14",
+      "title": "RiskBench 實作",
+      "description": "逐筆查驗合成資料、訓練切割與預測結果。"
+    },
+    {
+      "id": "validation",
+      "number": "15",
+      "title": "模型驗收與維護",
+      "description": "把校準、回測、限制與監控放進同一流程。"
+    },
+    {
+      "id": "project",
+      "number": "16",
+      "title": "專題與跨課閱讀",
+      "description": "交付能被獨立復核的一份金融風險研究。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-scope",
+      "group": "data",
+      "title": "金融計量研究什麼",
+      "summary": "先把經濟問題改寫成帶時間戳的預測或估計問題。",
+      "tags": [
+        "data",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-01",
+      "visualTask": "指出在預測窗口內有哪些可使用的資訊。 請定義一筆可驗證的一日風險預測。"
+    },
+    {
+      "id": "002-point-in-time",
+      "group": "data",
+      "title": "資料時間、交易日與修訂",
+      "summary": "保留觀察日、發布時刻、可用時刻與版本。",
+      "tags": [
+        "data",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-01",
+      "visualTask": "指出在預測窗口內有哪些可使用的資訊。 月末資料在下月第十天發布，最早何時能納入模型？"
+    },
+    {
+      "id": "003-total-return",
+      "group": "data",
+      "title": "價格、股息與公司行動",
+      "summary": "從同一股數基準算持有期總報酬。",
+      "tags": [
+        "data",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-01",
+      "visualTask": "指出在預測窗口內有哪些可使用的資訊。 用已含股息的總報酬欄位還要手動加股息嗎？"
+    },
+    {
+      "id": "004-simple-log",
+      "group": "returns",
+      "title": "單期報酬、對數報酬與複利",
+      "summary": "對數報酬沿時間相加，組合用單期簡單報酬加權。",
+      "tags": [
+        "returns",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-02",
+      "visualTask": "用本金比例說明合計報酬。 兩期簡單報酬相加何時僅是近似？"
+    },
+    {
+      "id": "005-portfolio-loss",
+      "group": "returns",
+      "title": "期初權重、部位與正損失慣例",
+      "summary": "組合價值下跌時，用正數表示損失。",
+      "tags": [
+        "returns",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-02",
+      "visualTask": "用本金比例說明合計報酬。 組合漲一個百分點，損失輸入的方向是什麼？"
+    },
+    {
+      "id": "006-horizon",
+      "group": "returns",
+      "title": "持有期與平方根時間法則",
+      "summary": "波動縮放取決於報酬相關與期間方差。",
+      "tags": [
+        "returns",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-02",
+      "visualTask": "用本金比例說明合計報酬。 何時可以只用平方根法縮放標準差？"
+    },
+    {
+      "id": "007-sample-vol",
+      "group": "features",
+      "title": "樣本波動與視窗選擇",
+      "summary": "用相同頻率與相同視窗比較估計。",
+      "tags": [
+        "features",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-03",
+      "visualTask": "分開看期末報酬和日內波動代理。 短視窗遇單日跳空會怎樣？"
+    },
+    {
+      "id": "008-heavy-tails",
+      "group": "features",
+      "title": "厚尾、偏態與標準化殘差",
+      "summary": "先區分條件波動變化與殘差分布。",
+      "tags": [
+        "features",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-03",
+      "visualTask": "分開看期末報酬和日內波動代理。 標準化後尾端仍偏重，下一步是什麼？"
+    },
+    {
+      "id": "009-realized-variance",
+      "group": "features",
+      "title": "日內報酬與實現變異數",
+      "summary": "高頻資料可以給較細的波動代理，也帶來市場微結構噪音。",
+      "tags": [
+        "features",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-03",
+      "visualTask": "分開看期末報酬和日內波動代理。 當日來回大漲大跌、收盤回到原位，可以說波動為零嗎？"
+    },
+    {
+      "id": "010-ols-beta",
+      "group": "factors",
+      "title": "市場因子與最小平方法",
+      "summary": "拆開截距、因子暴險和殘差。",
+      "tags": [
+        "factors",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-04",
+      "visualTask": "指出同一因子值仍有不同資產報酬的原因。 市場因子整段常數時能否估 beta？"
+    },
+    {
+      "id": "011-factor-variance",
+      "group": "factors",
+      "title": "因子風險與個別風險",
+      "summary": "預測拆解要看殘差是否仍與因子相依。",
+      "tags": [
+        "factors",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-04",
+      "visualTask": "指出同一因子值仍有不同資產報酬的原因。 兩個殘差相互正相關時，假設殘差矩陣為對角會怎樣？"
+    },
+    {
+      "id": "012-hac",
+      "group": "factors",
+      "title": "異質變異、自相關與 HAC 標準誤",
+      "summary": "係數與推論使用各自的可靠性檢查。",
+      "tags": [
+        "factors",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-04",
+      "visualTask": "指出同一因子值仍有不同資產報酬的原因。 換 HAC 後顯著性改變，是否代表 beta 本身變了？"
+    },
+    {
+      "id": "013-ewma",
+      "group": "volatility",
+      "title": "EWMA 與新衝擊反應",
+      "summary": "把時間索引寫清楚，看見舊資訊如何衰減。",
+      "tags": [
+        "volatility",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-05",
+      "visualTask": "找出衝擊日後的預測峰值。 今天尚未收盤，可以用今天收盤殘差更新今天預測嗎？"
+    },
+    {
+      "id": "014-garch",
+      "group": "volatility",
+      "title": "ARCH、GARCH 與長期方差",
+      "summary": "把新衝擊和過去波動分成兩條來源。",
+      "tags": [
+        "volatility",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-05",
+      "visualTask": "找出衝擊日後的預測峰值。 在其他條件相同下，增加 beta 如何影響衰減？"
+    },
+    {
+      "id": "015-garch-calibration",
+      "group": "volatility",
+      "title": "GARCH 校準、方差目標與診斷",
+      "summary": "先固定搜尋範圍，再排序訓練期似然。",
+      "tags": [
+        "volatility",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-05",
+      "visualTask": "找出衝擊日後的預測峰值。 樣本外第一天以前可以讀什麼資料？"
+    },
+    {
+      "id": "016-student",
+      "group": "distributions",
+      "title": "Student t 創新與單位方差",
+      "summary": "自由度改變尾端，尺度換算決定實際方差。",
+      "tags": [
+        "distributions",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-06",
+      "visualTask": "找出用同一總方差仍會有不同尾端的位置。 自由度為二時，能套單位方差換算嗎？"
+    },
+    {
+      "id": "017-asymmetry",
+      "group": "distributions",
+      "title": "負衝擊與非對稱波動",
+      "summary": "比較正負等幅衝擊的下一期預測。",
+      "tags": [
+        "distributions",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-06",
+      "visualTask": "找出用同一總方差仍會有不同尾端的位置。 若 gamma 為零，門檻模型退化成什麼？"
+    },
+    {
+      "id": "018-qlike",
+      "group": "distributions",
+      "title": "波動預測的 QLIKE 評分",
+      "summary": "把預測方差與同日實現代理對齊。",
+      "tags": [
+        "distributions",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-06",
+      "visualTask": "找出用同一總方差仍會有不同尾端的位置。 為何不能把標準差直接當 QLIKE 的方差輸入？"
+    },
+    {
+      "id": "019-var",
+      "group": "tail",
+      "title": "VaR 的分位數定義",
+      "summary": "用正損失與分位數解讀超標。",
+      "tags": [
+        "tail",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-07",
+      "visualTask": "找出尾部中哪一筆只需要一部分權重。 VaR 是三，最大可能損失是多少？"
+    },
+    {
+      "id": "020-es",
+      "group": "tail",
+      "title": "ES 的分位積分與離散邊界",
+      "summary": "排序後精確取最差區間的機率質量。",
+      "tags": [
+        "tail",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-07",
+      "visualTask": "找出尾部中哪一筆只需要一部分權重。 同例七成 ES 為何不是十？"
+    },
+    {
+      "id": "021-normal-tail",
+      "group": "tail",
+      "title": "常態 VaR 與 ES 的解析解",
+      "summary": "同一波動下看尾端門檻和平均尾損差多少。",
+      "tags": [
+        "tail",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-07",
+      "visualTask": "找出尾部中哪一筆只需要一部分權重。 標準差翻倍而均值為零，常態 VaR 與 ES 怎麼變？"
+    },
+    {
+      "id": "022-historical",
+      "group": "simulation",
+      "title": "歷史模擬與目前持倉",
+      "summary": "對歷史情境重估目前組合，並追蹤視窗組成。",
+      "tags": [
+        "simulation",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-07",
+      "visualTask": "找出尾部中哪一筆只需要一部分權重。 當日實現損失能否納入當日風險視窗？"
+    },
+    {
+      "id": "023-filtered-history",
+      "group": "simulation",
+      "title": "過濾歷史模擬",
+      "summary": "先去除各日的條件尺度，再乘回明日尺度。",
+      "tags": [
+        "simulation",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-08",
+      "visualTask": "說出過濾歷史會重新縮放哪個量。 為何不能用現在的波動去除每一筆歷史衝擊？"
+    },
+    {
+      "id": "024-monte-carlo",
+      "group": "simulation",
+      "title": "蒙地卡羅與全重估",
+      "summary": "抽聯合因子路徑、重估價格、再擷取分位。",
+      "tags": [
+        "simulation",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-08",
+      "visualTask": "說出過濾歷史會重新縮放哪個量。 一百萬條模擬都來自錯誤分布，問題解決了嗎？"
+    },
+    {
+      "id": "025-covariance",
+      "group": "portfolio",
+      "title": "共變異、相關與分散",
+      "summary": "同樣個別波動，相關上升會改變組合波動。",
+      "tags": [
+        "portfolio",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-09",
+      "visualTask": "比較相關零和相關一的波動。 逐對資料讓矩陣出現負特徵值，有何後果？"
+    },
+    {
+      "id": "026-risk-contribution",
+      "group": "portfolio",
+      "title": "邊際波動與風險貢獻",
+      "summary": "用同一尺度拆出各部位對總波動的貢獻。",
+      "tags": [
+        "portfolio",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-09",
+      "visualTask": "比較相關零和相關一的波動。 所有部位波動貢獻加總要等於什麼？"
+    },
+    {
+      "id": "027-tail-dependence",
+      "group": "portfolio",
+      "title": "線性相關與尾部依賴",
+      "summary": "平均共變化看不到所有共同崩跌。",
+      "tags": [
+        "portfolio",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-09",
+      "visualTask": "比較相關零和相關一的波動。 低相關能否保證不會同時大跌？"
+    },
+    {
+      "id": "028-pot",
+      "group": "extreme",
+      "title": "POT 門檻超額與廣義 Pareto",
+      "summary": "從超過高門檻的損失處理更遠尾端。",
+      "tags": [
+        "extreme",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-10",
+      "visualTask": "說出再提高門檻的樣本代價。 門檻超額分布的尾機率可直接當整體損失尾機率嗎？"
+    },
+    {
+      "id": "029-evt-es",
+      "group": "extreme",
+      "title": "極值外推、有限 ES 與門檻敏感度",
+      "summary": "先檢查外推範圍和尾部期望是否存在。",
+      "tags": [
+        "extreme",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-10",
+      "visualTask": "說出再提高門檻的樣本代價。 形狀參數大於或等於一時如何報 ES？"
+    },
+    {
+      "id": "030-bootstrap",
+      "group": "extreme",
+      "title": "尾部樣本量與區塊重抽樣",
+      "summary": "把估計不確定性與真實事件風險分開。",
+      "tags": [
+        "extreme",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-10",
+      "visualTask": "說出再提高門檻的樣本代價。 全資料只有一個重大危機，重抽樣能生成另一種從未出現的危機嗎？"
+    },
+    {
+      "id": "031-coverage",
+      "group": "backtesting",
+      "title": "超標、無條件覆蓋與 Kupiec 檢驗",
+      "summary": "先看樣本量及超標比例，再看檢定。",
+      "tags": [
+        "backtesting",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-11",
+      "visualTask": "比較壓力前門檻和壓力開始的連續超標。 超標次數非常少是否保證模型好？"
+    },
+    {
+      "id": "032-independence",
+      "group": "backtesting",
+      "title": "超標群聚與條件覆蓋",
+      "summary": "計數相鄰的四種狀態轉移。",
+      "tags": [
+        "backtesting",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-11",
+      "visualTask": "比較壓力前門檻和壓力開始的連續超標。 觀察到正確覆蓋率，為何仍要畫超標時間線？"
+    },
+    {
+      "id": "033-scoring",
+      "group": "backtesting",
+      "title": "分位損失、ES 驗證與模型選擇",
+      "summary": "分位數評分看整段，ES 另檢查尾端嚴重度。",
+      "tags": [
+        "backtesting",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-11",
+      "visualTask": "比較壓力前門檻和壓力開始的連續超標。 完全相同的 VaR、不同 ES，會有同樣的超標次數嗎？"
+    },
+    {
+      "id": "034-stress-design",
+      "group": "stress",
+      "title": "歷史、假設與逆向壓力",
+      "summary": "用有理由的聯合衝擊測試脆弱處。",
+      "tags": [
+        "stress",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-12",
+      "visualTask": "把四項損失加總並區分資金需求。 逆向壓力從哪一端開始？"
+    },
+    {
+      "id": "035-duration-stress",
+      "group": "stress",
+      "title": "債券利率衝擊與二階近似",
+      "summary": "用存續期間、凸性和約定的利率方向拆分損失。",
+      "tags": [
+        "stress",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-12",
+      "visualTask": "把四項損失加總並區分資金需求。 加息兩百基點的數字應如何輸入？"
+    },
+    {
+      "id": "036-liquidity",
+      "group": "stress",
+      "title": "交易成本、融資與資金缺口",
+      "summary": "風險報告同時呈現價值下跌與各時點可用現金。",
+      "tags": [
+        "stress",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-12",
+      "visualTask": "把四項損失加總並區分資金需求。 風險損失小的部位是否一定容易付款？"
+    },
+    {
+      "id": "037-pd-lgd-ead",
+      "group": "credit",
+      "title": "PD、LGD、EAD 與期望損失",
+      "summary": "先統一持有期、違約定義與貨幣。",
+      "tags": [
+        "credit",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-13",
+      "visualTask": "辨認哪些輸入可隨經濟壓力共同變動。 報告 LGD 輸入四十還是零點四？"
+    },
+    {
+      "id": "038-credit-calibration",
+      "group": "credit",
+      "title": "信用機率校準與 Brier 分數",
+      "summary": "區分排序能力和機率刻度。",
+      "tags": [
+        "credit",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-13",
+      "visualTask": "辨認哪些輸入可隨經濟壓力共同變動。 排序完全一樣的模型，機率校準可否不同？"
+    },
+    {
+      "id": "039-credit-tail",
+      "group": "credit",
+      "title": "共同違約、集中與尾端信用損失",
+      "summary": "相同平均損失可能對應很不同的資本壓力。",
+      "tags": [
+        "credit",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-13",
+      "visualTask": "辨認哪些輸入可隨經濟壓力共同變動。 都用相同 EL，兩組合可否有不同的 ES？"
+    },
+    {
+      "id": "040-case-data",
+      "group": "case",
+      "title": "案例資料與部位",
+      "summary": "用有意設計的平穩和壓力期追出失效原因。",
+      "tags": [
+        "case",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-14",
+      "visualTask": "指出參數何時凍結、狀態何時更新。 階段標籤可以用來在壓力日之前調高模型波動嗎？",
+      "example": "riskbench.py"
+    },
+    {
+      "id": "041-case-forecast",
+      "group": "case",
+      "title": "四個模型如何逐日產生結果",
+      "summary": "先預測、再看損失、最後補回視窗。",
+      "tags": [
+        "case",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-11",
+      "visualTask": "比較壓力前門檻和壓力開始的連續超標。 第一個樣本外目標日的報酬改動時，哪些欄位應變？",
+      "example": "riskbench.py"
+    },
+    {
+      "id": "042-case-reproduce",
+      "group": "case",
+      "title": "重跑模型、核對 CSV 與診斷",
+      "summary": "把摘要追回輸入、參數與逐日門檻。",
+      "tags": [
+        "case",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-11",
+      "visualTask": "比較壓力前門檻和壓力開始的連續超標。 為何摘要排名不足以判定可正式採用？",
+      "example": "riskbench.py"
+    },
+    {
+      "id": "043-walk-forward",
+      "group": "validation",
+      "title": "時間順序、凍結與滾動比較",
+      "summary": "先決定候選模型和重估節奏，才打開測試期。",
+      "tags": [
+        "validation",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-11",
+      "visualTask": "比較壓力前門檻和壓力開始的連續超標。 在測試期選勝出窗口，還能把同一結果稱為最終樣本外嗎？"
+    },
+    {
+      "id": "044-monitoring",
+      "group": "validation",
+      "title": "漂移、限額與例外處理",
+      "summary": "把統計訊號和可執行行動連起來。",
+      "tags": [
+        "validation",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-15",
+      "visualTask": "說明哪個步驟能查出資料修訂造成的假超標。 刪掉已知超標日能作為模型修正嗎？"
+    },
+    {
+      "id": "045-governance",
+      "group": "validation",
+      "title": "模型風險與監理口徑",
+      "summary": "分辨教學估計、治理需求與銀行資本規範。",
+      "tags": [
+        "validation",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-15",
+      "visualTask": "說明哪個步驟能查出資料修訂造成的假超標。 水準與 Basel 相同，可以直接上報資本數字嗎？"
+    },
+    {
+      "id": "046-capstone",
+      "group": "project",
+      "title": "完整專題與驗收表",
+      "summary": "用一致資料比較模型、解讀失敗並做壓力重估。",
+      "tags": [
+        "project",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-11",
+      "visualTask": "比較壓力前門檻和壓力開始的連續超標。 最重要的防漏測試是哪一個？"
+    },
+    {
+      "id": "047-review",
+      "group": "project",
+      "title": "綜合練習與跨課閱讀",
+      "summary": "用口徑、時序、分布、資金與決策逐項對照。",
+      "tags": [
+        "project",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-11",
+      "visualTask": "比較壓力前門檻和壓力開始的連續超標。 同樣超標數量和同樣平均尾損，還需檢查什麼？"
+    },
+    {
+      "id": "048-sources",
+      "group": "project",
+      "title": "來源、軟體與可重現下載",
+      "summary": "區分理論來源、正式框架與本課實際驗證。",
+      "tags": [
+        "project",
+        "金融計量",
+        "風險"
+      ],
+      "visual": "risk-16",
+      "visualTask": "找出一項可以由其他人核算的交付。 重新執行得到不同數字時應先比較哪些資訊？"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "risk-01",
+      "title": "預測時間軸與資料可得性",
+      "file": "assets/figures/01.svg",
+      "alt": "發布後的資料才可進入預測，目標日結果只更新後續。",
+      "caption": "觀察期末與可使用時點可能相隔數日。",
+      "readingTask": "指出在預測窗口內有哪些可使用的資訊。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-02",
+      "title": "兩期複利的本金變化",
+      "file": "assets/figures/02.svg",
+      "alt": "本金100先漲一成至110，再跌一成至99。",
+      "caption": "同一資產、無外部現金流；報酬一正一負不會相互抵消。",
+      "readingTask": "用本金比例說明合計報酬。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-03",
+      "title": "日內回到起點仍有波動",
+      "file": "assets/figures/03.svg",
+      "alt": "價格指數100先變101，再回到100。",
+      "caption": "期末回到100；兩段對數報酬的平方和為正。",
+      "readingTask": "分開看期末報酬和日內波動代理。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-04",
+      "title": "因子斜率與散點殘差",
+      "file": "assets/figures/04.svg",
+      "alt": "散點圍繞正斜率，垂直距離是模型殘差。",
+      "caption": "訓練估計需真有因子變化，樣本外另檢查係數穩定。",
+      "readingTask": "指出同一因子值仍有不同資產報酬的原因。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-05",
+      "title": "平方衝擊如何進入下一期方差",
+      "file": "assets/figures/05.svg",
+      "alt": "單次下跌四個百分點推高下一日波動，之後逐步降低。",
+      "caption": "先觀察殘差再更新下一日；初始1%，衰減0.94。",
+      "readingTask": "找出衝擊日後的預測峰值。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-06",
+      "title": "常態尾部與尺度混合",
+      "file": "assets/figures/06.svg",
+      "alt": "兩條機率密度曲線，尺度混合在遠尾保留較大密度。",
+      "caption": "混合分布取80%低尺度與20%高尺度，總方差為1。",
+      "readingTask": "找出用同一總方差仍會有不同尾端的位置。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-07",
+      "title": "VaR 與離散 ES 的邊界質量",
+      "file": "assets/figures/07.svg",
+      "alt": "排序損失為負二、零、一、三、十。七成VaR為三，ES使用最大值與半筆三。",
+      "caption": "七成水準的尾部占三成，共1.5筆等效質量。",
+      "readingTask": "找出尾部中哪一筆只需要一部分權重。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-08",
+      "title": "歷史、過濾歷史及模型抽樣",
+      "file": "assets/figures/08.svg",
+      "alt": "三條建情境方式皆回到目前持倉估值與損失。",
+      "caption": "所有損失對齊同持有期、幣別和當前部位。",
+      "readingTask": "說出過濾歷史會重新縮放哪個量。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-09",
+      "title": "相關上升如何削弱分散",
+      "file": "assets/figures/09.svg",
+      "alt": "兩資產等權且日波動均為百分之二。相關從負一到一，組合波動隨之增加。",
+      "caption": "兩資產各半，個別日波動均為2%。",
+      "readingTask": "比較相關零和相關一的波動。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-10",
+      "title": "向更高分位外推的資料界線",
+      "file": "assets/figures/10.svg",
+      "alt": "門檻、既有超額、外推分位依序在同一尾端。",
+      "caption": "門檻太低有模型偏差，太高則樣本少。",
+      "readingTask": "說出再提高門檻的樣本代價。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-11",
+      "title": "壓力初期的損失與 VaR",
+      "file": "assets/figures/11.svg",
+      "alt": "合成案例中壓力開始後損失連續超越 EWMA 門檻，波動更新後門檻抬升。",
+      "caption": "只畫第330至409步；完整450筆樣本外預測在案例面板。",
+      "readingTask": "比較壓力前門檻和壓力開始的連續超標。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-12",
+      "title": "聯合拋售下的損失來源",
+      "file": "assets/figures/12.svg",
+      "alt": "股票貢獻16.5、債券3.28125、外幣1.2、執行成本1.5本幣。",
+      "caption": "股票跌30%、利率加250基點、外幣跌12%、執行成本1.5%。",
+      "readingTask": "把四項損失加總並區分資金需求。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-13",
+      "title": "違約概率與條件損失",
+      "file": "assets/figures/13.svg",
+      "alt": "以2%機率、40%損失率、1000暴險得到8的期望損失。",
+      "caption": "固定條件輸入手算；共同違約影響組合尾端。",
+      "readingTask": "辨認哪些輸入可隨經濟壓力共同變動。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-14",
+      "title": "RiskBench 固定切點與資料量",
+      "file": "assets/figures/14.svg",
+      "alt": "250訓練後接450個樣本外目標，四個模型共享每個實現值。",
+      "caption": "四種模型共1800筆預測。合成壓力標籤供事後比較。",
+      "readingTask": "指出參數何時凍結、狀態何時更新。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-15",
+      "title": "模型例外如何分流",
+      "file": "assets/figures/15.svg",
+      "alt": "從超標核對時點與資料，再檢查市場和模型假設。",
+      "caption": "超標需要診斷，保留原觀測與更正版本。",
+      "readingTask": "說明哪個步驟能查出資料修訂造成的假超標。",
+      "source": "本課原創圖解與合成情境。"
+    },
+    {
+      "id": "risk-16",
+      "title": "專題證據從輸入連到決策",
+      "file": "assets/figures/16.svg",
+      "alt": "匯總模型假設、逐日結果、壓力分解和審查。",
+      "caption": "使用共同資料、全期持倉口徑和未見的驗收窗口。",
+      "readingTask": "找出一項可以由其他人核算的交付。",
+      "source": "本課原創圖解與合成情境。"
+    }
+  ]
+}
