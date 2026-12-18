@@ -573,3 +573,27 @@ python -X utf8 tools/prepare_pages.py --target pages
 ## 量化研究與回測工程
 
 [完整課程](quant-backtesting/index.html)包含 14 章、42 單元、14 張圖解、6 個互動面板與 42 題解析。以點時資料、事件式成交、整股資金與逐筆對帳銜接走步選型、成本、容量、偏誤、績效與模擬交易。ReplayBench 用 Python 3.15.3 標準函式庫實跑，含 4 種情境、320 筆每日帳、133 筆委託與輸出雜湊。
+
+## 嵌入式系統與微控制器
+
+全課 12 章、36 單元、12 張圖解與 3 個瀏覽器實驗。從 C、GPIO、計時、中斷與 ADC 寫到串列通訊、DMA、PIO、RTOS 優先序與故障復原。整合專題包含無板重播、原版 Pico C 韌體和實機驗收學習單。Pico C/C++ SDK 2.3.1 為韌體基準。[觀看課程](embedded-systems/index.html)
+
+2026-12-17 使用 Arm GNU Toolchain 15.2.Rel1、CMake 4.5.1、Ninja 1.13.2 與 picotool 2.3.1 交叉編譯閃燈和記錄器。Python 3.15.3 通過 6 項無板測試。實機燒錄與電氣量測請依[專題驗收表](embedded-systems/study/acceptance.md)記錄。
+
+## 電力電子與電源設計
+
+12 章、24 單元、12 張圖解與 3 個互動面板。涵蓋 Buck、Boost、降升壓、隔離式轉換器、PFC、逆變、迴路補償、熱與 PCB 量測。專題以 9–15 V 降至 5 V 的同步 Buck 做 36 組角落掃描，並以離散積分重建一個開關週期。[觀看課程](power-electronics/index.html)
+
+2026-12-17 核對官方設計文件，並於 Python 3.15.3 通過 7 項標準函式庫測試。教學模型的審查條件與實機待驗欄位見[專題驗收表](power-electronics/study/acceptance.md)。
+
+## 電子量測、感測器與資料擷取
+
+12 章、24 單元、12 張原創圖解與 3 個互動面板。涵蓋儀器負載、RTD 與應變橋、類比前端、ADC、混疊、多工、校準、量測不確定度及資料品質。Pt100 專題由合成原始碼一路產出量測報告，重播基準、校準後漂移及缺筆與超量程。[觀看課程](measurement-daq/index.html)
+
+2026-12-18 核對官方量測資料，並在 Python 3.15.3 通過 8 項標準函式庫測試。合成案例和待實物量測項目見[量測鏈驗收表](measurement-daq/study/acceptance.md)。
+
+## PCB、訊號完整性與電源完整性
+
+12 章、24 單元、12 張圖解與 3 個互動實驗。以四層數位板串起疊構、回流、傳輸線、差動、串擾、眼圖、PDN、TDR、VNA 與製造驗收。[觀看課程](pcb-si-pi/index.html)
+
+四層板專題可重播 8 組傳輸線工況、3 種去耦配置和 4 組 TDR 條件。離線程式只使用 Python 標準函式庫，另附[驗收練習表](pcb-si-pi/study/acceptance.md)。

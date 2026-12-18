@@ -1,0 +1,495 @@
+{
+  "slug": "power-electronics",
+  "title": "電力電子與電源設計完整教學",
+  "shortTitle": "電力電子與電源設計",
+  "updated": "2026-12-17",
+  "baseline": "DC/DC · 低壓 Buck 專題",
+  "footerLabel": "POWER ELECTRONICS & POWER SUPPLY DESIGN",
+  "exampleBundle": "examples.zip",
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/acceptance.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 20,
+  "searchHint": "搜尋 Buck、MOSFET、PFC、補償與熱迴路",
+  "groups": [
+    {
+      "id": "foundation",
+      "number": "01",
+      "title": "電源規格與模型",
+      "description": "以規格和兩項週期平衡建立功率級模型。"
+    },
+    {
+      "id": "switches",
+      "number": "02",
+      "title": "功率器件與閘極驅動",
+      "description": "MOSFET、二極體、死區及切換損耗。"
+    },
+    {
+      "id": "buck",
+      "number": "03",
+      "title": "同步降壓與導通模式",
+      "description": "計算 Buck 占空、漣波及輕載邊界。"
+    },
+    {
+      "id": "conversion",
+      "number": "04",
+      "title": "升壓與升降壓拓樸",
+      "description": "比較續流路徑、輸出極性與交越行為。"
+    },
+    {
+      "id": "isolated",
+      "number": "05",
+      "title": "隔離式功率級",
+      "description": "認識反激、正激、橋式與諧振。"
+    },
+    {
+      "id": "ac",
+      "number": "06",
+      "title": "交流整流、PFC 與逆變",
+      "description": "分辨功率因數、母線及全橋 PWM。"
+    },
+    {
+      "id": "passives",
+      "number": "07",
+      "title": "磁件與電容",
+      "description": "用實際偏壓、漣波電流與溫升選元件。"
+    },
+    {
+      "id": "control",
+      "number": "08",
+      "title": "小訊號、回授與補償",
+      "description": "從平均模型到交越、裕度與暫態證據。"
+    },
+    {
+      "id": "loss",
+      "number": "09",
+      "title": "效率、損耗與熱",
+      "description": "把功率差分配到開關、磁件與控制器。"
+    },
+    {
+      "id": "protection",
+      "number": "10",
+      "title": "啟動、保護與復原",
+      "description": "用輸入允許、軟啟動與故障恢復定義邊界。"
+    },
+    {
+      "id": "implementation",
+      "number": "11",
+      "title": "PCB、EMI 與量測",
+      "description": "安排高速回流、感測路徑與量測證據。"
+    },
+    {
+      "id": "project",
+      "number": "12",
+      "title": "專題：低壓同步降壓",
+      "description": "用角落掃描、離散積分與驗收表完成設計回顧。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-specification",
+      "group": "foundation",
+      "title": "從電源規格到拓樸選擇",
+      "summary": "把輸入、負載、暫態和熱條件寫成可以逐項驗收的規格。",
+      "tags": [
+        "foundation",
+        "電源規格與模型",
+        "電力電子"
+      ],
+      "visual": "foundation",
+      "visualTask": "沿圖由能源走到負載，為輸入下陷、負載突然增加及環境升溫各指出一個測點。"
+    },
+    {
+      "id": "002-balance",
+      "group": "foundation",
+      "title": "開關週期、伏秒平衡與電荷平衡",
+      "summary": "由電感電流與電容電壓的週期條件建立穩態模型。",
+      "tags": [
+        "foundation",
+        "電源規格與模型",
+        "電力電子"
+      ],
+      "visual": "foundation",
+      "visualTask": "在圖中圈出電感儲能、電容補流和負載取能三處，再寫下哪個狀態必須在週期末回到原值。"
+    },
+    {
+      "id": "003-semiconductor",
+      "group": "switches",
+      "title": "二極體、MOSFET 與功率器件選擇",
+      "summary": "用電壓、電流、溫度和速度找出器件的限制。",
+      "tags": [
+        "switches",
+        "功率器件與閘極驅動",
+        "電力電子"
+      ],
+      "visual": "switches",
+      "visualTask": "在半橋圖上分開畫主電流通路、體二極體方向與閘極驅動路徑，再標示切換時的高電壓所在。"
+    },
+    {
+      "id": "004-gate",
+      "group": "switches",
+      "title": "閘極驅動、死區與切換能量",
+      "summary": "理解半橋的驅動參考、交越導通和死區損耗。",
+      "tags": [
+        "switches",
+        "功率器件與閘極驅動",
+        "電力電子"
+      ],
+      "visual": "switches",
+      "visualTask": "在兩個閘極命令的空白區找出死區，說明此時電感電流可能怎麼經過體二極體。"
+    },
+    {
+      "id": "005-buck-ccm",
+      "group": "buck",
+      "title": "降壓 Buck 的兩段週期",
+      "summary": "推導理想連續導通時的占空比和電感漣波。",
+      "tags": [
+        "buck",
+        "同步降壓與導通模式",
+        "電力電子"
+      ],
+      "visual": "buck",
+      "visualTask": "追蹤高側導通與低側續流兩段，再把上升與下降斜率對應到電感上的正負電壓。"
+    },
+    {
+      "id": "006-buck-boundary",
+      "group": "buck",
+      "title": "漣波預算、CCM 與 DCM 邊界",
+      "summary": "用峰谷值辨認模型有效範圍，分配電容與 ESR 造成的漣波。",
+      "tags": [
+        "buck",
+        "同步降壓與導通模式",
+        "電力電子"
+      ],
+      "visual": "buck",
+      "visualTask": "標出三角電流的峰、平均、谷，再在下降段與零電流的交會處標示 CCM 與 DCM 邊界。"
+    },
+    {
+      "id": "007-boost",
+      "group": "conversion",
+      "title": "升壓 Boost 的電感電流與輸出應力",
+      "summary": "分辨輸入平均電流、開關峰流和續流期間的輸出電流。",
+      "tags": [
+        "conversion",
+        "升壓與升降壓拓樸",
+        "電力電子"
+      ],
+      "visual": "conversion",
+      "visualTask": "把升壓圖中的電感電流箭頭分兩段標上，清楚指出哪一段負載單由輸出電容供電。"
+    },
+    {
+      "id": "008-buck-boost",
+      "group": "conversion",
+      "title": "反相與四開關升降壓",
+      "summary": "比較極性、共地需求、應力與模式銜接。",
+      "tags": [
+        "conversion",
+        "升壓與升降壓拓樸",
+        "電力電子"
+      ],
+      "visual": "conversion",
+      "visualTask": "沿圖追蹤非反相路徑到輸出端，再標出輸入高、低於輸出時各由哪側半橋調制。"
+    },
+    {
+      "id": "009-flyback",
+      "group": "isolated",
+      "title": "反激 Flyback 的儲能、極性與應力",
+      "summary": "用匝比與磁化電流理解隔離式反激的兩段能量傳送。",
+      "tags": [
+        "isolated",
+        "隔離式功率級",
+        "電力電子"
+      ],
+      "visual": "isolated",
+      "visualTask": "先在圖上找一次側充磁和二次側放能，再依點標符號推斷兩側整流何時導通。"
+    },
+    {
+      "id": "010-isolated",
+      "group": "isolated",
+      "title": "正激、橋式與諧振電源概觀",
+      "summary": "看懂即時傳能、磁通重置及軟切換條件。",
+      "tags": [
+        "isolated",
+        "隔離式功率級",
+        "電力電子"
+      ],
+      "visual": "isolated",
+      "visualTask": "以反激圖的充磁和送能時序為基準，另畫正激同時傳能的區段與下一週期的重置條件。"
+    },
+    {
+      "id": "011-pfc",
+      "group": "ac",
+      "title": "整流、母線與功率因數",
+      "summary": "分辨真實功率、視在功率與電流波形失真。",
+      "tags": [
+        "ac",
+        "交流整流、PFC 與逆變",
+        "電力電子"
+      ],
+      "visual": "ac",
+      "visualTask": "沿 AC 轉換方塊圖畫出線電流在哪裡整形，標出只設儲能電容時電流會集中在哪段。"
+    },
+    {
+      "id": "012-inverter",
+      "group": "ac",
+      "title": "半橋、全橋與 PWM 逆變",
+      "summary": "理解雙極性 PWM 的平均輸出、死區與負載續流。",
+      "tags": [
+        "ac",
+        "交流整流、PFC 與逆變",
+        "電力電子"
+      ],
+      "visual": "ac",
+      "visualTask": "在電力鏈的 DC 至 AC 區段畫正向與反向兩個開關向量，並保留感性負載在死區的續流責任。"
+    },
+    {
+      "id": "013-inductor",
+      "group": "passives",
+      "title": "電感、磁通與飽和",
+      "summary": "用電流峰值、有效值和伏秒選磁件，理解電感值隨偏壓下降。",
+      "tags": [
+        "passives",
+        "磁件與電容",
+        "電力電子"
+      ],
+      "visual": "passives",
+      "visualTask": "在能量元件圖上分出電感峰值和繞組有效值，指出哪個應與飽和規格比、哪個會影響溫升。"
+    },
+    {
+      "id": "014-capacitor",
+      "group": "passives",
+      "title": "電容有效值、ESR 與輸入有效電流",
+      "summary": "用偏壓、溫度與頻率決定真正可用的濾波能力。",
+      "tags": [
+        "passives",
+        "磁件與電容",
+        "電力電子"
+      ],
+      "visual": "passives",
+      "visualTask": "從兩種負載現象標出輸入端承擔開關脈衝的位置、輸出端供應負載突升的位置。"
+    },
+    {
+      "id": "015-plant",
+      "group": "control",
+      "title": "平均小訊號模型、LC 雙極點與右半平面零點",
+      "summary": "分辨功率級模型、開關波形和控制器迴路。",
+      "tags": [
+        "control",
+        "小訊號、回授與補償",
+        "電力電子"
+      ],
+      "visual": "control",
+      "visualTask": "由回授圖區分功率級、調變器、補償器與感測，標出小訊號只是在某個穩態附近分析。"
+    },
+    {
+      "id": "016-compensation",
+      "group": "control",
+      "title": "回授、交越頻率與穩定裕度",
+      "summary": "裝配迴路增益，理解補償網路和負載暫態的不同證據。",
+      "tags": [
+        "control",
+        "小訊號、回授與補償",
+        "電力電子"
+      ],
+      "visual": "control",
+      "visualTask": "沿負回授回路從調變器走到感測器，選定注入位置，指出量測時哪些直流偏壓還需維持。"
+    },
+    {
+      "id": "017-loss-budget",
+      "group": "loss",
+      "title": "分項損耗、效率與頻率取捨",
+      "summary": "把導通、開關、閘極、磁件與控制器的損耗分項記帳。",
+      "tags": [
+        "loss",
+        "效率、損耗與熱",
+        "電力電子"
+      ],
+      "visual": "loss",
+      "visualTask": "沿熱源圖對照 MOSFET、電感和控制器，把量到的總功率差與估算的各項放在一起。"
+    },
+    {
+      "id": "018-thermal",
+      "group": "loss",
+      "title": "結溫、熱阻與量測限制",
+      "summary": "把器件損耗換到適用板條件的熱模型，理解溫升估算的邊界。",
+      "tags": [
+        "loss",
+        "效率、損耗與熱",
+        "電力電子"
+      ],
+      "visual": "loss",
+      "visualTask": "分出單一器件的結、封裝、板和環境，把溫度探頭的讀值對應到其中一層。"
+    },
+    {
+      "id": "019-soft-start",
+      "group": "protection",
+      "title": "啟動、突入電流與預偏壓",
+      "summary": "從電容充電估啟動需求，檢查限流及預偏壓。",
+      "tags": [
+        "protection",
+        "啟動、保護與復原",
+        "電力電子"
+      ],
+      "visual": "protection",
+      "visualTask": "沿保護時序先找輸入允許，再找到輸出斜坡，標上電容充電電流與負載開始取電的時段。"
+    },
+    {
+      "id": "020-protection",
+      "group": "protection",
+      "title": "欠壓、限流、短路與反向保護",
+      "summary": "建立偵測點、時間界線、復原條件和可重現故障矩陣。",
+      "tags": [
+        "protection",
+        "啟動、保護與復原",
+        "電力電子"
+      ],
+      "visual": "protection",
+      "visualTask": "在保護時序找出觸發、斷開與重新允許三處，說明保護等待期間哪些輸出狀態要量測。"
+    },
+    {
+      "id": "021-layout",
+      "group": "implementation",
+      "title": "熱迴路、開關節點與回流路徑",
+      "summary": "以導通狀態的差分路徑找出 PCB 需要優先縮小的迴路。",
+      "tags": [
+        "implementation",
+        "PCB、EMI 與量測",
+        "電力電子"
+      ],
+      "visual": "implementation",
+      "visualTask": "沿熱迴路圖指認兩個開關和就近輸入電容，另標出電感遠端回授與開關節點的距離。"
+    },
+    {
+      "id": "022-measurement",
+      "group": "implementation",
+      "title": "漣波、效率與暫態的量測",
+      "summary": "分開設備噪聲、真實波形與量測帶寬，保存證據。",
+      "tags": [
+        "implementation",
+        "PCB、EMI 與量測",
+        "電力電子"
+      ],
+      "visual": "implementation",
+      "visualTask": "在佈局圖標出輸出電容端、負載端與開關節點三個量測位置，為每一處選定參考點。"
+    },
+    {
+      "id": "023-budget-project",
+      "group": "project",
+      "title": "設計低壓同步降壓電源",
+      "summary": "完成 9–15 V 轉 5 V 的元件預算、有效模型與角落掃描。",
+      "tags": [
+        "project",
+        "專題：低壓同步降壓",
+        "電力電子"
+      ],
+      "visual": "project",
+      "visualTask": "沿同步降壓專題圖驗證兩段電流方向，對輸入角落、負載階躍及溫度各提出一個驗收欄位。"
+    },
+    {
+      "id": "024-release-project",
+      "group": "project",
+      "title": "重跑角落、辨認失效並完成驗收",
+      "summary": "比較計算、離散積分與實機要補的資料，完成設計回顧。",
+      "tags": [
+        "project",
+        "專題：低壓同步降壓",
+        "電力電子"
+      ],
+      "visual": "project",
+      "visualTask": "沿輸入、半橋、電感、輸出與回授各配一份證據，指出哪些能用離線模型回答，哪些要實板。"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "foundation",
+      "title": "由能源到負載的驗收點",
+      "alt": "從輸入端量測、儲能和開關轉換，流向輸出端與負載。",
+      "caption": "從輸入端量測、儲能和開關轉換，流向輸出端與負載。",
+      "file": "assets/figures/foundation.svg"
+    },
+    {
+      "id": "switches",
+      "title": "半橋開關與驅動時間窗",
+      "alt": "高側與低側驅動窗錯開，死區時負載電流仍需路徑。",
+      "caption": "高側與低側驅動窗錯開，死區時負載電流仍需路徑。",
+      "file": "assets/figures/switches.svg"
+    },
+    {
+      "id": "buck",
+      "title": "Buck 的開關節點與三角電流",
+      "alt": "開關節點驅動電感；正負電感電壓決定每期的電流坡度。",
+      "caption": "開關節點驅動電感；正負電感電壓決定每期的電流坡度。",
+      "file": "assets/figures/buck.svg"
+    },
+    {
+      "id": "conversion",
+      "title": "升壓儲能和輸出充電",
+      "alt": "開關開通時電感充能，關斷時電感與輸入經整流通路送能。",
+      "caption": "開關開通時電感充能，關斷時電感與輸入經整流通路送能。",
+      "file": "assets/figures/conversion.svg"
+    },
+    {
+      "id": "isolated",
+      "title": "反激的磁化與放能時序",
+      "alt": "一次側充磁，關閉一次開關後由二次端釋放磁化能。",
+      "caption": "一次側充磁，關閉一次開關後由二次端釋放磁化能。",
+      "file": "assets/figures/isolated.svg"
+    },
+    {
+      "id": "ac",
+      "title": "AC 至 DC 至 AC 的轉換鏈",
+      "alt": "整流與 PFC 為母線建立能量條件，後級可調節直流或合成交流。",
+      "caption": "整流與 PFC 為母線建立能量條件，後級可調節直流或合成交流。",
+      "file": "assets/figures/ac.svg"
+    },
+    {
+      "id": "passives",
+      "title": "峰值、有效值與電容偏壓",
+      "alt": "磁件要分別通過峰值飽和及有效電流溫升；電容應以工作偏壓後的有效值計算。",
+      "caption": "磁件要分別通過峰值飽和及有效電流溫升；電容應以工作偏壓後的有效值計算。",
+      "file": "assets/figures/passives.svg"
+    },
+    {
+      "id": "control",
+      "title": "負回授的功率級與感測",
+      "alt": "補償器經調變器控制功率級，感測輸出回到差值節點。",
+      "caption": "補償器經調變器控制功率級，感測輸出回到差值節點。",
+      "file": "assets/figures/control.svg"
+    },
+    {
+      "id": "loss",
+      "title": "從分項耗散到環境溫度",
+      "alt": "分項損耗共同加熱 PCB，各器件再依封裝與熱路分配溫升。",
+      "caption": "分項損耗共同加熱 PCB，各器件再依封裝與熱路分配溫升。",
+      "file": "assets/figures/loss.svg"
+    },
+    {
+      "id": "protection",
+      "title": "啟動、故障和再啟動",
+      "alt": "先滿足輸入條件，再沿斜坡啟動；發生故障時依保護邏輯停止或重試。",
+      "caption": "先滿足輸入條件，再沿斜坡啟動；發生故障時依保護邏輯停止或重試。",
+      "file": "assets/figures/protection.svg"
+    },
+    {
+      "id": "implementation",
+      "title": "降壓高速熱迴路與測點",
+      "alt": "近端輸入電容和上下管形成高電流變化迴路，遠端回授走安靜路徑。",
+      "caption": "近端輸入電容和上下管形成高電流變化迴路，遠端回授走安靜路徑。",
+      "file": "assets/figures/implementation.svg"
+    },
+    {
+      "id": "project",
+      "title": "專題的兩段路徑和驗收界線",
+      "alt": "9 至 15 V 經高低側開關、電感和輸出電容變成 5 V；分開驗漣波、峰流、下陷。",
+      "caption": "9 至 15 V 經高低側開關、電感和輸出電容變成 5 V；分開驗漣波、峰流、下陷。",
+      "file": "assets/figures/project.svg"
+    }
+  ]
+}

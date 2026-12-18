@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 286" role="img" aria-labelledby="title desc">
+  <title id="title">反激的磁化與放能時序</title><desc id="desc">一次側充磁，關閉一次開關後由二次端釋放磁化能。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7de6dc"/></marker></defs>
+  <rect width="900" height="286" rx="12" fill="#101e2e"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="25" y="43" fill="#f5f8fc" font-size="25" text-anchor="start">反激的磁化與放能時序</text>
+    <rect x="28" y="87" width="290" height="83" rx="8" fill="#1e3343" stroke="#4a6a7d"/><text x="173.0" y="119" fill="#7de6dc" font-size="21" text-anchor="middle">一次側導通</text><text x="173.0" y="147" fill="#c9deea" font-size="15" text-anchor="middle">輸入 → 磁化電感</text><rect x="560" y="87" width="290" height="83" rx="8" fill="#1e3343" stroke="#4a6a7d"/><text x="705.0" y="119" fill="#f7bf85" font-size="21" text-anchor="middle">一次側關閉</text><text x="705.0" y="147" fill="#c9deea" font-size="15" text-anchor="middle">磁化能 → 二次整流與負載</text><path d="M332 127h210" stroke="#7de6dc" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><path d="M438 67v155" stroke="#a9bfff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/><text x="438" y="246" fill="#a9bfff" font-size="16" text-anchor="middle">隔離分界：不跨接一次、二次參考地</text><text x="129" y="197" fill="#7de6dc" font-size="16" text-anchor="start">二次整流截止</text><text x="657" y="197" fill="#f7bf85" font-size="16" text-anchor="start">二次整流導通</text>
+  </g>
+</svg>

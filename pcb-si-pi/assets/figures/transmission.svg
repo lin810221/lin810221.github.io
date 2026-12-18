@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
+  <title id="title">分布線與往返波</title><desc id="desc">傳輸線由分布 L 與 C 描述，入射到負載後的反射再回到源。</desc>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92dfc8"/></marker></defs>
+  <rect width="900" height="280" rx="12" fill="#122133"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="27" y="43" fill="#f2f7fc" font-size="24" text-anchor="start">分布線與往返波</text>
+    <text x="40" y="93" fill="#92dfc8" font-size="16" text-anchor="start">源</text><text x="817" y="92" fill="#f0bc85" font-size="16" text-anchor="start">負載</text><path d="M67 106H160q12-24 24 0q12-24 24 0q12-24 24 0H406q12-24 24 0q12-24 24 0q12-24 24 0H735" stroke="#92dfc8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M314 107v31m-15 0h30m-30 8h30m-15 0v36 M612 107v31m-15 0h30m-30 8h30m-15 0v36 M68 182H736" stroke="#b9b8fa" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="185" y="83" fill="#92dfc8" font-size="15" text-anchor="start">串聯 L′</text><text x="330" y="144" fill="#b9b8fa" font-size="15" text-anchor="start">並聯 C′</text><path d="M144 211H742" stroke="#92dfc8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><path d="M742 242H145" stroke="#f0bc85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><text x="766" y="215" fill="#92dfc8" font-size="15" text-anchor="start">入射</text><text x="44" y="248" fill="#f0bc85" font-size="15" text-anchor="start">反射</text>
+  </g>
+</svg>

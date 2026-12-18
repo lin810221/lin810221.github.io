@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
+  <title id="title">TDR 往返與雙埠並聯量測</title><desc id="desc">TDR 的延遲包含來回。雙埠並聯把被測阻抗接成穿通線上的支路，量測需先定校準面。</desc>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92dfc8"/></marker></defs>
+  <rect width="900" height="280" rx="12" fill="#122133"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="27" y="43" fill="#f2f7fc" font-size="24" text-anchor="start">TDR 往返與雙埠並聯量測</text>
+    <text x="37" y="78" fill="#92dfc8" font-size="16" text-anchor="start">TDR 步階與往返</text><path d="M66 106H444" stroke="#92dfc8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><path d="M444 137H67" stroke="#f0bc85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><path d="M444 97v53" stroke="#b9b8fa" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="60" y="178" fill="#92dfc8" font-size="15" text-anchor="start">校準面</text><text x="358" y="180" fill="#f0bc85" font-size="15" text-anchor="start">不連續</text><text x="532" y="78" fill="#92dfc8" font-size="16" text-anchor="start">VNA 雙埠並聯</text><path d="M552 113H846 M698 113V152 M680 152H717 M680 163H717 M698 163V201 M548 201H846" stroke="#b9b8fa" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><circle cx="698" cy="113" r="5" fill="#92dfc8"/><text x="726" y="160" fill="#f0bc85" font-size="16" text-anchor="start">DUT</text><text x="532" y="236" fill="#d2e3ec" font-size="15" text-anchor="start">校準後查治具、回流與動態範圍</text>
+  </g>
+</svg>

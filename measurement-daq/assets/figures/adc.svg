@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 268" role="img" aria-labelledby="title desc">
+  <title id="title">雙極量化與原始碼</title><desc id="desc">ADC 把一段輸入範圍映成同一個整數碼。讀出必須按照資料格式解二補數。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8ee0ce"/></marker></defs>
+  <rect width="900" height="268" rx="12" fill="#122133"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="27" y="41" fill="#f5f9fc" font-size="24" text-anchor="start">雙極量化與原始碼</text>
+    <path d="M154 64V217H814 M154 143H814" stroke="#527082" stroke-width="2" fill="none" stroke-linecap="round" /><path d="M154 204H237V183H319V163H401V143H483V124H565V104H647V84H729V65H812" stroke="#8ee0ce" stroke-width="3" fill="none" stroke-linecap="round" /><text x="27" y="82" fill="#c9dbe8" font-size="16" text-anchor="start">輸出碼</text><text x="108" y="149" fill="#c9dbe8" font-size="16" text-anchor="start">0</text><text x="713" y="243" fill="#c9dbe8" font-size="16" text-anchor="start">差動電壓 →</text><text x="238" y="236" fill="#beb6fd" font-size="16" text-anchor="start">負碼區</text><text x="551" y="236" fill="#f6c487" font-size="16" text-anchor="start">正碼區</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 268" role="img" aria-labelledby="title desc">
+  <title id="title">校準端點與獨立驗證</title><desc id="desc">落在兩端的校準點用於估算曲線，留出的中間點用於驗證；線性偏移與曲率可由殘差分辨。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8ee0ce"/></marker></defs>
+  <rect width="900" height="268" rx="12" fill="#122133"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="27" y="41" fill="#f5f9fc" font-size="24" text-anchor="start">校準端點與獨立驗證</text>
+    <path d="M170 66V217H812" stroke="#527082" stroke-width="2" fill="none" stroke-linecap="round" /><path d="M213 195L758 88" stroke="#8ee0ce" stroke-width="3" fill="none" stroke-linecap="round" /><path d="M213 194Q480 142 758 112" stroke="#beb6fd" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="5 5"/><circle cx="213" cy="195" r="7" fill="#8ee0ce"/><circle cx="758" cy="88" r="7" fill="#8ee0ce"/><circle cx="479" cy="163" r="7" fill="#f6c487"/><path d="M479 143V163" stroke="#f6c487" stroke-width="3" fill="none" stroke-linecap="round" /><text x="495" y="178" fill="#f6c487" font-size="16" text-anchor="start">留出驗證點與殘差</text><text x="45" y="81" fill="#c9dbe8" font-size="16" text-anchor="start">工程量</text><text x="657" y="243" fill="#c9dbe8" font-size="16" text-anchor="start">原始碼／電壓 →</text>
+  </g>
+</svg>

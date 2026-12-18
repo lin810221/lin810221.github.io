@@ -122,7 +122,11 @@
     "banking": "銀行與貨幣",
     "forex": "國際金融與匯率",
     "financial-econometrics": "金融計量",
-    "backtesting": "量化回測"
+    "backtesting": "量化回測",
+    "embedded": "嵌入式系統與微控制器",
+    "power-electronics": "電力電子",
+    "measurement-daq": "電子量測與資料擷取",
+    "pcb-si-pi": "PCB 與 SI／PI"
   },
   "featuredTags": [
     "python",
@@ -452,6 +456,54 @@
         "financial-econometrics",
         "quant-backtesting"
       ]
+    },
+    {
+      "id": "embedded-practice",
+      "domain": "engineering",
+      "title": "從數位邏輯到嵌入式裝置",
+      "description": "先讀位元、狀態和時序，再用微控制器連接感測與輸出。",
+      "courses": [
+        "digital-logic",
+        "embedded-systems"
+      ],
+      "note": "已有基本 C 和數位邏輯，可從微控制器課程直接開始。"
+    },
+    {
+      "id": "power-design-practice",
+      "domain": "engineering",
+      "title": "從電路到開關電源",
+      "description": "由基本電路、器件與頻率響應出發，完成一份低壓電源設計驗收。",
+      "courses": [
+        "circuits",
+        "analog-electronics",
+        "signals-systems",
+        "power-electronics"
+      ],
+      "note": "已熟 KVL、MOSFET 與回授者，可直接從開關電源讀起。"
+    },
+    {
+      "id": "measurement-practice",
+      "domain": "engineering",
+      "title": "從電路到可追查的量測",
+      "description": "由電路、放大與感測出發，將原始資料轉成有不確定度的讀值。",
+      "courses": [
+        "circuits",
+        "analog-electronics",
+        "measurement-daq"
+      ],
+      "note": "已具基本電路與統計概念，可直接進入量測課程。"
+    },
+    {
+      "id": "board-integrity",
+      "domain": "engineering",
+      "title": "從訊號與電源到高速 PCB",
+      "description": "從頻域、功率級與板上電流回路出發，再驗證反射與 PDN。",
+      "courses": [
+        "signals-systems",
+        "power-electronics",
+        "pcb-si-pi"
+      ],
+      "note": "建議搭配類比電子和數位時序。"
     }
   ],
   "courses": {
@@ -1952,6 +2004,130 @@
           "6 個互動面板・完整離線回放案例"
         ],
         "action": "閱讀量化研究與回測工程",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "embedded-systems": {
+      "domain": "engineering",
+      "group": "電子電路與半導體",
+      "level": "foundation",
+      "order": 55,
+      "title": "嵌入式系統與微控制器",
+      "prerequisite": "建議先備基本 C 與數位邏輯；課內回顧位元與電路，無板也可做核心練習。",
+      "tags": [
+        "embedded",
+        "electronics",
+        "simulation"
+      ],
+      "description": "從 C、GPIO、定時器與 ADC 出發，走到串列匯流排、DMA、RTOS 與可重播的旋鈕資料記錄器。",
+      "coverCaption": "SAMPLE → BUFFER → TRANSMIT",
+      "classicOrder": 48,
+      "classic": {
+        "name": "Embedded Systems",
+        "subtitle": "嵌入式系統與微控制器",
+        "eyebrow": "EMBEDDED SYSTEMS & MICROCONTROLLERS",
+        "description": "以原版 Raspberry Pi Pico 為實作目標，從位元和波形走到串列輸出、錯誤處理與實機驗收。",
+        "extraMeta": [
+          "12 章・36 個閱讀單元",
+          "12 張圖解・3 項無板實驗"
+        ],
+        "action": "從 GPIO 走到資料記錄器",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "power-electronics": {
+      "domain": "engineering",
+      "group": "電子電路與半導體",
+      "level": "advanced",
+      "order": 60,
+      "title": "電力電子與電源設計",
+      "prerequisite": "建議先讀電路學、電子學與訊號系統。核心實驗可離線運作。",
+      "tags": [
+        "power-electronics",
+        "electronics",
+        "simulation"
+      ],
+      "description": "從 MOSFET、Buck、Boost、反激與 PFC，走到補償、損耗、熱、佈局與低壓降壓設計驗收。",
+      "coverCaption": "SWITCH → FILTER → REGULATE",
+      "classicOrder": 49,
+      "classic": {
+        "name": "Power Electronics",
+        "subtitle": "電力電子與電源設計",
+        "eyebrow": "POWER ELECTRONICS & POWER SUPPLY DESIGN",
+        "description": "由開關週期與能量流建立模型，使用角落掃描驗證兼顧漣波、效率與熱的直流電源設計。",
+        "extraMeta": [
+          "12 章・24 個閱讀單元",
+          "12 張圖解・3 個互動面板"
+        ],
+        "action": "從開關波形到降壓電源",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "measurement-daq": {
+      "domain": "engineering",
+      "group": "電子電路與半導體",
+      "level": "foundation",
+      "order": 57,
+      "title": "電子量測、感測器與資料擷取",
+      "prerequisite": "建議先讀電路學與基本統計。主要實驗可離線重播。",
+      "tags": [
+        "measurement-daq",
+        "electronics",
+        "simulation"
+      ],
+      "description": "從儀器、感測器與類比前端到 ADC、校準、資料品質與不確定度，完成 Pt100 資料擷取專題。",
+      "coverCaption": "SENSE → SAMPLE → CALIBRATE",
+      "classicOrder": 50,
+      "classic": {
+        "name": "Electronic Measurement & DAQ",
+        "subtitle": "電子量測、感測器與資料擷取",
+        "eyebrow": "MEASUREMENT · SENSORS · DAQ",
+        "description": "掌握類比訊號怎樣變成可追查的工程量，並重播校準後漂移、缺筆與過量程。",
+        "extraMeta": [
+          "12 章・24 個閱讀單元",
+          "12 張圖解・3 個互動面板"
+        ],
+        "action": "從感測器量到可信資料",
+        "artClasses": [
+          "subject-art",
+          "transformer-art"
+        ]
+      }
+    },
+    "pcb-si-pi": {
+      "domain": "engineering",
+      "group": "電子電路與半導體",
+      "level": "advanced",
+      "order": 65,
+      "title": "PCB、訊號完整性與電源完整性",
+      "prerequisite": "建議先讀電子學、數位時序與訊號系統。實驗可離線重跑。",
+      "tags": [
+        "pcb-si-pi",
+        "electronics",
+        "simulation"
+      ],
+      "description": "從疊構、回流及過孔到反射、差動、眼圖、去耦與反共振，完成四層板 SI 與 PDN 驗收。",
+      "coverCaption": "ROUTE → TERMINATE → VERIFY",
+      "classicOrder": 51,
+      "classic": {
+        "name": "PCB, SI & PI",
+        "subtitle": "PCB、訊號完整性與電源完整性",
+        "eyebrow": "PCB · SIGNAL AND POWER INTEGRITY",
+        "description": "描出信號與供電的回路，比較端接、TDR 與不同去耦配置，再編成可追查的審查表。",
+        "extraMeta": [
+          "12 章・24 個閱讀單元",
+          "12 張圖解・3 個互動面板"
+        ],
+        "action": "從四層板走到 SI／PI 驗收",
         "artClasses": [
           "subject-art",
           "transformer-art"

@@ -1,0 +1,38 @@
+.course-page { --accent: #8ee0ce; --accent-dim: #203741; }
+.daq-hero { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(150px, 1fr); gap: 22px; align-items: center; }
+.daq-hero .hero-actions, .daq-section .hero-actions { flex-wrap: wrap; }
+.daq-hero-art { width: 100%; max-width: 320px; border: 1px solid #415d77; border-radius: 14px; background: #132438; }
+.daq-section { margin: 46px 0; scroll-margin-top: 90px; }
+.daq-section h2 { font-size: 27px; font-weight: 580; }
+.daq-section p { color: var(--muted); line-height: 1.8; }
+.daq-roadmap { list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 0; gap: 10px; }
+.daq-roadmap a { display: grid; grid-template-columns: 28px minmax(0,1fr) 18px; gap: 8px; height: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.daq-roadmap a:hover { border-color: var(--accent); }
+.daq-roadmap strong { display: block; font-size: 16px; }
+.daq-roadmap small { display: block; margin-top: 5px; color: var(--muted); line-height: 1.7; }
+.daq-roadmap .mono, .daq-roadmap a > :last-child { color: var(--accent); }
+.daq-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 18px 0 12px; }
+.daq-controls label { display: grid; gap: 7px; font-size: 14px; }
+.daq-controls select { width: 100%; min-height: 40px; padding: 6px 9px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+.daq-panel { padding: 17px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); min-width: 0; }
+.daq-panel h3 { margin: 0; font-size: 18px; }
+.daq-panel .daq-status { color: var(--accent); font-variant-numeric: tabular-nums; }
+.daq-wave { width: 100%; max-height: 310px; background: #111e2f; border-radius: 7px; }
+.daq-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 12px; }
+.daq-table { overflow-x: auto; }
+.daq-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.daq-table th, .daq-table td { padding: 8px 5px; border-bottom: 1px solid var(--line-soft); }
+@media (max-width: 1040px) { .daq-panels { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .daq-hero, .daq-roadmap { grid-template-columns: 1fr; }
+  .daq-hero-art { max-width: 230px; }
+  .daq-section { margin-block: 35px; }
+}
+
+.daq-hero h1 { font-size: clamp(36px, 4.1vw, 61px); text-wrap: balance; }
+.daq-panels label { display: grid; gap: 7px; max-width: 240px; }
+.daq-panels select { color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px; min-height: 40px; }
+.daq-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.daq-legend span:first-child { color: #8ee0ce; }
+.daq-legend span:nth-child(2) { color: #beb6fd; }
+.daq-legend span:last-child { color: #f6c487; }

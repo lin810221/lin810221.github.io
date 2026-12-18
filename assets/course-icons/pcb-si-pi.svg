@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" role="img" aria-labelledby="title desc">
+  <title id="title">四層電路板的走線與參考面</title>
+  <desc id="desc">兩條亮色訊號走線通過焊盤與過孔。接地與電源平面以堆疊剖面表示。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#183d4b"/><stop offset="1" stop-color="#122338"/>
+    </linearGradient>
+    <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 13V0h13" fill="none" stroke="#88a9bb" opacity=".16"/></pattern>
+  </defs>
+  <rect width="260" height="180" rx="18" fill="url(#bg)"/><rect width="260" height="180" rx="18" fill="url(#grid)"/>
+  <path d="m30 97 107-59 94 45-106 62Z" fill="#244960" stroke="#6894a4" stroke-width="1.5"/>
+  <path d="M30 97v19l95 48 106-61V83l-106 62Z" fill="#122b3b" stroke="#6894a4" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="m30 104 95 48 106-62M30 111l95 48 106-62" fill="none" stroke="#67acac" stroke-width="2"/>
+  <path d="m60 96 28 14 37-20 22 10 40-23m-116 25 17 9m-43-8 28 14 37-20 22 11 41-23" fill="none" stroke="#92dfc8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m110 66 22 11 27-15 40 20-23 13" fill="none" stroke="#f0bc85" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#173749" stroke="#92dfc8" stroke-width="2"><circle cx="61" cy="96" r="4"/><circle cx="46" cy="103" r="4"/><circle cx="187" cy="77" r="4"/><circle cx="173" cy="85" r="4"/></g>
+  <g fill="#f0bc85"><circle cx="110" cy="66" r="4"/><circle cx="176" cy="95" r="4"/></g>
+  <path d="M199 79v24M176 95v24" stroke="#f0bc85" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M22 40h22l5-9 9 18 7-9h20" fill="none" stroke="#b9b8fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

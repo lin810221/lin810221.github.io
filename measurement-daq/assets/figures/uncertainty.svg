@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 268" role="img" aria-labelledby="title desc">
+  <title id="title">量測模型與不確定度來源</title><desc id="desc">重複量測的統計分散、校準及安裝條件共同進入量測模型。共用來源要檢查相關。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8ee0ce"/></marker></defs>
+  <rect width="900" height="268" rx="12" fill="#122133"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="27" y="41" fill="#f5f9fc" font-size="24" text-anchor="start">量測模型與不確定度來源</text>
+    <rect x="44" y="77" width="239" height="75" rx="8" fill="#1b3040" stroke="#4a697a"/><text x="163.5" y="106" fill="#8ee0ce" font-size="20" text-anchor="middle">重複性</text><text x="163.5" y="132" fill="#c9dbe8" font-size="14" text-anchor="middle">統計法估計平均不確定度</text><rect x="331" y="77" width="239" height="75" rx="8" fill="#1b3040" stroke="#4a697a"/><text x="450.5" y="106" fill="#beb6fd" font-size="20" text-anchor="middle">參考與環境</text><text x="450.5" y="132" fill="#c9dbe8" font-size="14" text-anchor="middle">規格、證書和安裝條件</text><rect x="618" y="77" width="239" height="75" rx="8" fill="#1b3040" stroke="#4a697a"/><text x="737.5" y="106" fill="#f6c487" font-size="20" text-anchor="middle">合成與擴展</text><text x="737.5" y="132" fill="#c9dbe8" font-size="14" text-anchor="middle">模型、相關與涵蓋因子</text><path d="M165 158v66H739v-65" stroke="#8ee0ce" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arrow)"/><path d="M451 159v59" stroke="#8ee0ce" stroke-width="3" fill="none" stroke-linecap="round" marker-end="url(#arrow)"/><text x="448" y="250" fill="#f6c487" font-size="16" text-anchor="middle">先換成同一被測量的單位</text>
+  </g>
+</svg>

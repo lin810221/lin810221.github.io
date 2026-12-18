@@ -12714,6 +12714,519 @@
         ]
       },
       "policy": "逐主題在原稿保留公式、符號、範圍、條件和算例。"
+    },
+    "embedded-systems": {
+      "units": 36,
+      "policy": "逐主題保存符號、適用條件、範圍與算例。",
+      "formulaSections": {
+        "013-timers": [
+          {
+            "heading": "週期與無號差值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-irq": [
+          {
+            "heading": "延遲的可觀測定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-pwm": [
+          {
+            "heading": "計數到回捲",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-adc": [
+          {
+            "heading": "理想轉換器與實際碼數",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-sampling": [
+          {
+            "heading": "先確定可以保留的頻寬",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-calibration": [
+          {
+            "heading": "兩點校準",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "平均會改變暫態",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-uart": [
+          {
+            "heading": "算出線路上限",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-fifo": [
+          {
+            "heading": "初估最壞突發容量",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-dma": [
+          {
+            "heading": "交替區塊的時限",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "030-budget": [
+          {
+            "heading": "先算單核心利用率",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "031-power": [
+          {
+            "heading": "電流估算的邊界",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      }
+    },
+    "power-electronics": {
+      "units": 24,
+      "policy": "逐主題保存公式、符號、適用條件與算例。",
+      "formulaSections": {
+        "002-balance": [
+          {
+            "heading": "伏秒與電荷的週期條件",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "003-semiconductor": [
+          {
+            "heading": "導通損耗比較",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "004-gate": [
+          {
+            "heading": "驅動與重疊時間的估算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-buck-ccm": [
+          {
+            "heading": "伏秒平衡推導",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-buck-boundary": [
+          {
+            "heading": "從電流峰谷辨認導通模式",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "電容與 ESR 的峰對峰預算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-boost": [
+          {
+            "heading": "升壓的兩條功率路徑",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-buck-boost": [
+          {
+            "heading": "反相與非反相選擇",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-flyback": [
+          {
+            "heading": "反激的變壓器有儲能責任",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-isolated": [
+          {
+            "heading": "諧振頻率的直觀",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-pfc": [
+          {
+            "heading": "功率因數定義",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-inverter": [
+          {
+            "heading": "雙極性平均模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-inductor": [
+          {
+            "heading": "伏秒和磁通擺幅",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-capacitor": [
+          {
+            "heading": "降壓輸入電容有效電流",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-plant": [
+          {
+            "heading": "降壓的平均模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "升壓為何會先朝反方向變化",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-compensation": [
+          {
+            "heading": "在負回授中定義迴路",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-loss-budget": [
+          {
+            "heading": "損耗是功率差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-thermal": [
+          {
+            "heading": "熱阻公式的前提",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-soft-start": [
+          {
+            "heading": "啟動電流從哪裡來",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "022-measurement": [
+          {
+            "heading": "動態電荷預算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-budget-project": [
+          {
+            "heading": "電感有效值的角落",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      }
+    },
+    "measurement-daq": {
+      "units": 24,
+      "policy": "逐主題保存公式、符號、適用條件與算例。",
+      "formulaSections": {
+        "002-loading": [
+          {
+            "heading": "儀器成為電路的一部分",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "003-scope": [
+          {
+            "heading": "頻寬轉成上升時間",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "004-dmm": [
+          {
+            "heading": "有效值與顯示誤差規格",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-temperature": [
+          {
+            "heading": "Pt100 的正溫區模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-bridge": [
+          {
+            "heading": "從形變到電壓",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "007-frontend": [
+          {
+            "heading": "先分開差動量與共模",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-filter": [
+          {
+            "heading": "以 RC 交換速度和衰減",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-quantization": [
+          {
+            "heading": "理想量化與實際規格",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-adc-performance": [
+          {
+            "heading": "ENOB 的數字怎麼得",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-aliasing": [
+          {
+            "heading": "兩個頻率撞在同一組樣本",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-timebase": [
+          {
+            "heading": "斜率讓時間誤差變成幅度誤差",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-multiplex": [
+          {
+            "heading": "規劃整條掃描序列",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-calibration": [
+          {
+            "heading": "用兩點得到可解釋的尺度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-repeatability": [
+          {
+            "heading": "樣本散布與平均的不同問題",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "018-uncertainty": [
+          {
+            "heading": "從界線轉成標準不確定度",
+            "anchor": null,
+            "requiresDisplayMath": true
+          },
+          {
+            "heading": "一階傳播模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-processing": [
+          {
+            "heading": "平滑有資料與時間假設",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "021-acceptance": [
+          {
+            "heading": "教學用的區間判定",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-pt100-project": [
+          {
+            "heading": "為什麼先校準到電阻",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      }
+    },
+    "pcb-si-pi": {
+      "units": 24,
+      "policy": "逐主題保存公式、符號、適用條件與算例。",
+      "formulaSections": {
+        "002-stackup": [
+          {
+            "heading": "從相速度看板上路徑",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "003-return": [
+          {
+            "heading": "切換電流與回流噪聲",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "004-vias": [
+          {
+            "heading": "四分之一波長的初估",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "005-transmission": [
+          {
+            "heading": "無損線的初始模型",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "006-reflection": [
+          {
+            "heading": "反射大小由端點條件決定",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "008-corners": [
+          {
+            "heading": "先定觀察窗及允收準位",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "009-differential": [
+          {
+            "heading": "差動輸出與共模",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "010-crosstalk": [
+          {
+            "heading": "串擾伴隨電場和磁場耦合",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "011-sparameters": [
+          {
+            "heading": "頻域圖要先看參考",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "012-eye": [
+          {
+            "heading": "重疊波形後才有眼圖",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "013-target": [
+          {
+            "heading": "由電壓與電流分配預算",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "014-droop": [
+          {
+            "heading": "三個時間尺度下的初估",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "015-decoupling": [
+          {
+            "heading": "用串聯的阻抗模型描述一顆電容",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "016-antiresonance": [
+          {
+            "heading": "並聯時要相加的是導納",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "017-planes": [
+          {
+            "heading": "平面對電容的近似",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "019-tdr": [
+          {
+            "heading": "從第一次反射推定位置",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "020-vna": [
+          {
+            "heading": "為何 mΩ 級的測試較難",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ],
+        "023-board-si": [
+          {
+            "heading": "手算模型的最終值",
+            "anchor": null,
+            "requiresDisplayMath": true
+          }
+        ]
+      }
     }
   }
 }

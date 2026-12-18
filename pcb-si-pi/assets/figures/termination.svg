@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
+  <title id="title">開路接收端的兩種源阻</title><desc id="desc">50 Ω 無損線接開路，10 Ω 源阻出現往返振盪，50 Ω 源阻吸收回波。</desc>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92dfc8"/></marker></defs>
+  <rect width="900" height="280" rx="12" fill="#122133"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="27" y="43" fill="#f2f7fc" font-size="24" text-anchor="start">開路接收端的兩種源阻</text>
+    <path d="M98 68V221H831 M98 142H831" stroke="#607c91" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M98.00 221.00H228.91V89.33H490.73V177.11H752.55V118.59H818.00" stroke="#f0bc85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M98.00 221.00H228.91V142.00H490.73V142.00H752.55V142.00H818.00" stroke="#92dfc8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/><text x="30" y="82" fill="#d2e3ec" font-size="16" text-anchor="start">電壓</text><text x="733" y="248" fill="#d2e3ec" font-size="16" text-anchor="start">時間 →</text><text x="386" y="75" fill="#f0bc85" font-size="16" text-anchor="start">10 Ω 源</text><text x="621" y="131" fill="#92dfc8" font-size="16" text-anchor="start">50 Ω 源</text>
+  </g>
+</svg>

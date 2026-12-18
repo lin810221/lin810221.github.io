@@ -1,0 +1,669 @@
+{
+  "slug": "embedded-systems",
+  "title": "嵌入式系統與微控制器完整教學",
+  "shortTitle": "嵌入式系統與微控制器",
+  "updated": "2026-12-17",
+  "baseline": "RP2040 · Pico SDK 2.3.1",
+  "footerLabel": "EMBEDDED SYSTEMS & MICROCONTROLLERS",
+  "exampleBundle": "examples.zip",
+  "exampleFileExtensions": [
+    ".c"
+  ],
+  "exampleExcludeDirectories": [
+    "build",
+    "build-pico"
+  ],
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 10,
+  "searchHint": "搜尋 GPIO、ADC、I²C、DMA、RTOS 與故障復原",
+  "groups": [
+    {
+      "id": "architecture",
+      "number": "01",
+      "title": "微控制器與啟動",
+      "description": "從裝置需求連到晶片結構、位址空間和啟動。"
+    },
+    {
+      "id": "c",
+      "number": "02",
+      "title": "C 與硬體介面",
+      "description": "固定寬度整數、暫存器副作用、臨界區與所有權。"
+    },
+    {
+      "id": "tools",
+      "number": "03",
+      "title": "工具鏈、燒錄與初驗",
+      "description": "建置原版 Pico 韌體，區分連結證據和硬體量測。"
+    },
+    {
+      "id": "gpio",
+      "number": "04",
+      "title": "GPIO、去彈跳與狀態機",
+      "description": "從電平讀取到去彈跳事件，實作可驗證狀態。"
+    },
+    {
+      "id": "timing",
+      "number": "05",
+      "title": "計時器、中斷與 PWM",
+      "description": "用同一時間基準定義週期、延遲與 PWM。"
+    },
+    {
+      "id": "analog",
+      "number": "06",
+      "title": "ADC、取樣與校準",
+      "description": "理想量化、取樣混疊、平均與兩點校準。"
+    },
+    {
+      "id": "serial",
+      "number": "07",
+      "title": "UART、SPI 與 I²C",
+      "description": "循位元與交易檢查鮑率、相位或重複起始。"
+    },
+    {
+      "id": "transfer",
+      "number": "08",
+      "title": "FIFO、DMA 與 PIO",
+      "description": "設計固定緩衝與背壓，將搬移和時序交給周邊。"
+    },
+    {
+      "id": "drivers",
+      "number": "09",
+      "title": "驅動、測試與除錯",
+      "description": "把 HAL、驅動與應用的契約寫成可測案例。"
+    },
+    {
+      "id": "rtos",
+      "number": "10",
+      "title": "RTOS、同步與即時預算",
+      "description": "從就緒到執行，觀察排程、同步與阻塞。"
+    },
+    {
+      "id": "reliability",
+      "number": "11",
+      "title": "功耗、重設與更新",
+      "description": "以實際耗電、健康監控與可恢復更新驗證裝置。"
+    },
+    {
+      "id": "project",
+      "number": "12",
+      "title": "整合專題：旋鈕資料記錄器",
+      "description": "完成從無板重播、韌體建置到實機驗收的資料管線。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-architecture",
+      "group": "architecture",
+      "title": "從裝置需求到微控制器",
+      "summary": "界定反應時間、記憶體與功耗，分辨晶片、開發板和作業系統。",
+      "tags": [
+        "architecture",
+        "微控制器與啟動",
+        "RP2040"
+      ],
+      "visual": "architecture",
+      "visualTask": "沿感測輸入到狀態輸出的箭頭追蹤一筆資料，圈出由硬體計時的地方，再指出哪些判斷應該留在韌體。"
+    },
+    {
+      "id": "002-memory",
+      "group": "architecture",
+      "title": "位址空間、匯流排與周邊",
+      "summary": "從記憶體映射追蹤讀寫，認識 Flash、SRAM、XIP 與 DMA。",
+      "tags": [
+        "architecture",
+        "微控制器與啟動",
+        "RP2040"
+      ],
+      "visual": "architecture",
+      "visualTask": "用手指從 CPU 指到外部 Flash，再從 DMA 指到 SRAM，說明兩條路何時可能競爭共同資源。"
+    },
+    {
+      "id": "003-startup",
+      "group": "architecture",
+      "title": "從重設、向量表到 main",
+      "summary": "理解 Boot ROM、載入映像和 C 執行環境如何接力。",
+      "tags": [
+        "architecture",
+        "微控制器與啟動",
+        "RP2040"
+      ],
+      "visual": "architecture",
+      "visualTask": "從持久映像找到 SRAM 的方向，說明哪個重設步驟完成後才可讀取準備好的全域變數。"
+    },
+    {
+      "id": "004-types",
+      "group": "c",
+      "title": "C 型別、整數與位元組順序",
+      "summary": "用固定寬度資料、明確轉型與編碼規格寫可攜韌體。",
+      "tags": [
+        "c",
+        "C 與硬體介面",
+        "RP2040"
+      ],
+      "visual": "c",
+      "visualTask": "資料先由 CPU 解譯，再編成線上的位元組。指出每層的寬度和順序由哪份介面負責。"
+    },
+    {
+      "id": "005-registers",
+      "group": "c",
+      "title": "位元遮罩與暫存器讀改寫",
+      "summary": "按暫存器規格處理欄位、保留位元和清除語意。",
+      "tags": [
+        "c",
+        "C 與硬體介面",
+        "RP2040"
+      ],
+      "visual": "c",
+      "visualTask": "在圖上指認周邊存取路徑，為讀改寫標記讀取、計算與寫回，再找可能插入中斷的位置。"
+    },
+    {
+      "id": "006-ownership",
+      "group": "c",
+      "title": "volatile、共享狀態與原子性",
+      "summary": "區分可觀察存取、不可分割操作及多核心同步。",
+      "tags": [
+        "c",
+        "C 與硬體介面",
+        "RP2040"
+      ],
+      "visual": "c",
+      "visualTask": "把圖中 SRAM 緩衝的寫入者和讀取者標出，補上移交所有權的時間點和負責的硬體事件。"
+    },
+    {
+      "id": "007-sdk",
+      "group": "tools",
+      "title": "鎖定 SDK、板型與建置工具",
+      "summary": "建立原版 Pico 的 CMake 工程，分清板型、晶片與編譯器。",
+      "tags": [
+        "tools",
+        "工具鏈",
+        "RP2040"
+      ],
+      "visual": "tools",
+      "visualTask": "沿原稿、工具鏈、ELF 與 UF2 四段往下走，將版本資訊與錯誤訊息分到各自的步驟。"
+    },
+    {
+      "id": "008-artifacts",
+      "group": "tools",
+      "title": "編譯、連結與 ELF 產物",
+      "summary": "從 C 程式走到目標檔，利用 map 確認容量與符號位址。",
+      "tags": [
+        "tools",
+        "工具鏈",
+        "RP2040"
+      ],
+      "visual": "tools",
+      "visualTask": "找出圖中的 ELF 和 UF2 分支，交代哪個供符號除錯，哪個能在開發板進入 BOOTSEL 時載入。"
+    },
+    {
+      "id": "009-bringup",
+      "group": "tools",
+      "title": "上電初驗、BOOTSEL 與 SWD",
+      "summary": "把編譯、燒錄、輸出與時序逐層驗證。",
+      "tags": [
+        "tools",
+        "工具鏈",
+        "RP2040"
+      ],
+      "visual": "tools",
+      "visualTask": "沿圖上的載入與回報方向畫一條測試路徑，標記如何判定重設以後已真正進入主程式。"
+    },
+    {
+      "id": "010-pins",
+      "group": "gpio",
+      "title": "GPIO、腳位複用與電氣條件",
+      "summary": "讀懂輸入、輸出、上拉、開漏與接線限制。",
+      "tags": [
+        "gpio",
+        "GPIO",
+        "RP2040"
+      ],
+      "visual": "gpio",
+      "visualTask": "沿著按鍵的訊號線追到 GPIO，再把電源、上拉和回到地的路徑各標示出來。"
+    },
+    {
+      "id": "011-debounce",
+      "group": "gpio",
+      "title": "按鍵去彈跳與邊沿事件",
+      "summary": "以候選、穩定狀態和時間戳產生單次按鍵事件。",
+      "tags": [
+        "gpio",
+        "GPIO",
+        "RP2040"
+      ],
+      "visual": "gpio",
+      "visualTask": "看按鍵路徑的原始輸入與穩定事件，畫出最早能確認按下時間，並標出彈跳如何延後它。"
+    },
+    {
+      "id": "012-fsm",
+      "group": "gpio",
+      "title": "事件驅動與有限狀態機",
+      "summary": "用狀態、事件、動作與輸出讓裝置行為可查。",
+      "tags": [
+        "gpio",
+        "GPIO",
+        "RP2040"
+      ],
+      "visual": "gpio",
+      "visualTask": "由圖中的按鍵事件跟到應用層，分辨輸入取樣、穩定事件和應用狀態各自保存什麼。"
+    },
+    {
+      "id": "013-timers",
+      "group": "timing",
+      "title": "時鐘、計數器與時間環繞",
+      "summary": "從時計換算週期並安全比較環繞計數器。",
+      "tags": [
+        "timing",
+        "計時器",
+        "RP2040"
+      ],
+      "visual": "timing",
+      "visualTask": "讀圖時把計時器產生的時間基準與應用實際執行點分開，指出停止 CPU 時為什麼兩軸可能不同步。"
+    },
+    {
+      "id": "014-irq",
+      "group": "timing",
+      "title": "中斷、優先序與延遲",
+      "summary": "用短小 ISR 移交事件，量測反應時間的最壞觀測值。",
+      "tags": [
+        "timing",
+        "計時器",
+        "RP2040"
+      ],
+      "visual": "timing",
+      "visualTask": "從硬體事件沿圖走到 ISR 再到應用，標出哪段能被其他工作延後，以及適合放量測探針的位置。"
+    },
+    {
+      "id": "015-pwm",
+      "group": "timing",
+      "title": "PWM 頻率、占空比與更新",
+      "summary": "用分頻與週期計數控制波形，區分脈寬、頻率和平均電壓。",
+      "tags": [
+        "timing",
+        "計時器",
+        "RP2040"
+      ],
+      "visual": "timing",
+      "visualTask": "在 PWM 波形的高段標出有效脈寬，再圈出兩個相同邊沿之間的完整週期。"
+    },
+    {
+      "id": "016-adc",
+      "group": "analog",
+      "title": "ADC 碼數、量化與參考電壓",
+      "summary": "解釋位元解析度、參考、飽和與有效位元。",
+      "tags": [
+        "analog",
+        "ADC",
+        "RP2040"
+      ],
+      "visual": "analog",
+      "visualTask": "由類比電壓的階梯讀出轉換碼，分別指出量化誤差、參考電壓偏移和輸入端飽和的觀察方式。"
+    },
+    {
+      "id": "017-sampling",
+      "group": "analog",
+      "title": "取樣率、混疊與類比前端",
+      "summary": "依訊號頻寬設計採樣與濾波，保留真實時間戳。",
+      "tags": [
+        "analog",
+        "ADC",
+        "RP2040"
+      ],
+      "visual": "analog",
+      "visualTask": "分別指認取樣事件和量化階梯，判斷兩段輸入在哪些時刻可能得到相同的取樣值。"
+    },
+    {
+      "id": "018-calibration",
+      "group": "analog",
+      "title": "校準、濾波與整數平均",
+      "summary": "理解校準改善偏差、平均改善波動的不同條件。",
+      "tags": [
+        "analog",
+        "ADC",
+        "RP2040"
+      ],
+      "visual": "analog",
+      "visualTask": "在階梯圖上選兩個已知輸入點，對照量測碼的位置，指出何處是內插何處是外插。"
+    },
+    {
+      "id": "019-uart",
+      "group": "serial",
+      "title": "UART 框格式、鮑率與吞吐",
+      "summary": "讀懂無時鐘線的起始位、資料位、校驗與停止位。",
+      "tags": [
+        "serial",
+        "UART",
+        "RP2040"
+      ],
+      "visual": "serial",
+      "visualTask": "從協定圖上找 UART 的起始和停止位，按由低位先送的方向填入傳來的資料位。"
+    },
+    {
+      "id": "020-spi",
+      "group": "serial",
+      "title": "SPI 的時鐘相位、極性與片選",
+      "summary": "用讀取命令與回傳資料理解同步傳輸和模式要求。",
+      "tags": [
+        "serial",
+        "UART",
+        "RP2040"
+      ],
+      "visual": "serial",
+      "visualTask": "找到 SPI 的片選有效區段，指出共享時鐘上哪個邊沿取樣，資料又在哪個邊沿換值。"
+    },
+    {
+      "id": "021-i2c",
+      "group": "serial",
+      "title": "I²C 位址、ACK 與重複起始",
+      "summary": "從位址到讀寫交易，理解開漏電氣與逾時分類。",
+      "tags": [
+        "serial",
+        "UART",
+        "RP2040"
+      ],
+      "visual": "serial",
+      "visualTask": "從圖上的交易階段另畫 SDA 與 SCL，標出 START、ACK 和重複起始，找出控制器該在哪一段結束讀取。"
+    },
+    {
+      "id": "022-fifo",
+      "group": "transfer",
+      "title": "FIFO、環形緩衝與背壓",
+      "summary": "用明確的滿空策略保持吞吐與資料缺口可追查。",
+      "tags": [
+        "transfer",
+        "FIFO",
+        "RP2040"
+      ],
+      "visual": "transfer",
+      "visualTask": "看資料由周邊 FIFO 進入記憶體，再流到應用，找出會首先滿載的位置及可用來計數的邊界。"
+    },
+    {
+      "id": "023-dma",
+      "group": "transfer",
+      "title": "DMA 搬移、環形與雙緩衝",
+      "summary": "以完成旗標管理緩衝所有權，辨認過速和寬度錯配。",
+      "tags": [
+        "transfer",
+        "FIFO",
+        "RP2040"
+      ],
+      "visual": "transfer",
+      "visualTask": "從 DMA 的輸入到填充中的區塊畫出箭頭，指出應用何時才能接管區塊，以及被覆寫的時機。"
+    },
+    {
+      "id": "024-pio",
+      "group": "transfer",
+      "title": "PIO 狀態機與 CPU 的分工",
+      "summary": "讀懂 RP2040 可程式化 I/O、FIFO 與時序責任。",
+      "tags": [
+        "transfer",
+        "FIFO",
+        "RP2040"
+      ],
+      "visual": "transfer",
+      "visualTask": "沿資料由應用送進 FIFO 到腳位的路徑，標出哪段由 PIO 計時，以及 FIFO 空時誰需要補料。"
+    },
+    {
+      "id": "025-hal",
+      "group": "drivers",
+      "title": "驅動分層、裝置介面與錯誤碼",
+      "summary": "隔離工具鏈專屬程式，讓核心邏輯接受假裝置的輸入。",
+      "tags": [
+        "drivers",
+        "驅動",
+        "RP2040"
+      ],
+      "visual": "drivers",
+      "visualTask": "沿圖上的應用、驅動、HAL 三層找出邊界，把資料格式、暫存器操作及錯誤分類分到責任層。"
+    },
+    {
+      "id": "026-testing",
+      "group": "drivers",
+      "title": "單元測試、假時鐘與故障注入",
+      "summary": "用可重播的輸入覆蓋時序邊界，再做板上驗收。",
+      "tags": [
+        "drivers",
+        "驅動",
+        "RP2040"
+      ],
+      "visual": "drivers",
+      "visualTask": "在圖中找到可替換的假時鐘和假感測器，指明每一次測試能觀察的輸入與輸出。"
+    },
+    {
+      "id": "027-debugging",
+      "group": "drivers",
+      "title": "日誌、邏輯分析儀與板上證據",
+      "summary": "建立從可重播輸入到板端輸出的量測鏈。",
+      "tags": [
+        "drivers",
+        "驅動",
+        "RP2040"
+      ],
+      "visual": "drivers",
+      "visualTask": "由輸入與時鐘兩個入口走到日誌結果，指出邏輯分析儀和應用日誌各能證明哪一段。"
+    },
+    {
+      "id": "028-scheduler",
+      "group": "rtos",
+      "title": "主迴圈、RTOS 工作與排程",
+      "summary": "理解 Ready、Running、Blocked，以及固定優先搶占。",
+      "tags": [
+        "rtos",
+        "RTOS",
+        "RP2040"
+      ],
+      "visual": "rtos",
+      "visualTask": "從圖中找出高優先工作何時由等待轉成就緒，再看它是否馬上切換為執行。"
+    },
+    {
+      "id": "029-rtos-sync",
+      "group": "rtos",
+      "title": "佇列、通知、mutex 與優先序反轉",
+      "summary": "按事件、資料所有權及共享資源選同步方式。",
+      "tags": [
+        "rtos",
+        "RTOS",
+        "RP2040"
+      ],
+      "visual": "rtos",
+      "visualTask": "沿著低優先持鎖、高優先等待和中優先搶占的順序讀圖，指出哪個工作握有釋放鎖的能力。"
+    },
+    {
+      "id": "030-budget",
+      "group": "rtos",
+      "title": "即時工作預算與截止時間",
+      "summary": "用執行成本、週期、阻塞及抖動拆成可驗證預算。",
+      "tags": [
+        "rtos",
+        "RTOS",
+        "RP2040"
+      ],
+      "visual": "rtos",
+      "visualTask": "用圖上就緒、執行與等待的區段整理時間線，把能耗上界與截止條件標到不同軸。"
+    },
+    {
+      "id": "031-power",
+      "group": "reliability",
+      "title": "低功耗、工作週期與喚醒",
+      "summary": "從狀態電流與喚醒成本估耗電，再測量整塊板。",
+      "tags": [
+        "reliability",
+        "功耗",
+        "RP2040"
+      ],
+      "visual": "reliability",
+      "visualTask": "在圖上分出活動、等待和重新啟動區段，指出外部供電及喚醒事件如何影響可量測邊界。"
+    },
+    {
+      "id": "032-watchdog",
+      "group": "reliability",
+      "title": "Watchdog、重設原因與故障復原",
+      "summary": "把餵狗設在完成有用工作之後，診斷重啟迴圈。",
+      "tags": [
+        "reliability",
+        "功耗",
+        "RP2040"
+      ],
+      "visual": "reliability",
+      "visualTask": "從健康檢查沿圖走到是否允許餵狗，為故障分支標出重設原因與下次開機要讀的紀錄。"
+    },
+    {
+      "id": "033-update",
+      "group": "reliability",
+      "title": "韌體更新、完整性與回復設計",
+      "summary": "區分檢查碼、簽章、版本政策與斷電安全。",
+      "tags": [
+        "reliability",
+        "功耗",
+        "RP2040"
+      ],
+      "visual": "reliability",
+      "visualTask": "沿圖上驗證後的正常啟動分支走一遍，再標記更新中斷時應返回哪個已知可開機狀態。"
+    },
+    {
+      "id": "034-project-design",
+      "group": "project",
+      "title": "整合專題的介面、接線與資料契約",
+      "summary": "定義採樣、按鍵、串列輸出和缺口的可查紀錄。",
+      "tags": [
+        "project",
+        "整合專題：旋鈕資料記錄器",
+        "RP2040"
+      ],
+      "visual": "project",
+      "visualTask": "從旋鈕輸入沿採樣、排程、佇列與 UART 走到主機，標記按鍵事件和丟失計數在哪裡合流。"
+    },
+    {
+      "id": "035-project-run",
+      "group": "project",
+      "title": "執行主迴圈與重播故障",
+      "summary": "用固定排程策略將資料流從感測端送到 CSV。",
+      "tags": [
+        "project",
+        "整合專題：旋鈕資料記錄器",
+        "RP2040"
+      ],
+      "visual": "project",
+      "visualTask": "讀圖時在每層標出會發生的等待，解釋為何串列滿時應暫緩輸出但仍保留真實採樣時間。"
+    },
+    {
+      "id": "036-acceptance",
+      "group": "project",
+      "title": "專題驗收、移植與參考資料",
+      "summary": "把編譯、模型測試與實機量測的證據分開核對。",
+      "tags": [
+        "project",
+        "整合專題：旋鈕資料記錄器",
+        "RP2040"
+      ],
+      "visual": "project",
+      "visualTask": "對照專題圖與驗收表，為每段資料流指定一種證據，最後指出只能由實際板子解答的兩個問題。"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "architecture",
+      "title": "晶片與板上的資料流",
+      "alt": "CPU 經由匯流排存取 SRAM、外部 Flash 與周邊，DMA 可獨立搬移資料。",
+      "caption": "CPU 經由匯流排存取 SRAM、外部 Flash 與周邊，DMA 可獨立搬移資料。",
+      "file": "assets/figures/architecture.svg",
+      "source": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
+    },
+    {
+      "id": "c",
+      "title": "CPU、匯流排及周邊暫存器",
+      "alt": "一般 SRAM 可反覆讀取；周邊事件旗標可能有讀寫副作用。",
+      "caption": "一般 SRAM 可反覆讀取；周邊事件旗標可能有讀寫副作用。",
+      "file": "assets/figures/c.svg",
+      "source": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
+    },
+    {
+      "id": "tools",
+      "title": "從原稿到可除錯的韌體",
+      "alt": "ARM 工具鏈連結 ELF，工具轉成 UF2，BOOTSEL 載入；SWD 對照 ELF 符號。",
+      "caption": "ARM 工具鏈連結 ELF，工具轉成 UF2，BOOTSEL 載入；SWD 對照 ELF 符號。",
+      "file": "assets/figures/tools.svg",
+      "source": "https://www.raspberrypi.com/documentation/microcontrollers/c_sdk.html"
+    },
+    {
+      "id": "gpio",
+      "title": "按鍵從彈跳到穩定事件",
+      "alt": "原始電位會反覆變化，最後一個邊沿後才開始完整的確認窗。",
+      "caption": "原始電位會反覆變化，最後一個邊沿後才開始完整的確認窗。",
+      "file": "assets/figures/gpio.svg",
+      "source": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"
+    },
+    {
+      "id": "timing",
+      "title": "計時、實際執行與 PWM",
+      "alt": "採樣期限不受上一筆處理時間重置；PWM 按週期回捲並以比較值決定高段。",
+      "caption": "採樣期限不受上一筆處理時間重置；PWM 按週期回捲並以比較值決定高段。",
+      "file": "assets/figures/timing.svg",
+      "source": "https://arm-software.github.io/CMSIS_6/latest/Core/group__NVIC__gr.html"
+    },
+    {
+      "id": "analog",
+      "title": "類比輸入與量化階梯",
+      "alt": "連續幅度被理想 ADC 映射到離散輸出碼，階梯寬度由參考與位元數決定。",
+      "caption": "連續幅度被理想 ADC 映射到離散輸出碼，階梯寬度由參考與位元數決定。",
+      "file": "assets/figures/analog.svg",
+      "source": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
+    },
+    {
+      "id": "serial",
+      "title": "三種串列介面的簡化時序",
+      "alt": "UART 以起始位對齊，SPI 靠 SCK 與片選，I²C 使用 SDA、SCL 與 ACK。",
+      "caption": "UART 以起始位對齊，SPI 靠 SCK 與片選，I²C 使用 SDA、SCL 與 ACK。",
+      "file": "assets/figures/serial.svg",
+      "source": "https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/other/19118/1/UM10204.pdf"
+    },
+    {
+      "id": "transfer",
+      "title": "雙緩衝區的所有權交接",
+      "alt": "DMA 在其中一區寫入，完成後交應用；另一區可同時被填充。",
+      "caption": "DMA 在其中一區寫入，完成後交應用；另一區可同時被填充。",
+      "file": "assets/figures/transfer.svg",
+      "source": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
+    },
+    {
+      "id": "drivers",
+      "title": "三層介面和可替換裝置",
+      "alt": "應用決定策略，驅動解碼交易；HAL 可換成真實或假的周邊和時鐘。",
+      "caption": "應用決定策略，驅動解碼交易；HAL 可換成真實或假的周邊和時鐘。",
+      "file": "assets/figures/drivers.svg",
+      "source": "https://www.raspberrypi.com/documentation/microcontrollers/c_sdk.html"
+    },
+    {
+      "id": "rtos",
+      "title": "固定優先序與鎖等待",
+      "alt": "低優先持有 mutex 時，高優先需等候；中優先若搶占低優先會拉長等待。",
+      "caption": "低優先持有 mutex 時，高優先需等候；中優先若搶占低優先會拉長等待。",
+      "file": "assets/figures/rtos.svg",
+      "source": "https://html.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/04-Task-scheduling/"
+    },
+    {
+      "id": "reliability",
+      "title": "健康檢查與重啟邊界",
+      "alt": "開機初始化後進入監控，必要工作逾時則重設並保留原因。",
+      "caption": "開機初始化後進入監控，必要工作逾時則重設並保留原因。",
+      "file": "assets/figures/reliability.svg",
+      "source": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
+    },
+    {
+      "id": "project",
+      "title": "從 ADC 到主機 CSV 的管線",
+      "alt": "旋鈕進 ADC，按鍵生成標記；排程和佇列分別累計跳期與丟棄。",
+      "caption": "旋鈕進 ADC，按鍵生成標記；排程和佇列分別累計跳期與丟棄。",
+      "file": "assets/figures/project.svg",
+      "source": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"
+    }
+  ]
+}

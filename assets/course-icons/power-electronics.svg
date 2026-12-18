@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" role="img" aria-labelledby="title desc">
+  <title id="title">電力電子與電源設計</title>
+  <desc id="desc">開關節點透過電感保留能量，輸出電容平滑負載電壓。</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 57H61V77 M61 94V112h42 M23 142H71V134 M71 117v-5 M71 142H214V111 M177 112h53" stroke="#9ec7de" stroke-width="2"/>
+    <path d="M53 80l16 12 M63 119l16 12" stroke="#94e4e2" stroke-width="3"/>
+    <path d="M103 112q8-29 16 0q8-29 16 0q8-29 16 0q8-29 16 0h10" stroke="#f7bf85" stroke-width="3"/>
+    <path d="M202 121h24M202 127h24" stroke="#a9bfff" stroke-width="3"/>
+    <rect x="208" y="121" width="13" height="6" fill="#132438"/>
+    <path d="M83 65h18V41h19v24h19V41h19v24h19" stroke="#94e4e2" stroke-width="2.5"/>
+    <path d="M184 48h50 M184 48l8-3 8 5 8-5 8 5 8-4h10" stroke="#f7bf85" stroke-width="1.7"/>
+    <circle cx="71" cy="112" r="4" fill="#94e4e2"/><circle cx="230" cy="112" r="4" fill="#a9bfff"/>
+  </g>
+</svg>

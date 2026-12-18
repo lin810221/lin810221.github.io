@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 286" role="img" aria-labelledby="title desc">
+  <title id="title">峰值、有效值與電容偏壓</title><desc id="desc">磁件要分別通過峰值飽和及有效電流溫升；電容應以工作偏壓後的有效值計算。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7de6dc"/></marker></defs>
+  <rect width="900" height="286" rx="12" fill="#101e2e"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="25" y="43" fill="#f5f8fc" font-size="25" text-anchor="start">峰值、有效值與電容偏壓</text>
+    <rect x="36" y="78" width="370" height="85" rx="8" fill="#1e3343" stroke="#4a6a7d"/><text x="221.0" y="110" fill="#7de6dc" font-size="21" text-anchor="middle">磁件</text><text x="221.0" y="138" fill="#c9deea" font-size="15" text-anchor="middle">峰流 → 飽和；有效電流 → 溫升</text><rect x="470" y="78" width="370" height="85" rx="8" fill="#1e3343" stroke="#4a6a7d"/><text x="655.0" y="110" fill="#f7bf85" font-size="21" text-anchor="middle">電容</text><text x="655.0" y="138" fill="#c9deea" font-size="15" text-anchor="middle">直流偏壓 → 有效值；ESR → 發熱</text><path d="M84 223L135 181 179 223 230 181 274 223 325 181 370 223" stroke="#7de6dc" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M502 192H598Q683 195 801 234" stroke="#f7bf85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="76" y="260" fill="#a9bfff" font-size="15" text-anchor="start">電流 →</text><text x="518" y="260" fill="#a9bfff" font-size="15" text-anchor="start">偏壓 →</text>
+  </g>
+</svg>

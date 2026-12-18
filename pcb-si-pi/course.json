@@ -1,0 +1,519 @@
+{
+  "slug": "pcb-si-pi",
+  "title": "PCB、訊號完整性與電源完整性完整教學",
+  "shortTitle": "PCB、訊號完整性與電源完整性",
+  "updated": "2026-12-18",
+  "baseline": "四層 PCB · SI／PI · 離線模型",
+  "footerLabel": "PCB · SIGNAL INTEGRITY · POWER INTEGRITY",
+  "exampleBundle": "examples.zip",
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/acceptance.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 17,
+  "searchHint": "搜尋 疊構、反射、串擾、TDR、PDN",
+  "groups": [
+    {
+      "id": "stack",
+      "number": "01",
+      "title": "疊構、阻抗與製造條件",
+      "description": "建立四層板介面規格、材料與阻抗交接。"
+    },
+    {
+      "id": "returns",
+      "number": "02",
+      "title": "回流、換層與過孔",
+      "description": "畫清參考面、回流路徑、反焊盤與殘樁。"
+    },
+    {
+      "id": "transmission",
+      "number": "03",
+      "title": "傳輸線、反射與步階",
+      "description": "以分布參數及往返時間求入射和反射。"
+    },
+    {
+      "id": "termination",
+      "number": "04",
+      "title": "端接、波形與時序角落",
+      "description": "比較源端匹配、負載匹配、直流分壓和裕度。"
+    },
+    {
+      "id": "coupling",
+      "number": "05",
+      "title": "差動對、串擾與對稱性",
+      "description": "理解奇模、共模、對內延遲及耦合路徑。"
+    },
+    {
+      "id": "channel",
+      "number": "06",
+      "title": "頻域通道、S 參數與眼圖",
+      "description": "從插入損失到抖動、門檻與可靠取樣。"
+    },
+    {
+      "id": "target",
+      "number": "07",
+      "title": "PDN 目標、壓降與暫態",
+      "description": "從允許噪聲、電流和頻帶分配供電預算。"
+    },
+    {
+      "id": "decoupling",
+      "number": "08",
+      "title": "去耦、自諧振與反共振",
+      "description": "以有效 C、ESR、ESL 與阻尼比較阻抗。"
+    },
+    {
+      "id": "integration",
+      "number": "09",
+      "title": "供電分層與 SI／PI 互動",
+      "description": "追查同時切換、局部參考噪聲和共模。"
+    },
+    {
+      "id": "measurement",
+      "number": "10",
+      "title": "TDR、VNA 與參考面",
+      "description": "由階躍反射、低阻抗治具到可追查資料。"
+    },
+    {
+      "id": "manufacturing",
+      "number": "11",
+      "title": "版圖審查、製造與交接",
+      "description": "由疊構、DRC、製造輸出到模型與量測。"
+    },
+    {
+      "id": "project",
+      "number": "12",
+      "title": "專題：四層板 SI 與 PDN",
+      "description": "重播八組走線、三種去耦及四種 TDR 工況。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-constraints",
+      "group": "stack",
+      "title": "從原理圖走到四層 PCB",
+      "summary": "把速率、邊沿、電源裕度與製造限制寫成版圖條件。",
+      "tags": [
+        "stack",
+        "疊構、阻抗與製造條件",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "stack",
+      "visualTask": "沿四層剖面跟一條數位訊號和一條供電路徑，分別指出電流如何出去又如何回來。"
+    },
+    {
+      "id": "002-stackup",
+      "group": "stack",
+      "title": "疊構、阻抗容差與製造交接",
+      "summary": "理解微帶與帶狀線，交代介電層、銅厚和阻抗測試。",
+      "tags": [
+        "stack",
+        "疊構、阻抗與製造條件",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "stack",
+      "visualTask": "在剖面分出微帶和內層帶狀線的參考面，用箭頭說明修改介質厚度會影響哪條線。"
+    },
+    {
+      "id": "003-return",
+      "group": "returns",
+      "title": "高頻回流、參考面裂縫與迴路",
+      "summary": "理解電流回路、共用阻抗與參考面連續性。",
+      "tags": [
+        "returns",
+        "回流、換層與過孔",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "returns",
+      "visualTask": "在圖上跟走線畫出回流；若參考平面出現空缺，另外畫出沿缺口繞行的較大迴路。"
+    },
+    {
+      "id": "004-vias",
+      "group": "returns",
+      "title": "過孔、換層與開路殘樁",
+      "summary": "從回流過孔、焊盤反焊盤與殘樁辨認不連續。",
+      "tags": [
+        "returns",
+        "回流、換層與過孔",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "returns",
+      "visualTask": "在換層剖面找信號孔、參考地孔、反焊盤和未使用的孔段，標出回流如何切換參考層。"
+    },
+    {
+      "id": "005-transmission",
+      "group": "transmission",
+      "title": "分布參數、特性阻抗與邊沿",
+      "summary": "由單位長度的電阻、電感、電導與電容辨認傳輸線。",
+      "tags": [
+        "transmission",
+        "傳輸線、反射與步階",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "transmission",
+      "visualTask": "把長線拆成多小段，指認每段串聯與並聯項，再將入射波的箭頭沿線往前畫。"
+    },
+    {
+      "id": "006-reflection",
+      "group": "transmission",
+      "title": "反射係數、階躍與彈跳圖",
+      "summary": "分開源端分壓、負載反射與往返延遲。",
+      "tags": [
+        "transmission",
+        "傳輸線、反射與步階",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "transmission",
+      "visualTask": "沿彈跳圖由源往負載，再向源返回，標出哪個時間開始在接收端看見首個階躍。"
+    },
+    {
+      "id": "007-termination",
+      "group": "termination",
+      "title": "源端、負載端與其他終端方法",
+      "summary": "按介面方向、負載數量、直流電流與高低準位選終端。",
+      "tags": [
+        "termination",
+        "端接、波形與時序角落",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "termination",
+      "visualTask": "在彈跳波形對照源端與負載端，說明把電阻放在不同位置會消除哪一次反射。"
+    },
+    {
+      "id": "008-corners",
+      "group": "termination",
+      "title": "終端容差、拓樸與波形角落",
+      "summary": "用相同觀察窗比較端接、線長和負載。",
+      "tags": [
+        "termination",
+        "端接、波形與時序角落",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "termination",
+      "visualTask": "在彈跳圖找初次抵達、反射再抵達與觀察窗結束，分辨改線長和改阻抗分別影響哪部分。"
+    },
+    {
+      "id": "009-differential",
+      "group": "coupling",
+      "title": "差動對、奇模阻抗與長度偏差",
+      "summary": "維持對稱參考、差動阻抗與模態轉換裕度。",
+      "tags": [
+        "coupling",
+        "差動對、串擾與對稱性",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "coupling",
+      "visualTask": "在兩條線旁各畫一支方向相反的箭頭，再標出換層、彎折與連接器可能失去對稱的位置。"
+    },
+    {
+      "id": "010-crosstalk",
+      "group": "coupling",
+      "title": "串擾、近端與遠端及減噪",
+      "summary": "依平行長度、間距、參考面與邊沿降低耦合。",
+      "tags": [
+        "coupling",
+        "差動對、串擾與對稱性",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "coupling",
+      "visualTask": "由相鄰線圖指出激擾線和受擾線，標出近端及遠端應量測的位置。"
+    },
+    {
+      "id": "011-sparameters",
+      "group": "channel",
+      "title": "S 參數、插入損耗與參考面",
+      "summary": "讀懂反射、傳輸、頻率和複相位的意義。",
+      "tags": [
+        "channel",
+        "頻域通道、S 參數與眼圖",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "channel",
+      "visualTask": "把兩埠通道的入射、反射、透射標在圖上，再在連接器兩側各畫一個可能的校準參考面。"
+    },
+    {
+      "id": "012-eye",
+      "group": "channel",
+      "title": "眼圖、UI、抖動與時序預算",
+      "summary": "依有效取樣窗同時檢查幅度和時間邊界。",
+      "tags": [
+        "channel",
+        "頻域通道、S 參數與眼圖",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "channel",
+      "visualTask": "在眼圖標出接收閾值、交越散布、取樣點與眼寬，描述關閉的方向。"
+    },
+    {
+      "id": "013-target",
+      "group": "target",
+      "title": "PDN 路徑、目標阻抗與頻帶",
+      "summary": "從訊號端的電壓裕度與負載電流建立初估頻帶。",
+      "tags": [
+        "target",
+        "PDN 目標、壓降與暫態",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "target",
+      "visualTask": "從負載往回追本地電容、平面與穩壓器。將允許電壓偏差標在負載電源與地的測點。"
+    },
+    {
+      "id": "014-droop",
+      "group": "target",
+      "title": "直流壓降、電感壓降與短窗電荷",
+      "summary": "分開看一條供電路徑的壓降、邊沿以及瞬間能量。",
+      "tags": [
+        "target",
+        "PDN 目標、壓降與暫態",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "target",
+      "visualTask": "標出供電線路的電阻、電感和本地電容，分別對應長時間、切換邊沿與短時間的電壓變動。"
+    },
+    {
+      "id": "015-decoupling",
+      "group": "decoupling",
+      "title": "去耦電容、ESR、ESL 與自諧振",
+      "summary": "用安裝後的有效電容和寄生選元件及佈局。",
+      "tags": [
+        "decoupling",
+        "去耦、自諧振與反共振",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "decoupling",
+      "visualTask": "由電容阻抗曲線標出低頻電容區、自諧振最低處和高頻電感區。"
+    },
+    {
+      "id": "016-antiresonance",
+      "group": "decoupling",
+      "title": "反共振、並聯支路與阻尼",
+      "summary": "用導納相加辨認阻抗尖峰，驗證阻尼的取捨。",
+      "tags": [
+        "decoupling",
+        "去耦、自諧振與反共振",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "decoupling",
+      "visualTask": "對照三條 PDN 曲線，在不同支路之間找到反共振尖峰，再讀加入阻尼後的變化。"
+    },
+    {
+      "id": "017-planes",
+      "group": "integration",
+      "title": "電源平面、穩壓器與封裝分工",
+      "summary": "區分頻帶、測點、擴散電感和實際回流。",
+      "tags": [
+        "integration",
+        "供電分層與 SI／PI 互動",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "integration",
+      "visualTask": "沿供電階層由穩壓器、板上平面到封裝與晶粒，指出負載側看見的每段串聯路徑。"
+    },
+    {
+      "id": "018-interaction",
+      "group": "integration",
+      "title": "同時切換、參考噪聲與 EMI",
+      "summary": "把訊號反射、電源擾動與共模輻射分開驗證。",
+      "tags": [
+        "integration",
+        "供電分層與 SI／PI 互動",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "integration",
+      "visualTask": "由供電到晶粒的路徑圈出共享的回流狹窄處，找相鄰訊號可能共同抬高的參考電位。"
+    },
+    {
+      "id": "019-tdr",
+      "group": "measurement",
+      "title": "TDR、反射位置與量測參考面",
+      "summary": "用已知速度和往返時間推阻抗及可疑位置。",
+      "tags": [
+        "measurement",
+        "TDR、VNA 與參考面",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "measurement",
+      "visualTask": "在量測圖標出參考面、首次反射和走線的可疑不連續，確認時間包含來回兩趟。"
+    },
+    {
+      "id": "020-vna",
+      "group": "measurement",
+      "title": "VNA 與低阻抗 PDN 的量測",
+      "summary": "依低阻量級及治具條件使用適當量測模型。",
+      "tags": [
+        "measurement",
+        "TDR、VNA 與參考面",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "measurement",
+      "visualTask": "在圖上分別標注兩個 VNA 埠、被測 PDN 與共同回流，指出治具損耗與地路可能落在哪裡。"
+    },
+    {
+      "id": "021-cad",
+      "group": "manufacturing",
+      "title": "PCB 佈局流程、DRC 與製造交接",
+      "summary": "將料位、網路類別、疊構及製造輸出分階段核對。",
+      "tags": [
+        "manufacturing",
+        "版圖審查、製造與交接",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "manufacturing",
+      "visualTask": "沿製造流程指認何時確定疊構、何時跑 DRC、何時檢驗 Gerber 與孔檔。"
+    },
+    {
+      "id": "022-signoff",
+      "group": "manufacturing",
+      "title": "設計審查、模型版本與可追溯驗收",
+      "summary": "按先決條件、仿真、測試與放行整理證據。",
+      "tags": [
+        "manufacturing",
+        "版圖審查、製造與交接",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "manufacturing",
+      "visualTask": "在交接流程上標出一個由版圖可驗、一個需模型、一個須實測的問題。"
+    },
+    {
+      "id": "023-board-si",
+      "group": "project",
+      "title": "四層板專題的訊號路徑",
+      "summary": "用 50 Ω 理想線比較端接、時間與接收器波形。",
+      "tags": [
+        "project",
+        "專題：四層板 SI 與 PDN",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "project",
+      "visualTask": "從專題圖的發送器沿單一走線追至接收器，寫下源阻、負載、線長和參考面。"
+    },
+    {
+      "id": "024-board-pi",
+      "group": "project",
+      "title": "四層板專題的 PDN 與驗收報告",
+      "summary": "重跑三種去耦方案，保留峰值、頻帶與實板待驗欄位。",
+      "tags": [
+        "project",
+        "專題：四層板 SI 與 PDN",
+        "PCB",
+        "SI／PI"
+      ],
+      "visual": "project",
+      "visualTask": "從負載端往回找串聯電源路徑、大電容、本地電容和阻尼支路，標明它們在模型的接點。"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "stack",
+      "title": "四層 PCB 與阻抗參考",
+      "alt": "外層走線參考連續地，疊構和材料決定阻抗。旁圖示意兩層參考間的帶狀線。",
+      "caption": "外層走線參考連續地，疊構和材料決定阻抗。旁圖示意兩層參考間的帶狀線。",
+      "file": "assets/figures/stack.svg"
+    },
+    {
+      "id": "returns",
+      "title": "換層回流與平面缺口",
+      "alt": "信號換層須保留回流路徑。跨越裂縫時的高頻回流可能沿缺口繞行。",
+      "caption": "信號換層須保留回流路徑。跨越裂縫時的高頻回流可能沿缺口繞行。",
+      "file": "assets/figures/returns.svg"
+    },
+    {
+      "id": "transmission",
+      "title": "分布線與往返波",
+      "alt": "傳輸線由分布 L 與 C 描述，入射到負載後的反射再回到源。",
+      "caption": "傳輸線由分布 L 與 C 描述，入射到負載後的反射再回到源。",
+      "file": "assets/figures/transmission.svg"
+    },
+    {
+      "id": "termination",
+      "title": "開路接收端的兩種源阻",
+      "alt": "50 Ω 無損線接開路，10 Ω 源阻出現往返振盪，50 Ω 源阻吸收回波。",
+      "caption": "50 Ω 無損線接開路，10 Ω 源阻出現往返振盪，50 Ω 源阻吸收回波。",
+      "file": "assets/figures/termination.svg"
+    },
+    {
+      "id": "coupling",
+      "title": "差動路徑與相鄰線耦合",
+      "alt": "對內不對稱可轉成共模，鄰近而平行的線路會耦合。受擾線需分近端和遠端觀察。",
+      "caption": "對內不對稱可轉成共模，鄰近而平行的線路會耦合。受擾線需分近端和遠端觀察。",
+      "file": "assets/figures/coupling.svg"
+    },
+    {
+      "id": "channel",
+      "title": "二埠通道和接收眼圖",
+      "alt": "參考面內含有通道與不連續。眼圖用同一時間基準重疊多個位元週期。",
+      "caption": "參考面內含有通道與不連續。眼圖用同一時間基準重疊多個位元週期。",
+      "file": "assets/figures/channel.svg"
+    },
+    {
+      "id": "target",
+      "title": "從穩壓器看負載端阻抗",
+      "alt": "穩壓器經過路徑電阻和電感抵達負載，本地去耦跨負載電源及參考地。",
+      "caption": "穩壓器經過路徑電阻和電感抵達負載，本地去耦跨負載電源及參考地。",
+      "file": "assets/figures/target.svg"
+    },
+    {
+      "id": "decoupling",
+      "title": "三種去耦配置的阻抗曲線",
+      "alt": "近端低阻電容改變中高頻阻抗，但可增加反共振。具 ESR 支路可降低課內模型的峰值。",
+      "caption": "近端低阻電容改變中高頻阻抗，但可增加反共振。具 ESR 支路可降低課內模型的峰值。",
+      "file": "assets/figures/decoupling.svg"
+    },
+    {
+      "id": "integration",
+      "title": "供電從板面到晶粒",
+      "alt": "穩壓器、板上平面、封裝與晶粒形成多節路徑。共同回流會讓同步切換影響其他網路。",
+      "caption": "穩壓器、板上平面、封裝與晶粒形成多節路徑。共同回流會讓同步切換影響其他網路。",
+      "file": "assets/figures/integration.svg"
+    },
+    {
+      "id": "measurement",
+      "title": "TDR 往返與雙埠並聯量測",
+      "alt": "TDR 的延遲包含來回。雙埠並聯把被測阻抗接成穿通線上的支路，量測需先定校準面。",
+      "caption": "TDR 的延遲包含來回。雙埠並聯把被測阻抗接成穿通線上的支路，量測需先定校準面。",
+      "file": "assets/figures/measurement.svg"
+    },
+    {
+      "id": "manufacturing",
+      "title": "從約束到製板驗收",
+      "alt": "版圖要把介面要求變成規則及人工審查，再輸出與版號相符的製造及測試檔。",
+      "caption": "版圖要把介面要求變成規則及人工審查，再輸出與版號相符的製造及測試檔。",
+      "file": "assets/figures/manufacturing.svg"
+    },
+    {
+      "id": "project",
+      "title": "四層板專題的兩條驗收主線",
+      "alt": "訊號由驅動經走線到接收端。電源經路徑與去耦供負載，分別核對反射和負載端阻抗。",
+      "caption": "訊號由驅動經走線到接收端。電源經路徑與去耦供負載，分別核對反射和負載端阻抗。",
+      "file": "assets/figures/project.svg"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 265" role="img" aria-labelledby="title desc">
+<title id="title">按鍵從彈跳到穩定事件</title><desc id="desc">原始電位會反覆變化，最後一個邊沿後才開始完整的確認窗。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#83e2d2"/></marker></defs>
+<rect width="900" height="265" rx="14" fill="#132126"/>
+<g font-family="system-ui, 'Microsoft JhengHei', sans-serif"><text x="28" y="44" font-size="24" fill="#f0f5f3" >按鍵從彈跳到穩定事件</text><text x="28" y="109" font-size="16" fill="#c0d7d8" >原始按鍵</text><text x="28" y="180" font-size="16" fill="#c0d7d8" >穩定狀態</text><polyline points="145,120 210,120 210,90 235,90 235,120 265,120 265,90 295,90 295,120 330,120 330,90 820,90" fill="none" stroke="#9abef7" stroke-width="3" /><polyline points="145,190 554,190 554,160 820,160" fill="none" stroke="#83e2d2" stroke-width="3" /><polyline points="330,136 554,136" fill="none" stroke="#f4c288" stroke-width="2" /><text x="398" y="130" font-size="15" fill="#f4c288" >連續穩定 20 ms</text><text x="554" y="215" font-size="14" fill="#83e2d2" text-anchor="middle">確認按下</text><text x="805" y="237" font-size="13" fill="#c0d7d8" >時間 →</text></g>
+</svg>

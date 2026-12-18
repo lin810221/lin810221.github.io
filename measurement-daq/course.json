@@ -1,0 +1,495 @@
+{
+  "slug": "measurement-daq",
+  "title": "電子量測、感測器與資料擷取完整教學",
+  "shortTitle": "電子量測、感測器與資料擷取",
+  "updated": "2026-12-18",
+  "baseline": "感測器 · ADC · Pt100",
+  "footerLabel": "ELECTRONIC MEASUREMENT & DATA ACQUISITION",
+  "exampleBundle": "examples.zip",
+  "studyBundle": "study-pack.zip",
+  "studyFiles": [
+    "study",
+    "assets/figures"
+  ],
+  "learningResources": [
+    "study/README.md",
+    "study/acceptance.md"
+  ],
+  "visualPresentation": "custom",
+  "minimumDisplayEquations": 20,
+  "searchHint": "搜尋 Pt100、取樣、橋路、校準、不確定度",
+  "groups": [
+    {
+      "id": "principles",
+      "number": "01",
+      "title": "量測鏈與負載效應",
+      "description": "界定被測量、電路端點與可追溯的結果。"
+    },
+    {
+      "id": "instruments",
+      "number": "02",
+      "title": "儀器與波形量測",
+      "description": "比較 DMM、示波器、探棒負載與頻寬。"
+    },
+    {
+      "id": "sensors",
+      "number": "03",
+      "title": "感測器與轉換方式",
+      "description": "理解 RTD、熱電偶、NTC 和應變橋的物理量轉換。"
+    },
+    {
+      "id": "frontend",
+      "number": "04",
+      "title": "類比調理與濾波",
+      "description": "決定激勵、輸入共模、增益與濾波。"
+    },
+    {
+      "id": "adc",
+      "number": "05",
+      "title": "ADC、量程與動態性能",
+      "description": "從理想量化到 ADS1115 的範圍及 ENOB。"
+    },
+    {
+      "id": "sampling",
+      "number": "06",
+      "title": "取樣、混疊與時間",
+      "description": "區分時基、混疊、抖動和傳輸延遲。"
+    },
+    {
+      "id": "acquisition",
+      "number": "07",
+      "title": "多通道擷取與接地",
+      "description": "從多工等待到差動接線及干擾。"
+    },
+    {
+      "id": "calibration",
+      "number": "08",
+      "title": "校準、獨立驗證與漂移",
+      "description": "從兩點係數到多點殘差和轉移。"
+    },
+    {
+      "id": "uncertainty",
+      "number": "09",
+      "title": "重複性與不確定度",
+      "description": "估 Type A、Type B、合成和擴展不確定度。"
+    },
+    {
+      "id": "data-quality",
+      "number": "10",
+      "title": "資料記錄與品質",
+      "description": "管理原始碼、時戳、缺值及濾波紀錄。"
+    },
+    {
+      "id": "validation",
+      "number": "11",
+      "title": "驗收判定、排錯與證據",
+      "description": "畫出不確定區間，建立排錯與重測矩陣。"
+    },
+    {
+      "id": "project",
+      "number": "12",
+      "title": "專題：Pt100 資料擷取",
+      "description": "以固定情境重播原始碼、校準和量測報告。"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "001-measurand",
+      "group": "principles",
+      "title": "定義被測量與量測鏈",
+      "summary": "從物理量、感測器、ADC 碼到可追溯的工程量。",
+      "tags": [
+        "principles",
+        "量測鏈與負載效應",
+        "電子量測"
+      ],
+      "visual": "principles",
+      "visualTask": "沿圖指認哪裡是真正要量的量、哪裡變成電壓、哪裡才有數位碼和時間戳。"
+    },
+    {
+      "id": "002-loading",
+      "group": "principles",
+      "title": "電壓表輸入阻抗與負載效應",
+      "summary": "用戴維寧模型估儀器接入後的讀值偏差。",
+      "tags": [
+        "principles",
+        "量測鏈與負載效應",
+        "電子量測"
+      ],
+      "visual": "principles",
+      "visualTask": "在量測鏈的感測器輸出與儀器輸入畫出兩個電阻，圈出儀器讀的是哪個電阻兩端。"
+    },
+    {
+      "id": "003-scope",
+      "group": "instruments",
+      "title": "示波器、探棒、頻寬與觸發",
+      "summary": "理解波形畫在螢幕上的前提，區分振鈴、負載和顯示。",
+      "tags": [
+        "instruments",
+        "儀器與波形量測",
+        "電子量測"
+      ],
+      "visual": "instruments",
+      "visualTask": "沿示波器的輸入、取樣與顯示三處標出探棒、類比頻寬與觸發各在哪一層起作用。"
+    },
+    {
+      "id": "004-dmm",
+      "group": "instruments",
+      "title": "數位萬用表、真有效值與負擔電壓",
+      "summary": "把直流、交流檔及顯示規格對到測量目的。",
+      "tags": [
+        "instruments",
+        "儀器與波形量測",
+        "電子量測"
+      ],
+      "visual": "instruments",
+      "visualTask": "從儀器輸入追到讀值，分辨串聯電流取樣與並聯電壓取樣會改變哪段電路。"
+    },
+    {
+      "id": "005-temperature",
+      "group": "sensors",
+      "title": "熱敏電阻、Pt100 與熱電偶",
+      "summary": "依範圍、線性、自熱和冷端條件選溫度感測方式。",
+      "tags": [
+        "sensors",
+        "感測器與轉換方式",
+        "電子量測"
+      ],
+      "visual": "sensors",
+      "visualTask": "比較圖上的三種轉換，在 RTD 分支圈出激勵位置，於熱電偶分支標出參考接點。"
+    },
+    {
+      "id": "006-bridge",
+      "group": "sensors",
+      "title": "應變、力與惠斯登橋",
+      "summary": "由橋臂電阻改變推導差動輸出，辨認共模及靈敏度。",
+      "tags": [
+        "sensors",
+        "感測器與轉換方式",
+        "電子量測"
+      ],
+      "visual": "sensors",
+      "visualTask": "在感測器選擇圖以力感測為例標出橋路激勵、差動讀值及共模所在。"
+    },
+    {
+      "id": "007-frontend",
+      "group": "frontend",
+      "title": "差動前端、增益與共模範圍",
+      "summary": "從增益、偏移及輸入共模檢查前端可用區間。",
+      "tags": [
+        "frontend",
+        "類比調理與濾波",
+        "電子量測"
+      ],
+      "visual": "frontend",
+      "visualTask": "沿圖找激勵、感測與差動輸入端，再標出哪個元件可能先飽和。"
+    },
+    {
+      "id": "008-filter",
+      "group": "frontend",
+      "title": "前端濾波、時間常數與穩定時間",
+      "summary": "兼顧訊號頻寬、抗混疊和量測等待。",
+      "tags": [
+        "frontend",
+        "類比調理與濾波",
+        "電子量測"
+      ],
+      "visual": "frontend",
+      "visualTask": "把前端低通與數位平均分開標出，說明取樣前的頻帶選擇及取樣後的平滑各能控制什麼。"
+    },
+    {
+      "id": "009-quantization",
+      "group": "adc",
+      "title": "ADC 量程、量化與二補數",
+      "summary": "分辨解析度、量程、飽和、符號與原始碼。",
+      "tags": [
+        "adc",
+        "ADC、量程與動態性能",
+        "電子量測"
+      ],
+      "visual": "adc",
+      "visualTask": "在階梯圖找正負碼，再指出接近端點時何時需要另外查過載或檢查接腳電位。"
+    },
+    {
+      "id": "010-adc-performance",
+      "group": "adc",
+      "title": "SAR、ΔΣ、ENOB 與頻寬",
+      "summary": "在解析度、延遲、輸入座落與有效動態表現之間選擇。",
+      "tags": [
+        "adc",
+        "ADC、量程與動態性能",
+        "電子量測"
+      ],
+      "visual": "adc",
+      "visualTask": "在理想階梯圖外加一條有雜訊的輸入，說明標稱位數相同時為何輸出有效判讀能力不同。"
+    },
+    {
+      "id": "011-aliasing",
+      "group": "sampling",
+      "title": "取樣率、混疊與抗混疊",
+      "summary": "用同一組樣本看不同類比頻率怎樣重合。",
+      "tags": [
+        "sampling",
+        "取樣、混疊與時間",
+        "電子量測"
+      ],
+      "visual": "sampling",
+      "visualTask": "先看原波形和取樣點的交會，再畫一條較低頻曲線穿過相同點，說明原訊號可能不唯一。"
+    },
+    {
+      "id": "012-timebase",
+      "group": "sampling",
+      "title": "時基、抖動、延遲與時間戳",
+      "summary": "區分採樣偏移、兩通道相位、傳輸延遲和遺失。",
+      "tags": [
+        "sampling",
+        "取樣、混疊與時間",
+        "電子量測"
+      ],
+      "visual": "sampling",
+      "visualTask": "在圖上標出樣本的硬體時刻與到達程式時刻，說明只看接收時間會漏掉什麼。"
+    },
+    {
+      "id": "013-multiplex",
+      "group": "acquisition",
+      "title": "多工、同時擷取與通道間串擾",
+      "summary": "依相位需求、穩定時間及資料率規劃通道。",
+      "tags": [
+        "acquisition",
+        "多通道擷取與接地",
+        "電子量測"
+      ],
+      "visual": "acquisition",
+      "visualTask": "辨認多工器選通與真正取得新樣本的兩個時點，指出為何各通道總速率不能各自等於硬體上限。"
+    },
+    {
+      "id": "014-grounding",
+      "group": "acquisition",
+      "title": "接地、差動線、屏蔽與干擾排查",
+      "summary": "邊量共模邊分離線路噪聲、地回路和供電問題。",
+      "tags": [
+        "acquisition",
+        "多通道擷取與接地",
+        "電子量測"
+      ],
+      "visual": "acquisition",
+      "visualTask": "在圖上辨認感測器回流、差動對及一條可能多餘的地路，為每條線說明它的參考點。"
+    },
+    {
+      "id": "015-calibration",
+      "group": "calibration",
+      "title": "零點、尺度、兩點與多點校準",
+      "summary": "用參考標準建立轉換式，將校準點與獨立驗證分開。",
+      "tags": [
+        "calibration",
+        "校準、獨立驗證與漂移",
+        "電子量測"
+      ],
+      "visual": "calibration",
+      "visualTask": "在校準圖標出兩個用來估尺度的端點及不參與擬合的驗證點，指出錯誤走向。"
+    },
+    {
+      "id": "016-drift",
+      "group": "calibration",
+      "title": "非線性、遲滯、漂移與校準轉移",
+      "summary": "用殘差圖、重測及校準版本管理長期有效性。",
+      "tags": [
+        "calibration",
+        "校準、獨立驗證與漂移",
+        "電子量測"
+      ],
+      "visual": "calibration",
+      "visualTask": "沿校準圖的參考曲線找出上掃、下掃、換日重測三類資料，說明各自能揭露的問題。"
+    },
+    {
+      "id": "017-repeatability",
+      "group": "uncertainty",
+      "title": "重複量測、Type A 與代表性",
+      "summary": "從原始分散到平均的標準不確定度，辨認相關資料。",
+      "tags": [
+        "uncertainty",
+        "重複性與不確定度",
+        "電子量測"
+      ],
+      "visual": "uncertainty",
+      "visualTask": "在不確定度圖找出資料重複變化與共同偏差兩個來源，指出多收樣本能減少哪一項。"
+    },
+    {
+      "id": "018-uncertainty",
+      "group": "uncertainty",
+      "title": "Type B、傳播與擴展不確定度",
+      "summary": "用量測模型、靈敏度係數與相關性組合分量。",
+      "tags": [
+        "uncertainty",
+        "重複性與不確定度",
+        "電子量測"
+      ],
+      "visual": "uncertainty",
+      "visualTask": "從不確定度路徑分出校準文件、環境假設與重複量，再對每一項標上最終單位。"
+    },
+    {
+      "id": "019-records",
+      "group": "data-quality",
+      "title": "原始碼、序號、時間戳與品質旗標",
+      "summary": "讓每筆量測在換算以後仍能回查原始證據。",
+      "tags": [
+        "data-quality",
+        "資料記錄與品質",
+        "電子量測"
+      ],
+      "visual": "data-quality",
+      "visualTask": "在擷取資料流標出序號、硬體時間、原始碼與校準 ID，圈出資料在哪一層可能遺失。"
+    },
+    {
+      "id": "020-processing",
+      "group": "data-quality",
+      "title": "濾波、缺值與資料品質",
+      "summary": "讓有效資料、過量程和中斷保留不同語意。",
+      "tags": [
+        "data-quality",
+        "資料記錄與品質",
+        "電子量測"
+      ],
+      "visual": "data-quality",
+      "visualTask": "在資料鏈的清理與報告之間畫出品質分流，指出何時能算摘要、何時需回到原始記錄。"
+    },
+    {
+      "id": "021-acceptance",
+      "group": "validation",
+      "title": "驗收界線、判定規則與報告格式",
+      "summary": "把規格公差和量測區間放在同一圖比較。",
+      "tags": [
+        "validation",
+        "驗收判定、排錯與證據",
+        "電子量測"
+      ],
+      "visual": "validation",
+      "visualTask": "沿驗收圖比較量測區間和上下規格線，分辨完全在內、完全在外和相交三種結果。"
+    },
+    {
+      "id": "022-diagnostics",
+      "group": "validation",
+      "title": "排錯矩陣與可重現量測",
+      "summary": "以改變一個條件來定位儀器、感測器與資料處理的問題。",
+      "tags": [
+        "validation",
+        "驗收判定、排錯與證據",
+        "電子量測"
+      ],
+      "visual": "validation",
+      "visualTask": "找出驗收圖的重測分支，從換算、時基、前端、感測器四處各提出一個隔離試驗。"
+    },
+    {
+      "id": "023-pt100-project",
+      "group": "project",
+      "title": "Pt100 專題的校準與留出驗證",
+      "summary": "用兩端校準和三個獨立驗證點完成電阻到溫度的轉換。",
+      "tags": [
+        "project",
+        "專題：Pt100 資料擷取",
+        "電子量測"
+      ],
+      "visual": "project",
+      "visualTask": "沿 Pt100 到電壓、原始碼和報告的順序，標出兩點校準的位置與後面保留的驗證點。"
+    },
+    {
+      "id": "024-replay",
+      "group": "project",
+      "title": "從擷取故障到可審核的量測報告",
+      "summary": "重跑原始碼、校準、品質計數及示範區間判定。",
+      "tags": [
+        "project",
+        "專題：Pt100 資料擷取",
+        "電子量測"
+      ],
+      "visual": "project",
+      "visualTask": "為資料流的每一段挑一張可重跑的表，找出哪一步要在先判斷品質、哪一步才應報區間。"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "principles",
+      "title": "從被測量到報告的量測鏈",
+      "alt": "感測器將物理量轉成電訊號，前端和 ADC 擷取，校準後才轉為工程量。",
+      "caption": "感測器將物理量轉成電訊號，前端和 ADC 擷取，校準後才轉為工程量。",
+      "file": "assets/figures/principles.svg"
+    },
+    {
+      "id": "instruments",
+      "title": "儀器對邊沿與讀值的影響",
+      "alt": "波形在輸入經歷探測負載和類比頻寬，再用觸發定位。一個被限制的邊沿會拉長。",
+      "caption": "波形在輸入經歷探測負載和類比頻寬，再用觸發定位。一個被限制的邊沿會拉長。",
+      "file": "assets/figures/instruments.svg"
+    },
+    {
+      "id": "sensors",
+      "title": "感測器如何形成訊號",
+      "alt": "熱電偶以兩端溫度差相關的熱電勢工作，Pt100 需要激勵，應變規常以橋路讀差動電壓。",
+      "caption": "熱電偶以兩端溫度差相關的熱電勢工作，Pt100 需要激勵，應變規常以橋路讀差動電壓。",
+      "file": "assets/figures/sensors.svg"
+    },
+    {
+      "id": "frontend",
+      "title": "差動前端與取樣前低通",
+      "alt": "差動前端接收兩路輸入，增益後由類比低通限制進入轉換器的頻帶。",
+      "caption": "差動前端接收兩路輸入，增益後由類比低通限制進入轉換器的頻帶。",
+      "file": "assets/figures/frontend.svg"
+    },
+    {
+      "id": "adc",
+      "title": "雙極量化與原始碼",
+      "alt": "ADC 把一段輸入範圍映成同一個整數碼。讀出必須按照資料格式解二補數。",
+      "caption": "ADC 把一段輸入範圍映成同一個整數碼。讀出必須按照資料格式解二補數。",
+      "file": "assets/figures/adc.svg"
+    },
+    {
+      "id": "sampling",
+      "title": "混疊訊號與共同取樣點",
+      "alt": "以 10 Hz 取樣時，13 Hz 與 3 Hz 的示意正弦在取樣點重合。",
+      "caption": "以 10 Hz 取樣時，13 Hz 與 3 Hz 的示意正弦在取樣點重合。",
+      "file": "assets/figures/sampling.svg"
+    },
+    {
+      "id": "acquisition",
+      "title": "掃描通道、時間窗與回路",
+      "alt": "共享轉換器依序量測各通道。切換後需確認穩定，感測器和接收端的回流條件也要核對。",
+      "caption": "共享轉換器依序量測各通道。切換後需確認穩定，感測器和接收端的回流條件也要核對。",
+      "file": "assets/figures/acquisition.svg"
+    },
+    {
+      "id": "calibration",
+      "title": "校準端點與獨立驗證",
+      "alt": "落在兩端的校準點用於估算曲線，留出的中間點用於驗證；線性偏移與曲率可由殘差分辨。",
+      "caption": "落在兩端的校準點用於估算曲線，留出的中間點用於驗證；線性偏移與曲率可由殘差分辨。",
+      "file": "assets/figures/calibration.svg"
+    },
+    {
+      "id": "uncertainty",
+      "title": "量測模型與不確定度來源",
+      "alt": "重複量測的統計分散、校準及安裝條件共同進入量測模型。共用來源要檢查相關。",
+      "caption": "重複量測的統計分散、校準及安裝條件共同進入量測模型。共用來源要檢查相關。",
+      "file": "assets/figures/uncertainty.svg"
+    },
+    {
+      "id": "data-quality",
+      "title": "原始資料與品質分流",
+      "alt": "原始碼與時間戳經檢核後才交給校準與報表。缺筆和超量程維持獨立旗標。",
+      "caption": "原始碼與時間戳經檢核後才交給校準與報表。缺筆和超量程維持獨立旗標。",
+      "file": "assets/figures/data-quality.svg"
+    },
+    {
+      "id": "validation",
+      "title": "規格線與三種區間結果",
+      "alt": "估值與擴展不確定區間可能全部在規格內、跨越規格線，或全部在規格外。",
+      "caption": "估值與擴展不確定區間可能全部在規格內、跨越規格線，或全部在規格外。",
+      "file": "assets/figures/validation.svg"
+    },
+    {
+      "id": "project",
+      "title": "Pt100 原始資料到報告",
+      "alt": "感測電壓轉為有號碼，再以獨立校準點轉電阻和溫度。報告顯示品質旗標與不確定度。",
+      "caption": "感測電壓轉為有號碼，再以獨立校準點轉電阻和溫度。報告顯示品質旗標與不確定度。",
+      "file": "assets/figures/project.svg"
+    }
+  ]
+}

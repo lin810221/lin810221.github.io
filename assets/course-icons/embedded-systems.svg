@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" role="img" aria-labelledby="title desc">
+  <title id="title">嵌入式系統與微控制器</title>
+  <desc id="desc">一顆連接上方記憶體、左方感測波形與右方串列輸出訊號的微控制器。</desc>
+  <g fill="none" stroke="#93e4d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="88" y="49" width="83" height="83" rx="9" fill="#203d42"/>
+    <rect x="104" y="65" width="51" height="51" rx="5" fill="#17282d"/>
+    <path d="M107 49V39M119 49V39M130 49V31M141 49V39M153 49V39M107 132v10M119 132v10M130 132v19M141 132v10M153 132v10"/>
+    <path d="M88 68H78M88 79H78M88 90H59M88 101H78M88 112H78M171 68h10M171 79h10M171 90h29M171 101h10M171 112h10"/>
+    <path d="M114 91h8l4-9 6 19 6-10h7" stroke="#f4c288"/>
+    <path d="M20 91h8l5-12 8 23 6-11h12" stroke="#f4c288"/>
+    <path d="M200 90h8V79h11v20h10v-9h12" stroke="#a4c5fe"/>
+    <path d="M112 22h36v9h-36zM112 151h36v9h-36z" fill="#203d42"/>
+    <circle cx="20" cy="91" r="3" fill="#f4c288" stroke="none"/><circle cx="241" cy="90" r="3" fill="#a4c5fe" stroke="none"/>
+  </g>
+</svg>

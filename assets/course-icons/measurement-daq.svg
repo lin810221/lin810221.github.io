@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" role="img" aria-labelledby="title desc">
+  <title id="title">電子量測、感測器與資料擷取</title>
+  <desc id="desc">低壓感測器接到差動前端，離散取樣點記錄週期波形。</desc>
+  <rect x="116" y="42" width="118" height="89" rx="10" fill="#1f3946" stroke="#587c91" stroke-width="2"/>
+  <path d="M129 57v60h92 M129 85h92" fill="none" stroke="#66889b"/>
+  <path d="M129 87c12-26 19-27 30 0s19 28 30 0 19-28 30 0" fill="none" stroke="#8ee0ce" stroke-width="2.6"/>
+  <g fill="#f6c487"><circle cx="130" cy="85" r="3.5"/><circle cx="147" cy="66" r="3.5"/><circle cx="164" cy="98" r="3.5"/><circle cx="181" cy="103" r="3.5"/><circle cx="198" cy="67" r="3.5"/><circle cx="215" cy="78" r="3.5"/></g>
+  <path d="M33 69h25v11h27 M33 104h25V93h27 M83 69v40l29-20z" fill="none" stroke="#beb6fd" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M112 89h10 M20 60h13v53H20z" fill="none" stroke="#8ee0ce" stroke-width="2"/>
+  <path d="M48 148h172 M73 148v6m40-6v6m40-6v6m40-6v6" fill="none" stroke="#537284" stroke-width="1.5"/>
+</svg>

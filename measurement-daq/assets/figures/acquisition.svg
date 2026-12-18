@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 268" role="img" aria-labelledby="title desc">
+  <title id="title">掃描通道、時間窗與回路</title><desc id="desc">共享轉換器依序量測各通道。切換後需確認穩定，感測器和接收端的回流條件也要核對。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8ee0ce"/></marker></defs>
+  <rect width="900" height="268" rx="12" fill="#122133"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="27" y="41" fill="#f5f9fc" font-size="24" text-anchor="start">掃描通道、時間窗與回路</text>
+    <text x="28" y="94" fill="#c9dbe8" font-size="16" text-anchor="start">通道 A</text><text x="28" y="142" fill="#c9dbe8" font-size="16" text-anchor="start">通道 B</text><text x="28" y="194" fill="#c9dbe8" font-size="16" text-anchor="start">主機收到</text><path d="M152 89H847 M152 137H847 M152 189H847" stroke="#527082" stroke-width="1" fill="none" stroke-linecap="round" /><circle cx="186" cy="89" r="7" fill="#8ee0ce"/><circle cx="424" cy="89" r="7" fill="#8ee0ce"/><circle cx="662" cy="89" r="7" fill="#8ee0ce"/><circle cx="286" cy="137" r="7" fill="#beb6fd"/><circle cx="524" cy="137" r="7" fill="#beb6fd"/><circle cx="762" cy="137" r="7" fill="#beb6fd"/><circle cx="367" cy="189" r="6" fill="#f6c487"/><circle cx="393" cy="189" r="6" fill="#f6c487"/><circle cx="606" cy="189" r="6" fill="#f6c487"/><circle cx="701" cy="189" r="6" fill="#f6c487"/><circle cx="788" cy="189" r="6" fill="#f6c487"/><circle cx="830" cy="189" r="6" fill="#f6c487"/><text x="152" y="222" fill="#f6c487" font-size="16" text-anchor="start">硬體量測先發生；主機接收可能因傳輸或緩衝而延後。</text>
+  </g>
+</svg>

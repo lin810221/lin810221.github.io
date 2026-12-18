@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 268" role="img" aria-labelledby="title desc">
+  <title id="title">規格線與三種區間結果</title><desc id="desc">估值與擴展不確定區間可能全部在規格內、跨越規格線，或全部在規格外。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8ee0ce"/></marker></defs>
+  <rect width="900" height="268" rx="12" fill="#122133"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="27" y="41" fill="#f5f9fc" font-size="24" text-anchor="start">規格線與三種區間結果</text>
+    <path d="M262 70V220 M641 70V220" stroke="#527082" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="6 5"/><path d="M344 100H514" stroke="#8ee0ce" stroke-width="3" fill="none" stroke-linecap="round" /><path d="M555 146H725" stroke="#f6c487" stroke-width="3" fill="none" stroke-linecap="round" /><path d="M684 189H818" stroke="#beb6fd" stroke-width="3" fill="none" stroke-linecap="round" /><circle cx="431" cy="100" r="5" fill="#8ee0ce"/><circle cx="640" cy="146" r="5" fill="#f6c487"/><circle cx="751" cy="189" r="5" fill="#beb6fd"/><text x="33" y="105" fill="#8ee0ce" font-size="16" text-anchor="start">全部在內</text><text x="33" y="150" fill="#f6c487" font-size="16" text-anchor="start">與上限相交</text><text x="33" y="195" fill="#beb6fd" font-size="16" text-anchor="start">全部在外</text><text x="262" y="247" fill="#c9dbe8" font-size="16" text-anchor="middle">規格下限</text><text x="641" y="247" fill="#c9dbe8" font-size="16" text-anchor="middle">規格上限</text>
+  </g>
+</svg>

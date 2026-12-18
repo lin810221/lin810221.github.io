@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
+  <title id="title">從穩壓器看負載端阻抗</title><desc id="desc">穩壓器經過路徑電阻和電感抵達負載，本地去耦跨負載電源及參考地。</desc>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92dfc8"/></marker></defs>
+  <rect width="900" height="280" rx="12" fill="#122133"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="27" y="43" fill="#f2f7fc" font-size="24" text-anchor="start">從穩壓器看負載端阻抗</text>
+    <rect x="30" y="83" width="160" height="72" rx="8" fill="#1b3141" stroke="#4e6c81"/><text x="110.0" y="111" fill="#92dfc8" font-size="20" text-anchor="middle">源</text><text x="110.0" y="136" fill="#d2e3ec" font-size="14" text-anchor="middle">穩壓器</text><rect x="279" y="83" width="181" height="72" rx="8" fill="#1b3141" stroke="#4e6c81"/><text x="369.5" y="111" fill="#b9b8fa" font-size="20" text-anchor="middle">配送路徑</text><text x="369.5" y="136" fill="#d2e3ec" font-size="14" text-anchor="middle">串聯 R 與 L</text><rect x="622" y="83" width="218" height="72" rx="8" fill="#1b3141" stroke="#4e6c81"/><text x="731.0" y="111" fill="#f0bc85" font-size="20" text-anchor="middle">負載測點</text><text x="731.0" y="136" fill="#d2e3ec" font-size="14" text-anchor="middle">負載對本地參考地</text><path d="M197 118H271" stroke="#92dfc8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><path d="M467 118H613" stroke="#92dfc8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><path d="M550 119v73m-19 0h38m-38 9h38m-19 0v31 M30 232H839" stroke="#b9b8fa" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="572" y="197" fill="#92dfc8" font-size="15" text-anchor="start">本地去耦</text><text x="56" y="220" fill="#b9b8fa" font-size="15" text-anchor="start">回流</text>
+  </g>
+</svg>

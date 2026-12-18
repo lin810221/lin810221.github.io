@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 268" role="img" aria-labelledby="title desc">
+  <title id="title">感測器如何形成訊號</title><desc id="desc">熱電偶以兩端溫度差相關的熱電勢工作，Pt100 需要激勵，應變規常以橋路讀差動電壓。</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8ee0ce"/></marker></defs>
+  <rect width="900" height="268" rx="12" fill="#122133"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="27" y="41" fill="#f5f9fc" font-size="24" text-anchor="start">感測器如何形成訊號</text>
+    <rect x="38" y="86" width="252" height="75" rx="8" fill="#1b3040" stroke="#4a697a"/><text x="164.0" y="115" fill="#8ee0ce" font-size="20" text-anchor="middle">Pt100</text><text x="164.0" y="141" fill="#c9dbe8" font-size="14" text-anchor="middle">激勵電流 × 電阻</text><rect x="326" y="86" width="252" height="75" rx="8" fill="#1b3040" stroke="#4a697a"/><text x="452.0" y="115" fill="#f6c487" font-size="20" text-anchor="middle">熱電偶</text><text x="452.0" y="141" fill="#c9dbe8" font-size="14" text-anchor="middle">熱電勢 + 冷端補償</text><rect x="614" y="86" width="252" height="75" rx="8" fill="#1b3040" stroke="#4a697a"/><text x="740.0" y="115" fill="#beb6fd" font-size="20" text-anchor="middle">應變橋</text><text x="740.0" y="141" fill="#c9dbe8" font-size="14" text-anchor="middle">激勵、應變與差動輸出</text><path d="M164 163v47H739v-47 M452 163v47" stroke="#8ee0ce" stroke-width="2" fill="none" stroke-linecap="round" /><text x="452" y="239" fill="#c9dbe8" font-size="16" text-anchor="middle">先定量測位置與已知參考，再校準工程量。</text>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 265" role="img" aria-labelledby="title desc">
+<title id="title">固定優先序與鎖等待</title><desc id="desc">低優先持有 mutex 時，高優先需等候；中優先若搶占低優先會拉長等待。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#83e2d2"/></marker></defs>
+<rect width="900" height="265" rx="14" fill="#132126"/>
+<g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+  <text x="28" y="44" font-size="24" fill="#f0f5f3">固定優先序與鎖等待</text>
+  <g fill="#c0d7d8" font-size="16">
+    <text x="27" y="96">高優先</text><text x="27" y="148">中優先</text><text x="27" y="200">低優先</text>
+  </g>
+  <path d="M147 91H815 M147 143H815 M147 195H815" fill="none" stroke="#627f84"/>
+  <g fill="#9abef7">
+    <rect x="200" y="81" width="25" height="20" rx="3"/>
+    <rect x="585" y="81" width="200" height="20" rx="3"/>
+    <rect x="147" y="185" width="53" height="20" rx="3"/>
+    <rect x="225" y="185" width="80" height="20" rx="3"/>
+    <rect x="510" y="185" width="75" height="20" rx="3"/>
+  </g>
+  <rect x="305" y="133" width="205" height="20" rx="3" fill="#83e2d2"/>
+  <path d="M225 91H585" stroke="#f4c288" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M585 85V200" stroke="#f4c288" stroke-dasharray="3 5"/>
+  <text x="312" y="82" font-size="13" fill="#f4c288">等待鎖</text>
+  <text x="152" y="226" font-size="15" fill="#c0d7d8">低優先持鎖 → 高優先被阻塞 → 中優先搶占 → 低優先繼續並釋放</text>
+</g>
+</svg>

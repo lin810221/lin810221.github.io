@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
+  <title id="title">換層回流與平面缺口</title><desc id="desc">信號換層須保留回流路徑。跨越裂縫時的高頻回流可能沿缺口繞行。</desc>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#92dfc8"/></marker></defs>
+  <rect width="900" height="280" rx="12" fill="#122133"/>
+  <g font-family="system-ui, 'Microsoft JhengHei', sans-serif">
+    <text x="27" y="43" fill="#f2f7fc" font-size="24" text-anchor="start">換層回流與平面缺口</text>
+    <path d="M38 103H403" stroke="#92dfc8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M38 180H187 M253 180H403" stroke="#b9b8fa" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M397 216H252L218 243 185 216H41" stroke="#f0bc85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><text x="171" y="158" fill="#f0bc85" font-size="16" text-anchor="start">參考面缺口</text><text x="56" y="90" fill="#92dfc8" font-size="16" text-anchor="start">高速信號</text><path d="M519 91H659V173H839" stroke="#92dfc8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M519 112H632 M682 112H840 M519 204H840" stroke="#b9b8fa" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M659 175V233" stroke="#f0bc85" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/><path d="M731 112V204" stroke="#b9b8fa" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="739" y="151" fill="#b9b8fa" font-size="14" text-anchor="start">地回流孔</text><text x="673" y="249" fill="#f0bc85" font-size="14" text-anchor="start">殘樁</text><text x="32" y="253" fill="#f0bc85" font-size="14" text-anchor="start">回流繞路示意</text>
+  </g>
+</svg>
